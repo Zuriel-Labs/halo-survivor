@@ -8,6 +8,20 @@
   G.DEX=G.HALO_ROSTER;
   for(const mon of G.DEX) G.DEX_BY[mon.dex]=mon;
   Object.assign(G.SPRITE_META,G.HALO_META);
+  // PokéTide promotes one fast plain species per tier into a predictive runner.
+  // Halo's small, visually identical Grunt cast can consist entirely of that one
+  // species, making ordinary enemies seem to mirror rather than pursue the player.
+  // Only fix the degenerate starting tier where every available Grunt is a
+  // runner. Keep all stats, later tiers, and the original runner mechanic.
+  const rollRun = G.Enemies.rollRun;
+  G.Enemies.rollRun = function (...args) {
+    const result = rollRun.apply(this,args);
+    const first = result.cast[0]?.list || [];
+    if (first.length && first.every(enemy => enemy.dex >= 2002 && enemy.dex <= 2012 && enemy.behavior === 'runner'))
+      for (const enemy of first) enemy.behavior = 'chase';
+    return result;
+  };
+
   G.Regions.BY.kanto.name='Forerunner Outpost';
   const biome=G.Tiles.BIOMES[G.Tiles.REGION_BIOMES.kanto];
   for (const idx of G.Tiles.REGION_LOOKS.kanto) Object.assign(G.Tiles.BIOMES[idx], {
