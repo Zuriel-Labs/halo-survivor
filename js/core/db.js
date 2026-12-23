@@ -39,7 +39,7 @@ G.DB = (() => {
   }
   // replaceLocal always publishes the local copy, even from a cloud session; its guard must target that key.
   function localGuard() {
-    const token = Object.freeze({}), rec = internalGuard(K_SAVE + 'halo-survivor-local');
+    const token = Object.freeze({}), rec = internalGuard(localCopyKey());
     if (!rec) return false;
     guards.set(token, rec); return token;
   }
@@ -145,6 +145,7 @@ G.DB = (() => {
   const K_TAB = 'pt.backup.tab', TAB_ID = Math.random().toString(36).slice(2, 10);
   let seen = null, foreign = false, held = [], wrote = null;   // wrote: the stamp of this tab's last commit write.
   const foreignHooks = [];
+  const localCopyKey = () => K_SAVE + (key && key.startsWith('halo-account-') ? key : 'halo-survivor-local');
   const saveKey = () => (guest || !key ? null : mode === 'cloud' ? K_CLOUD + uid : K_SAVE + key);
   function tabSlots() {
     const out = [];
@@ -984,6 +985,20 @@ G.DB = (() => {
     return { ok: true, isNew: !save.partner };
   }
 
+  // Halo Google sessions use separate browser storage per server-verified opaque scope.
+  // Anonymous local progress is never imported into a Google account automatically.
+  function playHaloAccount(scope, remote, preferLocal = false) {
+    if (!/^[a-f0-9]{64}$/.test(scope)) throw Error('Invalid account scope');
+    invalidateBinding(); mode = 'local'; key = 'halo-account-' + scope; guest = false; uid = null;
+    const stored = read(K_SAVE + key), selected = preferLocal && stored ? stored : remote;
+    save = selected ? migrate(JSON.parse(JSON.stringify(selected)), 'Player') : newSave('Player');
+    seen = save.updated; foreign = false; held = []; wrote = null; user = save.name;
+    loadedState();
+    if (!write(K_SAVE + key, save)) throw Error('Local storage unavailable');
+    findHeld();
+    return { ok: true, isNew: !save.partner };
+  }
+
   /* Replace this browser's save with another copy (the cloud save the player chose). */
   function previewLocal(obj, token) {
     const guard = guards.get(token);
@@ -997,12 +1012,12 @@ G.DB = (() => {
       const order = [...Object.keys(save).filter(k => Object.hasOwn(candidate, k)), ...Object.keys(candidate).filter(k => !Object.hasOwn(save, k))];
       candidate = Object.fromEntries(order.map(k => [k, candidate[k]]));
     }
-    return guard.target === K_SAVE + 'halo-survivor-local' && guardValid(guard) ? candidate : false;
+    return guard.target === localCopyKey() && guardValid(guard) ? candidate : false;
   }
   function replaceLocal(obj, token) {
     const guard = guards.get(token), candidate = previewLocal(obj, token);
-    if (!candidate || !guardValid(guard) || !write(K_SAVE + 'halo-survivor-local', candidate)) return false;
-    mode = 'local'; key = 'halo-survivor-local'; guest = false; uid = null;
+    if (!candidate || !guardValid(guard) || !write(localCopyKey(), candidate)) return false;
+    mode = 'local'; key = localCopyKey().slice(K_SAVE.length); guest = false; uid = null;
     if (save) { for (const k of Object.keys(save)) if (!(k in candidate)) delete save[k]; Object.assign(save, candidate); } else save = candidate;
     user = save.name; seen = save.updated; foreign = false; loadedState();
     return save;
@@ -1274,7 +1289,7 @@ G.DB = (() => {
     binding() { return bindingToken; }, snapshotGuard, localGuard, validSnapshot, sameSession, acquireWriter,
     get writerState() { return writer; },
     previewPCBatch, commitPCBatch, mutatePC,
-    ready, register, login, loginWithGoogle, playAsGuest, playLocal, replaceLocal, previewLocal, logout, commit,
+    ready, register, login, loginWithGoogle, playAsGuest, playLocal, playHaloAccount, replaceLocal, previewLocal, logout, commit,
     onCommit(fn) { commitHooks.push(fn); }, deleteAccount, flush: pushNow,
     /* Another tab of this browser wrote the save since this tab read or wrote it (1.15a). */
     get foreign() { return foreign || foreignWrite(); },

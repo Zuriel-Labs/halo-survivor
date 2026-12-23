@@ -22,3 +22,7 @@
 
 /* The isolated alpha omits collection-specific notices. */
 #ach-pop {display:none!important;}
+#halo-account-status{font:12px/1.5 monospace;color:#a8c6cb;margin:12px 0 6px;}
+.halo-account-button{border:1px solid #668591;background:#20313a;color:#dce8e9;padding:9px 12px;margin:0 6px 12px 0;font-weight:700;cursor:pointer}
+.halo-account-button.hidden{display:none!important}
+#halo-launch:disabled{opacity:.65;cursor:not-allowed}

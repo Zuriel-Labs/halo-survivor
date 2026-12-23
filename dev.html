@@ -103,7 +103,12 @@ if (screen.orientation && screen.orientation.addEventListener) screen.orientatio
     <div class="halo-sub">FORERUNNER OUTPOST // 01</div>
     <div class="halo-unit"><img src="assets/pokemon/2001/portrait.png" alt="Original pixel-art Master Chief fan interpretation"><div><strong>MASTER CHIEF</strong><small>MA5 · AUTOMATIC FIRE</small></div><img src="assets/pokemon/2002/portrait.png" alt="Original pixel-art alien scout"></div>
     <p>Survive the Covenant onslaught. Move, collect experience, and select upgrades as each wave intensifies.</p>
-    <button id="halo-launch" type="button">DEPLOY &#9654;</button>
+    <div id="halo-account-status" role="status" aria-live="polite">Checking save service…</div>
+    <button id="halo-signin" class="halo-account-button hidden" type="button">SIGN IN WITH GOOGLE</button>
+    <button id="halo-signout" class="halo-account-button hidden" type="button">SIGN OUT</button>
+    <button id="halo-retry" class="halo-account-button hidden" type="button">RETRY SAVE</button>
+    <button id="halo-resolve" class="halo-account-button hidden" type="button">LOAD CLOUD COPY</button>
+    <button id="halo-launch" type="button" disabled>DEPLOY &#9654;</button>
     <div class="halo-controls">WASD / arrows · MOVE &nbsp; | &nbsp; Space · DASH &nbsp; | &nbsp; Esc · PAUSE<br>Touch: drag left-side joystick · automatic weapons</div>
     <button id="halo-credits-button" type="button">ABOUT &amp; CREDITS</button><div id="halo-error" role="alert"></div>
     <div id="halo-credits" class="hidden" role="dialog" aria-label="About and credits">
@@ -120,9 +125,10 @@ if (screen.orientation && screen.orientation.addEventListener) screen.orientatio
 <!-- Landscape mobile layout. -->
 <div id="rotate" class="hidden" role="dialog" aria-modal="true" aria-labelledby="rotate-title"><div class="box center"><div id="rotate-ico">↻</div><h2 id="rotate-title"><span data-i18n="html.f6b66f5f81">Rotate your phone</span></h2><p class="sub"><span data-i18n="html.c99840217c">Play in landscape.</span></p><button type="button" class="btn gold hidden" id="rotate-fullscreen" data-i18n="rotate.fullscreen">Play fullscreen</button></div></div>
 <script>PT_CHECK_ORIENTATION();</script>
-<script>/* Local alpha: upstream online services unavailable by design. */
+<script>/* Keep unrelated upstream services disabled. Only Halo's same-origin account API is permitted. */
 const haloFetch=window.fetch.bind(window);
-window.fetch=(input,init)=>{let url;try {url=new URL(typeof input==='string'?input:input.url,location.href)}catch(e){return haloFetch(input,init)}; if(url.pathname.startsWith('/api/')||url.origin!==location.origin)return Promise.resolve(new Response('{"ok":false,"error":"offline-alpha"}',{status:503,headers:{'Content-Type':'application/json'}}));return haloFetch(input,init);};</script>
+const haloAccountApi=new Set(['/api/config','/api/save','/api/auth/logout']);
+window.fetch=(input,init)=>{let url;try {url=new URL(typeof input==='string'||input instanceof URL?input:input.url,location.href)}catch(e){return haloFetch(input,init)}; if((url.pathname.startsWith('/api/')&&!haloAccountApi.has(url.pathname))||url.origin!==location.origin)return Promise.resolve(new Response('{"ok":false,"error":"offline-alpha"}',{status:503,headers:{'Content-Type':'application/json'}}));return haloFetch(input,init);};</script>
 <script src="js/core/lang-boot.js"></script>
 <script>
 (function () {
@@ -1200,6 +1206,7 @@ window.fetch=(input,init)=>{let url;try {url=new URL(typeof input==='string'?inp
 <script defer src="js/game.js"></script>
 <script defer src="js/systems/solo-run-codec.js"></script>
 <script defer src="js/systems/solo-run.js"></script>
+<script defer src="js/halo-account.js"></script>
 <script defer src="js/halo-main.js"></script>
 <!-- scripts:end -->
 </body>
