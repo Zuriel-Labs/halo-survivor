@@ -5,7 +5,7 @@ G.Sprites = (() => {
   const sheets = new Map();          // "dex/Anim[/s]" -> {img, ready, failed}
 
   // Forms (1.1 Mega and Primal) use string keys '<dex>/f/<form>', which are also their asset paths.
-  function meta(dex) { return G.SPRITE_META[dex] || (G.SPRITE_FORMS && G.SPRITE_FORMS[dex]) || null; }
+  function meta(dex) { dex=G.HaloArmor?.spriteKey(dex)??dex; return G.SPRITE_META[dex] || (G.SPRITE_FORMS && G.SPRITE_FORMS[dex]) || null; }
 
   /* Whether the artwork visibly floats; hovering creatures cross rocks and water. */
   function hovers(dex) { const m = meta(dex); return !!(m && m.hv); }
@@ -103,6 +103,7 @@ G.Sprites = (() => {
     const owner = {}, held = new Set();
     let closed = false;
     function acquire(dex, anim, shiny = false) {
+    dex=G.HaloArmor?.spriteKey(dex)??dex;
       if (closed) return null;
       const m = meta(dex), name = animName(dex, anim, shiny);
       if (!name) return null;
@@ -152,6 +153,7 @@ G.Sprites = (() => {
   }
 
   function sheet(dex, anim, shiny = false, preloading = false) {
+    dex=G.HaloArmor?.spriteKey(dex)??dex;
     const m = meta(dex);
     shiny = shiny && !!(m && m.sh);
     const name = animName(dex, anim, shiny);
@@ -182,10 +184,12 @@ G.Sprites = (() => {
   // A missing shiny portrait falls back to the normal one.
   const portraits = new Map();
   function portraitSrc(dex, shiny = false) {
+    dex=G.HaloArmor?.spriteKey(dex)??dex;
     const m = meta(dex);
     return `assets/pokemon/${dex}/${shiny && m && m.sh ? 's/' : ''}portrait.png`;
   }
   function portrait(dex, shiny = false) {
+    dex=G.HaloArmor?.spriteKey(dex)??dex;
     const k = dex + (shiny ? '/s' : '');
     let p = portraits.get(k);
     if (p) return p;

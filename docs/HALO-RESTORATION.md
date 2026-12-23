@@ -1,0 +1,25 @@
+# PokéTide → Halo Survivor alpha restoration inventory
+
+The upstream engine and source remain pinned and connected. The project direction is to retain and re-theme usable original experience rather than remove it. The first alpha omitted several features; none of those omissions is deemed approved retirement. This inventory records status and provides explicit follow-on restoration scope. New Halo terminology is proposed, not a final feature design.
+
+| Upstream experience/system | Alpha status | Restoration scope / reason |
+| --- | --- | --- |
+| Title/login, profile account and persistent progress | Title and local entry restored; independent Google OAuth/save available when configured | Real sign-in requires the canary's own OAuth consent and secrets; no shared upstream accounts. |
+| Starter selection and early player onboarding | Re-themed armor onboarding, all cosmetic, same Master Chief gameplay identity | Four eras; future different abilities only if approved. |
+| Home menu, player stats, navigation | Re-themed command deck, mission, armory, service record, settings, restoration list | Original deep menu systems below are tracked, not retired. |
+| Run movement, dash, automatic attacks, pickups, waves, level-up and upgrade selection, pause and results | Retained original gameplay engine and run screens | Continue cosmetic polish and regression testing; no engine replacement. |
+| Menu selection SFX and background score | Restored via original sound synthesis and new original score | Combat effects still use upstream procedural sounds; future Halo-themed authored effects. |
+| Region selection and region finale/progression; biomes | Single initial biome only, other regions/biomes not yet re-themed | Restore mission-selection campaign and original regional progression; protect existing saves. |
+| Pokémon collection, PC, dex, Atlas, eggs and hatching, rarity/shiny variants | Not yet adapted; upstream modules retained | Re-theme as equipment acquisition/requisition, enemy intelligence, personnel/armor collection; confirm the thematic mapping with the project owner. |
+| Upgrades, species upgrades, Lab, moves, start-move equipment, move evolution, items and archive | Run upgrades present; persistent gear/Lab navigation not yet restored | Re-theme and validate metaprogression, upgrades, loadouts and weapons. |
+| Evolution, Mega/Primal branches and Mega field actions, Mega menus | Disabled in initial alpha, with upstream code retained | Map to armor tiers/special abilities, discuss progression implications before activation. |
+| Rifts, thief, map-object interactions, economy arrows and special encounters | Initial alpha bypassed update and draw functions | Restore original encounter loop and themed map items/portals, including ordinary region finale. |
+| Missions, goals, daily/weekly and calendar, achievements, research, goals, seasonal events, notebook, run history | Basic run stats now displayed; full progression views and goals not restored | Re-theme as service objectives, enemy dossiers, campaign records and challenges. Preserve local functions before adding hosted events. |
+| Gacha, pity, gifts, tickets, shop and currency selection | Gacha and related entry disabled; underlying modules retained | Agree on noncommercial Halo requisition/collection equivalent and preserve behavior as appropriate. |
+| Co-op, duel, multiplayer, matchmaking, social, clan, friends, chat, trading, rankings, leaderboard, profile sharing, online gift/mail | Disabled/offline in initial alpha | Technically blocked pending independent multiplayer backend, matchmaking, account services, storage, privacy/abuse controls and tests; do not call upstream service. Restore once supported and reviewed. |
+| Cloud/online support, log-in with external providers, sync; account logout | Self-hosted Google-only account system and local play; cloud credentials not configured | Complete Google OAuth end-to-end; other providers/upstream extensions require explicitly owned services and implementation review. |
+| News, announcements, feedback/reporting, desktop downloads, external Discord bridge | Upstream external destinations not wired to this fan instance | Re-theme to owned project resources; no sending reports/connecting third-party services without authorizing the destination. |
+| Endgame/extraction/saved solo-run resume/endless | Engine modules remain but alpha menu and training-run mode do not expose full flows | Validate and re-theme original save/resume, endgame, and campaign/endless interactions in future pass. |
+| Input options, gamepad, mobile/touch, sound/mute, language/accessibility | Existing game input; command deck audio controls | Restore full original settings navigation with appropriate branding, language keys and mobile QA. |
+
+Source evidence: the alpha overwrites `G.PROTO`, `G.DEX`, maps a single biome, disables `G.UI_V2_ENABLED`, and replaces `MapObj`, `HudEco`, `Events` and `Ping` in `js/data/halo-alpha.js`; the original screen modules remain in `js/ui/` and `index.html`. The deployed canary remains a prototype and this incremental command deck does not falsely claim complete parity.

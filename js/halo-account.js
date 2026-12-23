@@ -77,6 +77,7 @@ G.HaloAccount = (() => {
         remote=current.body;rev=remote.rev;ack=remote.save?.updated??null;
         blocked=false;dirty=false;
         G.DB.playHaloAccount(scope,remote.save,false);
+        dispatchEvent(new Event('halo-account-restored'));
         remember();visible('halo-resolve',false);$('halo-launch').disabled=false;
         status('Signed in · cloud copy loaded');
       }catch{status('Cloud copy unavailable. Your current save was not replaced.');}

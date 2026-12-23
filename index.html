@@ -93,24 +93,67 @@ if (screen.orientation && screen.orientation.addEventListener) screen.orientatio
 
 <link rel="stylesheet" href="css/mega-pack2.css">
 <link rel="stylesheet" href="css/ui-v2.css">
-<link rel="stylesheet" href="css/halo-alpha.css">
+<link rel="stylesheet" href="css/halo-alpha.css?v=command-01">
 </head>
 <body>
 <section id="halo-landing">
   <div class="halo-panel">
-    <div class="halo-kicker">UNOFFICIAL FAN GAME · PROOF OF CONCEPT</div>
-    <div class="halo-title">HALO <span>SURVIVOR</span></div>
-    <div class="halo-sub">FORERUNNER OUTPOST // 01</div>
-    <div class="halo-unit"><img src="assets/pokemon/2001/portrait.png" alt="Original pixel-art Master Chief fan interpretation"><div><strong>MASTER CHIEF</strong><small>MA5 · AUTOMATIC FIRE</small></div><img src="assets/pokemon/2002/portrait.png" alt="Original pixel-art alien scout"></div>
-    <p>Survive the Covenant onslaught. Move, collect experience, and select upgrades as each wave intensifies.</p>
+    <header class="halo-command-header">
+      <div><div class="halo-kicker">UNOFFICIAL FAN GAME · ALPHA 01</div><div class="halo-title">HALO <span>SURVIVOR</span></div></div>
+      <div class="halo-signal"><i></i> UNSC // COMMAND</div>
+    </header>
     <div id="halo-account-status" role="status" aria-live="polite">Checking save service…</div>
-    <button id="halo-signin" class="halo-account-button hidden" type="button">SIGN IN WITH GOOGLE</button>
-    <button id="halo-signout" class="halo-account-button hidden" type="button">SIGN OUT</button>
-    <button id="halo-retry" class="halo-account-button hidden" type="button">RETRY SAVE</button>
-    <button id="halo-resolve" class="halo-account-button hidden" type="button">LOAD CLOUD COPY</button>
-    <button id="halo-launch" type="button" disabled>DEPLOY &#9654;</button>
-    <div class="halo-controls">WASD / arrows · MOVE &nbsp; | &nbsp; Space · DASH &nbsp; | &nbsp; Esc · PAUSE<br>Touch: drag left-side joystick · automatic weapons</div>
-    <button id="halo-credits-button" type="button">ABOUT &amp; CREDITS</button><div id="halo-error" role="alert"></div>
+    <div class="halo-account-row">
+      <button id="halo-signin" class="halo-account-button hidden" type="button">SIGN IN WITH GOOGLE</button>
+      <button id="halo-signout" class="halo-account-button hidden" type="button">SIGN OUT</button>
+      <button id="halo-retry" class="halo-account-button hidden" type="button">RETRY SAVE</button>
+      <button id="halo-resolve" class="halo-account-button hidden" type="button">LOAD CLOUD COPY</button>
+    </div>
+    <div id="halo-screen-title" class="halo-screen">
+      <div class="halo-title-hero"><img src="assets/pokemon/2001/portrait.png" alt="Master Chief pixel art"><div><span class="halo-kicker">FORERUNNER OUTPOST // 01</span><h2>HOLD THE LINE.</h2><p>Survive the Covenant onslaught. Move, collect experience, and upgrade your arsenal as the tide intensifies.</p></div></div>
+      <button id="halo-enter" class="halo-primary" type="button">ENTER COMMAND &#9654;</button>
+    </div>
+    <nav id="halo-nav" class="hidden" aria-label="Command navigation">
+      <button type="button" data-halo-nav="home">COMMAND</button>
+      <button type="button" data-halo-nav="armor">ARMORY</button>
+      <button type="button" data-halo-nav="records">SERVICE RECORD</button>
+      <button type="button" data-halo-nav="settings">SETTINGS</button>
+      <button type="button" data-halo-nav="systems">SYSTEMS</button>
+    </nav>
+    <div id="halo-screen-home" class="halo-screen hidden">
+      <div class="halo-unit"><img id="halo-active-portrait" src="assets/pokemon/2001/portrait.png" alt="Selected armor"><div><strong>MASTER CHIEF · SPARTAN 117</strong><small id="halo-active-armor">MARK VI · MA5 AUTOMATIC FIRE</small></div><img src="assets/pokemon/2002/portrait.png" alt="Hostile Grunt scout"></div>
+      <div class="halo-mission"><div><span class="halo-kicker">MISSION 01 · SURVIVAL</span><h2>Forerunner Outpost</h2></div><span class="halo-threat">COVENANT<br>CONTACT</span></div>
+      <div class="halo-stats" id="halo-home-stats"></div>
+      <button id="halo-launch" type="button" disabled>DEPLOY &#9654;</button>
+      <div class="halo-controls">WASD / arrows · MOVE &nbsp; | &nbsp; Space · DASH &nbsp; | &nbsp; Esc · PAUSE<br>Touch: drag left-side joystick · automatic weapons</div>
+    </div>
+    <div id="halo-screen-armor" class="halo-screen hidden">
+       <h2>Select your Spartan armor</h2><p class="halo-caption">All suits use the same stats and weapons. Choose the era you like.</p>
+       <div id="halo-armor-grid"></div>
+       <button id="halo-armor-done" class="halo-primary" type="button" disabled>CONFIRM ARMOR &#9654;</button>
+    </div>
+    <div id="halo-screen-records" class="halo-screen hidden">
+      <h2>Service record</h2><p class="halo-caption">Your personal progression from completed deployments.</p>
+      <div class="halo-stats halo-stats-full" id="halo-record-stats"></div>
+      <button class="halo-primary" type="button" data-halo-nav="home">RETURN TO COMMAND</button>
+    </div>
+    <div id="halo-screen-settings" class="halo-screen hidden">
+      <h2>Audio &amp; controls</h2>
+      <div class="halo-audio"><label for="halo-music">MUSIC</label><input id="halo-music" type="range" min="0" max="100" step="5"><output id="halo-music-value"></output></div>
+      <div class="halo-audio"><label for="halo-sfx">SOUND EFFECTS</label><input id="halo-sfx" type="range" min="0" max="100" step="5"><output id="halo-sfx-value"></output></div>
+      <button id="halo-mute" class="halo-account-button" type="button" aria-pressed="false">MUTE AUDIO</button>
+      <button id="halo-sound-test" class="halo-account-button" type="button">TEST SOUND</button>
+      <div class="halo-controls">Keyboard: WASD / arrows · move · Space · dash · Esc · pause<br>Touch: left-side joystick · automatic attacks</div>
+      <button class="halo-primary" type="button" data-halo-nav="home">RETURN TO COMMAND</button>
+    </div>
+    <div id="halo-screen-systems" class="halo-screen hidden">
+      <h2>Campaign systems</h2><p class="halo-caption">The original PokéTide systems are being re-themed, not dropped. Available features and restoration work are distinguished below.</p>
+      <div class="halo-system"><b>LIVE</b><span>Mission survival · automatic weapons, waves, XP, upgrades, results, settings, armor, service records</span></div>
+      <div class="halo-system"><b>IN RESTORATION</b><span>Armory upgrades, equipment, collection/research, mission map, achievement and daily objectives, shops, portals, biomes, progression</span></div>
+      <div class="halo-system"><b>BLOCKED ON HOSTED SERVICES</b><span>Co-op, friends, leaderboards, clans, trading, events, matchmaking, account sync until separately configured</span></div>
+      <button class="halo-primary" type="button" data-halo-nav="home">RETURN TO COMMAND</button>
+    </div>
+    <footer class="halo-footer"><button id="halo-credits-button" type="button">ABOUT &amp; CREDITS</button><span>HALO SURVIVOR // PROTOTYPE</span></footer><div id="halo-error" role="alert"></div>
     <div id="halo-credits" class="hidden" role="dialog" aria-label="About and credits">
       <button id="halo-credits-close" type="button">CLOSE</button>
       <h3>ABOUT &amp; CREDITS</h3>
@@ -800,11 +843,11 @@ window.fetch=(input,init)=>{let url;try {url=new URL(typeof input==='string'||in
 <script defer src="js/core/account-link.js"></script>
 <script defer src="js/ui/discord-link-ui.js"></script>
 <script defer src="js/ui/social-follow-ui.js"></script>
-<script defer src="js/core/audio.js"></script>
+<script defer src="js/core/audio.js?v=command-01"></script>
 <script defer src="js/core/input.js"></script>
 <script defer src="js/core/gamepad.js"></script>
 <script defer src="js/core/touch.js"></script>
-<script defer src="js/core/sprites.js"></script>
+<script defer src="js/core/sprites.js?v=command-01"></script>
 <script defer src="js/core/camera.js"></script>
 <!-- Game data. -->
 <script defer src="js/data/moves.js"></script>
@@ -1206,8 +1249,10 @@ window.fetch=(input,init)=>{let url;try {url=new URL(typeof input==='string'||in
 <script defer src="js/game.js"></script>
 <script defer src="js/systems/solo-run-codec.js"></script>
 <script defer src="js/systems/solo-run.js"></script>
-<script defer src="js/halo-account.js"></script>
-<script defer src="js/halo-main.js"></script>
+<script defer src="js/data/halo-audio.js"></script>
+<script defer src="js/halo-armor.js"></script>
+<script defer src="js/halo-account.js?v=command-01"></script>
+<script defer src="js/halo-main.js?v=command-01"></script>
 <!-- scripts:end -->
 </body>
 </html>

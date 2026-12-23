@@ -388,6 +388,9 @@ G.Audio = (() => {
 
   const SFX = {
     hover:   () => tone('square', 1400, 1400, 0.025, 0.025),
+    'halo-select': () => {tone('triangle',640,860,.085,.07); tone('sine',1280,1020,.05,.03,.015);},
+    'halo-confirm': () => {arp('triangle',[330,495,660],.055,.14,.09);hiss(.13,.025,'bandpass',1750,900);},
+    'halo-back': () => tone('triangle',820,390,.11,.065),
     click:   () => { tone('square', 660, 990, 0.05, 0.06); },
     back:    () => tone('square', 880, 520, 0.07, 0.05),
     confirm: () => arp('triangle', [784, 988, 1319], 0.05, 0.12, 0.09),

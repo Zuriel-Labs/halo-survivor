@@ -26,3 +26,51 @@
 .halo-account-button{border:1px solid #668591;background:#20313a;color:#dce8e9;padding:9px 12px;margin:0 6px 12px 0;font-weight:700;cursor:pointer}
 .halo-account-button.hidden{display:none!important}
 #halo-launch:disabled{opacity:.65;cursor:not-allowed}
+
+/* Command deck: title → armor selection → mission home, using the original
+   game canvas, HUD and run screens underneath. */
+#halo-landing{background:radial-gradient(ellipse at 60% 20%,#27424b 0%,#0d1720 55%,#080f14 100%);padding:clamp(8px,2vw,24px)}
+.halo-panel{width:min(800px,96vw);padding:clamp(16px,3vw,28px);background:linear-gradient(150deg,#192b34,#101c25 55%);border-top:3px solid #a4c9bb}
+.halo-command-header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #49636c;padding-bottom:12px}
+.halo-command-header .halo-title{margin:7px 0 0;letter-spacing:.035em;font-size:clamp(29px,5vw,51px)}
+.halo-signal{color:#a5c5b9;font:10px monospace;letter-spacing:.08em;white-space:nowrap}
+.halo-signal i{display:inline-block;width:7px;height:7px;background:#9ac6b4;box-shadow:0 0 8px #93f2bd;margin-right:4px}
+.halo-screen{min-width:0;padding:13px 0 6px}
+.halo-screen.hidden,#halo-nav.hidden{display:none!important}
+.halo-screen h2{font:800 clamp(20px,3vw,29px)/1.15 Arial,sans-serif;margin:6px 0 10px;color:#e0e8e3}
+.halo-title-hero{display:grid;grid-template-columns:minmax(100px,32%) 1fr;gap:18px;align-items:center;min-height:190px;padding:15px;background:linear-gradient(120deg,#243c44,#13252d);border:1px solid #405d65;margin-bottom:16px}
+.halo-title-hero>img{image-rendering:pixelated;width:100%;max-height:220px;object-fit:contain}
+.halo-title-hero h2{font-size:clamp(22px,5vw,49px);font-style:italic;margin:9px 0}
+.halo-title-hero p,.halo-screen .halo-caption{margin:4px 0 13px;color:#adc1c6}
+.halo-primary{background:#e4c26f;color:#152129;border:0;font-size:15px;font-weight:900;padding:14px;letter-spacing:.1em;width:100%;cursor:pointer}
+.halo-primary:disabled{opacity:.5;cursor:not-allowed}
+.halo-primary:focus-visible,.halo-primary:hover{outline:2px solid #e8ecbb}
+#halo-nav{display:flex;gap:5px;flex-wrap:wrap;border-bottom:1px solid #49636c}
+#halo-nav button{padding:10px 11px;flex:1;white-space:nowrap;font:bold 11px Arial,sans-serif;background:#243943;color:#b3c9ce;border:1px solid transparent;cursor:pointer}
+#halo-nav button[aria-current="page"]{border-color:#afcabd;background:#344c4c;color:#f1e8c5}
+#halo-armor-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.halo-armor-card{display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;min-width:0;cursor:pointer;padding:10px 5px;background:radial-gradient(ellipse,#3f534f,#1a2b34);border:2px solid #46606a;color:#e0e9e4;text-align:center}
+.halo-armor-card[aria-pressed="true"]{border-color:#dfbf6e;background:radial-gradient(ellipse,#536550,#1e3032);box-shadow:inset 0 0 0 1px #c6b970}
+.halo-armor-card img{width:min(100%,120px);height:112px;object-fit:contain;image-rendering:pixelated}
+.halo-armor-card b{font-size:13px;color:#e8d299}
+.halo-armor-card small{font-size:9px;color:#b2c7cc;line-height:1.45}
+.halo-armor-card strong{font-size:11px;letter-spacing:.07em}
+.halo-mission{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;margin:12px 0;background:linear-gradient(110deg,#263e49,#1b2934);border-left:3px solid #a4c9bb}
+.halo-mission h2{font-size:21px;margin:5px 0}
+.halo-threat{font:bold 10px/1.5 monospace;text-align:right;color:#e7a76e}
+.halo-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.halo-stat{background:#12232c;border:1px solid #3e5962;min-width:0;padding:11px 7px;text-align:center}
+.halo-stat b{display:block;color:#dfc987;font:700 clamp(19px,4vw,28px) monospace}
+.halo-stat small{color:#a9c1c7;font:10px Arial,sans-serif;letter-spacing:.04em}
+.halo-stats-full{grid-template-columns:repeat(3,1fr)}
+.halo-audio{display:flex;align-items:center;gap:10px;padding:14px;border:1px solid #405b66;margin:8px 0;background:#17262f}
+.halo-audio label{font:bold 12px Arial,sans-serif;width:110px;color:#e1e8e3}
+.halo-audio input{flex:1;accent-color:#e4c26f;min-width:80px}
+.halo-audio output{width:42px;text-align:right;color:#e6c67b;font:12px monospace}
+.halo-footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #405b66;padding-top:9px;margin-top:6px;color:#78939d;font:10px monospace}
+.halo-account-row{display:flex;flex-wrap:wrap}
+.halo-account-row .halo-account-button{margin-bottom:4px}
+@media(max-width:520px){#halo-armor-grid{grid-template-columns:repeat(2,1fr)}.halo-armor-card img{height:80px}.halo-signal{display:none}.halo-stats{grid-template-columns:repeat(2,1fr)}.halo-footer span{display:none}.halo-title-hero{gap:10px;min-height:150px}}
+@media(max-height:560px) and (orientation:landscape){#halo-landing{place-items:start center}.halo-panel{padding:11px 18px}.halo-armor-card img{height:70px}.halo-screen{padding:4px 0}.halo-title-hero{min-height:115px}.halo-title-hero>img{height:110px}.halo-command-header .halo-title{font-size:28px}.halo-account-row .halo-account-button{padding:5px}.halo-stat{padding:5px}.halo-controls{margin:5px}}
+.halo-system{display:flex;align-items:flex-start;gap:12px;border:1px solid #425f66;padding:12px 10px;margin-bottom:9px;background:#142730;color:#a8c1c8;font-size:13px;line-height:1.45}
+.halo-system b{min-width:105px;max-width:145px;color:#e1c682;font:700 10px/1.5 monospace}
