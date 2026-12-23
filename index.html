@@ -1,11 +1,12 @@
 <!doctype html>
-<!-- Public player page, generated from dev.html by the export (tools/player_page.py). -->
+<!-- Unofficial local alpha player entry, adapted from upstream PokéTide. -->
 <html lang="en">
 <head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self' data:; object-src 'none'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title></title>
-<meta name="description" content="">
+<title>Halo Survivor • Alpha</title>
+<meta name="description" content="An unofficial noncommercial local fan game prototype.">
 
 <!-- The phone gate runs before deferred scripts, fonts and game resources. -->
 <style>
@@ -28,41 +29,9 @@ addEventListener('resize', PT_CHECK_ORIENTATION);
 addEventListener('orientationchange', PT_CHECK_ORIENTATION);
 if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', PT_CHECK_ORIENTATION);
 </script>
-<link rel="alternate" hreflang="en" href="https://poketide.com/">
-<link rel="alternate" hreflang="es" href="https://poketide.com/es/">
-<link rel="alternate" hreflang="pt-BR" href="https://poketide.com/pt/">
-<link rel="alternate" hreflang="ru" href="https://poketide.com/ru/">
-<link rel="alternate" hreflang="fr" href="https://poketide.com/fr/">
-<link rel="alternate" hreflang="de" href="https://poketide.com/de/">
-<link rel="alternate" hreflang="x-default" href="https://poketide.com/">
 
 <meta property="og:type" content="website">
-<meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="es_LA">
-<meta property="og:locale:alternate" content="pt_BR">
-<meta property="og:locale:alternate" content="ru_RU">
-<meta property="og:locale:alternate" content="fr_FR">
-<meta property="og:locale:alternate" content="de_DE">
-<meta property="og:site_name" content="PokéTide">
-<meta property="og:title" content="PokéTide">
-<meta property="og:description" content="Free browser survivor game. Hold out against the tide.">
-<meta property="og:url" content="https://poketide.com/">
-<meta property="og:image" content="https://poketide.com/assets/icons/og-1200x630.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="An egg riding a breaking wave under a night sky">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="PokéTide">
-<meta name="twitter:description" content="Free browser survivor game. Hold out against the tide.">
-<meta name="twitter:image" content="https://poketide.com/assets/icons/og-1200x630.png">
-<link rel="manifest" href="manifest.webmanifest">
-<!-- Google search icons use multiples of 48 pixels. -->
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png">
-<link rel="icon" type="image/png" sizes="48x48" href="assets/icons/icon-48.png">
-<link rel="icon" type="image/png" sizes="96x96" href="assets/icons/icon-96.png">
-<link rel="icon" type="image/png" sizes="144x144" href="assets/icons/icon-144.png">
-<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<meta property="og:site_name" content="Halo Survivor — local alpha">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -120,17 +89,40 @@ if (screen.orientation && screen.orientation.addEventListener) screen.orientatio
 <link rel="stylesheet" href="css/pc-overlay.css">
 <link rel="stylesheet" href="css/kit-fields.css">
 <link rel="stylesheet" href="css/changelog.css">
-<link rel="preload" as="image" href="assets/ui/menu-calendar.png">
-<link rel="preload" as="image" href="assets/clan-emblems/emblem-06-crown.png">
+
+
 <link rel="stylesheet" href="css/mega-pack2.css">
 <link rel="stylesheet" href="css/ui-v2.css">
+<link rel="stylesheet" href="css/halo-alpha.css">
 </head>
 <body>
+<section id="halo-landing">
+  <div class="halo-panel">
+    <div class="halo-kicker">UNOFFICIAL FAN GAME · PROOF OF CONCEPT</div>
+    <div class="halo-title">HALO <span>SURVIVOR</span></div>
+    <div class="halo-sub">FORERUNNER OUTPOST // 01</div>
+    <div class="halo-unit"><img src="assets/pokemon/2001/portrait.png" alt="Original pixel-art Master Chief fan interpretation"><div><strong>MASTER CHIEF</strong><small>MA5 · AUTOMATIC FIRE</small></div><img src="assets/pokemon/2002/portrait.png" alt="Original pixel-art alien scout"></div>
+    <p>Survive the Covenant onslaught. Move, collect experience, and select upgrades as each wave intensifies.</p>
+    <button id="halo-launch" type="button">DEPLOY &#9654;</button>
+    <div class="halo-controls">WASD / arrows · MOVE &nbsp; | &nbsp; Space · DASH &nbsp; | &nbsp; Esc · PAUSE<br>Touch: drag left-side joystick · automatic weapons</div>
+    <button id="halo-credits-button" type="button">ABOUT &amp; CREDITS</button><div id="halo-error" role="alert"></div>
+    <div id="halo-credits" class="hidden" role="dialog" aria-label="About and credits">
+      <button id="halo-credits-close" type="button">CLOSE</button>
+      <h3>ABOUT &amp; CREDITS</h3>
+      <p>PokéTide by Mnilax (<a href="https://x.com/Mnilax" target="_blank" rel="noopener">https://x.com/Mnilax</a>). Original repository: <a href="https://github.com/Mnilax/poketide" target="_blank" rel="noopener">https://github.com/Mnilax/poketide</a>.</p>
+      <p>Halo Survivor is a non-commercial fan project with original art inspired by the Halo universe. Halo &copy; Microsoft Corporation. Created under Microsoft's <a href="https://www.xbox.com/en-US/developers/rules" target="_blank" rel="noopener">Game Content Usage Rules</a>; not endorsed by or affiliated with Microsoft. Halo names and designs belong to their respective rights holders.</p>
+      <p>Engine and UI: PokéTide under its Visible Attribution License. Local alpha art: original generated pixel-art sprite pack; no extracted Halo or Pokémon character art is used in the play slice. See LICENSE, NOTICE and CREDITS.md.</p>
+    </div>
+  </div>
+</section>
 
 <canvas id="game"></canvas>
 <!-- Landscape mobile layout. -->
 <div id="rotate" class="hidden" role="dialog" aria-modal="true" aria-labelledby="rotate-title"><div class="box center"><div id="rotate-ico">↻</div><h2 id="rotate-title"><span data-i18n="html.f6b66f5f81">Rotate your phone</span></h2><p class="sub"><span data-i18n="html.c99840217c">Play in landscape.</span></p><button type="button" class="btn gold hidden" id="rotate-fullscreen" data-i18n="rotate.fullscreen">Play fullscreen</button></div></div>
 <script>PT_CHECK_ORIENTATION();</script>
+<script>/* Local alpha: upstream online services unavailable by design. */
+const haloFetch=window.fetch.bind(window);
+window.fetch=(input,init)=>{let url;try {url=new URL(typeof input==='string'?input:input.url,location.href)}catch(e){return haloFetch(input,init)}; if(url.pathname.startsWith('/api/')||url.origin!==location.origin)return Promise.resolve(new Response('{"ok":false,"error":"offline-alpha"}',{status:503,headers:{'Content-Type':'application/json'}}));return haloFetch(input,init);};</script>
 <script src="js/core/lang-boot.js"></script>
 <script>
 (function () {
@@ -1203,10 +1195,12 @@ if (screen.orientation && screen.orientation.addEventListener) screen.orientatio
 <script defer src="js/ui/gift-ui.js"></script>
 <!-- Game. -->
 <script defer src="js/systems/c8-mega-claims-client.js"></script>
+<script defer src="js/data/halo-content.js"></script>
+<script defer src="js/data/halo-alpha.js"></script>
 <script defer src="js/game.js"></script>
 <script defer src="js/systems/solo-run-codec.js"></script>
 <script defer src="js/systems/solo-run.js"></script>
-<script defer src="js/main.js"></script>
+<script defer src="js/halo-main.js"></script>
 <!-- scripts:end -->
 </body>
 </html>

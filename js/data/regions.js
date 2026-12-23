@@ -1,6 +1,6 @@
 G.Regions = (() => {
   const ALL=[
-    {id:'kanto',name:'Kanto',shape:'forest',prop:'tree',floor:['#3e7a39','#44813d','#397134'],dirt:['#8e744b','#82683f','#9a8056'],tree:.045,grass:.12},
+    {id:'kanto',name:'Forerunner Outpost',shape:'ruins',prop:'ruin',floor:['#34454b','#3a4c52','#304147'],dirt:['#4e5c5d','#576566','#485657'],tree:.027,grass:.035},
     {id:'johto',name:'Johto',shape:'ruins',prop:'ruin',floor:['#839578','#8c9d82','#778b6e'],dirt:['#a9a58b','#9a9881','#bab49b'],tree:.025,grass:.05},
     {id:'hoenn',name:'Hoenn',shape:'rivers',prop:'tree',floor:['#398465','#429271','#32755a'],dirt:['#9f9470','#928664','#ada17b'],tree:.035,grass:.10},
     {id:'sinnoh',name:'Sinnoh',shape:'snow',prop:'pine',floor:['#dce7ef','#e7eff5','#cbdce9'],dirt:['#a8bfcc','#b8ced7','#96adbd'],tree:.04,grass:.035},

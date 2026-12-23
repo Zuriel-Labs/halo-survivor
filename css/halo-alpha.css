@@ -1,0 +1,24 @@
+#halo-landing {position:fixed;inset:0;z-index:100;background:linear-gradient(135deg,#0A1823f2,#15242ce8);display:grid;place-items:center;overflow:auto;padding:15px;color:#dce8e9;font-family:Arial,sans-serif;}
+#halo-landing.hidden {display:none!important;}
+.halo-panel{width:min(560px,95vw);padding:26px 32px;border:1px solid #537c87;border-top:5px solid #9ac6b4;background:#111d25;box-shadow:0 14px 80px #000a;position:relative;box-sizing:border-box;}
+.halo-kicker{letter-spacing:.19em;font-size:10px;color:#9ac6b4;font-weight:bold;}
+.halo-title{font-weight:900;font-size:clamp(34px,6vw,59px);line-height:1;letter-spacing:.025em;color:#c7e4e7;margin:18px 0 6px;font-style:italic;}
+.halo-title span{color:#e9bf61;}
+.halo-sub{letter-spacing:.18em;color:#9ab4c0;font-size:12px;margin-bottom:18px}
+.halo-unit{display:flex;align-items:center;background:#20313a;border-left:3px solid #e9bf61;padding:12px;gap:14px;}
+.halo-unit img{image-rendering:pixelated;width:80px;height:80px;object-fit:contain;}
+.halo-unit strong{display:block;color:#e1e8e5;letter-spacing:.08em;}
+.halo-unit small{display:block;color:#98c37a;margin-top:7px}
+.halo-panel p{line-height:1.55;font-size:14px;margin:20px 0;}
+#halo-launch{background:#e4c26f;border:0;color:#121c21;font-weight:800;font-size:18px;width:100%;padding:16px;letter-spacing:.13em;cursor:pointer;}
+#halo-launch:hover,#halo-launch:focus{outline:2px solid #d5f8e6;background:#f4d78e;}
+.halo-controls{font:11px/1.8 monospace;color:#9cbdc6;margin:14px 0;}
+#halo-credits-button,#halo-credits-close{background:none;border:1px solid #668591;color:#d4e2e6;font-size:11px;padding:10px 14px;cursor:pointer;}
+#halo-credits{position:absolute;inset:12px;overflow:auto;background:#101e28;padding:14px;border:1px solid #668591;}
+#halo-credits h3{color:#e9bf61;font-size:14px}
+#halo-credits p{font-size:13px;color:#d7e2e6;overflow-wrap:anywhere}
+#halo-credits a{color:#99d8f0;}
+#halo-error{color:#ef8686;}
+
+/* The isolated alpha omits collection-specific notices. */
+#ach-pop {display:none!important;}

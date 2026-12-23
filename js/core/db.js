@@ -33,13 +33,13 @@ G.DB = (() => {
     catch (e) { return false; }
   }
   function snapshotGuard() {
-    const token = Object.freeze({}), rec = internalGuard(saveKey() || K_SAVE + 'poketide-local');
+    const token = Object.freeze({}), rec = internalGuard(saveKey() || K_SAVE + 'halo-survivor-local');
     if (!rec) return false;
     guards.set(token, rec); return token;
   }
   // replaceLocal always publishes the local copy, even from a cloud session; its guard must target that key.
   function localGuard() {
-    const token = Object.freeze({}), rec = internalGuard(K_SAVE + 'poketide-local');
+    const token = Object.freeze({}), rec = internalGuard(K_SAVE + 'halo-survivor-local');
     if (!rec) return false;
     guards.set(token, rec); return token;
   }
@@ -909,7 +909,7 @@ G.DB = (() => {
       // Ordinary session startup does not acquire the batch lock.
       if (!G.PROTO.accounts) {
         mode = 'local'; setSync('local');
-        if (read(K_SAVE + 'poketide-local')) { playLocal(); return true; }
+        if (read(K_SAVE + 'halo-survivor-local')) { playLocal(); return true; }
         return false;
       }
       try { if (await initCloud()) mode = 'cloud'; }
@@ -975,7 +975,7 @@ G.DB = (() => {
   }
 
   function playLocal() {
-    mode = 'local'; key = 'poketide-local'; guest = false; uid = null;
+    mode = 'local'; key = 'halo-survivor-local'; guest = false; uid = null;
     const stored = read(K_SAVE + key);
     save = stored ? migrate(stored, 'Player') : newSave('Player');
     seen = save.updated; foreign = false;
@@ -997,12 +997,12 @@ G.DB = (() => {
       const order = [...Object.keys(save).filter(k => Object.hasOwn(candidate, k)), ...Object.keys(candidate).filter(k => !Object.hasOwn(save, k))];
       candidate = Object.fromEntries(order.map(k => [k, candidate[k]]));
     }
-    return guard.target === K_SAVE + 'poketide-local' && guardValid(guard) ? candidate : false;
+    return guard.target === K_SAVE + 'halo-survivor-local' && guardValid(guard) ? candidate : false;
   }
   function replaceLocal(obj, token) {
     const guard = guards.get(token), candidate = previewLocal(obj, token);
-    if (!candidate || !guardValid(guard) || !write(K_SAVE + 'poketide-local', candidate)) return false;
-    mode = 'local'; key = 'poketide-local'; guest = false; uid = null;
+    if (!candidate || !guardValid(guard) || !write(K_SAVE + 'halo-survivor-local', candidate)) return false;
+    mode = 'local'; key = 'halo-survivor-local'; guest = false; uid = null;
     if (save) { for (const k of Object.keys(save)) if (!(k in candidate)) delete save[k]; Object.assign(save, candidate); } else save = candidate;
     user = save.name; seen = save.updated; foreign = false; loadedState();
     return save;
