@@ -67,7 +67,7 @@ G.Events = (() => {
     if (!cur) return;
     if (cur.id === 'horde') say(G.L('text.f5741b1544') + G.U.TYPE_NAME[cur.type] + '!', 3, G.U.TYPE_COLOR[cur.type]);
     else if (cur.id === 'gold') say(G.L('text.5886d3f237'), 3, '#ffd23f');
-    else if (lost) say(G.L('text.a468a505b4') + lost.name + G.L('text.fe835c00e7'), 3.4, '#7dffb0');
+    else if (lost) say(G.L('halo.rescue.incoming',lost.name), 3.4, '#7dffb0');
     G.Audio.sfx(cur.id === 'gold' ? 'shiny' : 'surge');
   }
 
@@ -149,7 +149,7 @@ G.Events = (() => {
 
     if (L.state === 'wait') {
       const p = players.find(o => !o.dead && G.U.dist2(o.x, o.y, L.x, L.y) < (o.r + L.r + 18) ** 2);
-      if (p) { L.state = 'follow'; L.follow = p; say('' + L.name + G.L('text.441605c6b2'), 3, '#7dffb0'); G.Audio.sfx('confirm'); }
+      if (p) { L.state = 'follow'; L.follow = p; say(G.L('halo.rescue.follow',L.name), 3, '#7dffb0'); G.Audio.sfx('confirm'); }
       L.moving = false;
     } else {
       const p = L.follow && !L.follow.dead ? L.follow : players.find(o => !o.dead) || L.follow;
@@ -174,11 +174,11 @@ G.Events = (() => {
         L.hp -= Math.min(30, hits.reduce((a, e) => a + 4 + e.dmg * 0.12, 0));
         L.flash = 0.1;
         G.FX.burst(L.x, L.y - 10, '#ff5f6d', 4, 60);
-        if (L.hp <= 0) return gone('' + L.name + G.L('text.44c7853b8a'));
+        if (L.hp <= 0) return gone(G.L('halo.rescue.failed',L.name));
       }
     }
     if (L.flash > 0) L.flash -= dt;
-    if (L.t > LOST_TIME) return gone(L.name + G.L('text.0d6495fc8b'));
+    if (L.t > LOST_TIME) return gone(G.L('halo.rescue.timeout',L.name));
 
     if (G.Coop.isHost && (L.netT -= dt) <= 0) {
       L.netT = 0.1;
@@ -207,7 +207,7 @@ G.Events = (() => {
     G.FX.burst(lost ? lost.tx : pl.x, lost ? lost.ty - 10 : pl.y, '#7dffb0', 24, 180);
     G.Audio.sfx('legend');
     if (grant && G.onRescue) G.onRescue(dex, name);
-    else say(G.L('text.9a7655475b') + G.L('halo.support.lostName') + G.L('text.72ff17b6c9'), 3.2, '#7dffb0');
+    else say(G.L('halo.rescue.saved',G.L('halo.support.lostName')), 3.2, '#7dffb0');
   }
 
   function gone(msg) {
