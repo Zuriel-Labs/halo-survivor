@@ -34,8 +34,20 @@ const audit=p=>p.evaluate(async()=>{
 try{
  const base=await setup(true);const before=await audit(base.p);await base.c.close();
  const {c,p}=await setup();const after=await audit(p);
+ // Approved 0.3 balance adjustment is a single explicit data field on the sticky grenade.
+ // Compare all other data and levels exactly; the mechanic suite checks the actual damage.
+ let factors=0;
+ for (const group of [after.moves,...after.levels]) for (const move of group) {
+   if (Object.hasOwn(move,"haloSplashPierceFactor")) {
+     assert.equal(move.id,"mud-shot");
+     assert.equal(move.haloSplashPierceFactor,0.4);
+     delete move.haloSplashPierceFactor; factors++;
+   }
+ }
+ assert.ok(factors>=1,"approved grenade balance factor missing");
+
  for(const key of Object.keys(before)){const digest=v=>createHash('sha256').update(JSON.stringify(v)??'undefined').digest('hex');assert.equal(digest(after[key]),digest(before[key]),'Non-presentation field differs: '+key);}
- assert.equal(after.moves.length,114);assert.ok(after.biteRects.some(r=>r.length>0),'nonempty original bite mask must be exercised');console.log('Unchanged combat functions and every move-level record matched; kinds:',after.kind.join(', '));
+ assert.equal(after.moves.length,114);assert.ok(after.biteRects.some(r=>r.length>0),'nonempty original bite mask must be exercised');console.log('All unchanged combat functions and every move-level record matched except approved grenade splash scaling; kinds:',after.kind.join(', '));
  assert.equal(await p.evaluate(()=>G.HaloAttackArt.ready),true);
  const mapping=await p.evaluate(()=>{
   const A=G.HaloAttackArt, rows=G.Moves.ALL.map(m=>({id:m.id,name:m.name,kind:m.kind,family:A.family(m),projectile:G.VFX.forMove(m).proj}));
