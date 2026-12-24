@@ -374,9 +374,36 @@ G.Tiles = (() => {
 
   // Scenery sprites.
 
+  // Original generated Halo prop art, cropped at the native art-pixel grid.
+  // All solid props' widths are their existing collision diameter / G.Sprites.PX.
+  const HALO_TREE = {tree:'beacon',ruin:'ruin',lamp:'relay',topiary:'barricade',palm:'coastal',pine:'snow',crystal:'pylon',dead:'wreck'};
+  const haloImages=new Map();
+  const haloFile=(bi,type,variant)=>{
+    if(type==='tree')return HALO_TREE[BIOMES[bi]?.prop]||'beacon';
+    if(type==='rock'||type==='goldrock')return type+(variant?'-cracked':'');
+    if(type==='altar')return 'terminal-'+variant;
+    if(type==='spring')return 'medpad-'+variant;
+    if(type==='trap')return 'mine-'+variant;
+    if(type==='grass')return 'scrub-'+variant;
+    if(type==='chest'||type==='bigchest')return type;
+    return null;
+  };
+  const haloFiles=[...new Set([...Object.values(HALO_TREE),'rock','rock-cracked','goldrock','goldrock-cracked','chest','bigchest',...Array.from({length:8},(_,i)=>'terminal-'+i),...Array.from({length:2},(_,i)=>'medpad-'+i),...Array.from({length:3},(_,i)=>'mine-'+i),...Array.from({length:2},(_,i)=>'scrub-'+i)])];
+  if(typeof Image!=='undefined')for(const file of haloFiles){
+    const img=new Image();
+    img.haloProp=true;
+    img.src='assets/halo/world/'+file+'.png';
+    haloImages.set(file,img);
+  }
+  function haloPropSprite(bi,type,variant=0){
+    const img=haloImages.get(haloFile(bi,type,variant));
+    return img?.complete&&img.naturalWidth?img:null;
+  }
+
   const propCache = new Map();          // biome/type/variant -> canvas.
 
   function propSprite(bi, type, variant = 0) {
+    const halo=haloPropSprite(bi,type,variant);if(halo)return halo;
     const k = bi + '/' + type + '/' + variant;
     let cv = propCache.get(k);
     if (!cv) { cv = PAINT[type](BIOMES[bi], variant); propCache.set(k, cv); }
@@ -665,7 +692,7 @@ G.Tiles = (() => {
 
   function clearProps() { propCache.clear(); }
 
-  return { T, BIOMES, NORMAL, ARENA, ARENA_THEMES, ARENA_TYPES, REGION_BIOMES, REGION_LOOKS, paintChunk, paintChunkSteps, propSprite, clearProps,
+  return { T, BIOMES, NORMAL, ARENA, ARENA_THEMES, ARENA_TYPES, REGION_BIOMES, REGION_LOOKS, paintChunk, paintChunkSteps, propSprite, haloPropSprite, clearProps,
            /* Biome index for a type arena. */
            arenaBiome: type => ARENA + Math.max(0, ARENA_TYPES.indexOf(type)) };
 })();

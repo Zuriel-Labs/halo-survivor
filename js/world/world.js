@@ -243,6 +243,8 @@ G.World = (() => {
     bigchest: { solid: true,  hp: Infinity, r: 14 },
     trap:     { solid: false, hp: Infinity, r: 9, flat: true }
   };
+  // Solid footprints can protrude south of their home tile (feet are 4px above its edge).
+  const PROP_SOUTH_OVERHANG = Math.max(...Object.values(PROP).filter(p=>p.solid).map(p=>p.r)) - 4;
   const SPECIAL = new Set(['altar', 'spring', 'bigchest', 'trap']);
 
   function makeProp(type, tx, ty, kind = 0) {
@@ -300,9 +302,9 @@ G.World = (() => {
   /* Can a circle of radius r fit here? */
   function isFree(x, y, r = 12, allowLiquid = false) {
     const t0x = tileOf(x - r), t1x = tileOf(x + r), t0y = tileOf(y - r), t1y = tileOf(y + r);
-    for (let ty = t0y; ty <= t1y; ty++) for (let tx = t0x; tx <= t1x; tx++) {
-      const t = terrainAt(tx, ty);
-      if (t === WALL || (!allowLiquid && t === LIQUID)) return false;
+    for (let ty = tileOf(y - r - PROP_SOUTH_OVERHANG); ty <= t1y; ty++) for (let tx = t0x; tx <= t1x; tx++) {
+      // Only the circle's actual tile coverage can collide with terrain.
+      if (ty >= t0y) { const t = terrainAt(tx, ty); if (t === WALL || (!allowLiquid && t === LIQUID)) return false; }
       const p = propAtTile(tx, ty);
       if (p && G.U.dist2(x, y, p.x, p.y) < (r + p.r) ** 2) return false;
     }
@@ -354,8 +356,8 @@ G.World = (() => {
     let hit = false;
     for (let pass = 0; pass < 2; pass++) {
       const t0x = tileOf(e.x - r), t1x = tileOf(e.x + r), t0y = tileOf(e.y - r), t1y = tileOf(e.y + r);
-      for (let ty = t0y; ty <= t1y; ty++) for (let tx = t0x; tx <= t1x; tx++) {
-        if (terrainAt(tx, ty) === WALL) {
+      for (let ty = tileOf(e.y - r - PROP_SOUTH_OVERHANG); ty <= t1y; ty++) for (let tx = t0x; tx <= t1x; tx++) {
+        if (ty >= t0y && terrainAt(tx, ty) === WALL) {
           // Nearest point on the tile box to the circle center.
           const bx0 = tx * TS, by0 = ty * TS, bx1 = bx0 + TS, by1 = by0 + TS;
           const qx = G.U.clamp(e.x, bx0, bx1), qy = G.U.clamp(e.y, by0, by1);
@@ -380,8 +382,8 @@ G.World = (() => {
           const min = r + p.r, d2 = dx * dx + dy * dy;
           if (d2 < min * min) {
             hit = true;
-            const d = Math.sqrt(d2) || 0.01;
-            e.x = p.x + dx / d * min; e.y = p.y + dy / d * min;
+            if (d2 <= 1e-12) { e.x = p.x; e.y = p.y + min; }
+            else { const d = Math.sqrt(d2); e.x = p.x + dx / d * min; e.y = p.y + dy / d * min; }
           }
         }
       }
@@ -606,7 +608,7 @@ G.World = (() => {
     let c = tints.get(img);
     if (c && c.tint === groundTint) return c;
     c = document.createElement('canvas');
-    c.width = img.width; c.height = img.height; c.tint = groundTint;
+    c.width = img.width; c.height = img.height; c.tint = groundTint; c.haloProp=img.haloProp;
     const x = c.getContext('2d');
     x.drawImage(img, 0, 0);
     for (const f of groundTint) { x.globalCompositeOperation = f.op; x.fillStyle = f.color; x.fillRect(0, 0, c.width, c.height); }
@@ -623,7 +625,7 @@ G.World = (() => {
                   : p.type === 'altar' ? p.kind * 2 + (p.used ? 1 : 0)
                   : p.type === 'spring' ? (p.charge < 0.15 ? 1 : 0)
                   : p.type === 'trap' ? p.kind : 0;
-    if (p.type === 'goldrock' && G.ItemIcons) {
+    if (p.type === 'goldrock' && G.ItemIcons && !G.Tiles.haloPropSprite(biome,p.type,variant)) {
       // Artist sprite when present (assets/objects/goldrock*.png); the painted rock is the fallback.
       const art = G.ItemIcons.object(variant ? 'goldrock-broken' : 'goldrock');
       if (art) {
@@ -653,7 +655,7 @@ G.World = (() => {
       ctx.save();
       ctx.globalAlpha = 0.22 + Math.sin(t * 3 + p.wiggle) * 0.1;
       ctx.fillStyle = col;
-      ctx.beginPath(); ctx.arc(p.x, p.y - h + 11 * P, 13, 0, 6.2832); ctx.fill();
+      ctx.beginPath(); ctx.arc(p.x, p.y - h + (img.haloProp?4:11) * P, img.haloProp?6:13, 0, 6.2832); ctx.fill();
       ctx.restore();
     }
     if (p.type === 'bigchest' && p.open > 0) {
@@ -669,14 +671,15 @@ G.World = (() => {
       ctx.beginPath(); ctx.ellipse(p.x, p.y, p.r * 1.1, p.r * 0.38, 0, 0, 6.2832); ctx.fill();
     }
     ctx.save();
-    const x = Math.round(p.x - w / 2), y = Math.round(p.y - h + (p.type === 'grass' ? 4 : 2));
+    const baseOffset=art=>art.haloProp&&p.solid?Math.round(p.r*0.52):(p.type==='grass'?4:2);
+    const x = Math.round(p.x - w / 2), y = Math.round(p.y - h + baseOffset(img));
     const k = fadeK();
     if (k != null) {
       // Fade out the previous prop while the new prop appears.
       let old = G.Tiles.propSprite(fade.from, p.type, variant);
       if (groundTint && TINT_PROPS.has(p.type)) old = tinted(old);
       ctx.globalAlpha = 1 - k;
-      ctx.drawImage(old, Math.round(p.x - old.width * P / 2), Math.round(p.y - old.height * P + (p.type === 'grass' ? 4 : 2)), old.width * P, old.height * P);
+      ctx.drawImage(old, Math.round(p.x - old.width * P / 2), Math.round(p.y - old.height * P + baseOffset(old)), old.width * P, old.height * P);
       ctx.globalAlpha = k;
     }
     ctx.drawImage(img, x, y, w, h);

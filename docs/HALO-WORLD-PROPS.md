@@ -1,0 +1,18 @@
+# Halo world props — original asset / collision pass
+
+Baseline: a5070baf. New artwork is original image-generated sprite artwork, not imported Halo or Pokémon material. The generated four-by-four prop art sheet was segmented to its 16 authored objects; native versions were area-sampled on the 2-world-unit art-pixel grid, compacted to limited palettes and retained as transparent PNGs. Existing source variants are color-graded or reflected from those authored sprites. The runtime contains 29 native sprites, not the full-resolution image.
+
+## Coverage
+
+The original terrain generation, prop probabilities, tile size, region gates, prop health, destructibility, interaction logic, draw sorting, original radius values and pathfinder remain. Existing region/arena prop families resolve to beacon (tree), ruin obelisk (ruin), relay (lamp), pylon (crystal), snow bollard (pine), barricade (topiary), coastal beacon (palm), wreck (dead). Nine original regions use the palette-family mapping including the existing region phases. Normal and cracked debris, gold resource debris, ammunition crate, armored locked crate, terminal active/used with the four original effect indicators, medical pad charged/depleted, each of three hazard mine variants, and passable scrub poses all have generated-art alternatives. Existing interactive MapObj actors/loot artwork, rift effect and tiled walls/floor/liquid were deliberately left unchanged; these are not circular world props.
+
+All solid art is limited to the original collision diameter on the horizontal game axis: tree 26, rock/goldrock/chest 24, altar 18, bigchest 28 world pixels (13/12/9/14 art pixels at 2x). The visual base is centered on the entity's existing ground pivot using the new compact sprite depth; taller pixels above the solid base are perspective, not extra collision. The original flat interactives keep their passable property.
+
+## Verified collision issue and narrow fix
+
+The previous World.isFree/World.collide only looked up props stored in overlapping actor tiles. Since prop pivots are four world units above the home tile's southern boundary and their original radii can reach 14, their circular footprint could overlap the actor while the actor's circle was outside the home tile. A deterministic seeded check found 1,081 southern overlap cases originally missed or unresolved. 40 overlap multiple indivisible adjacent props; isolated 1,041 cases now all block, and 974 sampled free side paths remain unobstructed. The correction extends only the prop query's upper tile boundary by the original maximum south overhang; actual WALL/liquid coverage and native circle tests remain unchanged. The exact-center zero vector now receives a deterministic valid exit direction. No change to native prop sizes, placement, pathfinding, or flying/boss exceptions.
+
+## Regression evidence
+
+- node tests/halo-props.test.mjs: seeded 1,041 isolated southern approaches blocked, 974 free side routes unchanged; all 9 regions.
+- CHROMIUM_PATH=… SCREENSHOT_DIR=… node tests/halo-props-browser.mjs: isolated Chromium, no real account, no external calls or audio. Native guest selection and actual game started; test fixture moved player and camera beside representative prop in each of the 9 native biome contexts, preserving the region terrain rules. 26-world-pixel horizontal width and opaque pixel bounds verified for all primary props, remaining 21 variants resolved from native asset paths, 0 script errors or failed art requests. Test-only simulation pause and direct scene setup enable representative screenshots without modifying actual gameplay or user data.
