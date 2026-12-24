@@ -36,14 +36,13 @@ G.HudMap = (() => {
   /* Kinds added in 1.15; their names use minimap.k.* keys, the older ones life.map.k.*. */
   const NEW_KINDS = new Set(['shiny', 'thief', 'ambush', 'goldrock']);
   /* Kinds pinned to the minimap edge when they are farther than its radius. */
-  const PIN = new Set(['boss', 'mega', 'rift', 'shiny', 'thief', 'ambush', 'altar', 'hard']);
+  const PIN = new Set(['boss', 'mega', 'rift', 'shiny', 'thief', 'ambush', 'altar', 'hard', 'lost']);
   /* Kinds that can be tracked from the full map. Bosses keep their own edge arrow (hud.js). */
   const PICK = new Set(['paid', 'free', 'cursed', 'ambush', 'meowth', 'snorlax', 'ditto', 'hypno', 'altar', 'hard', 'rift',
     'shiny', 'thief', 'goldrock', 'lost']);
   const TARGET_COL = '#7dffb0', FONT = '"Pixelify","Segoe UI",sans-serif';
   // Tracker markers and edge badges (drawTracked, badge) use the HUD ink, the same #141028 as the minimap frame and js/ui/hud.js.
   const INK = '#141028';
-  const LOST = { lost: true };   // Stable reference for the lost Pokémon, whose position object is rebuilt on every read.
   let rect = null, bigOpen = false, hits = [], tracked = [], view = null, trackers = [], cssSize = 0;
   let gold = { at: -Infinity, x: 0, y: 0, list: [] };
 
@@ -101,7 +100,7 @@ G.HudMap = (() => {
     const rift = G.Rift && G.Rift.rift;
     if (rift && !G.Rift.inArena) push('rift', rift.x, rift.y, rift);
     const lost = G.Events && G.Events.lostAt;
-    if (lost) push('lost', lost.x, lost.y, LOST);
+    if (lost && !G.Rift.inArena && !G.Judgment.active) push('lost', lost.x, lost.y, G.Events.lostRef);
     for (const e of (G.EnemyMgr ? G.EnemyMgr.all() : [])) {
       if (e.dead) continue;
       if (e.boss) push(isMega(e) ? 'mega' : 'boss', e.x, e.y, e);
@@ -141,7 +140,7 @@ G.HudMap = (() => {
     const r = t.ref;
     switch (t.kind) {
       case 'rift': return G.Rift && G.Rift.rift === r && !G.Rift.inArena ? r : null;
-      case 'lost': return (G.Events && G.Events.lostAt) || null;
+      case 'lost': return G.Events?.lostRef === r && !G.Rift.inArena && !G.Judgment.active ? G.Events.lostAt : null;
       case 'boss': case 'mega': case 'shiny': case 'thief':
         return !r.dead && G.EnemyMgr && G.EnemyMgr.all().includes(r) ? r : null;
       case 'goldrock': return r.hp > 0 ? r : null;
@@ -351,6 +350,8 @@ G.HudMap = (() => {
     if (!cam) return;
     const placed = [], M = 40;
     for (const t of live()) {
+      // Timed rescue and raider use the built-in directed objective marker rendered after this map.
+      if(t.kind==='lost'||t.kind==='thief')continue;
       const p = posOf(t);
       if (!p) continue;
       const sx = (p.x - cam.left()) * cam.scale, sy = (p.y - cam.top()) * cam.scale;

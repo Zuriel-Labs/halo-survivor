@@ -21,11 +21,12 @@ G.Spawner = (() => {
   let crowdT = 0;
   let heldBoss = null;   // HOTFIX-rift: a boss claim answered while play was paused, spawned once play resumes.
   let acc = 0, bossIdx = 0, surgeT = 120, announce = null, announceT = 0, preloadT = 0;
+  let pendingNotices = [];
   let forceShiny = 0;           // Test hook: force the next N shiny appearances.
 
   function reset(regionId = null) {
     crowdT = 0;
-    heldBoss = null; acc = 0; bossIdx = 0; surgeT = 120; announce = null; announceT = 0; preloadT = 0;
+    heldBoss = null; acc = 0; bossIdx = 0; surgeT = 120; announce = null; announceT = 0; preloadT = 0; pendingNotices = [];
     shinyRun = 0;
     G.Enemies.rollRun(regionId);
     G.Sprites.preload(G.Enemies.upcomingDex(0, 80));
@@ -182,7 +183,7 @@ G.Spawner = (() => {
   /* @param who One player or a cooperative team list. */
   function update(dt, who, t) {
     players = Array.isArray(who) ? who : [who];
-    if (announceT > 0) announceT -= dt;
+    tickBanner(dt);
     // Rift arenas suspend ordinary spawns and boss progression.
     // Judgment supplies its own legendary population.
     if (G.Rift.inArena || G.Judgment.active) return;
@@ -263,21 +264,32 @@ G.Spawner = (() => {
   /* Large shared notice used for biome and shiny events. */
   /* @param local Keep the notice on this client instead of broadcasting it. */
   function say(text, secs = 2.6, local = false) {
-    announce = text; announceT = secs;
+    // Give simultaneous alerts each their full reading time.
+    // Network reconnect/away notices are explicit persistent replacements or clears, not queued alerts.
+    if (!text || secs <= 0 || secs >= 60 || announceT >= 60) {
+      announce = text; announceT = secs; pendingNotices = [];
+    } else if (announceT > 0) {
+      if ((pendingNotices.at(-1)?.text || announce) !== text) pendingNotices.push({ text, t: secs });
+    } else { announce = text; announceT = secs; }
     if (G.Coop.isHost && !local) G.Coop.say(text, secs);
   }
 
   function banner() { return announceT > 0 ? { text: announce, t: announceT } : null; }
 
   /* Guests can advance only the announcement timer. */
-  function tickBanner(dt) { if (announceT > 0) announceT -= dt; }
+  function tickBanner(dt) {
+    if (announceT > 0) announceT -= dt;
+    if (announceT <= 0 && pendingNotices.length) {
+      const next = pendingNotices.shift(); announce = next.text; announceT = next.t;
+    }
+  }
 
   // HOTFIX-rift: a held boss answer travels with the checkpoint, so a restored run spawns that slot once and never re-asks.
-  return { captureSolo() { return {shinyRun,crowdT,acc,bossIdx,surgeT,announce,announceT,preloadT,
+  return { captureSolo() { return {shinyRun,crowdT,acc,bossIdx,surgeT,announce,announceT,preloadT,pendingNotices:pendingNotices.slice(),
       heldBoss:heldBoss?{at:heldBoss.b.at,issued:heldBoss.issued||null,t:heldBoss.t}:null}; },
-    restoreSolo(s) { ({shinyRun,crowdT,acc,bossIdx,surgeT,announce,announceT,preloadT}=s);
+    restoreSolo(s) { ({shinyRun,crowdT,acc,bossIdx,surgeT,announce,announceT,preloadT}=s); pendingNotices = Array.isArray(s.pendingNotices) ? s.pendingNotices.slice() : [];
       const h=s.heldBoss,b=h&&G.Enemies.BOSSES[bossIdx];
-      heldBoss=b&&b.at===h.at?{b,restored:true,issued:h.issued,t:h.t}:null; },  duelCheckpoint(s) { if (s) ({ shinyRun, crowdT, acc, bossIdx, surgeT, announce, announceT, preloadT } = s); return { shinyRun, crowdT, acc, bossIdx, surgeT, announce, announceT, preloadT }; },  damageFactor, reset, update, ahead, burst, tickBanner, banner, say, rate, capRole, canSpawnRole, SHINY_RATE, CAP, edgeFx,
+      heldBoss=b&&b.at===h.at?{b,restored:true,issued:h.issued,t:h.t}:null; },  duelCheckpoint(s) { if (s) { ({ shinyRun, crowdT, acc, bossIdx, surgeT, announce, announceT, preloadT } = s); pendingNotices = Array.isArray(s.pendingNotices) ? s.pendingNotices.slice() : []; } return { shinyRun, crowdT, acc, bossIdx, surgeT, announce, announceT, preloadT, pendingNotices:pendingNotices.slice() }; },  damageFactor, reset, update, ahead, burst, tickBanner, banner, say, rate, capRole, canSpawnRole, SHINY_RATE, CAP, edgeFx,
            /* T036 Endless (js/systems/endless.js): one ordinary appearance at curve time t for a solo player; null when no point fits. */
            spawnEnemy(pl, t) { players = [pl]; return spawnOne(pl, t); },
            /* Test hook (1.15a): edge spawn effects drawn so far. */

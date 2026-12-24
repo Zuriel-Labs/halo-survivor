@@ -297,5 +297,15 @@ G.Progress = (() => {
     }, 2800);
   }
 
-  return { ensure, event, kill, claim, reroll, checkAch, titles, pending, pendingSaved, text, done, rewardText, grant, notify };
+  function adoptRunNotice() {
+    if (G.Game?.state !== 'playing') return;
+    const n=toastQ[0]; if(!n)return;
+    const el=document.getElementById('ach-pop');
+    if (!el || el.classList.contains('hidden')) return;
+    G.Spawner.say([n.title,n.sub].filter(Boolean).join(' · '),2.8,true);
+    el.classList.add('hidden');
+    // The original timer/queue still owns disposal, reward and sound. Only the display lane changed.
+  }
+
+  return { ensure, event, kill, claim, reroll, checkAch, titles, pending, pendingSaved, text, done, rewardText, grant, notify, adoptRunNotice };
 })();

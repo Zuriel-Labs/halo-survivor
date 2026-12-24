@@ -299,10 +299,10 @@ G.Events = (() => {
     if (lost) {
       const L = lost, to = L.state === 'wait' ? [L.x, L.y - 10] : [L.tx, L.ty];
       edgeArrow(ctx, w, h, cam, to[0], to[1], '#7dffb0', (L.state === 'wait' ? L.name : G.L('events.marker')) + ' · ' +
-                Math.round(G.U.dist(pl.x, pl.y, to[0], to[1]) / 32) + G.L('text.a283e0834c'), F);
+                Math.round(G.U.dist(pl.x, pl.y, to[0], to[1]) / 32) + G.L('text.a283e0834c') + (authority() ? ' · ' + Math.max(0,Math.ceil(LOST_TIME-L.t)) + G.L('text.06d1d860e2') : ''), F, true);
     }
     for (const e of G.EnemyMgr.all()) {
-      if (e.behavior === 'thief' && !e.dead) edgeArrow(ctx, w, h, cam, e.x, e.y - 10, '#ffd23f', e.name, F);
+      if (e.behavior === 'thief' && !e.dead) edgeArrow(ctx, w, h, cam, e.x, e.y - 10, '#ffd23f', e.name + ' · ' + Math.round(G.U.dist(pl.x,pl.y,e.x,e.y)/32) + G.L('text.a283e0834c'), F);
     }
     if (cur && cur.id !== 'lost') {
       const left = Math.max(0, Math.ceil(cur.dur - cur.t));
@@ -317,11 +317,30 @@ G.Events = (() => {
     }
   }
 
-  function edgeArrow(ctx, w, h, cam, x, y, col, label, F) {
+  function edgeArrow(ctx, w, h, cam, x, y, col, label, F, visible = false) {
     const sx = (x - cam.left()) * cam.scale, sy = (y - cam.top()) * cam.scale;
-    if (sx > 0 && sx < w && sy > 0 && sy < h) return;
-    const M = 44, ex = G.U.clamp(sx, M, w - M), ey = G.U.clamp(sy, M + 70, h - M - 80);
-    const a = Math.atan2(sy - ey, sx - ex), ca = Math.cos(a), sa = Math.sin(a);
+    if (sx > 0 && sx < w && sy > 0 && sy < h) {
+      if (!visible) return;
+      // A rescue objective on the visible field gets the same green directional cue as an off-screen one.
+      const top=Math.max(G.HUD.layout().top.y+20,96+G.Touch.safeArea().top);
+      if(sy<top+45 || sy>h-90)return;
+      const by=sy-38-Math.abs(Math.sin(performance.now()/180))*6;
+      ctx.save();ctx.translate(sx,by);
+      ctx.beginPath();ctx.moveTo(-10,-9);ctx.lineTo(10,-9);ctx.lineTo(0,6);ctx.closePath();
+      ctx.lineWidth=3;ctx.strokeStyle='#101820';ctx.stroke();ctx.fillStyle=col;ctx.fill();
+      ctx.restore();
+      return;
+    }
+    const safe=G.Touch.safeArea(), L=G.HUD.layout(), mm=G.HudMap.rect, km=G.KoMegaUI?.rect;
+    const left=44+safe.left,right=w-44-safe.right,top=Math.max(100+safe.top,L.top?.y||0,L.boss?.bottom||0)+34,bottom=Math.max(top+20,h-100-safe.bottom);
+    const a=Math.atan2(sy-h/2,sx-w/2),ca=Math.cos(a),sa=Math.sin(a);
+    const k=Math.min((right-left)/2/Math.max(.001,Math.abs(ca)),(bottom-top)/2/Math.max(.001,Math.abs(sa)));
+    let ex=(left+right)/2+ca*k,ey=(top+bottom)/2+sa*k;
+    for (const r of [mm&&{x:mm.x,y:mm.y,w:mm.size,h:mm.size},km]) {
+      if(r&&ex>r.x-35&&ex<r.x+r.w+35&&ey>r.y-35&&ey<r.y+r.h+35)ey=Math.min(bottom,r.y+r.h+35);
+    }
+    const dash=G.HUD.dashShape(w,h,G.Touch.active);
+    if(ex>dash.x-dash.r-35&&ey>dash.y-dash.r-35)ey=Math.max(top,dash.y-dash.r-35);
     const pulse = 0.65 + Math.sin(performance.now() / 160) * 0.35;
     ctx.save();
     ctx.translate(ex, ey);
@@ -334,11 +353,14 @@ G.Events = (() => {
     ctx.lineWidth = 3; ctx.strokeStyle = '#000'; ctx.stroke();
     ctx.fillStyle = col; ctx.fill();
     ctx.globalAlpha = 1;
-    ctx.font = F(800, 11);
-    ctx.textAlign = ca > 0.3 ? 'right' : ca < -0.3 ? 'left' : 'center';
-    ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(0,0,0,.85)';
-    ctx.strokeText(label, -ca * 26, -sa * 24 + 4);
-    ctx.fillStyle = col; ctx.fillText(label, -ca * 26, -sa * 24 + 4);
+    ctx.font = F(800, 12); ctx.textAlign='center';ctx.textBaseline='middle';
+    const lines=G.HUD.wrapNotice(ctx,label,Math.min(200,right-left-10));
+    const bw=Math.max(...lines.map(t=>ctx.measureText(t).width))+12,bh=lines.length*15+8;
+    const lx=G.U.clamp(ex-ca*(bw/2+24),left+bw/2-24,right-bw/2+24)-ex;
+    const ly=G.U.clamp(ey-sa*(bh/2+24),top-12+bh/2,bottom+12-bh/2)-ey;
+    G.HUD.roundRect(ctx,lx-bw/2,ly-bh/2,bw,bh,5);
+    ctx.fillStyle='rgba(10,20,34,.94)';ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=1;ctx.stroke();
+    ctx.fillStyle=col;lines.forEach((t,i)=>ctx.fillText(t,lx,ly-bh/2+4+7.5+i*15));
     ctx.restore();
   }
 
@@ -348,7 +370,8 @@ G.Events = (() => {
     get golden() { return !!cur && cur.id === 'gold'; },
     get current() { return cur ? cur.id : null; },
     /* 1.4 minimap: where the lost Pokémon is, or null. */
-    get lostAt() { return lost ? { x: lost.x, y: lost.y } : null; },
+    get lostAt() { return lost ? (lost.state === 'follow' ? { x: lost.tx, y: lost.ty } : { x: lost.x, y: lost.y }) : null; },
+    get lostRef() { return lost; },
     /* Test hook. */
     debugStart(id) { start(id, G.Game.st.time, G.Game.everyone()); },
     debugThief() { spawnThief(G.Game.everyone(), G.Game.st.time); },

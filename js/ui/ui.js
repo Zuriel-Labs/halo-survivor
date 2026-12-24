@@ -66,15 +66,23 @@ G.UI = (() => {
     G.DailyUI?.paintStatus();
   }
 
-  let toastEl = null, toastT = 0;
+  let toastEl = null, toastT = 0, toastUntil = 0;
   function toast(msg, ms = 2200) {
     if (!toastEl) { toastEl = document.createElement('div'); toastEl.className = 'toast'; document.body.appendChild(toastEl); }
     toastEl.textContent = msg;
     // During a run the move slots sit at the bottom, so the toast moves up above them.
     toastEl.classList.toggle('in-run', !!(G.Game && G.Game.state === 'playing'));
-    toastEl.style.display = 'block';
+    toastEl.style.display = 'block'; toastUntil = performance.now() + ms;
     clearTimeout(toastT);
     toastT = setTimeout(() => { toastEl.style.display = 'none'; }, ms);
+  }
+
+  // Transfer only notices still visible when the actual run is drawing; a toast immediately followed by results stays
+  // in the existing DOM. No gameplay input, reward or timer changes.
+  function adoptRunToast() {
+    if (G.Game?.state !== 'playing' || toastEl?.style.display !== 'block') return;
+    G.Spawner.say(toastEl.textContent, Math.max(.5,(toastUntil-performance.now())/1000), true);
+    toastEl.style.display = 'none'; clearTimeout(toastT);
   }
 
   function typeChips(types) {
@@ -463,7 +471,7 @@ G.UI = (() => {
     return { root, get: () => value, set(next) { value = next; paint(); }, setDisabled(flag) { disabled = !!flag; paint(); } };
   }
 
-  return { $, show, hide, hideAll, isOpen, onlyMenu, chrome, refreshCoins, toast, typeChips, stars, confirmDelete, choice,
+  return { $, show, hide, hideAll, isOpen, onlyMenu, chrome, refreshCoins, toast, adoptRunToast, typeChips, stars, confirmDelete, choice,
            sprite, spriteCanvas, disposeSprites, portrait, tick, initChrome, soundControls };
 })();
 

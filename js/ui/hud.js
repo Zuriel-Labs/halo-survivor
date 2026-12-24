@@ -347,8 +347,7 @@ G.HUD = (() => {
     } else if (unified && coopDownCount()) drawStatusRow(ctx, w, rowAt());   // no arena: the row exists only while co-op has downed mates
     // Event countdowns and arrows point to lost creatures, markers and thieves.
     if (!megaScene) G.Events.drawHud(ctx, w, h, pl, F);
-    drawRiftNotice(ctx, w, h);
-    drawBanner(ctx, w, h);
+    drawNotices(ctx, w, h, boss);
     drawDash(ctx, w, h, pl, touch);
     drawSlots(ctx, w, h, pl, touch);
     if (G.ChatHud) G.ChatHud.draw(ctx, w, h, pl);   // chat dock and online plate (js/ui/chat-hud.js); nothing while chat is off
@@ -671,58 +670,51 @@ G.HUD = (() => {
     }
   }
 
-  function drawRiftNotice(ctx, w, h) {
-    const rift = G.Rift.rift;
-    // A rift-opening notice has its own layer so other notices do not hide it.
-    if (rift && rift.t < 4.5) {
-      const a = Math.min(1, rift.t * 4, (4.5 - rift.t) * 2), pop = 1 + Math.max(0, 0.25 - rift.t) * 1.6;
-      const y0 = h * 0.2;
-      ctx.save();
-      ctx.globalAlpha = a;
-      ctx.translate(w / 2, y0); ctx.scale(pop, pop);
-      ctx.font = F(800, 20);
-      const t1 = G.L('ui.985237ee1f'), t2 = G.L('ui.2a0c885c08');
-      const bw = Math.min(w - 24, Math.max(ctx.measureText(t1).width, (ctx.font = F(700, 11), ctx.measureText(t2).width)) + 36);
-      roundRect(ctx, -bw / 2, -26, bw, 52, 10);
-      ctx.fillStyle = 'rgba(26,11,51,.88)'; ctx.fill();
-      ctx.lineWidth = 2; ctx.strokeStyle = '#b48aff'; ctx.stroke();
-      ctx.textAlign = 'center';
-      ctx.font = F(800, 20); ctx.fillStyle = '#e2d0ff'; ctx.fillText(t1, 0, -2);
-      ctx.font = F(700, 11); ctx.fillStyle = '#c9b0ff'; ctx.fillText(t2, 0, 16);
-      ctx.restore();
+  function wrapNotice(ctx,text,width) {
+    const lines=[];let row='';
+    for(const word of String(text).trim().split(/\s+/u)) {
+      if(ctx.measureText(row ? row+' '+word:word).width<=width){row=row?row+' '+word:word;continue;}
+      if(row){lines.push(row);row='';}
+      for(const ch of word){if(row&&ctx.measureText(row+ch).width>width){lines.push(row);row='';}row+=ch;}
     }
-
+    if(row)lines.push(row);
+    return lines.length?lines:[''];
   }
-
-  function drawBanner(ctx, w, h) {
-    const ban = G.Spawner.banner();
-    if (ban) {
-      const a = Math.min(1, ban.t * 1.6);
-      ctx.save();
-      ctx.globalAlpha = a;
-      ctx.font = F(800, 22);
-      ctx.fillStyle = C.yellow;
-      ctx.strokeStyle = 'rgba(0,0,0,.7)'; ctx.lineWidth = 4;
-      // The banner starts at the centre; where its line would run under the minimap or the KO-Mega meter (narrow phone frames)
-      // it moves left, and is drawn smaller if it still does not fit, so it never covers them.
-      const by = h * 0.3;
-      let bx = w / 2, limit = w - 8;
-      const meter = G.KoMegaUI?.rect;
-      if (meter) {
-        const tw = ctx.measureText(ban.text).width;
-        let left = w / 2 - tw / 2;
-        for (const r of [G.HudMap?.rect && { x: G.HudMap.rect.x, y: G.HudMap.rect.y, h: G.HudMap.rect.size }, meter]) {
-          if (r && by + 6 > r.y - 2 && by - 22 < r.y + r.h + 2) limit = Math.min(limit, r.x - 10);
-        }
-        if (left + tw > limit) left = Math.max(8, limit - tw);
-        if (left + tw > limit) { ctx.font = F(800, Math.max(12, Math.floor(22 * (limit - 8) / tw))); }
-        ctx.textAlign = 'left'; bx = left;   // left edge from here; save/restore keeps the caller's alignment
-      }
-      ctx.strokeText(ban.text, bx, by);
-      ctx.fillText(ban.text, bx, by);
-      ctx.restore();
+  function noticePanel(ctx,w,h,parts,y,col) {
+    const safe=G.Touch.safeArea(), center=(safe.left+w-safe.right)/2;
+    let width=Math.min(560,w-24-safe.left-safe.right);
+    // Use the center lane between radar and the left edge when enough room remains; otherwise start below radar.
+    for(const r of [G.HudMap.rect&&{x:G.HudMap.rect.x,y:G.HudMap.rect.y,w:G.HudMap.rect.size,h:G.HudMap.rect.size},G.KoMegaUI?.rect]){
+      if (!r || y>=r.y+r.h+6 || r.x>=center+width/2+6) continue;
+      const lane=2*(r.x-center-8);
+      if(lane>=Math.min(150,width))width=Math.min(width,lane);
+      else y=Math.max(y,r.y+r.h+8);
     }
-
+    const rows=[];
+    for(const part of parts){
+      const fs=part.size;
+      ctx.font=F(800,fs);
+      for(const line of wrapNotice(ctx,part.text,width-20))rows.push({line,fs});
+    }
+    const height=rows.reduce((n,r)=>n+r.fs+4,0)+12;
+    let cy=y+6;
+    roundRect(ctx,center-width/2,y,width,height,8);
+    ctx.fillStyle='rgba(12,24,37,.94)';ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=1.5;ctx.stroke();
+    ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=col;
+    for(const row of rows){ctx.font=F(800,row.fs);ctx.fillText(row.line,center,cy+(row.fs+4)/2);cy+=row.fs+4;}
+    return y+height+5;
+  }
+  function drawNotices(ctx,w,h,boss) {
+    G.UI.adoptRunToast?.(); G.Progress.adoptRunNotice?.();
+    const safe=G.Touch.safeArea(),rift=G.Rift.rift,ban=G.Spawner.banner();
+    if(!ban&&!(rift&&rift.t<4.5))return;
+    // Place notices in a dedicated lane under the top HUD; avoid the boss bar, map and status row.
+    let y=Math.max(safe.top+68,lay.top.y+6,lay.row.y+lay.row.h+6,boss?(lay.boss?.bottom||0)+6:0,lay.status?lay.status.y+lay.status.h+6:0);
+    if(G.Events.current&&G.Events.current!=='lost')y=Math.max(y,126);
+    ctx.save();
+    if(rift&&rift.t<4.5)y=noticePanel(ctx,w,h,[{text:G.L('ui.985237ee1f'),size:15},{text:G.L('ui.2a0c885c08'),size:12}],y,'#d4c0ff');
+    if(ban)noticePanel(ctx,w,h,[{text:ban.text,size:14}],y,C.yellow);
+    ctx.restore();
   }
 
   // Pure geometry of the dash action and of the move-slot row, shared by their drawing and by the KO-Mega meter placement.
@@ -1051,5 +1043,5 @@ G.HUD = (() => {
     };
   }
 
-  return { draw, drawCoop, roundRect, bar, chamfer, plaque, slant, slantBar, hpTrail, hpColor, palette: C, layout: () => lay, bossArrow: () => lastBossArrow, portrait: () => lastPortrait, dashGeom: () => lastDash, slotsGeom: () => lastSlots, dashShape, slotRow };
+  return { draw, drawCoop, wrapNotice, roundRect, bar, chamfer, plaque, slant, slantBar, hpTrail, hpColor, palette: C, layout: () => lay, bossArrow: () => lastBossArrow, portrait: () => lastPortrait, dashGeom: () => lastDash, slotsGeom: () => lastSlots, dashShape, slotRow };
 })();
