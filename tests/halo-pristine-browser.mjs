@@ -55,7 +55,7 @@ async function enter(page,index=0,baseline=false){
 }
 const audit=page=>page.evaluate(async()=>{
  const digest=async value=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(value)))),x=>x.toString(16).padStart(2,'0')).join('');
- const dex=G.DEX.map(({name,...rest})=>rest),moves=G.Moves.ALL.map(({name,desc,...rest})=>rest);
+ const dex=G.DEX.map(({name,...rest})=>rest),moves=G.Moves.ALL.map(({name,desc,ups,...rest})=>({...rest,ups:ups?.map(({t,...rule})=>rule)}));
  return {dex:dex.length,ids:Object.keys(G.DEX_BY).length,moves:moves.length,
   sprites:Object.keys(G.SPRITE_META).length,forms:Object.keys(G.SPRITE_FORMS||{}).length,
   regions:G.Regions.ALL.length,proto:G.PROTO,regionGates:G.REGIONS,
@@ -64,6 +64,9 @@ const audit=page=>page.evaluate(async()=>{
   regionsHash:await digest(G.Regions.ALL.map(({name,floor,dirt,...rest})=>rest)),
   starterHash:await digest(G.STARTERS),firstHash:await digest(G.FIRST_PARTNER),
   spawnerHash:await digest(G.Enemies.BOSS_SLOTS),
+  itemHash:await digest(G.Items.LIST.map(({name,...rest})=>rest)),
+  upgradeHash:await digest(G.Upgrades.LIST.map(({name,unit,...rest})=>rest)),
+  signatureHash:await digest(G.MEGA_SIGNATURE_PARTS||[]),
   mapObj:await digest(G.MapObj.update.toString()),hudEco:await digest(G.HudEco.price.toString()),
   events:await digest(G.Events.update.toString()),ping:await digest(G.Ping.send.toString())};
 });

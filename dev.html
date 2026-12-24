@@ -56,7 +56,7 @@ if (screen.orientation && screen.orientation.addEventListener) screen.orientatio
 <meta name="twitter:title" content="Halo Survivor">
 <meta name="twitter:description" content="Unofficial, non-commercial Halo fan game. Awaken, deploy, and survive.">
 <meta name="twitter:image" content="https://halo-canary.eaglepass.io/assets/halo/region-outpost.png">
-<link rel="manifest" href="manifest.webmanifest?v=halo-0.2.0-alpha">
+<link rel="manifest" href="manifest.webmanifest?v=halo-0.2.1-alpha">
 <!-- Google search icons use multiples of 48 pixels. -->
 <link rel="icon" href="assets/halo/ui/helmet.png" sizes="64x64">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/halo/icons/icon-32.png">
@@ -718,6 +718,7 @@ if(url.origin!==location.origin||(url.pathname.startsWith('/api/')&&!haloAccount
 <script defer src="js/core/proto-config.js"></script>
 <script defer src="js/core/i18n.js"></script>
 <script defer src="js/data/halo-locales.js?v=cryo-alpha-02"></script>
+<script defer src="js/data/halo-combat-locales.js?v=description-01"></script>
 <script defer src="js/data/lang-en.js"></script>
 <script defer src="js/data/lang-desktop-download.js"></script>
 <script defer src="js/ui/desktop-download.js"></script>
@@ -1218,12 +1219,14 @@ if(url.origin!==location.origin||(url.pathname.startsWith('/api/')&&!haloAccount
 <script defer src="js/data/halo-visuals.js?v=cryo-alpha-02"></script>
 <script defer src="js/data/halo-theme.js?v=cryo-alpha-02"></script>
 <script defer src="js/data/halo-dynamic-theme.js?v=cryo-alpha-02"></script>
-<script defer src="js/data/halo-release.js?v=cryo-alpha-02"></script>
+<script defer src="js/data/halo-item-descriptions.js?v=description-01"></script>
+<script defer src="js/data/halo-weapon-descriptions.js?v=description-01"></script>
+<script defer src="js/data/halo-release.js?v=description-01"></script>
 <script defer src="js/game.js?v=pristine-02"></script>
 <script defer src="js/systems/solo-run-codec.js"></script>
 <script defer src="js/systems/solo-run.js"></script>
 <script defer src="js/halo-account.js?v=pristine-02"></script>
-<script defer src="js/main.js"></script>
+<script defer src="js/main.js?v=halo-0.2.1-alpha"></script>
 <!-- scripts:end -->
 </body>
 </html>

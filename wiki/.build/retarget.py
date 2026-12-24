@@ -105,6 +105,65 @@ for id_,key in re.findall(r"'([^']+)':\s*\[G\.L\('([^']+)'\)",evo):
     if id_ in moves and key in lang:phrases[lang[key]]=moves[id_]+' · Mk II'
 for id_,label in items.items():
     if 'item.'+id_ in lang:phrases[lang['item.'+id_]]=label
+# Static tables are authoritative for their stable IDs; some shipped English
+# labels were out of sync with older locale keys. Resolve those rows directly.
+move_page=soup('wiki/moves/index.html')
+for row in move_page.select('tr[id^="move-"]'):
+    move_id=row['id'].removeprefix('move-'); cell=row.select_one('td.mv b')
+    if cell and move_id in moves:phrases[cell.get_text(' ',strip=True)]=moves[move_id]
+for row in move_page.select('tr:not([id])'):
+    link=row.select_one('td:first-child a[href^="#move-"]')
+    cells=row.find_all('td',recursive=False)
+    if link and len(cells)>2 and cells[2].find('b'):
+        move_id=link['href'].removeprefix('#move-')
+        if move_id in moves:phrases[cells[2].get_text(' ',strip=True)]=moves[move_id]+' · Mk II'
+for row in soup('wiki/items-and-shops/index.html').select('tr'):
+    cells=row.find_all('td',recursive=False)
+    if not cells:continue
+    old=cells[0].get_text(' ',strip=True);key=re.sub(r'[^a-z0-9]','',old.lower())
+    if key in items:phrases[old]=items[key]
+# Explicit class-dependent damage text and combat catalogue presentation.
+for old,new in types.items():
+    for suffix in (' damage',' move damage','-type',' pool',' moves',' move'):
+        phrases[old+suffix]=new+suffix.replace(' move',' weapon').replace('-type','-class')
+phrases.update({
+ 'Move directory':'Weapon directory','Move pools':'Weapon pools','Move catalogue':'Weapon catalogue',
+ 'move catalogue':'weapon catalogue','move list':'weapon list','move slot':'weapon slot','move slots':'weapon slots',
+ 'Move':'Weapon','Moves':'Weapons','Signature move':'Signature weapon','Signature moves':'Signature weapons',
+ 'signature move':'signature weapon','signature moves':'signature weapons',
+ 'Every move fires':'Every weapon fires','every move a combatant can learn':'every weapon a combatant can acquire',
+ 'teach a new move':'grant a new weapon','upgrade a move':'upgrade a weapon','A move starts':'A weapon starts',
+ 'the move’s reach':'the weapon’s reach',"the move's reach":"the weapon’s reach",'A move at its maximum':'A weapon at its maximum',
+ 'Each type has its own pool of moves':'Each combat class has its own weapon pool',
+ 'moves of the Normal pool':'weapons of the General-purpose pool','moves of the':'weapons of the',
+ 'pools of its own types':'pools of its own combat classes','the move my combatant starts':'the weapon my combatant starts',
+ 'renamed and re-typed to':'renamed and reclassified to','own types':'own combat classes',
+ 'learn the moves':'acquire the weapons','moves over 18 types':'weapons across 18 combat classes',
+ 'its own starting move':'its own starting weapon','starting ability':'starting weapon','Starting ability':'Starting weapon',
+ 'Poison application chance':'Biohazard application chance','Poison spikes that badly poison when they burst.':'Biohazard spikes that apply severe toxin exposure when they burst.',
+ 'Bug horde':'Swarm deployment','Fire 12 scales; armor cap becomes 16.':'Launch 12 armor shards; armor cap becomes 16.',
+ 'Blast Burn':'Overcharge Plasma Barrage','Rock Blast':'Overcharge Ordnance Salvo','Psywave':'Overcharge Signal Pulse',
+ 'Shell Spin':'Overcharge Kinetic Orbit','Crystal Rain':'Overcharge Hardlight Barrage','Mega Fire Fang':'Overcharge Thermal Strike',
+ 'Mega Psychic':'Overcharge Gravity Well','Mega Shadow Ball':'Overcharge Phase Orb','Mega Rock Slide':'Overcharge Heavy Barrage',
+ 'Mega Crunch':'Overcharge Ambush Strike','Mega Moonblast':'Overcharge Support Pulse',
+ 'Switch a move off and on':'Switch a weapon off and on',"the move's icon":"the weapon's icon",'a switched-off move':'a switched-off weapon',
+ 'A switched-off move':'A switched-off weapon','starting moves':'starting weapons','with the move listed here':'with the weapon listed here',
+ 'combatant definition or type':'combatant definition or class','a second starting ability':'a second starting weapon',
+ 'the move catalogue has every move':'the weapon catalogue has every weapon','a combatant can learn':'a combatant can acquire',
+ 'that move’s ladder':'that weapon’s ladder',"that move's ladder":"that weapon's ladder",'a tap on a move icon':'a tap on a weapon icon',
+ 'switch a move off and on':'switch a weapon off and on','Extra damage on strong type matchups':'Extra damage on strong combat-class matchups',
+ 'every move fires':'every weapon fires','A new move':'A new weapon','of a move I already have':'of a weapon I already have',
+ 'renames and re-types':'renames and reclassifies','Types of the signature':'Combat classes of the signature','normal moves':'standard weapons',
+ 'its types, rarity':'its combat classes, rarity','Type':'Combat class','Types':'Combat classes',
+ 'selected type':'selected class','their own types':'their own combat classes','the eighteen type icons':'the eighteen combat-class icons',
+ 'opponent’s types':'opponent’s combat classes',"opponent's types":"opponent's combat classes","arena's type":"arena's class",
+ 'type chart':'combat-class chart','Frames, titles, types':'Frames, titles, combat classes',
+ 'A combatant starts':'A combatant enters','a move I already have':'a weapon I already have',
+ 'The cards a move evolution asks for':'The cards a weapon upgrade asks for','Move evolution':'Weapon upgrade',
+ 'move evolution':'weapon upgrade','move evolutions':'weapon upgrades','Ability refit':'Weapon upgrade',
+ 'A move':'A weapon','New move':'New weapon',
+
+})
 # Actual proper-name map from full original roster. No name/identity/ID data is deleted.
 proper={name:designation(id_) for name,id_ in species.items()}
 proper.update(forms)
@@ -126,7 +185,10 @@ phrases.update({
 proper.update(phrases);proper.update(regions)
 def regex(d):return re.compile(r'(?<!\w)(?:'+'|'.join(re.escape(k) for k in sorted(d,key=len,reverse=True))+r')(?!\w)')
 pattern=regex(proper)
-def trans(s):return pattern.sub(lambda m:proper[m.group(0)],s)
+def trans(s):
+    s=pattern.sub(lambda m:proper[m.group(0)],s)
+    for a,b in [('A combatants','A combatant'),('A combatants’','A combatant’s'),('a ability refit','an ability refit'),('Source version: in version','Source version:'),('every move a combatant can acquire','every weapon a combatant can acquire'),('starting ability','starting weapon'),('Starting ability','Starting weapon'),('a ability refit','a weapon upgrade'),('an ability refit','a weapon upgrade'),("that combatants'","that combatant's")]:s=s.replace(a,b)
+    return s
 def ttype(s):
     return regex(types).sub(lambda m:types[m.group(0)],s)
 def rare(s):return re.sub(r'(?<!\w)(Common|Uncommon|Rare|Epic|Legendary)(?!\w)',lambda m:rarity[m.group(0)],s)
@@ -154,7 +216,7 @@ def theme(path):
             # Never change the ordinary words "Fire" / "Ground" in a non-type heading.
             classes=parent.get('class',[])
             inside_table=parent.find_parent('table')
-            if any(c.startswith('t-') for c in classes) or (inside_table and (v.strip() in types or re.fullmatch(r'[A-Z][a-z]+(?:\s*/\s*[A-Z][a-z]+)+',v.strip()) and all(part.strip() in types for part in v.strip().split('/')))):
+            if (parent.name=='button' and path=='wiki/moves/index.html' and v.strip() in types) or any(c.startswith('t-') for c in classes) or (inside_table and (v.strip() in types or re.fullmatch(r'[A-Z][a-z]+(?:\s*/\s*[A-Z][a-z]+)+',v.strip()) and all(part.strip() in types for part in v.strip().split('/')))):
                 x=ttype(v)
             if inside_table and (v.strip() in rarity or any(ch in v for ch in '★')):x=rare(x)
         if x!=v:n.replace_with(NavigableString(x));changes['text nodes']+=1

@@ -54,3 +54,24 @@ print('Structure differences',len(errors),errors[:12])
 print('Missing internal routes',len(missing_links),missing_links[:12])
 print('Missing image files',len(missing_assets),missing_assets[:12])
 assert not errors and not missing_links and not missing_assets
+# Contextual description audit: same classes as the runtime display taxonomy.
+classes=['General-purpose','Plasma','Kinetic','Recon','Arc','Signal','Biohazard','Demolition','Air support','Swarm','Heavy ordnance','Cryogenic','CQB','Stealth','Siege','Support','Armored','Covert']
+boosters=read('wiki/items-and-shops/index.html').main
+for label in classes:
+ assert any(label+' damage and general damage' in r.get_text(' ',strip=True) for r in boosters.select('tr')),label
+weapons=read('wiki/moves/index.html').main
+assert [b.get_text(' ',strip=True) for b in weapons.select('button')]==['All']+classes
+sig=['Overcharge Plasma Barrage','Overcharge Gravity Well','Overcharge Phase Orb','Overcharge Heavy Barrage','Overcharge Ordnance Salvo','Overcharge Signal Pulse','Overcharge Kinetic Orbit','Overcharge Hardlight Barrage','Overcharge Thermal Strike','Overcharge Ambush Strike','Overcharge Support Pulse']
+assert [r.find_all('td')[1].get_text(' ',strip=True) for r in read('wiki/mega-forms/index.html').main.select('table')[0].select('tr') if len(r.find_all('td'))==3]==sig
+old_class=re.compile(r'\b(?:Normal|Fire|Water|Grass|Electric|Psychic|Poison|Ground|Flying|Bug|Rock|Ice|Fighting|Ghost|Dragon|Fairy|Steel|Dark)\b')
+leaks=[]
+for p in pages+['wiki/types/index.html']:
+ if p.startswith('wiki/updates/'):continue
+ doc=read(p)
+ for n in doc.main.find_all(string=True):
+  if n.parent.name not in ('script','style','svg','code','pre') and old_class.search(str(n).replace('Ground Pound','')):leaks.append((p,str(n)))
+ for el in doc.main.select('[title],[aria-label],[alt],[placeholder]'):
+  for attr in ('title','aria-label','alt','placeholder'):
+   if old_class.search(el.get(attr,'').replace('Ground Pound','')):leaks.append((p,attr,el[attr]))
+assert not leaks,leaks[:10]
+print('Contextual claims: 18 booster classes, 18 weapon filters, 11 signature aliases, 0 former class names in visible manual descriptions/attributes.')

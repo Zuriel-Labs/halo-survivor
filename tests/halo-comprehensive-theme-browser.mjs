@@ -55,13 +55,13 @@ async function enterNew(p,locale,saveScreens=true){
  await p.click('#first-confirm');await p.locator('#scr-menu').waitFor({state:'visible'});await p.waitForTimeout(450);
  await p.locator('#scr-changelog').waitFor({state:'visible',timeout:8000});
  const notes=await inspect(p,'#scr-changelog','patch-notes-'+locale,{capture:saveScreens,strict:true});
- assert.equal(await p.locator('#cl-body .cl-entry').count(),2);
- assert.ok(notes.includes('0.2.0-alpha'));
+ assert.equal(await p.locator('#cl-body .cl-entry').count(),3);
+ assert.ok(notes.includes('0.2.1-alpha')&&notes.includes('0.2.0-alpha'));
  await p.click('#cl-close');await p.waitForTimeout(150);
  if(saveScreens)await inspect(p,'#scr-menu','native-menu-'+locale);
  await p.click('#btn-news');
  await p.locator('#scr-news').waitFor({state:'visible'});
- assert.equal(await p.locator('#news-list [data-news]').count(),2);
+ assert.equal(await p.locator('#news-list [data-news]').count(),3);
  const newsText=await inspect(p,'#scr-news','news-'+locale,{capture:saveScreens,strict:true});
  assert.ok(!rawKey.test(newsText));
  await p.click('#news-close');
