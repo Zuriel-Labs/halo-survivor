@@ -22,12 +22,12 @@ G.EggsUI = (() => {
       const egg = state.slots[i], card = document.createElement('div');
       card.className = 'panel egg-slot';
       if (egg) {
-        const max = G.EGG_TIERS[egg.tier].steps;
+        const max = G.EGG_TIERS[egg.tier].kills;
         // Ghost Night Dark Egg (night calendar): its own look and name; the steps are those of its tier.
         const dark = egg.kind === 'dark';
         card.innerHTML = `<div class="egg-art ${egg.tier}${dark ? ' dark' + (egg.shinyX > 1 ? ' sparkle' : '') : ''}"></div><h3>${G.L(dark ? (egg.shinyX > 1 ? 'event.rw.darkEggShiny' : 'event.rw.darkEgg') : 'eggs.'+egg.tier)}</h3>`+
           (egg.fixedDex ? `<p class="egg-research">${G.L('research.tab')}</p>` : '')+
-          `<progress max="${max}" value="${egg.steps}"></progress><p>${G.L('eggs.steps', Math.floor(egg.steps), max)}</p>`;
+          `<progress max="${max}" value="${egg.kills}"></progress><p>${G.L('eggs.steps', Math.floor(egg.kills), max)}</p>`;
       } else card.innerHTML = `<div class="egg-empty">+</div><p>${G.L('eggs.empty')}</p>`;
       box.appendChild(card);
     }
@@ -47,6 +47,7 @@ G.EggsUI = (() => {
     if (!controls) { controls = document.createElement('div');controls.id = 'w3-1-egg-reveal';results.before(controls); }
     controls.replaceChildren();
     const pendingCount = state.hatched.length;
+    if (pendingCount) { const readyLabel=document.createElement('p');readyLabel.className='note';readyLabel.textContent=G.L('halo.recovery.ready',pendingCount);controls.appendChild(readyLabel); }
     if (pendingCount) {
       const button = document.createElement('button');button.type = 'button';button.className = 'btn';
       button.textContent = G.L('eggs.showOne');button.disabled = !!G.DB.foreign;

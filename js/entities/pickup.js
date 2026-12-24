@@ -3,6 +3,7 @@ G.Pickups = (() => {
   let list = [];
   const MAX = 420;
   let nextId = 1;
+  let recoveryPod=null; if(typeof Image!=='undefined'){ recoveryPod=new Image(); recoveryPod.src='assets/halo/cryo/pod-0.png'; }
 
   const KIND = {
     egg: { color: '#fff7da', glow: '#c47bff', r: 9 },
@@ -242,9 +243,11 @@ G.Pickups = (() => {
         ctx.lineTo(p.x, y + r); ctx.lineTo(p.x - r * 0.78, y);
         ctx.closePath(); ctx.fill();
       } else if (p.kind === 'egg') {
-        ctx.beginPath();ctx.ellipse(p.x,y,r*.75,r,0,0,Math.PI*2);ctx.fill();
-        ctx.fillStyle=({common:'#5fe08a',rare:'#4fb4ff',ultra:'#c47bff'})[p.value];
-        ctx.fillRect(p.x-4,y-4,4,5);ctx.fillRect(p.x+2,y+2,3,3);
+        if(recoveryPod?.complete && recoveryPod.naturalWidth){
+          ctx.save();ctx.imageSmoothingEnabled=false;
+          ctx.filter=({common:'hue-rotate(-34deg)',rare:'none',ultra:'hue-rotate(60deg) saturate(1.2)'})[p.value] || 'none';
+          ctx.drawImage(recoveryPod,Math.round(p.x-r*.78),Math.round(y-r*1.16),Math.round(r*1.56),Math.round(r*2.32));ctx.restore();
+        }
       } else if (p.kind === 'coin') {
         // Spin a coin by narrowing its ellipse.
         const sx = Math.max(0.25, Math.abs(Math.cos(p.t * 0.9)));

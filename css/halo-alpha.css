@@ -106,3 +106,18 @@ body.touch .halo-choice-kbd{display:none!important}
   .ui-v2 :is(#cards,#pick-cards,#item-cards,#bond-cards){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,calc(170px / var(--ui-scale,1))),1fr))}
   .ui-v2 :is(#cards,#pick-cards,#item-cards,#bond-cards) > .card:last-child:nth-child(odd){grid-column:1/-1}
 }
+
+/* Recovery uses the original generated Halo cryo capsule artwork. Preserve
+   the existing tier/queue layout and distinguish variants by visor tint. */
+.egg-art,.egg-art.dark{
+  width:48px;height:64px;border:0;border-radius:0;box-shadow:none;
+  background: url(../assets/halo/cryo/pod-0.png) center / contain no-repeat;
+  image-rendering:pixelated;filter:none;
+}
+.egg-art.common{filter:hue-rotate(-34deg)}
+.egg-art.rare{filter:none}
+.egg-art.ultra{filter:hue-rotate(60deg) saturate(1.2)}
+.egg-art.dark{filter:hue-rotate(62deg) brightness(.65) saturate(1.4)}
+.egg-art.dark.sparkle{filter:hue-rotate(62deg) brightness(.85) saturate(1.4) drop-shadow(0 0 5px #c9a6ff)}
+.egg-art.mini,.egg-art.dark.mini{display:inline-block;width:16px;height:22px;margin:0;border:0}
+.dc-pz .egg-art.mini{width:12px;height:16px;border:0}
