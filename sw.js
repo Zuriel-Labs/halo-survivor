@@ -1,5 +1,5 @@
 /* Installable app service worker. Game code uses network-first with cached fallback. Sprites, icons and fonts are cached on demand. External services and /api/ requests bypass this cache. */
-const CODE = 'halo-pristine-code-v1', ART = 'halo-pristine-art-v1';
+const CODE = 'halo-pristine-code-v2', ART = 'halo-pristine-art-v2';
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CODE).then(c => c.addAll(['./', './index.html', './css/style.css', './manifest.webmanifest'])).catch(() => {}));

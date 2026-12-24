@@ -33,7 +33,7 @@ G.DB = (() => {
     catch (e) { return false; }
   }
   function snapshotGuard() {
-    const token = Object.freeze({}), rec = internalGuard(saveKey() || K_SAVE + 'halo-survivor-local');
+    const token = Object.freeze({}), rec = internalGuard(saveKey() || K_SAVE + 'halo-pristine-local');
     if (!rec) return false;
     guards.set(token, rec); return token;
   }
@@ -145,7 +145,7 @@ G.DB = (() => {
   const K_TAB = 'pt.backup.tab', TAB_ID = Math.random().toString(36).slice(2, 10);
   let seen = null, foreign = false, held = [], wrote = null;   // wrote: the stamp of this tab's last commit write.
   const foreignHooks = [];
-  const localCopyKey = () => K_SAVE + (key && key.startsWith('halo-account-') ? key : 'halo-survivor-local');
+  const localCopyKey = () => K_SAVE + (key && key.startsWith('halo-pristine-account-') ? key : 'halo-pristine-local');
   const saveKey = () => (guest || !key ? null : mode === 'cloud' ? K_CLOUD + uid : K_SAVE + key);
   function tabSlots() {
     const out = [];
@@ -913,7 +913,7 @@ G.DB = (() => {
       // Ordinary session startup does not acquire the batch lock.
       if (!G.PROTO.accounts) {
         mode = 'local'; setSync('local');
-        if (read(K_SAVE + 'halo-survivor-local')) { playLocal(); return true; }
+        if (read(K_SAVE + 'halo-pristine-local') || read(K_SAVE + 'halo-survivor-local')) { playLocal(); return true; }
         return false;
       }
       try { if (await initCloud()) mode = 'cloud'; }
@@ -979,8 +979,8 @@ G.DB = (() => {
   }
 
   function playLocal() {
-    mode = 'local'; key = 'halo-survivor-local'; guest = false; uid = null;
-    const stored = read(K_SAVE + key);
+    mode = 'local'; key = 'halo-pristine-local'; guest = false; uid = null;
+    const stored = read(K_SAVE + key) || read(K_SAVE + 'halo-survivor-local');
     save = stored ? migrate(stored, 'Player') : newSave('Player');
     seen = save.updated; foreign = false;
     findHeld();
@@ -992,8 +992,8 @@ G.DB = (() => {
   // Anonymous local progress is never imported into a Google account automatically.
   function playHaloAccount(scope, remote, preferLocal = false) {
     if (!/^[a-f0-9]{64}$/.test(scope)) throw Error('Invalid account scope');
-    invalidateBinding(); mode = 'local'; key = 'halo-account-' + scope; guest = false; uid = null;
-    const stored = read(K_SAVE + key), selected = preferLocal && stored ? stored : remote;
+    invalidateBinding(); mode = 'local'; key = 'halo-pristine-account-' + scope; guest = false; uid = null;
+    const stored = read(K_SAVE + key) || read(K_SAVE + 'halo-account-' + scope), selected = preferLocal && stored ? stored : remote;
     save = selected ? migrate(JSON.parse(JSON.stringify(selected)), 'Player') : newSave('Player');
     seen = save.updated; foreign = false; held = []; wrote = null; user = save.name;
     loadedState();

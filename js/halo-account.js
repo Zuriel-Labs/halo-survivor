@@ -7,8 +7,8 @@ G.HaloAccount = (() => {
   let remote=null,forceLogin=false;
   let lastStatus='Checking progress…'; const status=text=>{lastStatus=text;$('halo-account-status').textContent=text;$('user-pill').title=text;};
   const visible=(id,show)=>$(id)?.classList.toggle('hidden',!show);
-  const metaKey=()=> 'halo.account.sync.'+scope;
-  const cacheKey=()=> 'ps.save.halo-account-'+scope;
+  const metaKey=()=> 'halo.pristine.account.sync.'+scope;
+  const cacheKey=()=> 'ps.save.halo-pristine-account-'+scope;
   function read(key){try{return JSON.parse(localStorage.getItem(key)||'null');}catch{return null;}}
   function remember(){try{localStorage.setItem(metaKey(),JSON.stringify({rev,ack}));}catch{status('Account save reached server; browser metadata could not be stored.');}}
   async function request(path,opts={}){
@@ -78,7 +78,7 @@ G.HaloAccount = (() => {
         if(!current.body?.signedIn||current.body.scope!==scope){status('Sign in to the original account to recover its saved progress.');return;}
         if(!confirm('Load this account’s cloud progress? The local pending copy will be retained as an account-specific backup.'))return;
         const backup=G.DB.storedCopy;
-        if(backup)localStorage.setItem('halo.account.backup.'+scope+'.'+Date.now(),JSON.stringify(backup));
+        if(backup)localStorage.setItem('halo.pristine.account.backup.'+scope+'.'+Date.now(),JSON.stringify(backup));
         remote=current.body;rev=remote.rev;ack=remote.save?.updated??null;
         blocked=false;dirty=false;
         G.DB.playHaloAccount(scope,remote.save,false);
@@ -96,7 +96,7 @@ G.HaloAccount = (() => {
       remote=(await request('/api/save')).body;
       if(remote?.signedIn && /^[a-f0-9]{64}$/.test(remote.scope||'')&&Number.isSafeInteger(remote.rev)){
         scope=remote.scope;rev=remote.rev;
-        const cached=read(cacheKey()),meta=read(metaKey());
+        const cached=read(cacheKey())||read('ps.save.halo-account-'+scope),meta=read(metaKey())||read('halo.account.sync.'+scope);
         const localSnapshot=cached?{...cached}:null; if(localSnapshot)delete localSnapshot.base;
         const same=!!remote.save&&JSON.stringify(localSnapshot)===JSON.stringify(remote.save);
         const pending=!!cached&&!!meta&&cached.updated!==meta.ack&&!same;

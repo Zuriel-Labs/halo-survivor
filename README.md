@@ -4,7 +4,7 @@ This candidate starts from pristine PokéTide commit **9148ca1c4bf37b126839cf6bd
 
 Run the existing local web game or the independent account backend with Node 24 (see account documentation). No original live service is used by the fork. Audio controls and trigger interfaces remain, but audio is silent pending authorized assets.
 
-Halo © Microsoft Corporation. Unofficial fan project, not endorsed by or affiliated with Microsoft. Original PokéTide by Mnilax: https://github.com/Mnilax/poketide. The original README follows unchanged.
+Halo © Microsoft Corporation. Unofficial fan project, not endorsed by or affiliated with Microsoft. Original PokéTide by [Mnilax](https://x.com/Mnilax): https://github.com/Mnilax/poketide. The original README follows unchanged.
 
 ---
 
