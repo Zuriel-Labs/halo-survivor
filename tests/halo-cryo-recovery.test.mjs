@@ -49,3 +49,54 @@ test('normal server settlement credits kills before current run cargo; research 
  assert.equal(save.eggs.hatched[0].dex,4);assert.equal(save.owned[4].got,1);
  assert.deepEqual(save.eggs.slots,[{tier:'rare',kills:0}]);
 });
+
+test('current Halo API persists a real settled recovery payload under synthetic signed-in account, rejects stale replay',async()=>{
+ const {generateKeyPairSync,sign}=await import('node:crypto');
+ const {openStore}=await import('../server/halo-store.mjs');
+ const {haloConfig,GOOGLE_ENDPOINTS}=await import('../server/halo-google.mjs');
+ const {createApi}=await import('../server/halo-api.mjs');
+ const origin='https://halo-cryo-api.invalid', now=Date.now();
+ const config=haloConfig({PUBLIC_ORIGIN:origin,GOOGLE_LOGIN:'true',GOOGLE_CLIENT_ID:'synthetic-client',GOOGLE_CLIENT_SECRET:'synthetic-secret',GOOGLE_ID_SECRET:'fixture-id-key-'.repeat(4),SESSION_SECRET:'fixture-session-key-'.repeat(4)});
+ const {privateKey,publicKey}=generateKeyPairSync('rsa',{modulusLength:2048}),jwk={...publicKey.export({format:'jwk'}),kid:'fixture',alg:'RS256'};
+ const encode=x=>Buffer.from(JSON.stringify(x)).toString('base64url');
+ let challenge,nonce;
+ const fetchImpl=async(url,opts)=>{
+  if(url===GOOGLE_ENDPOINTS.jwks)return Response.json({keys:[jwk]});
+  if(url===GOOGLE_ENDPOINTS.token){
+   const fields=new URLSearchParams(opts.body);
+   const derived=Buffer.from(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(fields.get('code_verifier')))).toString('base64url');
+   assert.equal(derived,challenge);
+   const msg=encode({alg:'RS256',kid:'fixture'})+'.'+encode({iss:'https://accounts.google.com',aud:config.clientId,iat:Math.floor(now/1000),exp:Math.floor(now/1000)+3600,sub:'fake-cryo-recovery-account',nonce});
+   return Response.json({id_token:msg+'.'+sign('RSA-SHA256',Buffer.from(msg),privateKey).toString('base64url')});
+  }
+  throw Error('No real external network');
+ };
+ const store=openStore(':memory:');
+ try {
+  const api=createApi(config,store,{fetchImpl,now:()=>now});
+  const get=(path,cookie='')=>api(new Request(origin+path,{headers:{Cookie:cookie}}));
+  const start=await get('/api/auth/google/start');assert.equal(start.status,302);
+  const target=new URL(start.headers.get('location'));challenge=target.searchParams.get('code_challenge');nonce=target.searchParams.get('nonce');
+  const cookie0=start.headers.getSetCookie().map(x=>x.split(';')[0]).join('; ');
+  const login=await get('/api/auth/google/callback?code=fixture&state='+target.searchParams.get('state'),cookie0);
+  assert.match(login.headers.get('location'),/status=ok/);
+  const cookie=login.headers.getSetCookie().map(x=>x.split(';')[0]).join('; ');
+  const read=async()=>await (await get('/api/save',cookie)).json(),profile=await read();
+  assert.equal(profile.signedIn,true);assert.equal(profile.rev,0);
+  const put=(save,rev)=>api(new Request(origin+'/api/save',{method:'PUT',headers:{Cookie:cookie,Origin:origin,'X-Halo-Account':profile.scope,'Content-Type':'application/json'},body:JSON.stringify({save,rev})}));
+  const save=blank({slots:[{tier:'common',steps:1990,fixedDex:25,fixedShiny:false},{tier:'rare',steps:1000}],hatched:[],waiting:[]});
+  save.created=now;save.updated=now;
+  assert.equal((await put(save,0)).status,200);
+  const received=(await read()).save;
+  const player={kills:3,bosses:0,minis:0,level:1,goldTotal:0,coins:0,ko:{},bossKills:[],legendWins:[],megaKills:[],megaForms:[],newSeen:[],evolutionStage:0,starterDex:4,mon:{types:['normal']}};
+  G.DB={save:received,commit(){}};
+  G.Eco.resetRunCounters(player);
+  G.Eco.settleRunRewards(received,player,40,{coop:true,megaMode:false,region:null,shinies:0,now,silent:true,eggCargo:[]});
+  received.updated++;
+  assert.equal((await put(received,1)).status,200);
+  const accepted=await read();assert.equal(accepted.rev,2);assert.equal(accepted.save.eggs.hatched.length,1);
+  assert.equal(accepted.save.eggs.slots[0].kills,53);assert.equal(accepted.save.owned[25].got,1);
+  assert.equal((await put(received,1)).status,409);assert.equal((await put(save,0)).status,409);
+  assert.deepEqual(await read(),accepted);
+ }finally{store.close();}
+});
