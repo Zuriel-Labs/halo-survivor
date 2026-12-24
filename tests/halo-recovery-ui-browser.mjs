@@ -31,6 +31,11 @@ try{for(const [mode,w,h,v2,lang] of modes){
  // A real native image decode ensures CSS references a valid authored sprite.
  assert.equal(await p.evaluate(async()=>{const img=new Image();img.src='assets/halo/cryo/pod-0.png';await img.decode();return img.naturalWidth>0&&img.naturalHeight>0;}),true);
  if(out&&lang==='en')await p.screenshot({path:resolve(out,'recovery-occupied-'+mode+'.png')});
+ // Plain rare and dark rare share the native goal but have different visual treatment.
+ await p.evaluate(()=>{const e=G.Eggs.ensure(G.DB.save).slots[1];delete e.kind;delete e.shinyX;G.EggsUI.open();});
+ assert.equal(await p.locator('#egg-slots .egg-slot .egg-art.rare.dark').count(),0);
+ if(out&&lang==='en')await p.screenshot({path:resolve(out,'recovery-standard-rare-ultra-'+mode+'.png')});
+ await p.evaluate(()=>{const e=G.Eggs.ensure(G.DB.save).slots[1];e.kind='dark';e.shinyX=3;G.EggsUI.open();});
  // Native advance and native reveal; no account or real user save. Kills are synthetic for this UI fixture; mechanics worker tests actual runs.
  const finished=await p.evaluate(()=>{const save=G.DB.save;const prior=G.Eggs.ensure(save);const pre=JSON.stringify(save.owned);const result=G.Eggs.advance(save,100,()=>0.2);G.EggsUI.open();return{results:result.length,pending:prior.hatched.length,afterOwned:JSON.stringify(save.owned),pre,remaining:prior.slots.map(x=>[x.tier,x.kills])};});
  assert.equal(finished.results,2);assert.equal(finished.pending,2);assert.ok(finished.remaining.some(r=>r[0]==='ultra'&&r[1]===300));
