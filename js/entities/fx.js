@@ -201,6 +201,7 @@ G.FX = (() => {
   function drawBeam(ctx, b) {
     const k = 1 - b.t / b.life;
     const P = G.VFX.PAL[b.pal] || G.VFX.PAL.normal;
+    if (G.HaloAttackArt?.beam(ctx, b, step(k) * effectAlpha(b), k)) return;
     const a = Math.round(b.angle / (Math.PI / 16)) * (Math.PI / 16);
     ctx.save();
     ctx.translate(snap(b.x), snap(b.y));
@@ -257,6 +258,7 @@ G.FX = (() => {
       }
     }
     ctx.globalAlpha = 1;
+    G.HaloAttackArt?.slash(ctx,s,step(k)*effectAlpha(s),k);
   }
 
   function drawRing(ctx, r) {
@@ -271,6 +273,7 @@ G.FX = (() => {
       ctx.fillRect(snap(r.x + Math.cos(a) * rad), snap(r.y + Math.sin(a) * rad * 0.9), size, size);
     }
     ctx.globalAlpha = 1;
+    if(r.own) G.HaloAttackArt?.ring(ctx,r,step(1-k)*effectAlpha(r),rad);
   }
 
   // Jagged path from (x0, y0) to (x1, y1) in art-pixel steps; the seed fixes the shape for a few frames.

@@ -65,7 +65,7 @@ G.MegaSignatureFX = (() => {
         ctx.imageSmoothingEnabled = false;
         ctx.translate(Math.round(effect.x), Math.round(effect.y - (G.LIFT ?? 0)));
         ctx.rotate(effect.angle);
-        ctx.drawImage(effect.image, (frame % entry.columns) * entry.width, Math.floor(frame / entry.columns) * entry.height,
+        if (!G.HaloAttackArt?.signature(ctx,effect.id,frame,entry)) ctx.drawImage(effect.image, (frame % entry.columns) * entry.width, Math.floor(frame / entry.columns) * entry.height,
           entry.width, entry.height, -entry.origin[0], -entry.origin[1] + 24, entry.width, entry.height);
       } finally { ctx.restore(); }
     }

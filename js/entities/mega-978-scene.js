@@ -79,7 +79,7 @@
   }
   // One fish, feet at (x, y), facing row `dir` of the sheet, Idle frame from the wall clock.
   function fish(ctx, fs, i, x, y, dir, a, T) {
-    if (!fs || a <= 0) return;
+    if (a <= 0) return; if (G.HaloAttackArt?.paint(ctx,"beacon",x,y-8,{scale:.65,alpha:a,angle:dir*Math.PI/4,frame:Math.floor(T*16)})) return; if(!fs)return;
     const m = fs.m, total = m.d.reduce((s, v) => s + v, 0);
     let tick = Math.floor(T * 60 * 1.6) % total, f = 0;
     for (; f < m.n - 1 && tick >= m.d[f]; f++) tick -= m.d[f];

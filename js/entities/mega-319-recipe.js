@@ -79,7 +79,7 @@
     }
   }
 
-  function jaw(g, x, y, gap, a) {
+  function jaw(g, x, y, gap, a) { if (globalThis.G?.HaloAttackArt?.paint(g,"cryo",x,y-gap/2,{scale:1.1,angle:-Math.PI/2,alpha:a})) { globalThis.G?.HaloAttackArt.paint(g,"cryo",x,y+gap/2,{scale:1.1,angle:Math.PI/2,alpha:a}); return; }
     // own jaw shapes: 42 px wide upper and lower jaw (navy, 2 px rows) with a tooth row; opens by `gap` px
     g.save(); g.globalAlpha *= a;
     if (gap > 4) disc(g, x, y, 16, '#2a0612', 0.62);

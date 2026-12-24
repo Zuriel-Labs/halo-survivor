@@ -1,18 +1,20 @@
 /* Installable app service worker. Game code uses network-first with cached fallback. Sprites, icons and fonts are cached on demand. External services and /api/ requests bypass this cache. */
-const CODE = 'halo-0.2.1-code-v1', ART = 'halo-0.2.1-art-v1';
+const CODE = 'halo-0.3.0-code-v1', ART = 'halo-0.3.0-art-v1';
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CODE).then(c => c.addAll(['./', './index.html', './css/style.css', './manifest.webmanifest'])).catch(() => {}));
   self.skipWaiting();
 });
 
+const pruneHaloCaches=()=>caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('halo-')&&k!==CODE&&k!==ART).map(k=>caches.delete(k))));
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CODE && k !== ART).map(k => caches.delete(k))))
+  e.waitUntil(pruneHaloCaches()
     .then(() => self.clients.claim()));
 });
 
 self.addEventListener('fetch', e => {
   const req = e.request;
+  if(req.mode==='navigate')e.waitUntil(pruneHaloCaches());
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;

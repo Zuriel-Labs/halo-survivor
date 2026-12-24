@@ -22,7 +22,7 @@
   const tints = {}; const spr = (g, cfg, img, x, y, a) => spr0(g, cfg, img, x, y, a, 1);
   function sil(cfg, col) { const k = col; if (tints[k]) return tints[k]; const im = cfg.sprite, c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const g = c.getContext('2d'); g.drawImage(im, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = col; g.fillRect(0, 0, c.width, c.height); return (tints[k] = c); }
   function spr0(g, cfg, img, x, y, a, sc = 1) { const K = sc / 3.2, w = img.width * K, h = img.height * K, a0 = g.globalAlpha; g.globalAlpha = a0 * a; g.imageSmoothingEnabled = false; g.drawImage(img, x - cfg.fx * K, y - cfg.fy * K, w, h); g.globalAlpha = a0; }
-  function jaws(g, x, cy, gap, a, s = 3) { const k = s / 3; g.globalAlpha = a; stamp(g, FL, ELB, x, cy + gap / 2 + 10.5 * k, s); stamp(g, FLT, ELY, x, cy + gap / 2 + 10.5 * k, s); stamp(g, FU, ELB, x, cy - gap / 2 - 13.5 * k, s); stamp(g, FUT, ELY, x, cy - gap / 2 - 13.5 * k, s); g.globalAlpha = 1; }
+  function jaws(g, x, cy, gap, a, s = 3) { const k = s / 3; if (typeof g.drawImage==="function" && globalThis.G?.HaloAttackArt?.paint(g,"shock",x,cy+gap/2+10.5*k,{scale:1.4*k,angle:-Math.PI/2,alpha:a})) { globalThis.G?.HaloAttackArt.paint(g,"shock",x,cy-gap/2-13.5*k,{scale:1.4*k,angle:Math.PI/2,alpha:a}); return; } g.globalAlpha = a; stamp(g, FL, ELB, x, cy + gap / 2 + 10.5 * k, s); stamp(g, FLT, ELY, x, cy + gap / 2 + 10.5 * k, s); stamp(g, FU, ELB, x, cy - gap / 2 - 13.5 * k, s); stamp(g, FUT, ELY, x, cy - gap / 2 - 13.5 * k, s); g.globalAlpha = 1; }
   // The gameplay mask and the drawn jaws share this exact pose and opaque pixel stamps.
   function bitePose(T, cfg, k) {
     const c = cfg.chain[k], t = T - c.tb;

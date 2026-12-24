@@ -7,7 +7,7 @@
  * hook the other Mega scenes use in js/entities/player.js) and the artist's original pose frames (assets/mega-signatures/530-pose, Down-facing, 72x64, anchor 35.5/35.5) are drawn in its place, as drawn, no repainting. */
 (() => {
   const K = 1;                                                        // recipe is in world units (gallery scale)
-  const ID = 'mega-signature-530', POSE = 'assets/mega-signatures/530-pose/';
+  const ID = 'mega-signature-530', POSE = 'assets/halo/attacks/signatures/530-pose/';
   const FRAMES = { spin: [2, 2, 2, 2, 2], dive: [3, 3, 6] };          // 60 Hz ticks per frame (pose.json)
   const images = new Map();
   let pose = null;                                                     // { pl, time, side }

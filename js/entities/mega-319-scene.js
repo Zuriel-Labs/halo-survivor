@@ -10,7 +10,7 @@
 (() => {
   const base = G.MegaSignatureFX;
   if (!base) return;
-  const SCENE_ID = 'mega-signature-319', INDEX = 'assets/mega-signatures/signature-319-v1-frames.json', PACK = 'assets/mega-signatures/signature-319-v1-frames.bin', LOOKAHEAD = 8;
+  const SCENE_ID = 'mega-signature-319', INDEX = 'assets/halo/attacks/signatures/signature-319-v1-frames.json', PACK = 'assets/halo/attacks/signatures/signature-319-v1-frames.bin', LOOKAHEAD = 8;
   const on = () => G.MEGA_FLAGS?.mega319V1 === true;
   const reduced = () => !!(G.Settings?.get('calm') || G.Settings?.get('reduceMotion'));
   const visible = () => !G.Settings?.get('hideAttacks') && (G.Settings?.attackAlpha(true) ?? 1) > 0;

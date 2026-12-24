@@ -1,0 +1,74 @@
+import {createRequire} from 'node:module';
+import {mkdir,readFile} from 'node:fs/promises';
+import {resolve,extname} from 'node:path';
+import {execFileSync} from 'node:child_process';
+import assert from 'node:assert/strict';
+const {chromium}=createRequire(import.meta.url)('playwright');
+const ref='a5070baf89429a46b630efa872e2f1cabccb42bc',root=process.cwd(),origin='https://halo-attack-test.invalid',out=process.env.SCREENSHOT_DIR||'../halo-attack-evidence';
+await mkdir(out,{recursive:true});
+const changed=new Set(execFileSync('git',['diff','--name-only',ref],{encoding:'utf8'}).trim().split('\n'));
+const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
+const errors=[],missing=[],external=[];
+async function setup(baseline=false){
+ const c=await b.newContext({viewport:{width:1280,height:800},serviceWorkers:'block'});
+ await c.route('**/*',async route=>{
+   const u=new URL(route.request().url());if(u.origin!==origin){external.push(u.origin);return route.abort();}
+   if(u.pathname==='/api/config')return route.fulfill({status:200,contentType:'application/json',body:'{"googleLogin":false}'});
+   if(u.pathname.startsWith('/api/'))return route.fulfill({status:404,body:''});
+   const file=u.pathname==='/'?'index.html':decodeURIComponent(u.pathname).slice(1);
+   const mime={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.png':'image/png','.webp':'image/webp','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.ttf':'font/ttf'};
+   try{const body=baseline&&changed.has(file)?execFileSync('git',['show',ref+':'+file],{maxBuffer:32*1024*1024}):await readFile(resolve(root,file));return route.fulfill({status:200,contentType:mime[extname(file)]||'application/octet-stream',body});}catch{missing.push(file);return route.fulfill({status:404,body:''})}
+ });
+ const p=await c.newPage();p.on('pageerror',e=>errors.push(e.message));await p.goto(origin);await p.waitForFunction(()=>window.haloReady,{},{timeout:60000});if(await p.locator('#tap-start').isVisible())await p.click('#tap-start');return {c,p};
+}
+const audit=p=>p.evaluate(async()=>{
+ const hash=async v=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(v)))),b=>b.toString(16).padStart(2,'0')).join('');
+ const clean=m=>{const c=JSON.parse(JSON.stringify(m));for(const k of ['name','desc','baseName'])delete c[k];return c;};
+ return { moves:G.Moves.ALL.map(clean),typeMatrix:G.U.TYPE_MATRIX||G.U.TYPES, flags:G.PROTO, dex:G.DEX.map(({name,...v})=>v),base:G.SPRITE_META,
+  biteRects: Array.from({length:120},(_,i)=>Recipe310.biteRects({chain:[{x:60,y:8}],bodyH:30,jawS:3},0,i/60)),
+  kind:[...new Set(G.Moves.ALL.map(m=>m.kind))].sort(),
+  engine:await hash([G.Combat.tick,G.Combat.resolve,G.Combat.castManual,G.Combat.updateFields,G.Projectiles.spawn,G.Projectiles.update,G.Enemy.prototype.shoot,G.Enemy.prototype.special,G.Moves12Combat.cast,G.Moves12Combat.update].map(f=>String(f))),
+  levels: G.Moves.ALL.map(m=>{let x=G.Moves.instance(m.id);const out=[clean(x)];for(let i=0;i<4;i++){G.Moves.levelUp(x);out.push(clean(x));}G.Moves.evolve(x);out.push(clean(x));return out;})};
+});
+try{
+ const base=await setup(true);const before=await audit(base.p);await base.c.close();
+ const {c,p}=await setup();const after=await audit(p);assert.deepEqual(after,before);
+ assert.equal(after.moves.length,114);console.log('Exact attack mechanics and every move-level record matched; kinds:',after.kind.join(', '));
+ assert.equal(await p.evaluate(()=>G.HaloAttackArt.ready),true);
+ const mapping=await p.evaluate(()=>{
+  const A=G.HaloAttackArt, rows=G.Moves.ALL.map(m=>({id:m.id,name:m.name,kind:m.kind,family:A.family(m),projectile:G.VFX.forMove(m).proj}));
+  return {loaded:A.loaded(),families:A.families,rows,hostile:Object.entries(G.U.TYPE_COLOR).map(([type])=>({type,v:G.VFX.forType(type)})),pack:Object.keys(A.pack),signatures:Object.keys(A.signatureTypes)};
+ });
+ assert.equal(mapping.loaded.length,16);assert.equal(mapping.pack.length,14);assert.equal(mapping.rows.length,114);
+ for(const m of mapping.rows)assert.ok(mapping.loaded.includes(m.family)&&m.projectile==='halo-attack-'+m.family);
+ for(const t of mapping.hostile)assert.ok(mapping.loaded.includes(t.v.haloFamily));
+ for(const [id,f] of [['water-gun','tracer'],['ember','plasma'],['bubble','needler'],['vine-whip','sword'],['hyper-beam','laser'],['rock-throw','rocket'],['spikes','beacon'],['ice-beam','cryo']]){
+   assert.equal(mapping.rows.find(m=>m.id===id).family,f,id);
+ }
+ console.log('Art routing:',mapping.rows.length,'moves;',mapping.hostile.length,'hostile palettes;',mapping.pack.length,'pack sprites;',mapping.signatures.length,'signature aliases');
+ // Actual native login and starter flow, fixture only. Exercise rendering atop
+ // the original game canvas while drawing explicit representative projectiles.
+ await p.click('#btn-guest');await p.click('#first-begin');const cards=p.locator('.first-egg');for(let i=0;i<6;i++)await cards.first().click();await p.click('#first-confirm');await p.locator('#scr-menu').waitFor({state:'visible'});
+ await p.locator('#scr-changelog').waitFor({state:'visible'});assert.match(await p.locator('#cl-body').innerText(),/0\.3\.0-alpha/);await p.click('#cl-close');
+ await p.click('[data-go=play]');await p.locator('#scr-regions').waitFor({state:'visible'});await p.click('#regions-play');await p.waitForFunction(()=>G.Game.state==='playing');
+ const evidence=await p.evaluate(()=>{
+  const cv=document.createElement('canvas');cv.id='halo-attack-render-test';cv.width=1140;cv.height=680;cv.style.cssText='position:fixed;inset:40px 70px;z-index:2147483647;border:1px solid #68818a';document.body.append(cv);
+  const x=cv.getContext('2d'), A=G.HaloAttackArt, V=G.VFX; x.fillStyle='#26373b';x.fillRect(0,0,cv.width,cv.height);
+  x.font='bold 20px sans-serif';x.fillStyle='#d2ffff';x.fillText('HALO  /  native attack renderer at game scale',24,34);
+  const rows=G.Moves.ALL.filter(m=>['water-gun','ember','bubble','thunder-shock','rock-throw','ice-shard','sludge','energy-ball','vine-whip','body-slam','spikes','hyper-beam','discharge','aqua-ring','seed-bomb','substitute'].includes(m.id));
+  G.Projectiles.clear();
+  for(let i=0;i<rows.length;i++){
+    const m=rows[i],xx=30+i%4*282,yy=60+(i>>2)*140,v=V.forMove(m);x.fillStyle='#33484d';x.fillRect(xx,yy,264,124);x.fillStyle='#bde8ed';x.font='15px sans-serif';x.fillText(m.name,xx+10,yy+22);
+    for(const a of [0,Math.PI/4,Math.PI/2,Math.PI]) V.draw(x,v.proj,v.pal,xx+132+Math.cos(a)*50,yy+66+Math.sin(a)*22,{angle:a,scale:1,frame:2});
+    G.Projectiles.spawn({x:xx+132,y:yy+90+G.LIFT,vx:1,vy:0,r:6,life:100,t:.17,vis:v,friendly:i!==1});
+  }
+  G.Projectiles.draw(x);
+  // Native beam, slash, ring and projectile sprite share the same image source.
+  G.Projectiles.clear();return {n:rows.length,width:cv.width,height:cv.height};
+ });
+ assert.equal(evidence.n,16);await p.locator('#halo-attack-render-test').screenshot({path:resolve(out,'native-attack-gallery.png')});
+ await p.evaluate(()=>document.getElementById('halo-attack-render-test').remove());
+ assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.deepEqual(missing,[]);
+ console.log('PASS native rendering, catalog and all move mechanics, 16 generated sprite families, no missing assets/errors/external requests.');
+ await c.close();
+}finally{await b.close();}

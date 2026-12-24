@@ -8,7 +8,7 @@
 (() => {
   const base = G.MegaSignatureFX;
   if (!base) return;
-  const SCENE_ID = 'mega-signature-248', INDEX = 'assets/mega-signatures/signature-248-v46-frames.json', PACK = 'assets/mega-signatures/signature-248-v46-frames.bin', LOOKAHEAD = 8;
+  const SCENE_ID = 'mega-signature-248', INDEX = 'assets/halo/attacks/signatures/signature-248-v46-frames.json', PACK = 'assets/halo/attacks/signatures/signature-248-v46-frames.bin', LOOKAHEAD = 8;
   const on = () => G.MEGA_FLAGS?.mega248V2 === true;
   // 1.45 (MAIN 17.11 option B, the owner's rule "aim by type"): with the gameplay flag mega248C145 exactly true and a bite point from the cast, the
   // same frames are anchored so the jaws' centre (pack (107, 65) = (-104, -105) world from the anchor point) lands on the bite point and stay

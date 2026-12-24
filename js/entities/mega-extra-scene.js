@@ -2,14 +2,14 @@
  * (loaded before it) so that, only when the flag G.MEGA_FLAGS.mega<dex>V1 is exactly true (default false), the committed baked frame pack of the effect id 'mega-signature-<dex>' is drawn.
  * With the flag off every call is delegated unchanged. The scene is a drawing on top of the native cast: cast() returns false, so the native damaging cast of the resolved start move
  * runs exactly as before and nothing here deals, changes or reads damage. The scene advances with game time (update(dt)) and is anchored to the live caster each frame (x, y - G.LIFT).
- * Packs: assets/mega-signatures/signature-319-v1-frames.{json,bin} (30 Hz) and signature-227-v1-frames.{json,bin} (60 Hz); both are lazy-loaded on the first cast (never preloaded),
+ * Packs: assets/halo/attacks/signatures/signature-319-v1-frames.{json,bin} (30 Hz) and signature-227-v1-frames.{json,bin} (60 Hz); both are lazy-loaded on the first cast (never preloaded),
  * decoded off the main thread a few frames ahead (createImageBitmap) and drawn with one drawImage per frame, so a slow decode drops an effect frame, never blocks the game.
  * Frame pixels are reference pixels at camera scale index.scale, anchored at index.originX/originY. Presentation only. */
 (() => {
   const base = G.MegaSignatureFX;
   if (!base) return;
   const PACKS = {
-    319: { index: 'assets/mega-signatures/signature-319-v1-frames.json', bin: 'assets/mega-signatures/signature-319-v1-frames.bin' }
+    319: { index: 'assets/halo/attacks/signatures/signature-319-v1-frames.json', bin: 'assets/halo/attacks/signatures/signature-319-v1-frames.bin' }
   };
   const BY_ID = { 'mega-signature-319': 319 };
   const LOOKAHEAD = 8, MAX_PER_DEX = 2;
