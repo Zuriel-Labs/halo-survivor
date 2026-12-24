@@ -166,7 +166,7 @@ G.AtlasUI = (() => {
     $('atlas-version').classList.toggle('hidden', !selected.evolution);
     $('atlas-version').textContent = G.L(selected.evolved ? 'atlas.showBase' : 'atlas.showEvolved');
     $('atlas-badges').innerHTML = G.UI.typeChips([m.type]) + `<span>${esc(G.L('atlas.kind.' + m.kind))} · ${esc(G.L(selected.evolved ? 'atlas.evolved' : 'atlas.base'))}</span>`;
-    $('atlas-desc').textContent = m.desc + (selected.evolved ? ' ' + selected.evolution.text : '');
+    $('atlas-desc').textContent = m.desc + (selected.evolved && !m.desc.includes(selected.evolution.text) ? ' ' + selected.evolution.text : '');
     $('atlas-params').innerHTML = G.Atlas.params(selected).map(p => `<div data-param="${p.key}" data-value="${p.value}"><dt>${esc(p.label)}</dt><dd>${esc(p.display)}</dd></div>`).join('');
     $('atlas-evolution').textContent = selected.evolution ? G.L('atlas.evolution',G.Moves.BY_ID[selected.baseId].name,m.def.maxLvl,selected.evolution.needName,selected.evolution.name) : G.L('atlas.noEvolution');
     $('atlas-partner-note').textContent = G.L(!G.DB.save?.partner ? 'atlas.noPartner' : G.Atlas.availableTo(selected,G.DB.save.partner) ? 'atlas.partnerCan' : 'atlas.partnerCannot');

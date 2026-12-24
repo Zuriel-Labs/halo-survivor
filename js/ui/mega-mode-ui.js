@@ -23,16 +23,10 @@ G.MegaModeUI = (() => {
   };
   const formName = form => G.L('mega.' + form.kind, G.DEX_BY[form.dex].name);
   const art = form => G.MEGA_SCENE?.[form.dex]?.art || '';
-  // The description key follows the original art name (charizard-x-owner.png -> megaPicker.desc.charizard-x), so the
-  // copy map stays the one C2 translates and no species list is duplicated in code.
-  const slug = form => {
-    const match = /\/mega\/(?:pack2\/)?([a-z0-9-]+)-owner\.png$/.exec(art(form));
-    return match ? match[1] : '';
-  };
   const description = form => {
-    const id = slug(form);
-    if (!id) return '';
-    try { return G.L('megaPicker.desc.' + id); } catch (e) { return ''; }
+    const row=G.MegaSignatures?.list?.().find(r=>r.formKey===form.key&&r.dex===form.dex);
+    const passive=G.HaloWeaponDescriptions?.soloPassive(form.key);
+    return (row?G.L(row.descriptionKey):G.L('halo.weapon.overchargeDefault'))+(passive?' '+passive.name+': '+passive.desc:'');
   };
   // Mega identity types: the pack entries carry them; the original seven name them as the scene palette and accent.
   // Base-species type order keeps the primary type first ("Fire/Dragon", not "Dragon/Fire").
@@ -98,7 +92,7 @@ G.MegaModeUI = (() => {
       `<h3 class="mp-title">${esc(formName(focused.form))}</h3>` +
       `<div class="mp-meta"><span class="mp-types">${typeChips(types(focused.form))}</span>` +
       `<span class="mp-region">${esc(G.L('pc.gen'))}: ${esc(regionName(rows.get(focused.form.key)?.regionId))}</span></div>` +
-      `<p class="mp-desc ${unknown ? 'alert' : ''}">${esc(unknown ? G.L('megaPicker.unconfirmedBody') : description(focused.form))}</p>` +
+      `<p class="mp-desc ${unknown ? 'alert' : ''}" tabindex="0" style="overflow-y:auto" >${esc(unknown ? G.L('megaPicker.unconfirmedBody') : description(focused.form))}</p>` +
       `<button type="button" id="mp-choose" data-focus="choose" class="btn ${chosen ? 'selected' : 'gold'} mp-choose"${unknown ? '' : focused.owned !== true || chosen ? ' disabled' : ''}>` +
       `${unknown ? ICON.retry + ' ' + esc(G.L('megaPicker.retry')) : chosen ? ICON.check + ' ' + esc(G.L('first.selected')) : esc(G.L('html.1c4c8859ae'))}</button>`
     ) : '';

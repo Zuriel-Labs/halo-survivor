@@ -53,8 +53,8 @@ G.MovesUI = (() => {
     return rows;
   }
 
-  function growthTable(rows) {
-    return `<table class="mv-grow"><thead><tr><th>${esc(G.L('life.moves.lv'))}</th><th>${esc(G.L('life.moves.dmg'))}</th><th>${esc(G.L('life.moves.cd'))}</th><th>${esc(G.L('life.moves.up'))}</th></tr></thead><tbody>`
+  function growthTable(rows,kind) {
+    return `<table class="mv-grow"><thead><tr><th>${esc(G.L('life.moves.lv'))}</th><th>${esc(G.L('life.moves.dmg'))}</th><th>${esc(G.L(kind==='orbit'?'atlas.param.rehit':'life.moves.cd'))}</th><th>${esc(G.L('life.moves.up'))}</th></tr></thead><tbody>`
       + rows.map(r => `<tr><td>${r.lvl}</td><td>${r.dmg != null ? r.dmg : '—'}</td><td>${r.cd != null ? G.L('life.moves.sec', r.cd) : '—'}</td><td>${esc(r.up)}</td></tr>`).join('')
       + '</tbody></table>';
   }
@@ -72,8 +72,8 @@ G.MovesUI = (() => {
       const rows = growth(e.id);
       const midpoint = Math.ceil(rows.length / 2);
       const table = G.UI_V2_ENABLED === true && ctx.pl && rows.length > 5
-        ? `<div class="mv-growth">${growthTable(rows.slice(0, midpoint))}${growthTable(rows.slice(midpoint))}</div>`
-        : growthTable(rows);
+        ? `<div class="mv-growth">${growthTable(rows.slice(0, midpoint),d.kind)}${growthTable(rows.slice(midpoint),d.kind)}</div>`
+        : growthTable(rows,d.kind);
       html += `<div class="mv-detail" data-for="${e.id}">`
         + `<p class="mv-desc">${esc(d.desc || '')}</p>`
         + `<div class="mv-facts"><span>${G.UI.typeChips([d.type])}</span><span>${esc(G.L('life.moves.kind'))}: <b>${esc(kindName(d.kind))}</b></span>`

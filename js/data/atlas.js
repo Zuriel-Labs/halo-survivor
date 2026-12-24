@@ -47,7 +47,7 @@ G.Atlas = (() => {
   }
   function params(entry) {
     const m=entry.move;
-    return ['dmg','cd','radius','width','speed','count','pierce','dur','life','range','rate','amount','stacks',
+    const facts=['dmg','cd','radius','width','speed','count','pierce','dur','life','range','rate','amount','stacks',
       'duration','bounce','pull','knock','stun','charge','homing','drain'].filter(k=>typeof m[k]==='number').map(key=>{
       let label='atlas.param.'+(key==='duration'?'dur':key),unit='';   // the duration field shares the dur label
       if (key==='cd'&&m.kind==='orbit') label='atlas.param.rehit';
@@ -58,8 +58,16 @@ G.Atlas = (() => {
       if (['radius','width','range'].includes(key)) unit=G.L('atlas.units');
       if (key==='speed') unit=G.L(m.kind==='orbit'?'atlas.radians':'atlas.speedUnits');
       const value=+(m[key]).toFixed(3);
-      return {key,value,label:G.L(label),display:String(value)+unit};
+      const display=key==='amount'?(m.stat==='regen'?String(value)+' HP/s':String(+(value*100).toFixed(2))+'%'):String(value)+unit;
+      return {key,value,label:(entry.mega?G.L('halo.weapon.baseReference')+' · ':'')+G.L(label),display};
     });
+    if(entry.mega&&G.MegaSignatures?.contract?.(null,m)){
+      const value=G.MegaSignatures.cooldownSeconds;
+      // The precise live interval may depend on form-specific or passive
+      // modifiers; the inherited native facts remain explicitly references.
+      facts.unshift({key:'signatureCadence',value,label:G.L('halo.weapon.signatureCadence'),display:String(value)+G.L('atlas.seconds')});
+    }
+    return facts;
   }
   // Starting moves are available even when absent from the random level-up pool.
   function availableTo(entry, dex) {

@@ -2,29 +2,29 @@
  * selection rules, move IDs or numeric modifiers are changed. English is the
  * deliberate themed fallback for languages lacking authored weapon copy. */
 (() => {
-  const descriptions = Object.fromEntries(`tackle|Strikes every hostile in an arc ahead of you.
-quick-attack|Thruster-charge a hostile, striking everything along your route.
-swords-dance|Deals no damage: builds weapon damage while active.
+  const descriptions = Object.fromEntries(`tackle|Strikes hostiles and destructible objects in an arc ahead of your armor.
+quick-attack|Automatically rush toward the target direction, stopping at obstacles and striking hostiles along the route. Grants 0.3 s of hit protection.
+swords-dance|Deals no direct damage. Builds temporary weapon-damage stacks.
 agility|Deals no damage: builds movement-speed stacks while active; this is a sustained thruster boost, not a directional dash.
 harden|Deals no damage: builds temporary armor protection. This sustained armor-lock adaptation does not grant invulnerability.
 ember|Launches a plasma bolt at the nearest hostile.
 flamethrower|Projects a short cone of flame that burns hostiles.
-fire-spin|Plasma charges orbit your armor, providing constant defense.
-heat-wave|Releases a burst of plasma in every direction.
+fire-spin|Plasma charges orbit your armor and repeatedly damage hostiles they touch. They do not block incoming attacks.
+heat-wave|Fires plasma bolts outward in every direction.
 water-gun|Fires a piercing assault-rifle round. Best at close-to-medium range; weapon upgrades add damage, rounds and piercing.
-bubble|Fires a spread of needles that slow targets on first impact; embedded needles burst after 0.44 s. Damage splits 40% on impact and 60% in the delayed burst.
+bubble|Fires needles radially in every direction; they home toward hostiles and slow on first impact. Each embedded needle bursts after 0.44 s; damage splits 40% on impact and 60% in the delayed burst.
 hydro-pump|Fires a powerful precision beam through hostiles in its path. The beam stops at walls.
 aqua-ring|Deals no damage: builds health regeneration.
 vine-whip|Sweeps an energy blade in a wide, long-range arc.
-razor-leaf|Fires two returning hardlight discs that strike in both directions.
+razor-leaf|Fires returning hardlight discs that strike in both directions.
 leaf-storm|A wide orbit of drone projectiles strikes nearby hostiles.
 giga-drain|A containment field damages hostiles close to your armor. It does not heal.
-thunder-shock|A fast arc bolt pierces several hostiles.
-discharge|Maintains an EMP damage field around your armor.
-thunderbolt|An arc discharge jumps from hostile to hostile.
+thunder-shock|Fires a fast piercing Arc bolt.
+discharge|Pulses Arc damage around your armor. It does not disable enemy weapons.
+thunderbolt|An Arc discharge chains between nearby hostiles, losing 15% damage at each jump.
 confusion|Fires a guided plasma pulse that curves toward a hostile.
 psybeam|Projects a broad, heavy-hitting hardlight beam.
-psychic|Releases a radial energy pulse whose bolts seek nearby hostiles.
+psychic|Fires radial Signal bolts that seek nearby hostiles.
 sludge|Launches corrosive material that poisons on impact.
 mud-shot|Throws sticky plasma grenades that attach to enemies, walls or props. Each detonates after 0.68 s, sharing damage among targets in the blast. Each piercing upgrade adds 40% to the shared splash budget; individual targets cannot exceed direct hit damage. The slow effect is retained.
 gust|Orbiting repulsor charges escort your armor.
@@ -34,16 +34,16 @@ hyper-voice|A sonic burst spreads in every direction.
 poison-sting|Fires a fast infusion-coated spike that applies poison on impact. This is a survivor adaptation of the Spiker.
 toxic|Leaves biohazard pools that severely poison hostiles that cross them.
 bulldoze|A seismic field damages and slows nearby hostiles.
-bug-bite|A fast drone strike hits in a short arc.
-string-shot|Deploys restraint mines that trap and greatly slow hostiles.
-bug-buzz|A continuous drone pulse damages nearby hostiles.
+bug-bite|A close-range Sentinel strike hits in an arc ahead of you.
+string-shot|Deploys mines that arm after 0.35 s. A triggered mine damages and slows nearby hostiles; it does not imprison them.
+bug-buzz|A Sentinel field repeatedly pulses damage around your armor.
 rock-throw|Fires heavy knockback ordnance. The current attack damages targets on contact, not with an additional splash explosion.
 rock-slide|Heavy payloads fall onto nearby hostiles.
 ice-beam|Projects a cryogenic beam that severely slows hostiles.
 powder-snow|A cryogenic field around your armor slows hostiles.
 karate-chop|A sharp, powerful close-quarters strike ahead.
 aura-sphere|Fires a guided micro-missile that tracks nearby hostiles.
-lick|A phase lash briefly paralyzes targets.
+lick|A stun-baton strike hits in a close arc and slows hostile movement. It does not immobilize targets.
 shadow-ball|Fires a piercing plasma bolt at ranged hostiles.
 dragon-rage|Projects a focused plasma beam through targets in its path. The beam stops at walls.
 dragon-dance|Deals no damage: builds weapon-damage stacks more frequently than Damage Boost, with less damage per stack.
@@ -54,16 +54,16 @@ flash-cannon|Fires a straight piercing railgun blast through targets in its path
 bite|A quick close-quarters strike knocks hostiles back.
 dark-pulse|A shroud-themed offensive burst strikes in every direction. It does not conceal the player.
 night-shade|A camouflage-themed disruption field damages targets near your armor. It does not grant invisibility.
-bonemerang|A returning blade strikes hard on the way out and back.
+bonemerang|A returning ordnance charge hits on the outward and return paths.
 psycho-cut|Signal blades return to your armor.
 spikes|Deploys spike mines that detonate on contact.
 toxic-spikes|Deploys mines that severely poison targets on detonation.
 hail|Cryogenic payloads fall onto hostiles and slow them.
-meteor-mash|Two heavy payloads crush hostiles at their landing points.
+meteor-mash|Heavy payloads crush hostiles at their landing points.
 will-o-wisp|Deploys a floating ignition turret that fires automatically and burns targets.
 substitute|Deploys a holographic decoy that remains behind and fires automatically.
 aerial-ace|Thrusts ahead and strikes everything along the route.
-flame-wheel|Moves through a thermal field, leaving a damaging flame trail.
+flame-wheel|Leaves damaging thermal patches along your movement path; they burn hostiles and linger for a limited time.
 bubble-beam|Fires a close-range fan of shotgun pellets that slow targets on impact.
 hex|An arc charge jumps between hostiles and deals extra damage to targets already burned, poisoned or slowed.
 hyper-beam|After a brief wind-up, a broad Spartan Laser beam cuts through targets in its path.
@@ -73,7 +73,7 @@ whirlpool|A vortex pulls hostiles to its center and damages them in pulses.
 seed-bomb|After impact, the charge seeks another hostile. Each target can be hit once.
 energy-ball|Hardlight rounds curve toward nearby targets.
 solar-beam|After a brief wind-up, a broad precision hardlight beam cuts through targets in its path.
-thunder-wave|A marked electric impact zone erupts once after a brief delay and immobilizes survivors. This is a survivor adaptation of the Dynamo Grenade.
+thunder-wave|A marked Arc impact zone detonates once after a short warning, damaging and briefly immobilizing ordinary targets. This is a fixed-impact survivor adaptation of the Dynamo Grenade, not a repeating shock field.
 electro-ball|After impact, the arc charge seeks another hostile. Each target can be hit once.
 extrasensory|A sensor shockwave damages nearby targets and knocks them back.
 mist-ball|A shroud-themed guided disruption charge curves toward hostiles and slows them on impact. It does not obscure vision.
@@ -84,14 +84,14 @@ whirlwind|A repulsor burst damages nearby hostiles and knocks them back.
 air-slash|Launches guided micro-missiles that curve toward nearby hostiles.
 signal-beam|After impact, the signal charge seeks another hostile. Each target can be hit once.
 u-turn|Rushes ahead, striking hostiles along the route.
-rock-tomb|A marked ordnance strike detonates after a short warning and briefly immobilizes survivors. This is a fixed-impact adaptation of the Frag Grenade.
+rock-tomb|A marked ordnance strike detonates after a short warning, damaging and briefly immobilizing ordinary targets. This is a fixed-impact survivor adaptation of the Frag Grenade.
 ancient-power|Orbiting Forerunner charges strike nearby targets.
 power-gem|A hardlight charge ricochets to a different hostile after impact. Each target is hit once; the current attack does not add a separate splash explosion.
 ice-shard|Cryogenic shards curve toward nearby targets.
-freeze-dry|An indicated cryogenic strike erupts after a delay, briefly immobilizing survivors.
+freeze-dry|A marked cryogenic impact detonates after a brief delay, damaging and immobilizing ordinary targets briefly.
 rolling-kick|Each rotary strike hits every hostile within reach.
 vacuum-wave|A vacuum pulse damages nearby hostiles and knocks them back.
-dynamic-punch|An indicated impact zone erupts after a delay, briefly immobilizing survivors.
+dynamic-punch|A marked impact zone detonates after a brief delay, damaging and briefly immobilizing ordinary targets.
 shadow-sneak|Fires seeking crystalline rounds that curve toward nearby hostiles. This adapted attack does not use the Needler’s delayed burst.
 ominous-wind|A disruption field draws hostiles to the center and damages them in pulses.
 dragon-breath|Fires a short cone of fuel-rod scatter rounds that slow on impact. This adapted attack does not use the standard launcher’s splash explosion.
@@ -99,7 +99,7 @@ dragon-claw|A sweeping siege blade strikes hostiles in an arc ahead.
 outrage|Each siege sweep strikes every target within reach.
 draining-kiss|Homing rounds curve toward nearby targets. A hit restores health.
 play-rough|A sweeping breach strike hits hostiles in an arc ahead.
-disarming-voice|A disarm pulse damages nearby hostiles and knocks them back.
+disarming-voice|A repulsion pulse damages nearby hostiles and knocks them back. It does not disable their weapons.
 mirror-shot|A plasma charge ricochets to a different hostile after impact. Each target can be hit once.
 gyro-ball|Each gyro rotation hits every hostile within reach.
 sucker-punch|Launches a guided rocket toward a nearby hostile. In this survivor adaptation the current rocket damages on contact, without an additional splash explosion.
@@ -107,16 +107,16 @@ night-slash|Each covert blade sweep strikes any hostile within reach.`.split('\n
   const native = {
     'venoshock': ['Detonate accumulated poison on hostiles within {radius}, dealing damage ×(1 + {tickFactor} × ticks left) and removing it. If no poison is present, deal {fallbackPercent}% damage within {fallbackRadius}.','Poison also spreads to hostiles within {spreadRadius}.'],
     'metal-burst': ['Store incoming HP damage for {duration}s, then discharge {dmg} + {counterPercent}% of it within {radius}.','Discharges {rings} rings; each one deals +{bonusPercent}% damage.'],
-    'avalanche': ['Deploy {count} cryo barriers along a {arcDegrees}° arc, {radius} away, for {duration}s. Each breaks after {contacts} contacts; commanders pass through after {bossDelay}s.','Deploys {count} barriers; when one breaks, nearby hostiles are slowed {slowPercent}% for {slowDuration}s.'],
-    'phantom-force': ['Phase out and become invulnerable for {duration}s, then reappear behind the densest hostile group within {radius} and strike everything within {hitRadius}.','The initial phase shift also strikes within {hitRadius}.'],
-    'tailwind': ['Deploy a {length}×{width} acceleration lane for {duration}s. While inside, move {speedPercent}% faster; every {tick}s hostiles in the lane take damage and are pushed back.','The lane doubles in length to {evolvedLength}.'],
-    'electroweb': ['Link up to {count} hostiles within {radius} for {duration}s. {sharePercent}% of the damage one actually takes transfers to the others without further chaining.','Links {count} hostiles; {sharePercent}% of actual damage transfers.'],
-    'knock-off': ['Strike the hostile with lowest HP percentage within {radius}. It takes ×{executeK} damage below {thresholdPercent}% HP (commanders ×{bossK}). Only a kill lets the strike jump to another target, up to {count} hits.','Every new kill in the chain drops {xpCrystal} bonus XP pickup.'],
-    'attack-order': ['Deploy {count} sentinels for {duration}s. They pursue hostiles and strike every {tick}s; no more than {bugCap} at once.','Deploys {count} sentinels; each hit adds {poison} poison stack.'],
-    'rollout': ['Launch an ordnance sphere at speed {speed} for {life}s. Each new hostile it hits makes it {sizePercent}% bigger and {damagePercent}% stronger, up to ×{growthCap} each.','Launches {stoneCount} ordnance spheres rolling sideways.'],
-    'circle-throw': ['Grab the closest non-commander hostile and throw it toward a group at speed {speed}, for up to {life}s. It damages hostiles along the route and within {hitRadius} of its landing point.','The landing blast radius increases to {hitRadius}.'],
-    'charm': ['Convert up to {count} non-commander hostiles within {radius} for {duration}s. They pursue other hostiles, dealing contact damage every {tick}s; their kills count as yours.','Converts {count} hostiles for {duration}s.'],
-    'scale-shot': ['Launch {count} armor shards in a spiral. Each hit grants {armorPerHit} armor for {armorDuration}s, up to {armorCap}.','Launches {count} armor shards; armor can reach {armorCap}.']
+    'avalanche': ['Deploy up to {count} cryo barriers along a {arcDegrees}° arc at {radius} world units for {duration} s. Each shatters after {contacts} separate contacts, damaging nearby hostiles. Commanders and overcharged foes can pass after {bossDelay} s.','Deploys up to {count} barriers. When one shatters, nearby hostiles are slowed by {slowPercent}% for {slowDuration} s.'],
+    'phantom-force': ['Phase out and become invulnerable for {duration} s, then reappear at a free point toward the densest hostile group within {radius} world units and strike hostiles within {hitRadius} world units. If no destination is free, remain at your starting point.','The initial phase shift also strikes within {hitRadius}.'],
+    'tailwind': ['Deploy a {evolvedLength}×{width} world-unit acceleration lane for {duration} s. While inside, move {speedPercent}% faster; every {tick} s, hostiles in the lane take damage and are pushed forward along it.','The lane doubles in length to {evolvedLength}.'],
+    'electroweb': ['Strike and link up to {count} hostiles within {radius} world units for {duration} s. {sharePercent}% of damage actually taken by one linked target transfers to the others without further chaining.','Links {count} hostiles; {sharePercent}% of actual damage transfers.'],
+    'knock-off': ['Automatically strike the hostile with the lowest remaining-health percentage within {radius} world units. Below {thresholdPercent}% health, the hit deals ×{executeK} damage (×{bossK} against commanders or overcharged foes). Each kill allows another strike from that target, up to {count} total hits. No projectile is fired.','Each kill in the execution chain drops {xpCrystal} extra XP pickup.'],
+    'attack-order': ['Deploy up to {count} sentinels for {duration} s. They pursue nearby hostiles and strike every {tick} s while in reach; no more than {bugCap} active sentinels across all players.','Deploys {count} sentinels; each hit adds {poison} poison stack.'],
+    'rollout': ['Launch {stoneCount} ordnance sphere(s) at speed {speed} for up to {life} s. Each new hostile hit adds {sizePercent}% of starting size and {damagePercent}% of starting damage, up to ×{growthCap} each. A sphere stops at walls.','Launches {stoneCount} ordnance spheres rolling sideways.'],
+    'circle-throw': ['Grab the nearest ordinary hostile (not commanders or overcharged foes) and throw it toward a group at speed {speed}, for up to {life} s. The throw damages hostiles along the route and at the landing point within {hitRadius} world units.','The landing blast radius increases to {hitRadius}.'],
+    'charm': ['Temporarily convert up to {count} ordinary hostiles within {radius} world units, excluding commanders and overcharged foes, for {duration} s. They pursue other hostiles and use their own contact damage every {tick} s when in reach. Their kills count as yours; this weapon has no direct base damage.','Converts {count} hostiles for {duration}s.'],
+    'scale-shot': ['Launch {count} armor shards in a spiral. Each shard stops on its first damaging contact or a wall. A successful damaging hit grants {armorPerHit} armor for {armorDuration} s, up to {armorCap}.','Launches {count} armor shards; armor can reach {armorCap}.']
   };
   const strings = {
     'text.08709d537f':'×1.8 damage, +1 returning projectile and more range',
@@ -164,14 +164,28 @@ night-slash|Each covert blade sweep strikes any hostile within reach.`.split('\n
   }
   // Keep named fields/placeholder values live for all selectable languages.
   const locales=['en','es','pt-BR','ru','fr','de','it','ja','tr','vi','zh','zh-Hant'];
-  for(const [id, text] of Object.entries(descriptions))strings['halo.weapon.'+id+'.desc']=factionCopy(id,text);
+  // Status values are the actual per-hit definitions. Avoid invented canon
+  // effects; the live motion slow, burn and poison adapters are authoritative.
+  const pct=n=>Math.round(n*10000)/100;
+  function statusCopy(d){
+    if(!d)return '';
+    const parts=[];
+    if(d.burn)parts.push('Applies '+d.burn+' burn stack'+(d.burn===1?'':'s')+' on a damaging attack hit.');
+    if(d.poison)parts.push('Applies '+d.poison+' poison stack'+(d.poison===1?'':'s')+' on a damaging attack hit.');
+    if(d.slow)parts.push('Applies '+pct(d.slow)+'% movement slow on hit.');
+    if(d.drain)parts.push('Restores '+d.drain+' HP per hit, before healing modifiers.');
+    return parts.length?' '+parts.join(' '):'';
+  }
+  for(const [id, text] of Object.entries(descriptions))strings['halo.weapon.'+id+'.desc']=factionCopy(id,text)+statusCopy(G.Moves.BY_ID[id]);
+  for(const [id,key] of Object.entries(directDescriptionKeys))strings[key]=strings['halo.weapon.'+id+'.desc'];
+  for(const id of Object.keys(descriptions))if(!moveSourceKeys[id])strings['moves38.'+id+'.desc']=strings['halo.weapon.'+id+'.desc'];
   for(const lang of locales)G.HaloLocales.extend(lang,strings);
   for(const id of Object.keys(descriptions)){
     if(G.Moves.BY_ID[id])G.Moves.BY_ID[id].desc=G.L('halo.weapon.'+id+'.desc');
   }
   function description(m) {
     if(!m)return m;
-    if(native[m.id])m.desc=G.Moves12Text(m.descKey,m);
+    if(native[m.id])m.desc=G.Moves12Text(m.descKey,m)+(m.evolved?' '+G.Moves12Text(m.evoKey,m):'');
     else if(descriptions[m.id])m.desc=G.L('halo.weapon.'+m.id+'.desc');
     return m;
   }
@@ -180,12 +194,339 @@ night-slash|Each covert blade sweep strikes any hostile within reach.`.split('\n
   G.Moves.instance=function(...args){return description(priorInstance.apply(this,args));};
   G.Moves.levelUp=function(m,...args){const ok=priorUp.call(this,m,...args);if(ok)description(m);return ok;};
   G.Moves.evolve=function(m,...args){const ok=priorEvolve.call(this,m,...args);if(ok)description(m);return ok;};
-  const evoKeys={boomerang:'text.08709d537f',meteor:'text.1b4d9e12ec',trail:'text.9f24b1e281'};
-  G.Moves.evoInfo=function(m,...args){const info=priorInfo.call(this,m,...args);if(info){if(native[m.id])info.text=G.Moves12Text(m.evoKey,G.Moves12Data.resolve(m.id,{lvl:m.lvl,evolved:true}));else if(evoKeys[m.kind])info.text=G.L(evoKeys[m.kind]);}return info;};
-  // Native ladders cache localized text when loaded. Re-theme only named display phrases.
-  for(const d of G.Moves.ALL) {
-    if(d.kind==='meteor'&&d.ups[3]){d.ups[0].t=G.L('text.d1284cf0d1');d.ups[3].t=G.L('text.d14d01a50d');}
-    if(d.kind==='boomerang'&&d.ups[3]){d.ups[0].t=G.L('text.a136ec8c75');d.ups[3].t=G.L('text.b46d49cdeb');}
+  // Derive standard ladder/refit phrases from actual resolved instance values:
+  // count modifiers, multiplicative stats, full-circle caps and no-op levels
+  // are reported honestly instead of copying historic Pokémon ladder text.
+  const label={
+    dmg:'base damage',cd:'cooldown',radius:'effect radius',width:'effect width',
+    count:'projectiles',pierce:'extra piercing',spread:'shot spread',size:'projectile size',
+    speed:'projectile speed',life:'projectile lifetime',dur:'duration',rate:'shot interval',
+    amount:'bonus per stack',stacks:'maximum stacks',arc:'sweep angle',bounce:'rebounds',
+    pull:'pull strength',knock:'knockback',stun:'immobilization time',charge:'wind-up time'
+  };
+  const countLabel={orbit:'orbiting charges',boomerang:'returning projectiles',chain:'maximum targets',mine:'mines per deployment',meteor:'bombardment payloads',turret:'maximum active turrets',spin:'sweeps',quake:'seismic pulses'};
+  function fieldLabel(m,k){
+    if(k==='count')return countLabel[m.kind]||label.count;
+    if(k==='cd'&&m.kind==='orbit')return 'hit interval';
+    if(k==='speed'&&m.kind==='orbit')return 'orbital speed';
+    if(k==='radius'&&['beam','dash','boomerang','charge'].includes(m.kind))return 'reach';
+    if(k==='radius'&&m.kind==='chain')return 'chain jump range';
+    return label[k];
   }
-  G.HaloWeaponDescriptions=Object.freeze({ ids:Object.freeze([...Object.keys(descriptions),...Object.keys(native)]), locales:Object.freeze(locales) });
+  const rounded=n=>Math.round(n*100)/100;
+  function deltaText(before,after){
+    const parts=[];
+    for(const key of Object.keys(label)){
+      let a=before[key],b=after[key];if(!Number.isFinite(b))continue;
+      if(key==='arc'){a=Math.min(a||0,Math.PI*2);b=Math.min(b,Math.PI*2);}
+      if(!Number.isFinite(a))a=0;
+      if(Math.abs(b-a)<1e-9)continue;
+      const name=fieldLabel(after,key);
+      if(key==='arc'&&b>=Math.PI*2-0.001){parts.push('Full-circle attack');continue;}
+      if(['count','pierce','stacks','bounce'].includes(key))parts.push((b-a>0?'+':'')+rounded(b-a)+' '+name);
+      else if(a>0){const value=rounded((b/a-1)*100);parts.push((value>0?'+':'')+value+'% '+name);}
+      else parts.push(name+' set to '+rounded(b));
+    }
+    return parts.join('; ')||'No numerical effect change at this level.';
+  }
+  G.Moves.evoInfo=function(m,...args){
+    const info=priorInfo.call(this,m,...args);
+    if(info){
+      if(native[m.id])info.text=G.Moves12Text(m.evoKey,G.Moves12Data.resolve(m.id,{lvl:m.lvl,evolved:true}));
+      else {const next={...m};if(priorEvolve.call(this,next))info.text=deltaText(m,next);}
+    }return info;
+  };
+  // Ladders are shared objects. Give each definition its own text-only rows
+  // so the same native modifier can say payloads, mines or charge instead of
+  // generic projectiles. The numeric modifier maps are kept exactly intact.
+  for(const d of G.Moves.ALL){
+    d.ups=d.ups.map((up,i)=>{
+      const before=priorInstance(d.id,i+1),after=priorInstance(d.id,i+2);
+      const t=deltaText(before,after);
+      return {...up,t:t==='No numerical effect change at this level.'&&d.id==='charm'?'No direct damage increase: converted hostiles still use their own attack damage.':t};
+    });
+  }
+  G.Moves.NEED_NAME.crit=G.L('moves12.needCrit');
+  // Accurate labels for native card facts and Atlas (old Range displayed
+  // seconds for projectile lifetime, and Rate was a shot interval).
+  const factCopy={'card.range':'Projectile lifetime','card.rate':'Shot interval','card.projSpeed':'Movement / projectile speed','card.pierce':'Extra targets pierced','card.count':'Attack count',
+    'atlas.count.execute':'Maximum execution-chain hits','atlas.kind.execute':'Execution chain','life.kind.execute':'Execution chain',
+    'atlas.count.charm':'Maximum controlled hostiles','atlas.kind.charm':'Hostile conversion','life.kind.charm':'Hostile conversion',
+    'atlas.count.wall':'Cryo barriers','atlas.count.swarm':'Sentinels','atlas.kind.swarm':'Sentinel swarm','life.kind.swarm':'Sentinel swarm',
+    'atlas.count.scale':'Armor shards','atlas.kind.scale':'Armor shard volley','life.kind.scale':'Armor shard volley',
+    'atlas.count.link':'Linked hostiles','atlas.kind.link':'Arc link','life.kind.link':'Arc link','atlas.kind.throw':'Hostile throw','life.kind.throw':'Hostile throw',
+    'atlas.kind.snowball':'Rolling ordnance','life.kind.snowball':'Rolling ordnance','atlas.count.orbit':'Orbiting charges',
+    'atlas.count.spin':'Sweeps','atlas.count.quake':'Seismic pulses'};
+  for(const lang of locales)G.HaloLocales.extend(lang,factCopy);
+  const signatureCopy={
+  "6": "Marks up to five nearby hostiles or members of a dense group; delayed plasma eruptions strike the marked ground. Each hostile can take one eruption hit per cast.",
+  "142": "Launches seven ordnance projectiles in succession. Each seeks a hostile and may rebound toward other nearby targets.",
+  "150": "A large Signal pulse expands around the caster and damages hostiles within the live effect.",
+  "80": "An expanding pressure-shell field follows the caster and applies ten successive damage pulses to hostiles in its contact area.",
+  "208": "Marks eighteen ground impact points with hardlight shards. Ground contacts pulse damage; overlapping marks share a per-target damage allowance.",
+  "229": "Triggers eighteen thermal eruptions in a hostile group. Each eruption shares the damage allowance for that hostile.",
+  "65": "Deploys Signal energy zones that aim toward nearby hostiles. Contact with the energy zones inflicts damage; it does not act as a gravity pull.",
+  "94": "Sends a phase orb along the nearest target’s path, followed by a flash, lightning, rings and split energy balls. Each hostile takes at most one hit per cast; the attack does not grant invisibility.",
+  "115": "Delivers a series of heavy ground impacts around the cast location. The first impact ring touching each hostile delivers its allotted damage.",
+  "248": "Targets the nearest hostile with a fixed impact and expanding ring. Nearby hostiles caught by either piece receive their share of the cast damage.",
+  "362": "Projects a Cryogenic disc centered on and following the caster. Hostiles contacting its live zone take damage once per cast; no parallel beam is fired.",
+  "282": "Charges and launches a group of Signal orbs. The first lands on the nearest hostile; later orbs land on nearby hostiles or ground. Each landing ring can damage hostiles inside it.",
+  "227": "Dash toward a hostile group and release a short-lived rotating hardlight attack around the landing area.",
+  "302": "Releases seven refractive hardlight beams, each capable of chaining through up to two distinct living hostiles.",
+  "382": "Targets up to eight nearby hostiles with staggered Kinetic impact bolts. Ground impacts damage nearby hostiles, with overlapping impacts sharing a per-target damage allowance.",
+  "383": "Slams the ground, raising three rows of damaging Forerunner energy spikes toward hostile positions. Overlapping contacts share a per-target damage allowance.",
+  "384": "Calls down an orbital strike with a dome impact and three shockwaves. A hostile contacted by the dome or waves is hit only once per cast.",
+  "719": "Launches nine enemy-directed hardlight crystals in sequence. Impacts remain fixed at their landing points and damage nearby hostiles.",
+  "310": "Targets hostiles with seven staggered Arc impacts. Their damage zones track a target until impact and then remain fixed on the ground.",
+  "428": "Performs four consecutive targeted thruster impacts. The landing areas share a damage allowance for each hostile.",
+  "448": "Charges and launches a hardlight orb toward the nearest hostile. A landing blast and smaller seeking orbs inflict damage.",
+  "475": "Launches two hardlight crescents that strike along their paths. Each contact leaves an energy X at the hit position, which bursts after a delay.",
+  "530": "Launches a burrowing armored drill that damages hostiles it contacts, including its damaging ground impacts and debris.",
+  "323": "Marks the densest hostile group with a thermal crater. Its fixed ground area erupts twice, a stronger pulse following the first.",
+  "254": "Phases through hostiles in a sequence of energy-blade strikes, marking each with an X. The marks then burst together.",
+  "491": "Creates a dark containment field that damages, slows and pulls in hostiles. Affected targets temporarily take extra damage from other attacks.",
+  "780": "Releases three expanding concussion waves of increasing strength. The final wave briefly immobilizes affected ordinary hostiles.",
+  "807": "Zigzags through hostiles with Arc strikes, then detonates the energy trail left along the route.",
+  "691": "Creates a corrosive rain field above the caster. It strikes multiple times, applies poison and temporarily increases damage taken by affected hostiles.",
+  "978": "Deploys decoys that draw hostile targets together, then strikes the grouped hostiles with a Kinetic/Siege impact.",
+  "719.v2": "Hardlight crystals orbit at increasing speed, then launch together at nearby hostiles and shatter into damaging fragments.",
+  "701": "Spins toward a dense hostile group, pulling and damaging targets, then leaps into an aerial impact.",
+  "319": "Launches five guided Kinetic torpedoes in sequence toward nearby hostile targets.",
+  "303": "Deploys two armored impact zones at dense hostile groups. Each zone delivers three damaging snaps at its fixed ground location.",
+  "334": "Emits five expanding resonance rings from the original cast location. Each ring hits a hostile once as its front reaches the target.",
+  "354": "Targets up to five nearest hostiles with timed shadow strikes. Each ground impact hits hostiles within its marked area; overlapping impacts share a per-target damage allowance.",
+  "359": "Launches seven dark hardlight crescents in a fan aimed at a nearby hostile. Each swept crescent can hit a target once; overlapping lanes share a cast damage cap.",
+  "380": "Launches three mist orbs that charge and seek nearby hostiles. Each orb bursts into a damaging ground field at its impact location.",
+  "381": "Charges and sweeps a hardlight beam out and back toward a live hostile. Each sweep contributes half of the cast damage allowance."
+};
+
+  const displayCopy={};
+  for(const [id,body] of Object.entries(signatureCopy)){
+    const key='megaSignature.'+id+'.desc',old=G.L(key);
+    const faction=old.match(/^(UNSC|Covenant|Banished|Forerunner)/)?.[1]||'Overcharge';
+    displayCopy[key]=faction+' · Survivor adaptation · '+body;
+  }
+  // The co-op passive registry was carrying raw lookup keys without display
+  // strings. Use its actual per-form tuning; admission flags remain untouched.
+  for(const row of G.COOP_MEGA_PASSIVES||[]){
+    const t=row.tuning,cl=row.types.map(k=>G.U.TYPE_NAME[k]).join('/');
+    let name,body;
+    switch(row.kind){
+      case 'pulse-damage':name=cl+' Pulse';body='Every 0.6 s, the host pulses nearby hostiles within 96 world units for '+pct(t.pulseDamage)+'% of weapon attack power before hit modifiers.';break;
+      case 'wave-damage':name=cl+' Wave';body='Every 1.4 s, the host pulses nearby hostiles within 150 world units for '+pct(t.waveDamage)+'% of weapon attack power before hit modifiers.';break;
+      case 'lifesteal':name='Shield Siphon';body='Queues healing equal to '+pct(t.siphon)+'% of eligible damage dealt, using the existing shared capped healing queue.';break;
+      case 'pulse-stun':name='Suppression Pulse';body='Every '+t.pulseEvery+' s, the host briefly immobilizes ordinary hostiles within 110 world units for 0.7 s. Commanders and Judgment foes are excluded.';break;
+      case 'pulse-slow':name='Disruption Pulse';body='Every '+t.pulseEvery+' s, the host applies a 55% movement slow for 0.9 s within 130 world units; native resistances still apply.';break;
+      case 'regen':name='Biofoam Regeneration';body='Restores '+pct(t.regenRate)+'% of maximum HP per second before healing modifiers.';break;
+      case 'flat-damage':name='Weapon Amplification';body='Adds '+pct(t.damageBonus)+'% damage while active.';break;
+      case 'flat-resist':name='Reactive Armor';body='Adds '+pct(t.resist)+' percentage points of damage reduction (native cap applies).';break;
+      case 'swift':name='Rapid Cycle';body='Reduces cooldowns by '+pct(t.cooldown)+'% while active.';break;
+      default:continue;
+    }
+    displayCopy[row.nameKey]='Overcharge passive · '+name;
+    displayCopy[row.descKey]='Conditional co-op passive. '+body;
+  }
+  const soloPassiveCopy={
+  "6": [
+    "Plasma Overdrive",
+    "Adds 20% to the base damage multiplier. A burning-target burst is configured without a radius, so it currently does not deal additional area damage."
+  ],
+  "65": [
+    "Signal Focus",
+    "Every fourth direct hit repeats against the target for 40% of that hit’s damage."
+  ],
+  "94": [
+    "Phase Siphon",
+    "Every 1 s, an aura within 120 world units deals 20% of attack power; direct kills restore 0.5% maximum HP, capped at 2% maximum HP per second before healing modifiers. The slow duration is not configured."
+  ],
+  "115": [
+    "Paired Strike",
+    "Direct hits echo for 25% of their damage."
+  ],
+  "142": [
+    "Momentum Drive",
+    "After 2 s of movement, the next direct hit gains 40% additional base damage multiplier; minimum 3 s between boosts."
+  ],
+  "208": [
+    "Armored Retaliation",
+    "Take 20% less incoming damage. Upon taking damage beyond the shield, retaliate within 60 world units for 60% of attack power, at most once per second."
+  ],
+  "229": [
+    "Thermal Targeting",
+    "Adds 15% to the base damage multiplier against burning targets."
+  ],
+  "248": [
+    "Armored Pressure Field",
+    "Take 20% less incoming damage; every 1 s, pulse within 120 world units for 15% of attack power."
+  ],
+  "282": [
+    "Support Regeneration",
+    "Restore 0.5% of maximum HP per second before healing modifiers. After 3 s of charge without taking unshielded damage, the next direct hit adds 25% to the base damage multiplier."
+  ],
+  "302": [
+    "Hardlight Retaliation",
+    "Upon taking damage beyond the shield, retaliate within 100 world units for 60% of attack power, at most once every 2 s."
+  ],
+  "303": [
+    "Twin Impact",
+    "Every third direct hit follows with an extra strike for 50% of its damage."
+  ],
+  "308": [
+    "Measured Charge",
+    "After 2 s without unshielded damage, direct hits gain 20% additional base damage multiplier until damaged."
+  ],
+  "310": [
+    "Chain Relay",
+    "Every fifth direct hit chains up to two additional nearby hostiles for 35% of the triggering hit’s damage."
+  ],
+  "323": [
+    "Thermal Core",
+    "Adds 20% to the base damage multiplier. Direct kills cause a nearby burst (90 world units, 50% of the hit’s damage, at most once per second)."
+  ],
+  "334": [
+    "Shield Reserve",
+    "After 3 s without unshielded damage, gain a non-stacking shield equal to 8% maximum HP, at most once every 6 s."
+  ],
+  "354": [
+    "Containment Mark",
+    "Every 2 s, mark up to four nearby hostiles for a 2 s damage-over-time effect at 10% attack power per second and a 1 s fear effect."
+  ],
+  "359": [
+    "Precision Ambush",
+    "The first direct hit on each full-health target adds 40% to the base damage multiplier. Every fifth incoming hit is avoided."
+  ],
+  "362": [
+    "Cryogenic Rhythm",
+    "Every fourth direct hit slows its target by 30% for 1 s. Adds 15% to the base damage multiplier against slowed hostiles."
+  ],
+  "428": [
+    "Thruster Relay",
+    "A direct hit within 2 s of a dash adds 40% to the base damage multiplier, at most once every 3 s. Reduces ordinary and signature cooldowns by 25%."
+  ],
+  "448": [
+    "Arc Cadence",
+    "Adds 15% to the base damage multiplier. Pulses within 120 world units every 3 s for 50% of attack power."
+  ],
+  "475": [
+    "Combat Momentum",
+    "Each direct kill adds 2% to the base damage multiplier, up to 20% while transformed."
+  ],
+  "530": [
+    "Focused Drill",
+    "Starting at the third consecutive direct hit on the same target, adds 20% to the base damage multiplier for that streak."
+  ],
+  "604": [
+    "Arc Pursuit",
+    "Move 15% faster. Every 2 s, arc to up to three nearby strong targets for 35% of attack power."
+  ],
+  "670": [
+    "Hardlight Shield",
+    "Every 5 s, gain a non-stacking shield equal to 5% maximum HP."
+  ],
+  "691": [
+    "Corrosive Mark",
+    "Direct hits apply or refresh a single-target damage-over-time mark for 3 s, dealing 15% of the triggering hit’s damage per second."
+  ],
+  "780": [
+    "Emergency Armor",
+    "Take 15% less incoming damage while below 40% maximum HP."
+  ],
+  "978": [
+    "Momentum Boost",
+    "After 2 s of continuous movement, direct hits gain 15% additional base damage multiplier; stopping for 0.5 s or taking unshielded damage clears the charge."
+  ],
+  "150": [
+    "Commander Targeting",
+    "Adds 25% to the base damage multiplier against commanders. Every 4 s, slow nearby hostiles within 120 world units by 25% for 1 s."
+  ],
+  "380": [
+    "Support Shield",
+    "Take 15% less incoming damage and regenerate 0.3% of maximum HP per second before healing modifiers."
+  ],
+  "381": [
+    "Hardlight Exposure",
+    "Adds 15% to the base damage multiplier. Direct hits weaken the target by 10% for 2 s."
+  ],
+  "382": [
+    "Kinetic Pulse",
+    "Every 4 s, pulse within 100 world units for 60% of attack power and slow targets by 20% for 1 s."
+  ],
+  "383": [
+    "Anchored Armor",
+    "Take 15% less incoming damage after remaining still for 0.5 s."
+  ],
+  "384": [
+    "Aerial Mobility",
+    "Move 15% faster; slows applied to the player last half as long."
+  ],
+  "491": [
+    "Target Lock",
+    "Direct hits mark a target for 3 s. The next hit on a marked target consumes it for 40% additional base damage multiplier; each target has a 3 s remark cooldown."
+  ],
+  "719": [
+    "Emergency Hardlight Reserve",
+    "Take 15% less incoming damage. Once per run, survive a lethal hit at 10% maximum HP."
+  ],
+  "807": [
+    "Arc Relay",
+    "Every fourth direct hit grants 15% movement speed for 1 s; refreshing the boost does not stack it."
+  ]
+};
+
+  // Keep the native rule registry/approval metadata immutable. Display its
+  // verified live behavior separately from co-op's different passive table.
+  const soloKeys=new Map();
+  for(const row of G.MegaPassivesDraft?.list||[]){
+    const id=row.key.split('/')[0],copy=soloPassiveCopy[id];if(!copy)continue;
+    const key='halo.soloPassive.'+id;
+    soloKeys.set(row.key,key);
+    displayCopy[key+'.name']='Solo Overcharge passive · '+copy[0];
+    displayCopy[key+'.desc']=copy[1];
+  }
+  Object.assign(displayCopy,{
+    'halo.weapon.overchargeDefault':'This Overcharge variant retains its native starting weapon unless a signature has been released.',
+    'halo.weapon.baseReference':'Base weapon reference',
+    'halo.weapon.signatureCadence':'Shared signature cast interval (before form or passive adjustments)',
+    'halo.weapon.chainRadius':'Chain jump range','halo.weapon.orbitSpeed':'Orbital speed','halo.weapon.travelTime':'Maximum travel time',
+    'moves12.critDesc':'+3 percentage points critical chance. Unlocks Skewer · Refit.',
+    'text.54b4b14bf2':'+20 maximum HP and +20 current HP.',
+    'text.a7d0b580ee':'+10% weapon damage.',
+    'text.80c4cddc7f':'+7% movement speed.',
+    'eco.card.cd':'+9% attack speed (shorter weapon cooldowns).',
+    'text.50bf80b1de':'+6 percentage points damage reduction (native cap applies).',
+    'text.0ccdab12c6':'+0.9 HP regeneration per second.',
+    'text.6b267f4615':'+30% pickup radius.',
+    'text.b97898769f':'+12% experience gain.',
+    'text.fe8a088965':'Restore 45% of maximum HP before healing modifiers.'
+  });
+  for(const lang of locales)G.HaloLocales.extend(lang,displayCopy);
+  // LevelUp is loaded earlier and caches stat card strings. Refresh display
+  // content only; card eligibility, cap, apply functions and save IDs remain.
+  const statKeys={crit:'moves12.critDesc',hp:'text.54b4b14bf2',atk:'text.a7d0b580ee',spd:'text.80c4cddc7f',cd:'eco.card.cd',def:'text.50bf80b1de',rgn:'text.0ccdab12c6',mag:'text.6b267f4615',xp:'text.b97898769f',heal:'text.fe8a088965'};
+  // The original Magnet and Sitrus Berry keys can also name equipment.
+  // Use dedicated stat-card labels rather than accidentally renaming items.
+  const statTitles={
+    en:['Emergency Biofoam','Biofoam Regeneration','Salvage Magnet'],
+    es:['Bioespuma de emergencia','Regeneración con bioespuma','Imán de suministros'],
+    'pt-BR':['Bioespuma de emergência','Regeneração com bioespuma','Ímã de suprimentos'],
+    ru:['Экстренная биопена','Регенерация биопеной','Магнит снабжения'],
+    fr:['Biomousse d’urgence','Régénération par biomousse','Aimant de récupération'],
+    de:['Notfall-Bioschaum','Bioschaum-Regeneration','Bergungsmagnet'],
+    it:['Bioschiuma di emergenza','Rigenerazione con bioschiuma','Magnete di recupero'],
+    ja:['緊急バイオフォーム','バイオフォーム再生','物資回収マグネット'],
+    tr:['Acil biyoköpük','Biyoköpük yenilenmesi','Kurtarma mıknatısı'],
+    vi:['Bọt sinh học khẩn cấp','Hồi phục bọt sinh học','Nam châm thu hồi vật tư'],
+    zh:['应急生物泡沫','生物泡沫再生','物资回收磁铁'],
+    'zh-Hant':['緊急生物泡沫','生物泡沫再生','物資回收磁鐵']
+  };
+  for(const [lang,labels] of Object.entries(statTitles))G.HaloLocales.extend(lang,{'halo.stat.heal':labels[0],'halo.stat.regen':labels[1],'halo.stat.pickup':labels[2]});
+  G.Moves.NEED_NAME.rgn=G.L('halo.stat.regen');G.Moves.NEED_NAME.mag=G.L('halo.stat.pickup');
+  if(G.Upgrades?.BY?.regen)G.Upgrades.BY.regen.name=G.L('halo.stat.regen');
+  if(G.Upgrades?.BY?.magnet)G.Upgrades.BY.magnet.name=G.L('halo.stat.pickup');
+  const titles={heal:'halo.stat.heal',rgn:'halo.stat.regen',mag:'halo.stat.pickup'};
+  for(const card of G.LevelUp?.STATS||[]){
+    if(statKeys[card.id])card.desc=G.L(statKeys[card.id]);
+    if(titles[card.id])card.title=G.L(titles[card.id]);
+  }
+  G.HaloWeaponDescriptions=Object.freeze({ ids:Object.freeze([...Object.keys(descriptions),...Object.keys(native)]), locales:Object.freeze(locales), soloPassive(formKey){const key=soloKeys.get(formKey);return key&&G.MegaPassives?.FLAG===true?{name:G.L(key+'.name'),desc:G.L(key+'.desc')}:null;} });
 })();

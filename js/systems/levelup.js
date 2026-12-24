@@ -41,7 +41,7 @@ G.LevelUp = (() => {
     ['dur', 'card.duration', m => fix(m.dur, 1) + 's'],
     ['duration', 'card.duration', m => fix(m.duration, 1) + 's'],
     ['size', 'card.size', m => fix(m.size, 1)],
-    ['amount', 'card.bonus', m => pct(m.amount)],
+    ['amount', 'card.bonus', m => m.stat==='regen' ? fix(m.amount,2)+' HP/s' : pct(m.amount)],
     ['stacks', 'card.stacks', m => fix(m.stacks, 0)],
     ['speed', 'card.projSpeed', m => fix(m.speed, 0)],
     ['width', 'card.width', m => fix(m.width, 0)],
@@ -51,8 +51,8 @@ G.LevelUp = (() => {
     ['bounce', 'card.bounce', m => fix(m.bounce, 2)],
     ['pull', 'card.pull', m => fix(m.pull, 2)],
     ['knock', 'card.knock', m => fix(m.knock, 2)],
-    ['stun', 'card.stun', m => fix(m.stun, 2)],
-    ['charge', 'card.charge', m => fix(m.charge, 2)]
+    ['stun', 'card.stun', m => fix(m.stun, 2)+'s'],
+    ['charge', 'card.charge', m => fix(m.charge, 2)+'s']
   ];
   function moveRows(pl, before, after) {
     const rows = [];
@@ -60,7 +60,17 @@ G.LevelUp = (() => {
       if (after[k] == null || (k === 'cd' && after.kind === 'orbit')) continue;
       const to = f(after, pl), from = before && before[k] != null ? f(before, pl) : '—';
       if (before && from === to) continue;
-      rows.push({ label: G.L(label), from, to });
+      // The shared card layout keeps the same values, but the label follows
+      // the active weapon family (e.g. execution hits vs missile count).
+      let key=label;
+      if(k==='count')key='atlas.count.'+after.kind;
+      if(k==='radius')key=['beam','dash','boomerang','charge'].includes(after.kind)?'atlas.param.reach':after.kind==='chain'?'halo.weapon.chainRadius':'atlas.param.radius';
+      if(k==='speed'&&after.kind==='orbit')key='halo.weapon.orbitSpeed';
+      if(k==='amount')key='atlas.buff.'+after.stat;
+      if(k==='life'&&['snowball','throw','scale'].includes(after.kind))key='halo.weapon.travelTime';
+      if(k==='rate')key='atlas.param.rate';
+      const translated=G.L(key);
+      rows.push({ label: translated===key?G.L(label):translated, from, to });
     }
     return rows;
   }
