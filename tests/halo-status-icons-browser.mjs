@@ -101,6 +101,17 @@ try{
       return l.effects.every(({rect:r})=>r.x+r.w<=b.x||r.x>=b.right||r.y+r.h<=b.y||r.y>=b.bottom);
     });
     assert.equal(fit,true,'Boss HUD overlaps active effects');
+    // Combined candidate: a real announcement must not overlap status chips, radar or boss HUD.
+    await p.evaluate(()=>{G.Spawner.say('',0,true);G.Spawner.say('Tactical report: objective active. Confirm the rescue route before the timer runs out.',4,true);});
+    await p.waitForFunction(()=>G.HUD.layout().notices?.length===1);
+    const noticeFit=await p.evaluate(()=>{
+      const l=G.HUD.layout(),n=l.notices[0],b=l.boss,m=G.HudMap.rect;
+      const clear=r=>!r||n.x+n.w<=r.x||n.x>=r.x+r.w||n.y+n.h<=r.y||n.y>=r.y+r.h;
+      return {n,effects:l.effects.every(({rect})=>clear(rect)),boss:clear({x:b.x,y:b.y,w:b.right-b.x,h:b.bottom-b.y}),radar:clear(m&&{x:m.x,y:m.y,w:m.size,h:m.size}),bounded:n.x>=0&&n.x+n.w<=innerWidth&&n.y>=0&&n.y+n.h<=innerHeight};
+    });
+    assert.ok(noticeFit.effects&&noticeFit.boss&&noticeFit.radar&&noticeFit.bounded,JSON.stringify(noticeFit));
+    await p.screenshot({path:resolve(out,(mobile?'mobile':'desktop')+'-boss-status-notice.png')});
+    await p.evaluate(()=>G.Spawner.say('',0,true));
     await p.screenshot({path:resolve(out,(mobile?'mobile':'desktop')+'-boss-active.png')});
     await p.evaluate(()=>G.EnemyMgr.clear());
     // Other native timed altar powers have distinct status symbols, no mechanics altered.

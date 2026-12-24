@@ -765,12 +765,18 @@ G.HUD = (() => {
       else y=Math.max(y,r.y+r.h+8);
     }
     const rows=[];
-    for(const part of parts){
-      const fs=part.size;
-      ctx.font=F(800,fs);
-      for(const line of wrapNotice(ctx,part.text,width-20))rows.push({line,fs});
+    let height=0;
+    for(let reduction=0;reduction<=4;reduction++){
+      rows.length=0;
+      for(const part of parts){
+        const fs=Math.max(10,part.size-reduction);ctx.font=F(800,fs);
+        for(const line of wrapNotice(ctx,part.text,width-20))rows.push({line,fs});
+      }
+      height=rows.reduce((n,r)=>n+r.fs+4,0)+12;
+      if(y+height<=h-safe.bottom-12)break;
     }
-    const height=rows.reduce((n,r)=>n+r.fs+4,0)+12;
+    lay.notices.push({x:center-width/2,y,w:width,h:height});
+
     let cy=y+6;
     roundRect(ctx,center-width/2,y,width,height,8);
     ctx.fillStyle='rgba(12,24,37,.94)';ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=1.5;ctx.stroke();
@@ -779,6 +785,7 @@ G.HUD = (() => {
     return y+height+5;
   }
   function drawNotices(ctx,w,h,boss) {
+    lay.notices=[];
     G.UI.adoptRunToast?.(); G.Progress.adoptRunNotice?.();
     const safe=G.Touch.safeArea(),rift=G.Rift.rift,ban=G.Spawner.banner();
     if(!ban&&!(rift&&rift.t<4.5))return;
