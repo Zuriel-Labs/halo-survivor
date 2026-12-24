@@ -5,6 +5,7 @@
 (() => {
   const authored = {
   "en": {
+    "text.ba5447a536": " has entered the combat zone!",
     "mega.scene.prefix": "MJOLNIR OVERCHARGE",
     "evolutionHint.title": "Can upgrade during a run",
     "ui.f6ed229a25": "NEW SERVICE VARIANT!",
@@ -659,6 +660,7 @@
     "menu.wikiSub": "Game guide"
   },
   "es": {
+    "text.ba5447a536": " ha entrado en la zona de combate!",
     "mega.scene.prefix": "MJOLNIR OVERCHARGE",
     "evolutionHint.title": "Puede mejorar durante una partida",
     "ui.f6ed229a25": "NEW SERVICE VARIANT!",
@@ -1313,6 +1315,7 @@
     "menu.wikiSub": "Game guide"
   },
   "pt-BR": {
+    "text.ba5447a536": " entrou na zona de combate!",
     "mega.scene.prefix": "MJOLNIR OVERCHARGE",
     "evolutionHint.title": "Pode melhorar durante uma partida",
     "ui.f6ed229a25": "NEW SERVICE VARIANT!",
@@ -1967,6 +1970,7 @@
     "menu.wikiSub": "Game guide"
   },
   "fr": {
+    "text.ba5447a536": " est entré dans la zone de combat !",
     "mega.scene.prefix": "MJOLNIR OVERCHARGE",
     "evolutionHint.title": "Peut améliorer pendant une partie",
     "ui.f6ed229a25": "NEW SERVICE VARIANT!",
@@ -2621,6 +2625,7 @@
     "menu.wikiSub": "Game guide"
   },
   "de": {
+    "text.ba5447a536": " ist in die Kampfzone eingedrungen!",
     "mega.scene.prefix": "MJOLNIR OVERCHARGE",
     "evolutionHint.title": "Kann sich während eines Laufs aufrüsten",
     "ui.f6ed229a25": "NEW SERVICE VARIANT!",
@@ -3275,6 +3280,7 @@
     "menu.wikiSub": "Game guide"
   },
   "it": {
+    "text.ba5447a536": " è entrato nella zona di combattimento!",
     "mega.scene.prefix": "MJOLNIR OVERCHARGE",
     "evolutionHint.title": "Can upgrade during a run",
     "ui.f6ed229a25": "NEW SERVICE VARIANT!",
@@ -3929,6 +3935,7 @@
     "menu.wikiSub": "Game guide"
   },
   "tr": {
+    "text.ba5447a536": " muharebe bölgesine girdi!",
     "mega.scene.prefix": "MJOLNIR OVERCHARGE",
     "evolutionHint.title": "Can upgrade during a run",
     "ui.f6ed229a25": "NEW SERVICE VARIANT!",
@@ -4583,6 +4590,7 @@
     "menu.wikiSub": "Game guide"
   },
   "vi": {
+    "text.ba5447a536": " đã tiến vào khu vực chiến đấu!",
     "mega.scene.prefix": "MJOLNIR OVERCHARGE",
     "evolutionHint.title": "Có thể nâng cấp trong lượt chơi",
     "ui.f6ed229a25": "NEW SERVICE VARIANT!",
@@ -5237,6 +5245,7 @@
     "menu.wikiSub": "Game guide"
   },
   "ru": {
+    "text.ba5447a536": " вошёл в зону боевых действий!",
     "mega.scene.prefix": "MJOLNIR OVERCHARGE",
     "evolutionHint.title": "Может улучшить в забеге",
     "ui.f6ed229a25": "NEW SERVICE VARIANT!",
@@ -5891,6 +5900,7 @@
     "menu.wikiSub": "Game guide"
   },
   "ja": {
+    "text.ba5447a536": " が戦闘区域に侵入した！",
     "mega.scene.prefix": "MJOLNIR OVERCHARGE",
     "evolutionHint.title": "ラン中に強化できます",
     "ui.f6ed229a25": "NEW SERVICE VARIANT!",
@@ -6545,6 +6555,7 @@
     "menu.wikiSub": "Game guide"
   },
   "zh": {
+    "text.ba5447a536": " 已进入战斗区域！",
     "mega.scene.prefix": "MJOLNIR OVERCHARGE",
     "evolutionHint.title": "可在本局中升级",
     "ui.f6ed229a25": "NEW SERVICE VARIANT!",
@@ -7199,6 +7210,7 @@
     "menu.wikiSub": "Game guide"
   },
   "zh-Hant": {
+    "text.ba5447a536": " 已進入戰鬥區域！",
     "mega.scene.prefix": "MJOLNIR OVERCHARGE",
     "evolutionHint.title": "可在本局中升級",
     "ui.f6ed229a25": "NEW SERVICE VARIANT!",
