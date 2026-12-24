@@ -383,7 +383,7 @@ G.Combat = (() => {
     const col = G.U.TYPE_COLOR[m.type], vis = G.VFX.forMove(m);
     const a = pl.aim + Math.PI + G.U.rand(-0.6, 0.6);
     fields.push({ kind: 'turret', owner: pl, ghost, m, col, vis, x: pl.x + Math.cos(a) * 26, y: pl.y + Math.sin(a) * 20,
-                  t: 0, life: m.dur || 6, shotT: 0.3, dmg: m.dmg * pl.atk });
+                  t: 0, life: m.dur || 6, shotT: 0.3, dmg: m.dmg * pl.atk, visualAim: pl.aim });
     const mine = fields.filter(f => f.kind === 'turret' && f.owner === pl && !f.gone);
     for (const f of mine.slice(0, Math.max(0, mine.length - Math.max(1, m.count | 0)))) f.gone = true;
     G.FX.ring(pl.x, pl.y, 4, 30, col, 0.3, 2);
@@ -696,6 +696,7 @@ G.Combat = (() => {
           f.shotT = tg ? m.rate || 0.6 : 0.15;
           if (tg) {
             const a = Math.atan2(tg.y - f.y, tg.x - f.x);
+            f.visualAim = a; // visual only: point the placed turret toward the actual shot
             G.Projectiles.spawn(Object.assign({
               x: f.x, y: f.y, vx: Math.cos(a) * (m.speed || 300), vy: Math.sin(a) * (m.speed || 300),
               dmg: f.dmg, r: m.size || 6, life: 1.4, pierce: m.pierce | 0, color: f.col,
@@ -800,8 +801,14 @@ G.Combat = (() => {
                    { scale: 1.5, alpha, angle: Math.atan2(170, -40), frame: Math.floor(now * 12) });
       } else if (f.kind === 'turret') {
         const fade = Math.min(1, (f.life - f.t) * 2, f.t * 5);
-        const bob = Math.sin(now * 4 + f.x) * 2 - (f.kick > 0 ? 2 : 0);
-        G.VFX.draw(ctx, f.vis.proj, f.vis.pal, f.x, f.y - 16 + bob, { scale: 1.5, alpha: fade * alpha, frame: Math.floor(now * 8) });
+        if (!G.HaloTurretArt?.draw(ctx, f, fade * alpha)) {
+          // A missing/loading placed-object asset must never look like its ammunition.
+          // The original generated arsenal thumbnail is a turret, not the projectile.
+          const key = G.HaloArsenal?.key(f.m.id, f.m.evolved) || 'move:' + f.m.id;
+          ctx.save(); ctx.globalAlpha *= Math.max(0, fade * alpha);
+          G.Icons?.draw(ctx, key, f.x - 20, f.y - 32, 40);
+          ctx.restore();
+        }
       }
     }
   }

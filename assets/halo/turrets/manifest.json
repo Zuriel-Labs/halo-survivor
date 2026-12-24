@@ -1,0 +1,179 @@
+{
+  "source": "Original OpenAI ImageGen four turret designs, distinct separate pedestal and top-down yawing head layers",
+  "sourceSha256": "d941881b904c1f036112c1e52294ecdee23d24cbe8a91ef11622221b5664e1a6",
+  "sourceSize": [
+    1774,
+    887
+  ],
+  "nativeScale": 2,
+  "variants": {
+    "plasma": {
+      "base": {
+        "file": "plasma-base.png",
+        "dimensions": [
+          21,
+          16
+        ],
+        "pivot": [
+          10.5,
+          3.74
+        ],
+        "sha256": "e7a3b473f4869d62f33d33017fe49bd9fe46a8d41ab3796587413256ad0c042f",
+        "sourceBounds": [
+          42,
+          119,
+          402,
+          397
+        ],
+        "ground": [
+          10.5,
+          14
+        ]
+      },
+      "head": {
+        "file": "plasma-head.png",
+        "dimensions": [
+          24,
+          17
+        ],
+        "pivot": [
+          10.34,
+          8.67
+        ],
+        "sha256": "898cdd488644eb5cf59d66063546f912ea61c35f10276c5d04927de480745d74",
+        "sourceBounds": [
+          79,
+          572,
+          369,
+          772
+        ]
+      }
+    },
+    "autosentry": {
+      "base": {
+        "file": "autosentry-base.png",
+        "dimensions": [
+          21,
+          17
+        ],
+        "pivot": [
+          10.5,
+          4.76
+        ],
+        "sha256": "57509a229d3440fe5e6b0931c16da1c391d599b1c49c070a43e4fc4e68af82e0",
+        "sourceBounds": [
+          493,
+          107,
+          837,
+          393
+        ],
+        "ground": [
+          10.5,
+          15
+        ]
+      },
+      "head": {
+        "file": "autosentry-head.png",
+        "dimensions": [
+          24,
+          16
+        ],
+        "pivot": [
+          9.9,
+          7.92
+        ],
+        "sha256": "8422eef8c9324c763d00f6ecc3f0f168abe9e79ff7f7c8f19781bd8fce4ec54a",
+        "sourceBounds": [
+          520,
+          572,
+          811,
+          772
+        ]
+      }
+    },
+    "plasma-refit": {
+      "base": {
+        "file": "plasma-refit-base.png",
+        "dimensions": [
+          21,
+          18
+        ],
+        "pivot": [
+          10.38,
+          5.31
+        ],
+        "sha256": "384b7968c85bfbfc3f70589ac91012e53e4d943a0e8d0f00c3a519dc5f1b9995",
+        "sourceBounds": [
+          930,
+          93,
+          1288,
+          405
+        ],
+        "ground": [
+          10.5,
+          16
+        ]
+      },
+      "head": {
+        "file": "plasma-refit-head.png",
+        "dimensions": [
+          24,
+          18
+        ],
+        "pivot": [
+          10.83,
+          8.96
+        ],
+        "sha256": "821746b6c9273ce6e3683ccbea1c7dec0576a5957e12755450624d9dcb9d57f2",
+        "sourceBounds": [
+          945,
+          551,
+          1273,
+          796
+        ]
+      }
+    },
+    "autosentry-refit": {
+      "base": {
+        "file": "autosentry-refit-base.png",
+        "dimensions": [
+          21,
+          18
+        ],
+        "pivot": [
+          10.39,
+          5.6
+        ],
+        "sha256": "2699b84d8651946a15c5d250052e65834db440c79b8173e6ce23e240d478c28a",
+        "sourceBounds": [
+          1364,
+          86,
+          1740,
+          404
+        ],
+        "ground": [
+          10.5,
+          16
+        ]
+      },
+      "head": {
+        "file": "autosentry-refit-head.png",
+        "dimensions": [
+          24,
+          18
+        ],
+        "pivot": [
+          10.3,
+          8.89
+        ],
+        "sha256": "c1122e5fba2c5440342e3eca4f3252a49fb34edc640b761e458a37252d4f272f",
+        "sourceBounds": [
+          1391,
+          552,
+          1708,
+          791
+        ]
+      }
+    }
+  }
+}
