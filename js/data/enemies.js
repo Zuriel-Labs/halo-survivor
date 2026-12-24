@@ -258,8 +258,13 @@ G.Enemies = (() => {
     // Do not fill the entire global roster for every region. Retain the
     // small randomized cast, while guaranteeing the deliberately simple
     // opening and a native role where the rolled cast would omit it.
-    for(const family of ['grunt-minor','grunt-heavy','elite-minor','jackal'])
-      ensure(d=>familyOf(d)===family,FAMILY[family][0]);
+    const anchors=['grunt-minor','grunt-heavy','elite-minor','jackal'];
+    // Keep rare generated families represented in their existing faction's
+    // regional pool rather than requiring every run to roll every family.
+    if(runGen>=8)anchors.push('enforcer-sentinel');
+    else if(runGen>=6)anchors.push('carrier-form');
+    else if(runGen)anchors.push('banished-hunter');
+    for(const family of anchors)ensure(d=>familyOf(d)===family,FAMILY[family][0]);
     for(const [role,[at]] of Object.entries(ROLE))ensure(d=>d.behavior===role,at);
     // Two starter variants where possible keep regional randomization from
     // turning into a single-species wave even in an all-Grunt opening.

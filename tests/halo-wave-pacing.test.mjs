@@ -42,6 +42,8 @@ for(const seed of seeds)for(const region of regions){
   const noHeal=G.Enemies.pickAt(t,d=>d.behavior!=='healer');assert.notEqual(noHeal.behavior,'healer');
  }
 }
+assert.equal(Object.keys(familyCounts).length,31);
+assert.equal(Object.keys(roleCounts).length,13);
 assert.ok(roleCounts.healer>0);assert.ok(roleCounts.healer<roleCounts.chase*.03);
 assert.ok(roleCounts.runner<roleCounts.chase*.10);assert.ok(roleCounts.ranged<roleCounts.chase*.15);
 assert.ok(familyCounts['elite-major']<familyCounts['elite-minor']);assert.ok(familyCounts['skirmisher-major']<familyCounts.skirmisher);
@@ -73,4 +75,12 @@ const before=simulation(173,'kanto',true),after=simulation(173,'kanto',false);
 assert.deepEqual(after.bossTimes,[180,360,540,720,900]);assert.deepEqual(after.minute0Families,['grunt-minor']);assert.deepEqual(after.minute0Roles,['chase']);assert.ok(after.countsPerMinute[0]<before.countsPerMinute[0]);assert.ok(after.spawned<before.spawned);
 const {G}=setup(173);assert.equal(G.Endless._test.curveT(200,60),1800);assert.equal(G.Endless._test.hpMul(11),1.5);assert.equal(G.Endless._test.bossWave(5),true);
 assert.equal(G.Spawner.rate(1800),G.Spawner.rate(3600));
-console.log(JSON.stringify({checks,castDefsMean:reserves/(seeds.length*regions.length),roleCounts,familyCounts,byTime,byRegion,latePerRun,before,after},null,2));
+const regionalSim={};
+for(const region of regions){
+  const a=region==='kanto'?before:simulation(173,region,true);
+  const b=region==='kanto'?after:simulation(173,region,false);
+  const totals=x=>Array.from({length:6},(_,i)=>x.countsPerMinute.slice(i*5,i*5+5).reduce((n,k)=>n+k,0));
+  assert.deepEqual(b.bossTimes,[180,360,540,720,900]);assert.deepEqual(b.minute0Families,['grunt-minor']);assert.ok(b.spawned<a.spawned);
+  regionalSim[region]={before:totals(a),after:totals(b),peakBefore:a.max,peakAfter:b.max,baselineOpening:a.minute0Families,oldTotal:a.spawned,newTotal:b.spawned};
+}
+console.log(JSON.stringify({checks,castDefsMean:reserves/(seeds.length*regions.length),roleCounts,familyCounts,byTime,byRegion,latePerRun,before,after,regionalSim},null,2));

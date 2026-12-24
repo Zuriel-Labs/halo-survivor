@@ -2,7 +2,8 @@
 G.Judgment = (() => {
   const AT = 30 * 60;
   const ARENA_R = 24;                 // Arena radius in tiles; ordinary rift arenas use11.
-  const BOSS_EVERY = 5;               // No total time limit: waves continue while the player survives.
+  const BOSS_EVERY = 5;               // Fastest late overtime interval; the native run ceiling is 60:00.
+  const OVERTIME_S = 30 * 60;          // Full 30-minute overtime ramp after Judgment starts.
   const BOSS_MAX_ALIVE = 6;           // Balance: a wave is skipped while this many legendaries are alive, so the arena cannot fill up.
   const BOSS_MAX_MULT = 64;           // Final health and damage include global difficulty within this multiplier.
   const TOUCH = 0.4;                  // Fraction of health lost on contact with Arceus.
@@ -13,6 +14,18 @@ G.Judgment = (() => {
   const GOLD = '#ffd25e';
   const authority = () => !G.Coop.active || G.Coop.isHost;
   const TS = () => G.Tiles.T * G.Sprites.PX;
+
+  // The native arena stays a dangerous finale, but time spent surviving it
+  // grows pressure gradually. Previously every successful summon doubled HP
+  // and damage (64x in ~35s), while pursuit/telegraphs maxed out in about a minute.
+  function pressureAt(seconds) {
+    const p=G.U.clamp((Number.isFinite(seconds)?seconds:0)/OVERTIME_S,0,1);
+    return {
+      hp:1+7*p, damage:1+p, interval:G.U.lerp(20,BOSS_EVERY,p),
+      pursuit:G.U.lerp(0.74,1.22,p), castCd:G.U.lerp(3.2,1.4,p),
+      rain:4+Math.min(6,Math.floor(p*6)), beams:4+2*Math.min(2,Math.floor(p*2))
+    };
+  }
 
   let phase = null;                   // null | 'cine' | 'fight'
   let ct = 0;                         // Cinematic clock.
@@ -218,7 +231,7 @@ G.Judgment = (() => {
       arceusTick(dt);
       keepInside();
       bossT -= dt;
-      if (bossT <= 0) { bossT = BOSS_EVERY; if (liveBosses() < BOSS_MAX_ALIVE) spawnBoss(); }
+      if (bossT <= 0) { bossT = pressureAt(arenaT).interval; if (liveBosses() < BOSS_MAX_ALIVE) spawnBoss(); }
     } else netTick(dt);
     keepPlayerInside(pl);
     A.anim.update(dt);
@@ -242,8 +255,8 @@ G.Judgment = (() => {
     const tg = target();
     if (A.cast) { castTick(dt, tg); return; }
     if (!tg) { A.anim.loop('Idle'); return; }
-    // Arceus begins slower than the player and catches up after roughly35seconds.
-    const k = Math.min(1.22, 0.74 + arenaT * 0.013);
+    // Keep the same slow entry and maximum pursuit ratio; close that gap across overtime.
+    const k = pressureAt(arenaT).pursuit;
     const spd = Math.max(70, (tg.spd || 100) * k);
     const [dx, dy] = G.U.norm(tg.x - A.x, tg.y - A.y);
     A.x += dx * spd * dt; A.y += dy * spd * dt;
@@ -265,7 +278,7 @@ G.Judgment = (() => {
     const H = (o) => G.Hazards.add(Object.assign({ type: null, pure: true, dmg: 1, color: GOLD }, o));
     if (id === 'rain') {
       // Judgment drops light pillars on each player, increasing with encounter duration.
-      const n = 4 + Math.min(6, Math.floor(arenaT / 10));
+      const n = pressureAt(arenaT).rain;
       for (const p of G.Game.everyone()) {
         if (p.dead) continue;
         for (let i = 0; i < n; i++) {
@@ -277,7 +290,7 @@ G.Judgment = (() => {
     } else if (id === 'cross') {
       // Crossing beams sweep the arena.
       const a0 = Math.atan2(tg.y - A.y, tg.x - A.x) + (Math.random() < 0.5 ? 0 : Math.PI / 4);
-      const n = arenaT > 30 ? 8 : 4;
+      const n = pressureAt(arenaT).beams;
       for (let i = 0; i < n; i++) H({ kind: 'beam', x: A.x, y: A.y, angle: a0 + i * 6.2832 / n, len: 1700, w: 34, delay: 1.1, pct: 0.35, color: '#fff3b0' });
       c.wind = 1.1;
       A.anim.play('Charge', { speed: 0.9 });
@@ -300,7 +313,7 @@ G.Judgment = (() => {
     }
     if (c.t >= c.wind + 0.35) {
       A.cast = null;
-      A.cd = Math.max(1.4, 3.2 - arenaT * 0.025);
+      A.cd = pressureAt(arenaT).castCd;
     }
   }
 
@@ -369,14 +382,17 @@ G.Judgment = (() => {
       x = center.x + Math.cos(a) * d; y = center.y + Math.sin(a) * d;
       if (G.Game.everyone().every(p => G.U.dist2(p.x, p.y, x, y) > 280 * 280)) break;
     }
-    const k = Math.min(Math.pow(2, bossN), BOSS_MAX_MULT);   // Each wave doubles until the cap, then keeps that scaling.
+    const pressure=pressureAt(arenaT);
+    // The first legendary retains its native initial stats. Later spawns ramp
+    // by elapsed arena time, not by whether earlier enemies happened to die.
+    const hpK=bossN===0?1:pressure.hp, dmgK=bossN===0?1:pressure.damage;
     const def = {
       dex, name: mon.name,
-      hp: Math.round(base * k),
+      hp: Math.round(base * hpK),
       spd: Math.round(G.U.clamp(48 + (mon.spd - 78) * 0.6, 48, 105)),
-      dmg: Math.round((36 + t / 20) * k), xp: Math.round(500 + t * 1.2),
+      dmg: Math.round((36 + t / 20) * dmgK), xp: Math.round(500 + t * 1.2),
       behavior: mon.types.some(x => ['psychic', 'electric', 'ghost', 'fairy', 'fire', 'water', 'ice', 'dragon'].includes(x)) ? 'ranged' : 'charger',
-      shotDmg: Math.round((18 + t / 40) * k), shotCd: 0.9, range: 300
+      shotDmg: Math.round((18 + t / 40) * dmgK), shotCd: 0.9, range: 300
     };
     const e = new G.Enemy(def, x, y, { hp: 1, spd: 1, dmg: 1 }, true);
     // Apply the final cap after Enemy has applied global difficulty, before publishing the authoritative entity.
@@ -721,7 +737,7 @@ G.Judgment = (() => {
        bosses use it as an HP floor (G.BOSS_FLOOR). */
     dps: () => singleDps(),
     duelCheckpoint(s) { if (s) { ({ phase, ct, cfg, ported, landed, canSkip, cues, A, center, arenaT, bossT, bossN, base, downs, hits, hitT, samples, cam, cineAnim } = s); if (phase === 'cine') cineReadiness = G.Sprites.createScope({ critical: true }); } return { phase, ct, cfg, ported, landed, canSkip, cues, A, center, arenaT, bossT, bossN, base, downs, hits, hitT, samples, cam, cineAnim }; },
-    AT, reset, noteDmg, update, cineTick, skip, bossDown, drawable, drawAir, drawOverlay, onEvent, netState, netApply,
+    AT, pressureAt, reset, noteDmg, update, cineTick, skip, bossDown, drawable, drawAir, drawOverlay, onEvent, netState, netApply,
     get active() { return !!phase; },
     get cinematic() { return phase === 'cine'; },
     /* Silence during the cinematic until the landing cue. */
