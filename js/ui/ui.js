@@ -304,9 +304,12 @@ G.UI = (() => {
       if(cv.width!==width)cv.width=width;if(cv.height!==height)cv.height=height;
       ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,width,height);
       const target=s.opts.targetHeight||(innerWidth<=520||innerHeight<=520?56:72);
-      const available=Math.min((width-2)/display.w,(height-2)/display.h);
+      // The selected cryo suit can use the transparent margin of its
+      // canonical cell, rather than shrinking an otherwise fitting silhouette.
+      const b=s.opts.fitAliasInk?spanBounds({img:display.img},display,display.row):{x:0,y:0,w:display.w,h:display.h};
+      const available=Math.min((width-2)/b.w,(height-2)/b.h);
       const k=available<1?Math.max(0.01,available):Math.max(1,Math.min(Math.round(target/display.target),Math.floor(available)));
-      const x=Math.round((width-display.w*k)/2),y=Math.round((height-display.h*k)/2);
+      const x=Math.round((width-b.w*k)/2-b.x*k),y=Math.round((height-b.h*k)/2-b.y*k);
       const img=s.opts.silhouette?G.Sprites.black(display.img):display.img;
       ctx.save();if(s.opts.silhouette)ctx.globalAlpha=.55;
       ctx.drawImage(img,display.sx,display.sy,display.w,display.h,x,y,display.w*k,display.h*k);ctx.restore();

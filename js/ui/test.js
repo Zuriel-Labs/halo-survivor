@@ -59,7 +59,7 @@ G.TestUI = (() => {
       b.setAttribute('aria-label',[name,typeNames.join(', '),action].join(' · '));
       const art = document.createElement('div');art.className = 'first-art halo-cryo-art';
       if(selected && open){
-        const actor=G.UI.spriteCanvas(dex,84,100,{lively:true,fitContent:true,targetHeight:92,steady:true});
+        const actor=G.UI.spriteCanvas(dex,84,100,{lively:true,fitContent:true,targetHeight:92,steady:true,fitAliasInk:true});
         actor.classList.add('halo-cryo-selected-actor');actor.setAttribute('aria-hidden','true');art.append(actor);
       }else{
         const chamber=document.createElement('div');chamber.className='halo-cryo-pod'+(open?' revealed':'');
