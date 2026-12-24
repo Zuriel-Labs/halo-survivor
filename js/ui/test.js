@@ -63,7 +63,7 @@ G.TestUI = (() => {
         actor.classList.add('halo-cryo-selected-actor');actor.setAttribute('aria-hidden','true');art.append(actor);
       }else{
         const chamber=document.createElement('div');chamber.className='halo-cryo-pod'+(open?' revealed':'');
-        const podArt=document.createElement('img');podArt.src='assets/halo/cryo/pod-'+Math.min(4,o.cracks[i])+'.png';podArt.alt='';podArt.className='halo-cryo-frame';chamber.append(podArt);
+        const podArt=document.createElement('img');podArt.src='assets/halo/cryo/pod-'+Math.round(4*o.cracks[i]/G.FIRST_PARTNER.taps)+'.png';podArt.alt='';podArt.className='halo-cryo-frame';chamber.append(podArt);
         if(open){const actor=G.UI.spriteCanvas(dex,64,88,{lively:true,fitContent:true,targetHeight:72,steady:true});actor.classList.add('halo-cryo-actor');actor.setAttribute('aria-hidden','true');chamber.append(actor);}
         art.append(chamber);
       }

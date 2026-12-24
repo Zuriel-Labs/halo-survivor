@@ -81,7 +81,7 @@ G.cleanStart2 = save => {
 // First-partner offers are independent from the walking-egg incubator and full roster.
 // rc-1.1b offer (v 2): one of Bulbasaur / Charmander / Squirtle, one starter of each of the two other types,
 // Mareep (179), Houndour (228) and one more random starter from the three pools; exactly one of the three classics.
-G.FIRST_PARTNER = { taps: 5, classic: { grass: 1, fire: 4, water: 7 }, extra: [179, 228], pools: {
+G.FIRST_PARTNER = { taps: 2, classic: { grass: 1, fire: 4, water: 7 }, extra: [179, 228], pools: {
   fire: [4,155,255,390,498,653,725,813,909],
   water: [7,158,258,393,501,656,728,816,912],
   grass: [1,152,252,387,495,650,722,810,906]
@@ -103,7 +103,7 @@ G.FirstPartner = (() => {
     const last = pick(allPool().filter(d => !used.has(d) && !classic.includes(d)));
     const ids = [first, ...others, ...G.FIRST_PARTNER.extra, last];
     for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
-    return { v: 2, ids, cracks: [0,0,0,0,0,0], selected: null, begun: false };
+    return { v: 2, tapGoal: G.FIRST_PARTNER.taps, ids, cracks: [0,0,0,0,0,0], selected: null, begun: false };
   }
   function valid(o) {
     if (!(o && o.v === 2 && Array.isArray(o.ids) && o.ids.length === 6 && new Set(o.ids).size === 6)) return false;
@@ -111,19 +111,29 @@ G.FirstPartner = (() => {
     if (!G.FIRST_PARTNER.extra.every(d => o.ids.includes(d))) return false;
     if (o.ids.filter(d => classic.includes(d)).length !== 1) return false;
     if (!o.ids.every(d => pool.includes(d) || G.FIRST_PARTNER.extra.includes(d))) return false;
-    return Array.isArray(o.cracks) && o.cracks.length === 6 && o.cracks.every(n => Number.isInteger(n) && n >= 0 && n <= G.FIRST_PARTNER.taps);
+    // Older v2 offers did not store the five-tap goal. Accept their exact
+    // valid range until ensure migrates the progress without replacing IDs.
+    const goal = o.tapGoal == null ? 5 : o.tapGoal;
+    if (goal !== 5 && goal !== G.FIRST_PARTNER.taps) return false;
+    return Array.isArray(o.cracks) && o.cracks.length === 6 && o.cracks.every(n => Number.isInteger(n) && n >= 0 && n <= goal);
   }
   function ensure(save) {
     // A save that already has its partner keeps whatever offer it has (v 1 included).
     if (save.partner && save.firstPartner) return save.firstPartner;
     if (!valid(save.firstPartner)) save.firstPartner = create();
     const o = save.firstPartner;
+    if (o.tapGoal !== G.FIRST_PARTNER.taps) {
+      // Preserve unopened, partial, and fully open states exactly. Any
+      // old partial progress now has one tap remaining; old opens stay open.
+      o.cracks = o.cracks.map(n => n === 0 ? 0 : n === 5 ? 2 : 1);
+      o.tapGoal = G.FIRST_PARTNER.taps;
+    }
     if (!Number.isInteger(o.selected) || o.selected < 0 || o.selected > 5 || o.cracks[o.selected] !== G.FIRST_PARTNER.taps) o.selected = null;
     return o;
   }
   function confirm(save) {
     if (save.partner || !valid(save.firstPartner)) return false;
-    const o = save.firstPartner, i = o.selected;
+    const o = ensure(save), i = o.selected;
     if (!Number.isInteger(i) || i < 0 || i > 5 || o.cracks[i] !== G.FIRST_PARTNER.taps) return false;
     const dex = o.ids[i];
     save.partner = save.starter = dex;

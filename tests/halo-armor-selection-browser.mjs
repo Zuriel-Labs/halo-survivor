@@ -45,7 +45,17 @@ async function check(locale,mode,viewport,v2,snap=false){
   await checkCards();assert.equal(await cards.locator('.halo-cryo-frame').count(),6);
   if(snap)await p.screenshot({path:resolve(out,mode+'-closed.png')});
   const taps=await p.evaluate(()=>G.FIRST_PARTNER.taps);
-  for(let i=0;i<taps;i++)await cards.nth(0).click();
+  assert.equal(taps,2);
+  const help=await p.locator('#first-offer > .sub').textContent();
+  const words={en:'twice',es:'dos veces','pt-BR':'duas vezes',fr:'deux fois',de:'zweimal',it:'due volte',ru:'два раза',tr:'iki kez',ja:'2回',vi:'hai lần',zh:'两次','zh-Hant':'兩次'};
+  assert.ok(help.includes(words[locale]),locale+' help count '+help);
+  assert.ok((await cards.nth(0).getAttribute('aria-label')).includes(await p.evaluate(()=>G.L('first.crack','01',0,2))));
+  await cards.nth(0).click();
+  assert.equal(await cards.nth(0).locator('.halo-cryo-actor').count(),0);
+  assert.ok((await cards.nth(0).locator('.halo-cryo-frame').getAttribute('src')).endsWith('pod-2.png'));
+  assert.ok((await cards.nth(0).getAttribute('aria-label')).includes(await p.evaluate(()=>G.L('first.crack','01',1,2))));
+  await cards.nth(0).click();
+  assert.ok((await cards.nth(0).locator('.halo-cryo-frame').getAttribute('src')).endsWith('pod-4.png'));
   assert.equal(await cards.nth(0).locator('.halo-cryo-frame').count(),1);
   assert.equal(await cards.nth(0).locator('.halo-cryo-actor').count(),1);
   const podActor=cards.nth(0).locator('.halo-cryo-actor');await p.waitForFunction(()=>{const cv=document.querySelector('.halo-cryo-actor');return cv && cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data.some((n,i)=>i%4===3&&n>0)},{},{timeout:15000});
@@ -78,8 +88,52 @@ async function check(locale,mode,viewport,v2,snap=false){
   console.log('PASS',locale,mode,'six actual type tags, tap/reveal, select/switch/restored chamber, persistent confirmed armor');
  }finally{await c.close();}
 }
+async function legacy(){
+ const {c,page:p}=await fixture({width:1280,height:800},'en',false);
+ try{
+  await p.goto(origin);await p.waitForFunction(()=>window.haloReady,{},{timeout:40000});
+  if(await p.locator('#tap-start').isVisible())await p.click('#tap-start');
+  await p.click('#btn-guest');await p.locator('#first-begin').click();
+  const original=await p.evaluate(()=>{
+   const o=G.DB.save.firstPartner;
+   delete o.tapGoal;o.ids=[4,152,158,179,228,252];o.cracks=[0,1,2,3,4,5];o.selected=5;o.begun=true;
+   const before=JSON.stringify(o);
+   const confirmed={partner:o.ids[5],firstPartner:JSON.parse(before)};
+   G.FirstPartner.ensure(confirmed);
+   if(JSON.stringify(confirmed.firstPartner)!==before)throw Error('Confirmed old offer mutated');
+   if(!G.DB.commit())throw Error('Legacy fixture not saved');
+   return JSON.parse(before);
+  });
+  await p.reload();await p.waitForFunction(()=>window.haloReady,{},{timeout:40000});
+  if(await p.locator('#tap-start').isVisible())await p.click('#tap-start');
+  if(await p.locator('#btn-guest').isVisible())await p.click('#btn-guest');
+  await p.locator('#first-offer').waitFor({state:'visible'});
+  const state=await p.evaluate(()=>G.DB.save.firstPartner);
+  assert.deepEqual(state.ids,original.ids);assert.deepEqual(state.cracks,[0,1,1,1,1,2]);assert.equal(state.tapGoal,2);assert.equal(state.selected,5);
+  const cards=p.locator('.first-egg');assert.equal(await cards.nth(5).locator('.halo-cryo-selected-actor').count(),1);
+  for(let i=1;i<=4;i++){assert.ok((await cards.nth(i).locator('.halo-cryo-frame').getAttribute('src')).endsWith('pod-2.png'));assert.equal(await cards.nth(i).locator('.halo-cryo-actor').count(),0);}
+  await cards.nth(3).click();assert.equal(await cards.nth(3).locator('.halo-cryo-actor').count(),1);
+  assert.equal(await p.evaluate(()=>G.DB.save.firstPartner.selected),5);
+  await p.click('#first-confirm');await p.locator('#scr-menu').waitFor({state:'visible'});
+  assert.equal(await p.evaluate(()=>G.DB.save.partner),original.ids[5]);
+  const snapshot=await p.evaluate(()=>JSON.stringify(G.DB.save.firstPartner));
+  async function reloadMenu(){
+   await p.reload();await p.waitForFunction(()=>window.haloReady,{},{timeout:40000});
+   if(await p.locator('#tap-start').isVisible())await p.click('#tap-start');
+   await p.locator('#scr-menu').waitFor({state:'visible'});
+   assert.equal(await p.evaluate(()=>G.DB.save.partner),original.ids[5]);
+  }
+  for(let r=0;r<2;r++){await reloadMenu();assert.equal(await p.evaluate(()=>JSON.stringify(G.DB.save.firstPartner)),snapshot);}
+  // Separately emulate a profile that had confirmed its original five-tap
+  // offer before upgrading; it must reopen normally without rewriting it.
+  await p.evaluate(o=>{G.DB.save.firstPartner=o;if(!G.DB.commit())throw Error('Confirmed old-profile fixture not saved');},original);
+  await reloadMenu();assert.deepEqual(await p.evaluate(()=>G.DB.save.firstPartner),original);
+  console.log('PASS legacy five-click save migration: fixed IDs retained, selected old slot confirmed exactly, reload twice stable; independently confirmed old profile unchanged');
+ }finally{await c.close();}
+}
 try{
- for(const [m,w,h,v] of modes)await check('en',m,{width:w,height:h},v,true);
- for(const locale of locales.filter(x=>x!=='en'))await check(locale,'locale-desktop',{width:1280,height:800},false,false);
+ await legacy();
+ if(!process.env.LEGACY_ONLY)for(const [m,w,h,v] of modes)await check('en',m,{width:w,height:h},v,true);
+ if(!process.env.LEGACY_ONLY)for(const locale of locales.filter(x=>x!=='en'))await check(locale,'locale-desktop',{width:1280,height:800},false,false);
  assert.deepEqual(errors,[]);
 }finally{await browser.close();}

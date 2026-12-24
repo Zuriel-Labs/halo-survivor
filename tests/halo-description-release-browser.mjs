@@ -45,10 +45,11 @@ async function enterNew(p,locale,saveScreens=true){
  assert.ok((await cards.first().locator('img').getAttribute('src')).includes('cryo/pod-0'));
  if(saveScreens)await inspect(p,'#scr-test','cryo-closed-'+locale,{strict:true});
  const selected=await p.evaluate(()=>{const ids=G.DB.save.firstPartner.ids;let i=ids.findIndex(d=>G.Moves.BY_ID[G.STARTER_BY[d]?.start]?.kind==='projectile');return i<0?0:i;});
- for(let i=1;i<=5;i++){
+ const taps=await p.evaluate(()=>G.FIRST_PARTNER.taps);
+ for(let i=1;i<=taps;i++){
   await cards.nth(selected).click();
-  const src=await cards.nth(selected).locator('.halo-cryo-frame').getAttribute('src');assert.ok(src.endsWith('pod-'+Math.min(4,i)+'.png'));
-  if(saveScreens&&[2,4,5].includes(i))await snap(p,'cryo-stage-'+i+'-'+locale);
+  const src=await cards.nth(selected).locator('.halo-cryo-frame').getAttribute('src');assert.ok(src.endsWith('pod-'+Math.round(4*i/taps)+'.png'));
+  if(saveScreens&&i<=taps)await snap(p,'cryo-stage-'+i+'-'+locale);
  }
  assert.ok(await cards.nth(selected).locator('.halo-cryo-actor').isVisible());
  await cards.nth(selected).click();
