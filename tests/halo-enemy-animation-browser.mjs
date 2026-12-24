@@ -32,4 +32,3 @@ if(process.env.MONITOR_SCREENSHOT) {await page.waitForTimeout(1300);await page.s
 await page.waitForFunction(()=>G.Judgment.duelCheckpoint().A?.anim?.visualRole==='enemy:monitor',{},{timeout:15000});
 const special=await page.evaluate(()=>{const a=G.Judgment.duelCheckpoint().A;return {role:a.anim.visualRole,r:a.r,expectedRadius:G.Sprites.bodyRadius(493,1.5)*.9,h:a.bodyH,expectedBody:G.Sprites.bodyHeight(493,1.5),title:G.L('text.39db50c9e0')};});assert.equal(special.r,special.expectedRadius);assert.equal(special.h,special.expectedBody);assert.notEqual(special.title,'OF ARCEUS');console.log('Monitor native existing encounter (explicit test hook, not scheduled-run proof):',special);
 assert.deepEqual(errors,[]);await browser.close();
-
