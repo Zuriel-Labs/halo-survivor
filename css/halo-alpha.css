@@ -67,3 +67,15 @@ html.ui-v2 :is(.btn,.gen-tab,.chip,.seg button){--v2-button:#34554b}
 html.ui-v2 .btn.ghost{--v2-button:#253d35}
 html.ui-v2 :is(.gen-tab,.chip,.seg button).on{--v2-button:#47694f}
 html.ui-v2 .btn.gold{--v2-button:#e7c46b}
+
+/* The selected suit replaces its chamber; the existing grid and confirmation
+   geometry are preserved. Actual native type tags replace visible tap hints. */
+.first-art canvas.halo-cryo-selected-actor{height:100%;width:auto;max-width:100%;object-fit:contain;image-rendering:pixelated}
+.first-egg .halo-cryo-type-tags{display:flex;justify-content:center;align-items:center;gap:4px;flex-wrap:wrap;margin-top:5px}
+.first-egg .halo-cryo-type-tags .type{font-size:12px;line-height:1.2;max-width:100%;overflow-wrap:anywhere;text-shadow:1px 1px #101829}
+.first-egg .halo-cryo-art+b{font-size:clamp(12px,2.2vw,18px);line-height:1.2}
+.first-egg.selected.tapped .halo-cryo-selected-actor{animation:halo-cryo-select .2s ease-out}
+@keyframes halo-cryo-select{from{transform:scale(.88);opacity:.7}to{transform:scale(1);opacity:1}}
+@media(max-width:520px){.first-egg .halo-cryo-type-tags .type{font-size:11px}}
+@media(max-height:520px){.first-egg .halo-cryo-type-tags .type{font-size:10px}.first-egg .halo-cryo-art+b{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.first-egg.selected.tapped .halo-cryo-selected-actor{animation:none}}

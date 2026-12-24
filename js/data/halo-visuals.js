@@ -3,7 +3,7 @@
    Enemy visual families are assigned deterministically while preserving original IDs, waves and behaviors. */
 G.HaloVisuals=(()=>{
  const styles=['mark-v','mark-vi','mark-vi-h3','mark-vi-h4'];
- const names=['Mark V (CE)','Mark VI (H2)','Mark VI (H3)','Mark VI (H4)'];
+ const names=['Mark V','Mark VI','Mark VI','Mark VI MOD'];
  const prior={'mkv':'mark-v','mkvi':'mark-vi','mkvi-h3':'mark-vi-h3','mkvi-h4':'mark-vi-h4'};
  const baseId=dex=>parseInt(String(dex),10);
  const enemyArt = Object.freeze({"aggressor-sentinel":{"height":20,"label":"Aggressor Sentinel"},"banished-hunter":{"height":45,"label":"Banished Hunter"},"brute-chieftain":{"height":39,"label":"Brute Chieftain"},"brute-combat-form":{"height":38,"label":"Brute Combat Form"},"brute-jump-pack":{"height":37,"label":"Brute Jump Pack"},"brute-minor":{"height":36,"label":"Brute Minor"},"carrier-form":{"height":26,"label":"Carrier Form"},"crawler-alpha":{"height":25,"label":"Crawler Alpha"},"drone":{"height":22,"label":"Drone"},"elite-combat-form":{"height":33,"label":"Elite Combat Form"},"elite-major":{"height":32,"label":"Elite Major"},"elite-minor":{"height":32,"label":"Elite Minor"},"elite-ranger":{"height":32,"label":"Elite Ranger"},"elite-zealot":{"height":34,"label":"Elite Zealot"},"enforcer-sentinel":{"height":35,"label":"Enforcer Sentinel"},"engineer":{"height":28,"label":"Engineer"},"flood-juggernaut":{"height":48,"label":"Flood Juggernaut"},"grunt-heavy":{"height":24,"label":"Grunt Heavy"},"grunt-minor":{"height":21,"label":"Grunt Minor"},"grunt-mule":{"height":26,"label":"Grunt Mule"},"harbinger":{"height":40,"label":"Harbinger"},"human-combat-form":{"height":30,"label":"Human Combat Form"},"hunter":{"height":45,"label":"Hunter"},"infection-form":{"height":13,"label":"Infection Form"},"jackal":{"height":28,"label":"Jackal"},"knight-commander":{"height":41,"label":"Knight Commander"},"monitor":{"height":15,"label":"Monitor"},"promethean-crawler":{"height":22,"label":"Promethean Crawler"},"promethean-knight":{"height":39,"label":"Promethean Knight"},"promethean-soldier":{"height":32,"label":"Promethean Soldier"},"promethean-watcher":{"height":20,"label":"Promethean Watcher"},"ranged-form":{"height":34,"label":"Ranged Form"},"skirmisher":{"height":28,"label":"Skirmisher"},"skirmisher-major":{"height":29,"label":"Skirmisher Major"},"stalker-form":{"height":23,"label":"Stalker Form"},"tank-form":{"height":44,"label":"Tank Form"}});
@@ -60,7 +60,7 @@ G.HaloVisuals=(()=>{
  }
  function label(dex,role='armor'){
   const id=baseId(dex),s=skin(dex,role),n=styles.indexOf(s);
-  return n>=0?'Spartan '+names[n]+' · S'+String(id).padStart(4,'0'):enemyArt[s]?enemyArt[s].label+' · '+String(id).padStart(4,'0'):(bossRole(role)?'Covenant Commander ':'Covenant Scout ')+String(id).padStart(4,'0');
+  return n>=0?'Spartan '+names[n]:enemyArt[s]?enemyArt[s].label+' · '+String(id).padStart(4,'0'):(bossRole(role)?'Covenant Commander ':'Covenant Scout ')+String(id).padStart(4,'0');
  }
  function source(dex,anim,role=''){const sc=skin(dex,role),a=sc.startsWith('npc-')?(role==='npc:lost'&&anim==='Walk'?'Walk':'Idle'):['Idle','Walk','Attack','Shoot','Charge','Hurt','Faint'].includes(anim)?anim:'Idle';return 'assets/halo/sprites/'+sc+'/'+a+'.png';}
  function portrait(dex,role='armor'){return 'assets/halo/sprites/'+skin(dex,role)+'/portrait.png';}

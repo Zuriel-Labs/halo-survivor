@@ -22,10 +22,10 @@ def text(el, content):
 types={'Normal':'General-purpose','Fire':'Plasma','Water':'Kinetic','Grass':'Recon','Electric':'Arc','Psychic':'Signal','Poison':'Biohazard','Ground':'Demolition','Flying':'Air support','Bug':'Swarm','Rock':'Heavy ordnance','Ice':'Cryogenic','Fighting':'CQB','Ghost':'Stealth','Dragon':'Siege','Fairy':'Support','Steel':'Armored','Dark':'Covert'}
 regions=dict(zip('Kanto Johto Hoenn Sinnoh Unova Kalos Alola Galar Paldea'.split(),['Forerunner Outpost','Installation 04','Reach','Silent Cartographer','New Mombasa','High Charity','Delta Halo','The Ark','Requiem']))
 rarity=dict(zip(['Common','Uncommon','Rare','Epic','Legendary'],['Standard','Field','Specialist','Elite','Prototype']))
-styles=['mark-v','mark-vi','mark-vi-h3','mark-vi-h4']; armor=['Mark V (CE)','Mark VI (H2)','Mark VI (H3)','Mark VI (H4)']
+styles=['mark-v','mark-vi','mark-vi-h3','mark-vi-h4']; armor=['Mark V','Mark VI','Mark VI','Mark VI MOD']
 starters=set(map(int,re.findall(r'\bdex:\s*(\d+)',(ROOT/'js/data/starters.js').read_text().split('G.STARTER_BY')[0])))|{179,228}
 def skin(i): return styles[i%4] if i in starters else 'scout'
-def designation(i): return ('Spartan '+armor[i%4]+f' · S{i:04d}') if i in starters else f'Covenant Scout {i:04d}'
+def designation(i): return ('Spartan '+armor[i%4]) if i in starters else f'Covenant Scout {i:04d}'
 species={}
 for tr in soup('wiki/creatures/index.html').select('table.filterable tbody tr'):
     cells=tr.find_all('td',recursive=False)

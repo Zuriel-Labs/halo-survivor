@@ -48,19 +48,28 @@ G.TestUI = (() => {
       const open = o.cracks[i] === G.FIRST_PARTNER.taps, mon = G.DEX_BY[dex];
       const type = G.FirstPartner.typeOf(dex); // Original offer type and selection rules stay unchanged.
       const pod=String(i+1).padStart(2,'0');
+      const selected=o.selected===i;
+      const name=G.HaloVisuals?.label(dex)||mon.name;
+      const typeNames=mon.types.map(t=>G.U.TYPE_NAME[t]||G.L('type.'+t));
       const b = document.createElement('button');
-      b.type = 'button';b.className = 'first-egg' + (open ? ' hatched' : '') + (o.selected === i ? ' selected' : '');
+      b.type = 'button';b.className = 'first-egg' + (open ? ' hatched' : '') + (selected ? ' selected' : '');
       b.dataset.egg = i;b.dataset.sfx = 'none';b.style.setProperty('--egg-color', G.U.TYPE_COLOR[type]);
-      b.setAttribute('aria-pressed', String(o.selected === i));
-      b.setAttribute('aria-label', open ? G.L('first.select', (G.HaloVisuals?.label(dex)||mon.name)) : G.L('first.crack', pod, o.cracks[i], G.FIRST_PARTNER.taps));
+      b.setAttribute('aria-pressed', String(selected));
+      const action=open ? (selected ? G.L('first.selected') : G.L('first.select',name)) : G.L('first.crack', pod, o.cracks[i], G.FIRST_PARTNER.taps);
+      b.setAttribute('aria-label',[name,typeNames.join(', '),action].join(' · '));
       const art = document.createElement('div');art.className = 'first-art halo-cryo-art';
-      const chamber=document.createElement('div');chamber.className='halo-cryo-pod'+(open?' revealed':'');
-      const podArt=document.createElement('img');podArt.src='assets/halo/cryo/pod-'+Math.min(4,o.cracks[i])+'.png';podArt.alt='';podArt.className='halo-cryo-frame';chamber.append(podArt);
-      if(open){const actor=G.UI.spriteCanvas(dex,64,88,{lively:true,fitContent:true,targetHeight:72,steady:true});actor.classList.add('halo-cryo-actor');chamber.append(actor);}
-      art.append(chamber);
+      if(selected && open){
+        const actor=G.UI.spriteCanvas(dex,84,100,{lively:true,fitContent:true,targetHeight:92,steady:true});
+        actor.classList.add('halo-cryo-selected-actor');actor.setAttribute('aria-hidden','true');art.append(actor);
+      }else{
+        const chamber=document.createElement('div');chamber.className='halo-cryo-pod'+(open?' revealed':'');
+        const podArt=document.createElement('img');podArt.src='assets/halo/cryo/pod-'+Math.min(4,o.cracks[i])+'.png';podArt.alt='';podArt.className='halo-cryo-frame';chamber.append(podArt);
+        if(open){const actor=G.UI.spriteCanvas(dex,64,88,{lively:true,fitContent:true,targetHeight:72,steady:true});actor.classList.add('halo-cryo-actor');actor.setAttribute('aria-hidden','true');chamber.append(actor);}
+        art.append(chamber);
+      }
       b.appendChild(art);
-      const title = document.createElement('b');title.textContent = open ? (G.HaloVisuals?.label(dex)||mon.name) : G.L('first.egg', pod);b.appendChild(title);
-      const sub = document.createElement('span');sub.className = 'first-egg-sub';sub.textContent = open ? G.L(o.selected === i ? 'first.selected' : 'first.selectHint') : G.L('first.taps', o.cracks[i], G.FIRST_PARTNER.taps);b.appendChild(sub);
+      const title=document.createElement('b');title.textContent=name;b.append(title);
+      const sub=document.createElement('span');sub.className='first-egg-sub halo-cryo-type-tags';sub.innerHTML=G.UI.typeChips(mon.types);b.append(sub);
       b.onclick = e => {
         if (G.DB.save.partner || saving) return;
         if (!open) {
