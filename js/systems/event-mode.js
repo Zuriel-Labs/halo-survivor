@@ -204,8 +204,8 @@ G.Event = (() => {
      32 px, else the 64 px one; '' when unknown. */
   function avatarArt(id, size = 40, framed = false) {
     if (typeof id !== 'string' || !AVATAR_BY[id]) return '';
-    const base = 'assets/event-hw26/avatars/' + id + (framed || size <= 32 ? '-32' : '');
-    return `<img class="pt-portrait on-av-art" src="${base}.png" srcset="${base}@2x.png 2x" width="${size}" height="${size}" alt="" draggable="false" style="border-color:#a98cff">`;
+    const base = 'assets/halo/sprites/' + ({hw26:'mark-v','hw26-top10':'mark-vi','hw26-champ':'mark-vi-h4'})[id] + '/portrait.png';
+    return `<img class="pt-portrait on-av-art" src="${base}" width="${size}" height="${size}" alt="" draggable="false" style="border-color:#a98cff">`;
   }
 
   /* How a frame or avatar of the event is earned, read from the server's own tables in the state (owner decision 04.11.2026:
@@ -316,7 +316,7 @@ G.EventMode = (() => {
   /* assets/event-hw26/map-candle.png, loaded on the first event run; until it is ready candles are drawn in code. */
   let candleImg = null;
   function candleArt() {
-    if (!candleImg) { candleImg = new Image(); candleImg.src = 'assets/event-hw26/map-candle.png'; }
+    if (!candleImg) { candleImg = new Image(); candleImg.src = 'assets/halo/world/beacon.png'; }
     return candleImg.complete && candleImg.naturalWidth ? candleImg : null;
   }
   function candle(x, y) {
@@ -332,17 +332,17 @@ G.EventMode = (() => {
           ctx.drawImage(art, Math.round(x - 16), Math.round(y - 30), 32, 32);
           ctx.globalAlpha = 1;
         } else {
-          ctx.fillStyle = '#e9e1cf'; ctx.fillRect(x - 4, y - 16, 8, 16);
-          ctx.fillStyle = '#b9ae96'; ctx.fillRect(x + 1, y - 16, 3, 16);
+          ctx.fillStyle = '#718a9a'; ctx.fillRect(x - 4, y - 16, 8, 16);
+          ctx.fillStyle = '#3d596b'; ctx.fillRect(x + 1, y - 16, 3, 16);
           ctx.fillStyle = '#2b2233'; ctx.fillRect(x - 0.5, y - 19, 1, 3);
         }
         if (this.lit) {
           ctx.globalCompositeOperation = 'lighter';
           const g = ctx.createRadialGradient(x, y - 22, 1, x, y - 22, 16 * f);
-          g.addColorStop(0, 'rgba(255,214,120,.9)'); g.addColorStop(1, 'rgba(255,120,40,0)');
+          g.addColorStop(0, 'rgba(105,222,255,.9)'); g.addColorStop(1, 'rgba(40,155,255,0)');
           ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y - 22, 16 * f, 0, Math.PI * 2); ctx.fill();
           ctx.globalCompositeOperation = 'source-over';
-          if (!art) { ctx.fillStyle = '#ffe9a8'; ctx.beginPath(); ctx.ellipse(x, y - 22, 2.4, 4.5 * f, 0, 0, Math.PI * 2); ctx.fill(); }
+          if (!art) { ctx.fillStyle = '#a8f0ff'; ctx.beginPath(); ctx.ellipse(x, y - 22, 2.4, 4.5 * f, 0, 0, Math.PI * 2); ctx.fill(); }
         } else {
           ctx.fillStyle = 'rgba(170,150,255,' + (0.35 + Math.sin(this.t * 3) * 0.2) + ')';
           ctx.beginPath(); ctx.arc(x, y - 21, 2.5, 0, Math.PI * 2); ctx.fill();
@@ -508,7 +508,7 @@ G.EventMode = (() => {
   /* The floor badge of the HUD line (assets/event-hw26/ui/hud-floor.png, 16 px; @2x on dense screens), loaded on first use. */
   let floorImg = null;
   function floorBadge() {
-    if (!floorImg && typeof Image === 'function') { floorImg = new Image(); floorImg.src = 'assets/event-hw26/ui/hud-floor' + ((globalThis.devicePixelRatio || 1) > 1.25 ? '@2x' : '') + '.png'; }
+    if (!floorImg && typeof Image === 'function') { floorImg = new Image(); floorImg.src = 'assets/halo/ui/map.png'; }
     return floorImg && floorImg.complete && floorImg.naturalWidth ? floorImg : null;
   }
 

@@ -145,7 +145,7 @@ scale-shot|Hardlight Armor Shard Volley`.split('\n').map(s=>s.split('|')));
  G.Moves.instance=function(...args){return relabel(instance.apply(this,args));};
  G.Moves.levelUp=function(m,...args){const ok=levelUp.call(this,m,...args);if(ok)relabel(m);return ok;};
  G.Moves.evolve=function(m,...args){const ok=evolve.call(this,m,...args);if(ok)relabel(m);return ok;};
- const art={ticket:'capsule',ticket10:'backpack',coin:'medal',shiny:'shield',ball:'capsule',ball2:'backpack',ball3:'upgrade',ballLux:'shield',ball4:'battery',berry:'battery'};
+ const art={ticket:'capsule',ticket10:'backpack',coin:'medal',shiny:'shield',ball:'capsule',ball2:'backpack',ball3:'upgrade',ballLux:'shield',ball4:'battery',berry:'battery',sprout:'upgrade'};
  const itemArt={legendary:'upgrade',epic:'shield',rare:'helmet',uncommon:'glove',common:'battery'},cacheArt={pokeball:'capsule','pokeball-free':'backpack','pokeball-cursed':'battery','pokeball-open':'upgrade','pokeball-free-open':'journal','pokeball-cursed-open':'shield'};
  const asset=name=>'assets/halo/ui/'+name+'.png',imgs={};
  const image=name=>imgs[name]||(imgs[name]=Object.assign(new Image(),{src:asset(name)}));

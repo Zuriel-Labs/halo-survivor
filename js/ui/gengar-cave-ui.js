@@ -22,8 +22,21 @@ G.GengarCaveUI = (() => {
     ...['floor25', 'floor40', 'gengar10', 'noheal10', 'candles3000', 'nights10', 'lit300'].map(a => 'ach-' + a),
     'place-1', 'place-2-3', 'place-4-10', 'place-11-25', 'place-26-100'
   ]);
+  const eventArt = name => {
+    const root = 'assets/halo/';
+    if (name.startsWith('egg-dark')) return root + 'cryo/pod-0.png';
+    if (name === 'reward-candles') return root + 'world/beacon.png';
+    if (name === 'reward-dust') return root + 'support/credits.png';
+    if (name === 'hub-tab-play') return root + 'ui/radar.png';
+    if (name === 'hub-tab-book') return root + 'ui/journal.png';
+    if (name === 'hub-tab-nights' || name.startsWith('night-card')) return root + 'ui/calendar.png';
+    if (name === 'reward-avatar') return root + 'ui/helmet.png';
+    if (name === 'badge-first-run') return root + 'ui/upgrade.png';
+    if (name === 'reward-frame') return root + 'ui/shield.png';
+    return root + 'ui/medal.png';
+  };
   const art = (name, w, cls = '', h = w) => ART.has(name)
-    ? `<img class="gc-art ${cls}" src="assets/event-hw26/ui/${name}.png" srcset="assets/event-hw26/ui/${name}@2x.png 2x" width="${w}" height="${h}" alt="" aria-hidden="true" draggable="false">` : '';
+    ? `<img class="gc-art ${cls}" src="${eventArt(name)}" width="${w}" height="${h}" alt="" aria-hidden="true" draggable="false">` : '';
   /* Reward icons in the order of the reward object: candles, dust, the Dark Egg, title, frame, avatar. */
   const rewardArt = (rw, size) => !rw ? '' : [rw.candles && 'reward-candles', rw.dust && 'reward-dust',
     rw.egg && rw.egg.kind === 'dark' && ((rw.egg.shinyX || 1) > 1 ? 'egg-dark-shiny' : 'egg-dark'), rw.title && 'reward-title', rw.frame && 'reward-frame',

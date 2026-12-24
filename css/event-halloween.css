@@ -15,7 +15,7 @@
 .gc-head {
   display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px;
   background: linear-gradient(90deg, rgba(10, 8, 26, .82) 0, rgba(10, 8, 26, .55) 45%, rgba(10, 8, 26, .1) 75%),
-    url("../assets/event-hw26/hub-background.png") 70% 62% / cover no-repeat, var(--ev-night);
+    url("../assets/halo/region-outpost.png") 70% 62% / cover no-repeat, var(--ev-night);
   image-rendering: pixelated;
   box-shadow: inset 0 0 0 2px #4a3796, 0 2px 0 #07041a;
   min-height: 64px;
@@ -26,7 +26,7 @@
 .gc-candles { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; color: var(--ev-flame); white-space: nowrap; }
 .gc-candle-ico {
   display: inline-block; width: 16px; height: 16px; margin-right: 2px; vertical-align: -3px;
-  background: url("../assets/event-hw26/event-candle.png") center / 16px 16px no-repeat; image-rendering: pixelated;
+  background: url("../assets/halo/world/beacon.png") center / 16px 16px no-repeat; image-rendering: pixelated;
 }
 .gc-tabs { flex-wrap: wrap; }
 .gc-body { overflow: auto; min-height: 0; }
@@ -106,7 +106,7 @@ html.ev-hw26 #scr-menu .menu-item.play { box-shadow: 0 0 0 2px var(--ev-pumpkin)
     radial-gradient(ellipse 55% 40% at 82% 6%, rgba(143, 108, 255, .18), transparent 70%),
     linear-gradient(rgba(38, 18, 92, .18), rgba(24, 12, 60, .24));
 }
-.ev-decor { background: url("../assets/event-hw26/menu-night-decor.png") center bottom / cover no-repeat; image-rendering: pixelated; opacity: .9; }
+.ev-decor { background: linear-gradient(0deg, rgba(14,29,43,.22), transparent); image-rendering: pixelated; opacity: .9; }
 .ev-decor i { position: absolute; display: block; }
 .ev-fog {
   left: -10%; right: -10%; bottom: -4%; height: 26%;
@@ -118,7 +118,7 @@ html.ev-hw26 #scr-menu .menu-item.play { box-shadow: 0 0 0 2px var(--ev-pumpkin)
 /* Map candles (32 px art) in the grass at the bottom edges; whole-number scale. */
 .ev-candle {
   --s: 1; width: calc(32px * var(--s)); height: calc(32px * var(--s));
-  background: url("../assets/event-hw26/map-candle.png") 0 0 / 100% 100% no-repeat; image-rendering: pixelated;
+  background: url("../assets/halo/world/beacon.png") 0 0 / 100% 100% no-repeat; image-rendering: pixelated;
   animation: ev-flicker 1.7s steps(1, end) infinite;
 }
 .ev-candle.c1 { left: 3%; bottom: 5%; }
@@ -130,7 +130,7 @@ html.ev-hw26 #scr-menu .menu-item.play { box-shadow: 0 0 0 2px var(--ev-pumpkin)
    the banner above the Play group opens the cave. */
 .ev-cave {
   --s: 1; position: absolute; z-index: -1; width: calc(144px * var(--s)); height: calc(144px * var(--s)); pointer-events: none;
-  background: url("../assets/event-hw26/hub-background.png") calc(-176px * var(--s)) 0 / calc(320px * var(--s)) calc(180px * var(--s)) no-repeat;
+  background: url("../assets/halo/region-outpost.png") calc(-176px * var(--s)) 0 / calc(320px * var(--s)) calc(180px * var(--s)) no-repeat;
   image-rendering: pixelated;
   -webkit-mask-image: radial-gradient(ellipse 66% 66% at 60% 54%, #000 46%, transparent 92%);
   mask-image: radial-gradient(ellipse 66% 66% at 60% 54%, #000 46%, transparent 92%);
@@ -158,14 +158,14 @@ html.ev-hw26 #scr-menu [data-go=cave] { display: none; }
   display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; margin: 0; padding: 8px 18px 8px 12px;
   border: 0; border-radius: 16px; cursor: pointer; text-align: left; color: #f1eaff; text-shadow: 0 1px 0 #07041a;
   background: linear-gradient(90deg, rgba(18, 12, 42, .94) 0, rgba(18, 12, 42, .74) 50%, rgba(18, 12, 42, .3)),
-    url("../assets/event-hw26/hub-card.png") right 30% / auto 220% no-repeat, #1a1240;
+    url("../assets/halo/region-outpost.png") right 30% / auto 220% no-repeat, #1a1240;
   image-rendering: pixelated;
   box-shadow: 0 0 0 2px var(--ev-violet), 0 0 16px rgba(143, 108, 255, .5), 0 10px 28px rgba(5, 12, 32, .38);
 }
 #scr-menu .ev-banner::before { display: none; }
 #scr-menu .ev-banner:hover, #scr-menu .ev-banner:focus-visible { outline: none; filter: brightness(1.12);
   box-shadow: 0 0 0 3px var(--ev-lilac), 0 0 22px rgba(143, 108, 255, .7), 0 10px 28px rgba(5, 12, 32, .38); }
-.ev-banner-ico { flex: none; width: 48px; height: 48px; background: url("../assets/event-hw26/hub-tab-play@2x.png") 0 0 / 100% 100% no-repeat; image-rendering: pixelated; }
+.ev-banner-ico { flex: none; width: 48px; height: 48px; background: url("../assets/halo/ui/radar.png") 0 0 / 100% 100% no-repeat; image-rendering: pixelated; }
 .ev-banner-t { display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto; }
 #scr-menu .ev-banner b { font-size: 22px; font-weight: 800; letter-spacing: .3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #f1eaff; }
 #scr-menu .ev-banner small { display: block; font-size: 13px; color: #cbb9ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -182,7 +182,7 @@ html.ev-hw26 #scr-menu [data-go=cave] { display: none; }
 /* Phones held sideways: one compact line across the grid, title and subtitle side by side. */
 @media (max-height: 520px) {
   #scr-menu .ev-banner { grid-column: 1 / -1; min-height: 30px; gap: 8px; padding: 2px 10px 2px 6px; border-radius: 10px; }
-  .ev-banner-ico { width: 24px; height: 24px; background-image: url("../assets/event-hw26/hub-tab-play.png"); }
+  .ev-banner-ico { width: 24px; height: 24px; background-image: url("../assets/halo/ui/radar.png"); }
   .ev-banner-t { flex-direction: row; align-items: baseline; gap: 8px; }
   #scr-menu .ev-banner b { font-size: 14px; }
   #scr-menu .ev-banner small { font-size: 11px; }
@@ -191,7 +191,7 @@ html.ev-hw26 #scr-menu [data-go=cave] { display: none; }
 /* The entry in the Play group shows the hub card art behind its text. */
 #scr-menu .mg-play-side [data-go=cave] {
   background: linear-gradient(90deg, rgba(18, 12, 42, .92) 0, rgba(18, 12, 42, .7) 55%, rgba(18, 12, 42, .25)),
-    url("../assets/event-hw26/hub-card.png") right 30% / auto 160% no-repeat, #1a1240;
+    url("../assets/halo/region-outpost.png") right 30% / auto 160% no-repeat, #1a1240;
   image-rendering: pixelated;
 }
 #scr-menu .mg-play-side [data-go=cave], #scr-menu .mg-play-side [data-go=cave] small, #scr-menu .mg-play-side [data-go=cave] span { color: #f1eaff; }
@@ -212,8 +212,8 @@ html.ev-hw26 #scr-menu [data-go=cave] { display: none; }
 /* Dark Egg in the incubator: the 38×50 art (egg-dark-incubator) in place of the drawn egg; the night-10 egg glows. */
 .egg-art.dark {
   filter: none; border: 0; border-radius: 0; width: 38px; height: 50px; image-rendering: pixelated;
-  background: url(../assets/event-hw26/ui/egg-dark-incubator.png) center / 38px 50px no-repeat;
-  background-image: image-set(url(../assets/event-hw26/ui/egg-dark-incubator.png) 1x, url(../assets/event-hw26/ui/egg-dark-incubator@2x.png) 2x);
+  background: url(../assets/halo/cryo/pod-0.png) center / 38px 50px no-repeat;
+  background-image: image-set(url(../assets/halo/cryo/pod-0.png) 1x, url(../assets/halo/cryo/pod-0.png) 2x);
 }
 .egg-art.dark.sparkle { filter: drop-shadow(0 0 6px #c9a6ff); }
 
