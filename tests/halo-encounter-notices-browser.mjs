@@ -7,7 +7,7 @@ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'
 const root=process.env.HALO_FIXTURE_ROOT||process.cwd(),origin='https://halo-encounters-fixture.invalid',out=process.env.SCREENSHOT_DIR;
 const mime={'.html':'text/html','.css':'text/css','.js':'text/javascript','.json':'application/json','.png':'image/png','.svg':'image/svg+xml','.webp':'image/webp','.woff2':'font/woff2','.ttf':'font/ttf'};
 if(out)await mkdir(out,{recursive:true});
-const modes=[['desktop-classic',1600,1000,false,'en'],['desktop-v2',1280,800,true,'en'],['mobile-classic',390,844,false,'en'],['mobile-v2',390,844,true,'en'],['landscape-v2',844,390,true,'en'],['ru-mobile',390,844,true,'ru'],['de-landscape',844,390,true,'de'],['ja-mobile',390,844,true,'ja']];
+const modes=[['desktop-classic',1600,1000,false,'en'],['desktop-v2',1280,800,true,'en'],['mobile-classic',390,844,false,'en'],['mobile-v2',390,844,true,'en'],['landscape-v2',844,390,true,'en'],['ru-mobile',390,844,true,'ru'],['de-landscape',844,390,true,'de'],['ja-mobile',390,844,true,'ja'],...['es','pt-BR','fr','it','tr','vi','zh','zh-Hant'].map(l=>['locale-'+l,1280,800,false,l])];
 try{for(const [mode,w,h,v2,lang] of modes.filter(m=>!process.env.CASE||m[0]===process.env.CASE)){
  const c=await browser.newContext({viewport:{width:w,height:h},hasTouch:mode.includes('landscape'),serviceWorkers:'block'});
  await c.addInitScript(({lang,v2})=>{if(window===window.top){localStorage.setItem('ps.lang',lang);if(v2)localStorage.setItem('pt.uiV2','1');}},{lang,v2});
@@ -41,7 +41,9 @@ try{for(const [mode,w,h,v2,lang] of modes.filter(m=>!process.env.CASE||m[0]===pr
    const l=G.Events.lostRef,p=G.Game.player;l.x=p.x+2200;l.y=p.y-1000;l.tx=p.x-2200;l.ty=p.y+500;l.grant=false;
  });
  await p.waitForTimeout(350);
- assert.ok(await p.evaluate(()=>G.Spawner.banner()?.text.includes(G.L('halo.support.lostName'))));
+ assert.equal(await p.evaluate(()=>G.Spawner.banner()?.text||''),await p.evaluate(()=>G.L('halo.rescue.incoming',G.L('halo.support.lostName'))));
+ const copy=await p.evaluate(()=>['incoming','follow','failed','timeout','saved'].map(k=>G.L('halo.rescue.'+k,G.L('halo.support.lostName'))));
+ assert.ok(copy.every(v=>v&&!v.includes('{0}')&&!v.includes('halo.rescue.')));
  if(out)await p.screenshot({path:resolve(out,'encounter-native-'+mode+'.png')});
  await p.evaluate(()=>{
    G.Spawner.say('',0,true);
