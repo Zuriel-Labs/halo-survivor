@@ -39,10 +39,13 @@ const server=http.createServer(async(req,res)=>{
     let name;try{name=decodeURIComponent(u.pathname).replace(/^\/+/, '')||'index.html';}catch{return reply(res,400,'Bad path');}
     if(name.split('/').some(x=>x.startsWith('.')||x.includes('\\')))return reply(res,404,'Not found');
     if(name==='privacy')name='privacy.html';
+    if(name==='types'||name==='types/')name='wiki/types/index.html';
     if(name==='wiki'||name==='wiki/')name='wiki/index.html';
+    if(name.startsWith('wiki/')&&name.endsWith('/'))name+='index.html';
     if(name==='js/data/music.js'||/\.(mp3|ogg|wav|m4a|mid|midi)$/i.test(name))return reply(res,404,'Audio not available');
     if(!allowFiles.has(name)&&!allowRoots.has(name.split('/')[0]))return reply(res,404,'Not found');
-    const path=realpathSync(resolve(root,name));
+    let path=realpathSync(resolve(root,name));
+    if(name.startsWith('wiki/')&&statSync(path).isDirectory())path=realpathSync(resolve(path,'index.html'));
     if(!path.startsWith(root+sep))return reply(res,404,'Not found');
     const st=statSync(path);if(!st.isFile())return reply(res,404,'Not found');
     res.writeHead(200,{...security,'Content-Type':mime[extname(path)]||'application/octet-stream','Content-Length':st.size,'Cache-Control':'no-cache'});

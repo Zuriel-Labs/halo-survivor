@@ -212,7 +212,7 @@
       const sel = document.createElement('select');
       sel.className = 'field';
       sel.style.maxWidth = '320px';
-      sel.innerHTML = G.L('ui.b72664cf1a') + titles.map(t => `<option ${t === P.title ? 'selected' : ''}>${esc(t)}</option>`).join('');
+      sel.innerHTML = G.L('ui.b72664cf1a') + titles.map(t => `<option ${(G.HaloDynamic?.titleLabel(P.title)||P.title) === t ? 'selected' : ''}>${esc(t)}</option>`).join('');
       sel.onchange = () => { P.title = sel.value; edited(); };
       box.appendChild(sel);
       if (!titles.length) box.insertAdjacentHTML('beforeend', G.L('ui.5ea5e532fe'));
@@ -288,7 +288,7 @@
     function showData(d) {
       const b = d.best || {};
       const body = $('prof-body');
-      body.innerHTML = G.L('ui.80b2fd57a5', esc(d.name || '???'), d.title ? `<span class="prof-title">${esc(d.title)}</span>` : '', fmt(b.solo || 0), fmt(b.group || 0), b.level || 0, (b.bosses || 0).toLocaleString(G.I18n.locale()), b.legends || 0, (b.kills || 0).toLocaleString(G.I18n.locale()), b.medals || 0);
+      body.innerHTML = G.L('ui.80b2fd57a5', esc(d.name || '???'), d.title ? `<span class="prof-title">${esc(G.HaloDynamic?.titleLabel(d.title)||d.title)}</span>` : '', fmt(b.solo || 0), fmt(b.group || 0), b.level || 0, (b.bosses || 0).toLocaleString(G.I18n.locale()), b.legends || 0, (b.kills || 0).toLocaleString(G.I18n.locale()), b.medals || 0);
       const favs = $('prof-favs');
       // Read-only view: the same explicit Normal / Shiny word as the editable slots (existing goals.fav.* keys), the sparkle icon stays,
       // and the slot is a named group for assistive technology. No focus, click or key handler: nothing here selects or saves.

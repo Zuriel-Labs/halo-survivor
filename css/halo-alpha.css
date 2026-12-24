@@ -30,3 +30,40 @@ body{background:#091518}
 #scr-menu .menu-item.mg-unavail small{color:#a1b4a4}
 #scr-menu .menu-item.mg-unavail:hover,#scr-menu .menu-item.mg-unavail:focus-visible{background:#3f5b4c}
 #menu-partner{background:radial-gradient(ellipse at center,#385448,#1a3032)!important;border-color:#8ca796}
+
+/* Original six-card grid and tap counters retained; authored cryo door frames
+   share a fixed stage and reveal the regular native sprite canvas. */
+.first-art.halo-cryo-art{position:relative}
+.first-art .halo-cryo-pod{height:100%;width:100%;position:relative;display:flex;align-items:center;justify-content:center}
+.first-art .halo-cryo-frame{height:100%;width:auto;max-width:100%;object-fit:contain;image-rendering:pixelated}
+.first-art canvas.halo-cryo-actor{position:absolute;width:min(56px,68%);height:82%;bottom:7%;left:53%;transform:translateX(-50%);object-fit:contain;image-rendering:pixelated}
+.first-egg.tapped .first-art.halo-cryo-art{animation:none}
+.first-egg.hatched.tapped .halo-cryo-actor{animation:halo-cryo-awaken .22s ease-out}
+@keyframes halo-cryo-awaken{from{opacity:0;transform:translate(-50%,4px)}to{opacity:1;transform:translate(-50%,0)}}
+@media(prefers-reduced-motion:reduce){.first-egg.hatched.tapped .halo-cryo-actor{animation:none}}
+
+/* Paint the native pixel frame and V2 plate tokens, retaining every slice and
+   layout metric. Keep semantic danger, selected and rarity state contrasts. */
+:root {
+ --pt-deep:#203d36;--pt-wave:#9fd4ac;--pt-white:#f1f4e8;--pt-yellow:#e7c46b;--pt-ink:#132725;
+ --pt-frame:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' shape-rendering='crispEdges'%3E%3Cpath fill='%23132725' d='M2 0h8v1h1v1h1v8h-1v1h-1v1H2v-1H1v-1H0V2h1V1h1z'/%3E%3Cpath fill='%237a9e83' d='M3 2h6v1h1v6h-1v1H3V9H2V3h1z'/%3E%3Cpath fill='%23203d36' d='M3 3h6v6H3z'/%3E%3C/svg%3E");
+}
+html.ui-v2 {
+ --v2-ink:#eff4e7;--v2-muted:#b8cebc;--v2-surface:#1c342e;--v2-surface-top:#304b42;
+ --v2-well:#142b27;--v2-line:#77977d;--v2-accent:#8dcc9f;--v2-warm:#e7c46b;
+ --plate-paper:#304b42;--plate-text:#eaf1e5;--plate-muted:#c2d3c1;--plate-line:#809e86;
+ --plate-accent:#83b99a;--plate-secondary:#739a9e;--plate-collect:#c6a262;
+ --plate-panel:#253f37;--plate-red:#944e40;--plate-violet:#565d50;--plate-green:#426d51;
+ --plate-indigo:#395a60;--plate-scrim:#0a201bbe;--plate-gold:#e7c46b;--plate-gold-ink:#1b2823;
+ --plate-hero-ink:#f4f3e0;--plate-hero-rim:#cfb66d;--plate-hero-accent:#d5bb73;
+ --plate-lip:#142925;--plate-shadow:0 5px 12px #07181175;--plate-foil:#e6f2df2e;
+ --plate-reward-ink:#f1d890;
+}
+html.ui-v2 #scr-menu .menu-stats { background:linear-gradient(180deg,#3a5547,#203a35);color:var(--plate-text) }
+html.ui-v2 #scr-menu .partner-card .nm {background:linear-gradient(125deg,#dbc186,#a68a41);color:#152725}
+html.ui-v2 #scr-menu [data-shortcut="news"]{--plate-face:#40564d;--plate-tone:#b9bd83}
+html.ui-v2 #topbar{background:#213c34ec}
+html.ui-v2 :is(.btn,.gen-tab,.chip,.seg button){--v2-button:#34554b}
+html.ui-v2 .btn.ghost{--v2-button:#253d35}
+html.ui-v2 :is(.gen-tab,.chip,.seg button).on{--v2-button:#47694f}
+html.ui-v2 .btn.gold{--v2-button:#e7c46b}

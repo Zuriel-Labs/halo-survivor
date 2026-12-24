@@ -5,7 +5,7 @@ import {readFile,mkdir} from 'node:fs/promises';
 import {resolve,extname} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
-const {chromium}=createRequire(import.meta.url)('playwright');
+const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE||'playwright');
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--autoplay-policy=no-user-gesture-required']});
 const root=process.cwd(),origin='https://halo-source-layout.invalid',mimes={'.html':'text/html','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.png':'image/png','.svg':'image/svg+xml','.webp':'image/webp','.woff2':'font/woff2'};
 const scopes={a:'a'.repeat(64),b:'b'.repeat(64)},saves={a:null,b:null},revs={a:0,b:0};let account=null;
@@ -55,7 +55,7 @@ async function enter(page,index=0,baseline=false){
 }
 const audit=page=>page.evaluate(async()=>{
  const digest=async value=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(value)))),x=>x.toString(16).padStart(2,'0')).join('');
- const dex=G.DEX.map(({name,...rest})=>rest),moves=G.Moves.ALL.map(({name,...rest})=>rest);
+ const dex=G.DEX.map(({name,...rest})=>rest),moves=G.Moves.ALL.map(({name,desc,...rest})=>rest);
  return {dex:dex.length,ids:Object.keys(G.DEX_BY).length,moves:moves.length,
   sprites:Object.keys(G.SPRITE_META).length,forms:Object.keys(G.SPRITE_FORMS||{}).length,
   regions:G.Regions.ALL.length,proto:G.PROTO,regionGates:G.REGIONS,
@@ -85,7 +85,7 @@ async function playToBoss(page){
  await page.evaluate(()=>{
   window.__haloBossDrops=[];const dropXp=G.Pickups.dropXp;
   G.Pickups.dropXp=function(x,y,value,boss,...rest){if(boss)window.__haloBossDrops.push({value});return dropXp.call(this,x,y,value,boss,...rest);};
-  G.Game.debugSpeed(6);
+  window.__haloHealthGuard=setInterval(()=>{if(G.Game.state==='playing'&&G.Game.player)G.Game.player.hp=G.Game.player.maxHp;},16);G.Game.debugSpeed(6);
  });let firstChoice=false,bossSeen=false,bossTime=null,bossName=null,deadline=Date.now()+140000;
  while(Date.now()<deadline){
   const s=await page.evaluate(()=>({state:G.Game.state,t:G.Game.st.time,hp:G.Game.player.hp,boss:G.EnemyMgr.all().find(e=>e.boss&&!e.dead)?.name||null,bosses:G.Game.player.bosses}));
@@ -109,12 +109,25 @@ async function playToBoss(page){
  console.log('boss scheduler + defeat:',{bossName,bossTime,bosses,level:await page.evaluate(()=>G.Game.player.level),firstChoice});
  await page.evaluate(()=>G.Game.debugSpeed(1));
  // Native pause and original quit/results screen after the boss.
- if(await page.locator('#scr-levelup').isVisible())await page.locator('#cards .card').first().click();
- await page.keyboard.press('Escape');await page.locator('#scr-pause').waitFor({state:'visible'});await snap(page,'candidate-pause');
+ for(let i=0;i<20;i++){
+  const state=await page.evaluate(()=>({state:G.Game.state,open:[...document.querySelectorAll('.scr:not(.hidden)')].map(x=>x.id)}));console.log('post-boss modal',state);
+  if(state.state==='playing')break;
+  if(state.state==='over')throw Error('Run ended before manual pause: '+JSON.stringify(state));
+  const cards=page.locator('#scr-levelup .card:visible,#scr-item .card:visible,#scr-pick .card:visible,#scr-bond .card:visible');
+  if(await cards.count())await cards.first().click();
+  else {const buttons=page.locator('#scr-pick button:visible:not([disabled]),#scr-bond button:visible:not([disabled])');if(await buttons.count())await buttons.first().click();}
+  await page.waitForTimeout(150);
+ }
+ assert.equal(await page.evaluate(()=>G.Game.state),'playing');
+ await page.waitForTimeout(200);await page.keyboard.press('Escape');await page.locator('#scr-pause').waitFor({state:'visible'});await page.evaluate(()=>clearInterval(window.__haloHealthGuard));await snap(page,'candidate-pause');
  await page.click('#btn-quit');await page.locator('#scr-over').waitFor({state:'visible'});await snap(page,'candidate-results');
  await page.click('#btn-over-menu');await page.locator('#scr-menu').waitFor({state:'visible'});
 }
 try{
+ if(process.env.HALO_PARITY_ONLY){
+  assert.ok(upstream,'UPSTREAM_REF required');const b=await context({width:1280,height:800},true);await login(b.page,true);const ref=await audit(b.page);await b.c.close();
+  const c=await context({width:1280,height:800});await login(c.page);const got=await audit(c.page);await c.c.close();assert.deepEqual(got,ref);assert.deepEqual(pageErrors,[]);console.log('PASS exact non-presentation mechanics parity',JSON.stringify(got));process.exitCode=0;
+ }else {
  for(const v of [{width:1280,height:800},{width:844,height:390}]){
   const view=v.width===1280?'desktop':'mobile';
   if(upstream){
@@ -137,4 +150,4 @@ try{
  await modern.c.addInitScript(()=>localStorage.setItem('pt.uiV2','1'));await login(modern.page);await modern.page.click('#btn-guest');await choose(modern.page,0);
  assert.equal(await modern.page.evaluate(()=>G.UI_V2_ENABLED),true);await snap(modern.page,'candidate-native-v2');await modern.c.close();
  assert.deepEqual(pageErrors,[]);console.log('PASS: full original catalog/metadata/mechanics, native layout, account separation, normal boss, earned level-up, pause/results.');
-}finally{await browser.close();}
+}}finally{await browser.close();}

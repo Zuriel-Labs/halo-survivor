@@ -182,7 +182,7 @@ G.Mega = (() => {
     return m;
   }
 
-  const title = m => G.L('mega.' + m.kind, G.DEX_BY[m.dex].name);
+  const title = m => G.L('mega.' + m.kind, G.HaloVisuals?.label(m.dex, 'boss') || G.DEX_BY[m.dex].name);
 
   /* Make e a Mega boss: stronger now, Mega Evolution after transformAt seconds. */
   function arm(e, m) {

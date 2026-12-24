@@ -134,3 +134,13 @@ footer{max-width:1220px;margin:0 auto;padding:0 16px 32px;font-size:14px;color:v
 @keyframes bob{50%{transform:translateY(-5px)}}@keyframes rise{from{opacity:0;transform:translateY(10px)}}@keyframes slide{from{opacity:0;transform:translateX(-8px)}}
 @keyframes pop{from{opacity:0;transform:translateY(-4px)}}@keyframes artin{from{opacity:0;transform:scale(.94)}}@keyframes shine{from{background-position:150% 0}to{background-position:-100% 0}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* Halo field-manual styling: original document geometry and native controls. */
+:root{--bg:#111b25;--panel:#192a35;--panel2:#203844;--line:#36525d;--line2:#466b6e;--tx:#eaf4ed;--tx2:#c7d8cf;--mut:#9caea8;--gold:#e7c875;--cyan:#78e0d2;--ok:#a4dda6;--warn:#ffca76}
+.wiki-art{image-rendering:pixelated;object-fit:contain;display:inline-block;vertical-align:middle}
+.archive-label{color:var(--warn);font-size:.8rem;letter-spacing:.13em;font-weight:700}
+.archive-notice{border-left-color:var(--warn)}
+.source-credit{font-size:.82rem;color:var(--mut)}
+.chart-strong{color:#a4dda6;font-weight:700}
+.chart-weak{color:#ffc487;font-weight:700}
+.chart-neutral{color:var(--mut)}

@@ -17,7 +17,7 @@
       this.id = nextId++;
       this.def = def;
       this.dex = def.dex;
-      this.name = (G.DEX_BY[def.dex] && G.DEX_BY[def.dex].name) || def.name;
+      this.name = G.HaloVisuals?.label(def.dex, boss ? 'boss' : 'enemy') || (G.DEX_BY[def.dex] && G.DEX_BY[def.dex].name) || def.name;
       this.x = x; this.y = y;
       this.boss = boss;
       this.scale = boss ? bossScale(def.dex) : 1;
@@ -86,7 +86,7 @@
 
     createVisuals(dex, scale, shiny) {
       const scope = G.Sprites.createScope({ critical: this.visualCritical });
-      this.anim = new G.Sprites.Animator(dex, scale, shiny, scope);
+      this.anim = new G.Sprites.Animator(dex, scale, shiny, scope, this.boss ? 'boss' : 'enemy');
       this.visualProbe = G.Sprites.createScope({ critical: this.visualCritical });
     }
 
@@ -132,11 +132,11 @@
     drawVisuals(ctx, x, y, opts) {
       if (this.visualTerminal || this.visualSuspended) return;
       const requested = new Set(), a = this.anim;
-      const current = this.visualProbe.sheet(a.dex, a.cur, a.shiny);
+      const current = this.visualProbe.sheet(a.dex, a.cur, a.shiny, a.visualRole);
       if (current) requested.add(current);
       let ready = !!current?.ready;
       if (!ready) {
-        const idle = this.visualProbe.sheet(a.dex, 'Idle', a.shiny);
+        const idle = this.visualProbe.sheet(a.dex, 'Idle', a.shiny, a.visualRole);
         if (idle) requested.add(idle);
         ready = !!idle?.ready;
       }
@@ -842,10 +842,11 @@
 
       if (this.dead) return;
 
+      const displayH = G.HaloVisuals ? G.Sprites.displayHeight(this.anim) : this.bodyH;
       if (this.stunT > 0) {
         const phases = G.Settings.fx < 1 ? [0] : [0, 2.094, 4.188];
         const phase = performance.now() / 1000 * 5;
-        const centerY = this.y - lift - this.bodyH - 6;
+        const centerY = this.y - lift - displayH - 6;
         for (const offset of phases) {
           const angle = phase + offset;
           G.VFX.draw(ctx, 'star', 'electric', this.x + 9 * Math.cos(angle), centerY + 3 * Math.sin(angle), { alpha, scale: 0.6 });
@@ -873,11 +874,11 @@
 
       // Show support-role icons above enemies so they can be prioritized.
       const SUP = { healer: 'heart', shielder: 'shield', summoner: 'friends' };
-      if (SUP[this.behavior]) G.Icons.draw(ctx, SUP[this.behavior], Math.round(this.x - 6), Math.round(this.y - this.bodyH - (this.hp < this.maxHp ? 26 : 18)), 12);
+      if (SUP[this.behavior]) G.Icons.draw(ctx, SUP[this.behavior], Math.round(this.x - 6), Math.round(this.y - lift - displayH - (this.hp < this.maxHp ? 26 : 18)), 12);
 
       if (this.boss || this.hp < this.maxHp) {
         const w = this.boss ? 90 : Math.max(22, this.r * 2);
-        const y = this.y - this.bodyH - 10;
+        const y = this.y - lift - displayH - 10;
         ctx.fillStyle = 'rgba(0,0,0,.6)';
         ctx.fillRect(this.x - w / 2, y, w, 3.4);
         ctx.fillStyle = this.boss ? '#ffcb3d' : '#ff5f6d';

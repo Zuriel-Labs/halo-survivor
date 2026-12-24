@@ -172,7 +172,8 @@ G.HUD = (() => {
   // SpriteCollab portrait at 1:1, cropped from 40 to 36 px and clipped to the round frame in the partner's primary type colour.
   // Falls back to a crop of the Idle frame while the portrait is loading or missing.
   function drawPortrait(ctx,pl,x,y,size) {
-    const pt=G.Sprites.portrait(pl.dex,pl.shiny);
+    const role=pl.anim?.visualRole || ('player:' + (pl.starterDex||pl.dex));
+    const pt=G.Sprites.portrait(pl.dex,pl.shiny,role);
     const frame=G.U.TYPE_COLOR[pl.mon.types[0]]||'#8fa3c4';
     circle(ctx,x-4,y-4,size+8);ctx.fillStyle=C.ink;ctx.fill();
     circle(ctx,x-2,y-2,size+4);ctx.fillStyle=frame;ctx.fill();
@@ -185,13 +186,15 @@ G.HUD = (() => {
       return;
     }
     lastPortrait={dex:pl.dex,src:null,size};
-    const sheet=G.Sprites.sheet(pl.dex,'Idle',pl.shiny),m=G.Sprites.animMeta(pl.dex,'Idle',pl.shiny);
+    const sheet=G.Sprites.sheet(pl.dex,'Idle',pl.shiny,false,role),original=G.Sprites.animMeta(pl.dex,'Idle',pl.shiny);
+    const view=G.Sprites.displayFrame(sheet,original);
+    const m=view||original;
     if (!sheet?.ready || !m) { ctx.restore(); return; }
-    const key=pl.dex+':'+pl.shiny;
+    const key=pl.dex+':'+pl.shiny+':'+(G.HaloVisuals?.skin(pl.dex,role)||'');
     let crop=portraits.get(key);
     if (!crop) {
       const c=document.createElement('canvas');c.width=m.w;c.height=m.h;
-      const cx=c.getContext('2d');cx.drawImage(sheet.img,0,0,m.w,m.h,0,0,m.w,m.h);
+      const cx=c.getContext('2d');cx.drawImage(view?.img||sheet.img,0,0,m.w,m.h,0,0,m.w,m.h);
       // Privacy browsers may refuse canvas reads: then the portrait is the top-centred square of the frame.
       let data=null;
       try{data=cx.getImageData(0,0,m.w,m.h).data;}catch(error){if(!readFailed){readFailed=true;console.error('[HUD] portrait crop without canvas read:',error);}}
@@ -203,7 +206,7 @@ G.HUD = (() => {
       }else{const side=Math.max(1,Math.min(m.w,m.h));crop=[Math.floor((m.w-side)/2),0,side,side];}
       portraits.set(key,crop);
     }
-    ctx.drawImage(sheet.img,...crop,x,y,size,size);ctx.restore();
+    ctx.drawImage(view?.img||sheet.img,...crop,x,y,size,size);ctx.restore();
   }
 
   // Returns the edge arrow placement for a world point, or null when it is on screen.
@@ -554,7 +557,7 @@ G.HUD = (() => {
       if (room >= 180) { x = left + P + 10; barW = room; } else y = Math.round((G.KoMegaUI?.rect?.anchor === 'minimap' ? G.KoMegaUI.rect.bottom + 4 : map.y + map.size) + 30);
     }
     const ax = x - P - 10, ay = y - 9;
-    const pt = G.Sprites.portrait(boss.dex, boss.shiny);
+    const pt = G.Sprites.portrait(boss.dex, boss.shiny, 'boss');
     circle(ctx, ax - 3, ay - 3, P + 6); ctx.fillStyle = C.ink; ctx.fill();
     circle(ctx, ax - 1, ay - 1, P + 2); ctx.fillStyle = C.yellow; ctx.fill();
     ctx.save(); circle(ctx, ax, ay, P); ctx.fillStyle = C.deep; ctx.fill(); ctx.clip();
@@ -1040,7 +1043,9 @@ G.HUD = (() => {
       const trail = clearTrail(fieldHp, this, f);
       if (this.boss || this.hp < this.maxHp) {
         const w = this.boss ? 90 : Math.max(22, this.r * 2);
-        clearBar(ctx, this.x - w / 2, this.y - this.bodyH - 10, w, 3.4, 1, f, this.boss ? C.yellow : '#ff5f6d', trail);
+        const displayH=G.HaloVisuals?G.Sprites.displayHeight(this.anim):this.bodyH;
+        const lift=(this.flying&&!this.boss?1+Math.sin(this.bob)*1.5:0)+(this.jumpLift||0);
+        clearBar(ctx, this.x - w / 2, this.y - (G.HaloVisuals?lift:0) - displayH - 10, w, 3.4, 1, f, this.boss ? C.yellow : '#ff5f6d', trail);
       }
       return result;
     };

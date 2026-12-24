@@ -225,7 +225,7 @@ G.UI = (() => {
     for (const other of live) if (!other.suspended && other.critical) criticalCount++;
     s.critical = !!(s.opts.hero || s.opts.fitContent) && criticalCount < MAX_CRITICAL_PREVIEWS;
     const old = s.a, scope = G.Sprites.createScope({ critical: s.critical });
-    const a = new G.Sprites.Animator(s.dex, old.scale, old.shiny, scope);
+    const a = new G.Sprites.Animator(s.dex, old.scale, old.shiny, scope, old.visualRole);
     // Reopening ownership must not restart an animation or alter its phase.
     for (const key of ['base', 'cur', 'frame', 't', 'speed', 'once', 'hold', 'done', 'dir']) a[key] = old[key];
     s.a = a;
@@ -242,7 +242,7 @@ G.UI = (() => {
   function sprite(cv, dex, opts = {}) {
     const prev = byCanvas.get(cv);
     if (prev && live.has(prev)) { closeSprite(prev); live.delete(prev); }
-    const a = new G.Sprites.Animator(dex, 1, !!opts.shiny);
+    const a = new G.Sprites.Animator(dex, 1, !!opts.shiny, null, opts.visualRole || 'armor');
     a.dir = opts.dir || 0;
     a.loop(opts.anim || 'Idle');
     const s = { cv, ctx: cv.getContext('2d'), a, dex, opts, t: opts.fitContent ? 3.5 : Math.random() * 3, spinT: 0, sparkT: 0,
@@ -289,7 +289,7 @@ G.UI = (() => {
   function fitContent(s) {
     const {cv, ctx, a, dex} = s;
     const requested = new Set();
-    const get = anim => { const record = s.rawScope.sheet(dex, anim, a.shiny); if (record) requested.add(record); return record; };
+    const get = anim => { const record = s.rawScope.sheet(dex, anim, a.shiny, a.visualRole); if (record) requested.add(record); return record; };
     const idle = get('Idle'), idleMeta = G.Sprites.animMeta(dex, 'Idle', a.shiny);
     let sheet = get(a.cur), m = G.Sprites.animMeta(dex, a.cur, a.shiny), frame = a.frame;
     for (const previous of s.rawHeld) if (!requested.has(previous)) s.rawScope.release(previous);
@@ -297,6 +297,22 @@ G.UI = (() => {
     // Keep existing pixels while Idle loads, rather than clearing a ready preview.
     if (!idle || !idle.ready) return true;
     if (!sheet || !sheet.ready) { sheet = idle;m = idleMeta;frame = 0; }
+    const display = G.Sprites.displayFrame(sheet,m,a.dir,frame);
+    if (display?.alias) {
+      const width=Math.floor(cv.parentElement.clientWidth),height=Math.floor(cv.parentElement.clientHeight);
+      if(!width||!height)return true;
+      if(cv.width!==width)cv.width=width;if(cv.height!==height)cv.height=height;
+      ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,width,height);
+      const target=s.opts.targetHeight||(innerWidth<=520||innerHeight<=520?56:72);
+      const available=Math.min((width-2)/display.w,(height-2)/display.h);
+      const k=available<1?Math.max(0.01,available):Math.max(1,Math.min(Math.round(target/display.target),Math.floor(available)));
+      const x=Math.round((width-display.w*k)/2),y=Math.round((height-display.h*k)/2);
+      const img=s.opts.silhouette?G.Sprites.black(display.img):display.img;
+      ctx.save();if(s.opts.silhouette)ctx.globalAlpha=.55;
+      ctx.drawImage(img,display.sx,display.sy,display.w,display.h,x,y,display.w*k,display.h*k);ctx.restore();
+      const pixelScale=String(k);if(cv.dataset.pixelScale!==pixelScale)cv.dataset.pixelScale=pixelScale;
+      return true;
+    }
     const row = Math.min(a.dir, m.r - 1), ib = bounds(idle, idleMeta, Math.min(a.dir, idleMeta.r - 1), 0);
     let b = bounds(sheet, m, row, Math.min(frame, m.n - 1)), pad = 8;
     const width = Math.floor(cv.parentElement.clientWidth), height = Math.floor(cv.parentElement.clientHeight);
@@ -349,10 +365,10 @@ G.UI = (() => {
       ctx.imageSmoothingEnabled = false;
 
       // Use integer scaling for crisp pixels.
-      const m = G.Sprites.animMeta(s.dex, 'Idle');
-      const ay = m ? m.ay : 24;
+      const ay = G.Sprites.displayAnchor(s.dex, 'Idle', s.a.shiny);
       let k = s.opts.scale || 2;
       if (s.opts.hero) k = Math.max(1, Math.min(k, Math.floor(cv.height * 0.8 / ay)));
+      if(G.HaloVisuals){const fit=Math.min(cv.width/32,cv.height*.86/32);k=Math.max(.01,Math.min(k,fit<1?fit:Math.floor(fit)));}
       s.a.scale = k / G.Sprites.PX;
       // Center the body in the frame when the full sprite does not fit.
       const big = ay * k > cv.height * 0.8;

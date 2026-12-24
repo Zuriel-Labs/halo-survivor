@@ -436,7 +436,7 @@ G.Player = class Player {
   // A pinned fusion skin (js/systems/sc-look.js) only swaps the sheet of a numeric species; without one this is unchanged.
   makeVisualAnimator(dex, scale, shiny) {
     const sheet = this.scLooks && G.SCLook ? G.SCLook.sheetFor(this, dex, shiny) : { key: dex, shiny };
-    return new G.Sprites.Animator(sheet.key, scale, sheet.shiny, G.Sprites.createScope({ critical: this.visualCritical }));
+    return new G.Sprites.Animator(sheet.key, scale, sheet.shiny, G.Sprites.createScope({ critical: this.visualCritical }), 'player:' + (this.starterDex || dex));
   }
 
   visualAnimators() {
@@ -850,7 +850,7 @@ G.Player = class Player {
       ctx.save();
       ctx.font = '700 7px Pixelify,"Segoe UI",sans-serif';
       ctx.textAlign = 'center';
-      const y = this.y - this.bodyH - 8;
+      const y = this.y - (G.HaloVisuals ? G.Sprites.displayHeight(this.anim) : this.bodyH) - 8;
       ctx.lineWidth = 2.5; ctx.strokeStyle = 'rgba(0,0,0,.75)';
       ctx.strokeText(this.tag, this.x, y);
       ctx.fillStyle = this.dead ? '#ff8a96' : this.tagColor || '#fff';

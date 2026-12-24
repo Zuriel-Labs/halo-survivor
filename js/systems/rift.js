@@ -235,7 +235,7 @@ G.Rift = (() => {
     // Research (1.1): each victory counts toward the legendary's research; see systems/research.js.
     if (G.Game.player && G.Game.player.legendWins) G.Game.player.legendWins.push(arena.dex);
     if (authority()) arena.pendingWinPickups = G.Game.collectRiftPickups?.(true) === false;
-    G.Spawner.say(G.L('text.20978d24ad') + G.DEX_BY[arena.dex].name + G.L('text.c8dcd0d534'), 3.4, true);
+    G.Spawner.say(G.L('text.20978d24ad') + (G.HaloVisuals?.label(arena.dex, 'boss') || G.DEX_BY[arena.dex].name) + G.L('text.c8dcd0d534'), 3.4, true);
     G.Audio.sfx('legend');
     const pl = G.Game.player;
     if (pl) {

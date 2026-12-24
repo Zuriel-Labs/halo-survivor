@@ -104,12 +104,99 @@ G.Sprites = (() => {
     }
     return c;
   }
-  function makeSheet(dex, name, shiny, key, now, used) {
-    const alias=G.HaloVisuals?.source(dex,name),loader=new Image();
+  /* The cosmetic source cells are authored on a shared 32px grid, feet at y=31.
+     Original frame/row timing remains authoritative, but its unrelated species
+     cell dimensions must not shrink or distort the new armor. Normalize the
+     upright art once per generated asset, preserving aspect ratio, not silhouettes. */
+  const visualSheets = new Map(), MAX_VISUAL_SHEETS = 80;
+  function canonicalAlias(source, path, shiny) {
+    const key = path + (shiny ? '/service' : '');
+    if (visualSheets.has(key)) return visualSheets.get(key);
+    if (!source.width || !source.height || source.width % 32 || source.height % 32) return null;
+    const c = document.createElement('canvas');
+    c.width = source.width; c.height = source.height;
+    const ctx = c.getContext('2d', {willReadFrequently:true});
+    ctx.imageSmoothingEnabled = false;
+    const correction = document.createElement('canvas'); correction.width=32; correction.height=32;
+    const correctionCtx=correction.getContext('2d'); correctionCtx.imageSmoothingEnabled=false;
+    const cols = c.width / 32, rows = c.height / 32;
+    const target = path.includes('/scout/') ? 24 : 28;
+    const faint = path.endsWith('/Faint.png');
+    const scan = document.createElement('canvas');
+    scan.width = c.width; scan.height = c.height;
+    const scanCtx = scan.getContext('2d', {willReadFrequently:true});
+    scanCtx.drawImage(source, 0, 0);
+    let pixels;
+    try { pixels = scanCtx.getImageData(0, 0, scan.width, scan.height).data; } catch (_) {}
+    if (shiny) ctx.filter = 'hue-rotate(38deg) saturate(1.2)';
+    for (let r=0;r<rows;r++) for(let f=0;f<cols;f++) {
+      let x0=32,y0=32,x1=0,y1=0;
+      if (pixels) for(let y=0;y<32;y++) for(let x=0;x<32;x++) {
+        if (pixels[((r*32+y)*scan.width+f*32+x)*4+3]) {
+          x0=Math.min(x0,x); y0=Math.min(y0,y); x1=Math.max(x1,x+1); y1=Math.max(y1,y+1);
+        }
+      }
+      if (!pixels || x1<=x0 || y1<=y0) {
+        ctx.drawImage(source,f*32,r*32,32,32,f*32,r*32,32,32); continue;
+      }
+      const bw=x1-x0,bh=y1-y0;
+      // Faint frames may be authored lying down. Keep their shorter height.
+      const h0=faint?Math.min(target,bh):target;
+      const scale=Math.min(h0/bh,31/bw);
+      const w=Math.max(1,Math.round(bw*scale)),h=Math.max(1,Math.round(bh*scale));
+      ctx.drawImage(source,f*32+x0,r*32+y0,bw,bh,
+                    f*32+Math.round((32-w)/2),r*32+31-h,w,h);
+      // Nearest-neighbor minification can drop an isolated extreme pixel.
+      // Measure the resulting real ink and correct at most one pixel of scale/
+      // anchor drift. No new artwork: this is an aspect-preserving second crop.
+      if (pixels) {
+        let ink;
+        try { ink=ctx.getImageData(f*32,r*32,32,32).data; } catch (_) {}
+        if (ink) {
+          let l=32,t=32,rr=0,b=0;
+          for(let y=0;y<32;y++)for(let x=0;x<32;x++)if(ink[(y*32+x)*4+3]){
+            l=Math.min(l,x);t=Math.min(t,y);rr=Math.max(rr,x+1);b=Math.max(b,y+1);
+          }
+          if(rr>l&&b>t&&(b!==31||(!faint&&b-t!==target))){
+            const iw=rr-l,ih=b-t,hh=faint?ih:target,kk=Math.min(hh/ih,31/iw);
+            const cw=Math.max(1,Math.round(iw*kk)),ch=Math.max(1,Math.round(ih*kk));
+            correctionCtx.clearRect(0,0,32,32);
+            correctionCtx.drawImage(c,f*32+l,r*32+t,iw,ih,0,0,iw,ih);
+            ctx.save();ctx.filter='none';ctx.clearRect(f*32,r*32,32,32);
+            ctx.drawImage(correction,0,0,iw,ih,f*32+Math.round((32-cw)/2),r*32+31-ch,cw,ch);ctx.restore();
+          }
+        }
+      }
+    }
+    const visual={img:c,w:32,h:32,n:cols,r:rows,ax:16,ay:31,target};
+    if (visualSheets.size >= MAX_VISUAL_SHEETS) visualSheets.delete(visualSheets.keys().next().value);
+    visualSheets.set(key,visual);
+    return visual;
+  }
+  /* Display metadata lives separately from animMeta() (which is gameplay data).
+     The renderer projects the original frame index onto the alias's columns and
+     uses the actual eight-way direction rather than the old species row count. */
+  function displayFrame(record, original, dir=0, frame=0) {
+    if (!record?.ready || !original) return null;
+    const v=record.visual, m=v||original;
+    const row=v?Math.min(((Math.floor(dir)%8)+8)%8,m.r-1):Math.min(dir,m.r-1);
+    const f=v?Math.min(m.n-1,Math.floor(Math.min(frame,original.n-1)*m.n/original.n)):Math.min(frame,m.n-1);
+    return {img:v?v.img:record.img,w:m.w,h:m.h,ax:m.ax,ay:m.ay,sx:f*m.w,sy:row*m.h,n:m.n,r:m.r,frame:f,row,alias:!!v,target:v?.target};
+  }
+  const displayHeight = animator => {
+    if(!animator)return 0;
+    if(!G.HaloVisuals)return bodyHeight(animator.dex,animator.scale);
+    const scout=G.HaloVisuals.skin(animator.dex,animator.visualRole)==='scout';
+    return (scout?24:28)*PX*(animator.visualRole==='boss'?2:animator.scale);
+  };
+  const displayAnchor = (dex,anim='Idle',shiny=false) =>
+    G.HaloVisuals?31:(animMeta(dex,anim,shiny)?.ay||24);
+  function makeSheet(dex, name, shiny, key, now, used, role) {
+    const alias=G.HaloVisuals?.source(dex,name,role),loader=new Image();
     const s = { key, dex, name, shiny, ready: false, failed: false, img: loader, loader, tries: 0, retryAt: 0,
       at: now, used, owners: new Set(), src: alias || `assets/pokemon/${dex}/${shiny ? 's/' : ''}${name}.png` };
     const fail=()=>{s.failed=true;s.retryAt=performance.now()+1000*Math.min(8,2**s.tries++);releaseBorrowed(s);};
-    loader.onload=()=>{try{if(alias)s.img=packAlias(loader,animMeta(dex,name,shiny),shiny);s.ready=true;s.failed=false;releaseBorrowed(s);}catch{fail();}};
+    loader.onload=()=>{try{if(alias){s.img=packAlias(loader,animMeta(dex,name,shiny),shiny);s.visual=canonicalAlias(loader,alias,shiny);}s.ready=true;s.failed=false;releaseBorrowed(s);}catch{fail();}};
     loader.onerror=fail;
     return s;
   }
@@ -119,12 +206,12 @@ G.Sprites = (() => {
   function createScope({ critical = false } = {}) {
     const owner = {}, held = new Set();
     let closed = false;
-    function acquire(dex, anim, shiny = false) {
+    function acquire(dex, anim, shiny = false, role = '') {
       if (closed) return null;
       const m = meta(dex), name = animName(dex, anim, shiny);
       if (!name) return null;
       shiny = shiny && !!m.sh;
-      const key = dex + '/' + name + (shiny ? '/s' : '') + (G.HaloVisuals?'@'+G.HaloVisuals.skin(dex):'');
+      const key = dex + '/' + name + (shiny ? '/s' : '') + (G.HaloVisuals?'@'+G.HaloVisuals.skin(dex,role):'');
       let s = borrowed.get(key);
       if (s && held.has(s)) return retry(s);
       if (held.size >= MAX_SCOPE_SHEETS) return null;
@@ -135,7 +222,7 @@ G.Sprites = (() => {
         if (!s && pendingCount() >= (critical ? MAX_PENDING : NORMAL_PENDING)) return null;
         if (s && !s.ready && !s.failed && pendingCount() >= (critical ? MAX_PENDING : NORMAL_PENDING)) return null;
         if (s) sheets.delete(key);
-        else s = makeSheet(dex, name, shiny, key, Date.now(), true);
+        else s = makeSheet(dex, name, shiny, key, Date.now(), true, role);
         borrowed.set(key, s);
       }
       s.owners.add(owner); held.add(s); leaseCount++;
@@ -168,12 +255,12 @@ G.Sprites = (() => {
     }
   }
 
-  function sheet(dex, anim, shiny = false, preloading = false) {
+  function sheet(dex, anim, shiny = false, preloading = false, role = '') {
     const m = meta(dex);
     shiny = shiny && !!(m && m.sh);
     const name = animName(dex, anim, shiny);
     if (!name) return null;
-    const k = dex + '/' + name + (shiny ? '/s' : '') + (G.HaloVisuals?'@'+G.HaloVisuals.skin(dex):'');
+    const k = dex + '/' + name + (shiny ? '/s' : '') + (G.HaloVisuals?'@'+G.HaloVisuals.skin(dex,role):'');
     // Legacy callers can read an already scoped resource without taking ownership.
     const active = borrowed.get(k);
     if (active) return active;
@@ -189,7 +276,7 @@ G.Sprites = (() => {
     if (sheets.size >= limit) evict(now, limit, preloading);
     // Keep recent and in-flight sheets stable; saturation uses the existing fallback.
     if (sheets.size >= limit) return null;
-    s = makeSheet(dex, name, shiny, k, now, !preloading);
+    s = makeSheet(dex, name, shiny, k, now, !preloading, role);
     sheets.set(k, s);
     s.loader.src = s.src;
     return s;
@@ -198,22 +285,22 @@ G.Sprites = (() => {
   // 40x40 SpriteCollab portraits: assets/pokemon/{dex}/portrait.png, shiny in s/.
   // A missing shiny portrait falls back to the normal one.
   const portraits = new Map();
-  function portraitSrc(dex, shiny = false) {
-    if(G.HaloVisuals)return G.HaloVisuals.portrait(dex);
+  function portraitSrc(dex, shiny = false, role = 'armor') {
+    if(G.HaloVisuals)return G.HaloVisuals.portrait(dex,role);
     const m = meta(dex);
     return `assets/pokemon/${dex}/${shiny && m && m.sh ? 's/' : ''}portrait.png`;
   }
-  function portrait(dex, shiny = false) {
-    const k = dex + (shiny ? '/s' : '') + (G.HaloVisuals?'@'+G.HaloVisuals.skin(dex):'');
+  function portrait(dex, shiny = false, role = 'armor') {
+    const k = dex + (shiny ? '/s' : '') + (G.HaloVisuals?'@'+G.HaloVisuals.skin(dex,role):'');
     let p = portraits.get(k);
     if (p) return p;
     p = { ready: false, failed: false, img: new Image() };
     p.img.onload = () => { p.ready = true; };
     p.img.onerror = () => {
-      if (shiny && !p.fellBack) { p.fellBack = true; p.img.src = portraitSrc(dex, false); }
+      if (shiny && !p.fellBack) { p.fellBack = true; p.img.src = portraitSrc(dex, false,role); }
       else p.failed = true;
     };
-    p.img.src = portraitSrc(dex, shiny);
+    p.img.src = portraitSrc(dex, shiny,role);
     portraits.set(k, p);
     return p;
   }
@@ -269,7 +356,8 @@ G.Sprites = (() => {
 
   /* Animate a creature. loop selects a continuous Idle/Walk background without restarting it; play overlays a one-shot Attack/Shoot/Hurt animation until it finishes. */
   class Animator {
-    constructor(dex, scale = 1, shiny = false, scope = null) {
+    constructor(dex, scale = 1, shiny = false, scope = null, visualRole = '') {
+      this.visualRole = visualRole;
       this.scope = scope;
       this.borrowedSheets = new Set();
       this.dex = dex;
@@ -349,7 +437,7 @@ G.Sprites = (() => {
     draw(ctx, x, y, opts = {}) {
       const requested = new Set();
       const getSheet = (anim) => {
-        const s = this.scope ? this.scope.sheet(this.dex, anim, this.shiny) : sheet(this.dex, anim, this.shiny);
+        const s = this.scope ? this.scope.sheet(this.dex, anim, this.shiny, this.visualRole) : sheet(this.dex, anim, this.shiny, false, this.visualRole);
         if (s && this.scope) requested.add(s);
         return s;
       };
@@ -378,29 +466,30 @@ G.Sprites = (() => {
         ctx.beginPath(); ctx.arc(x, y - 12 * k, 8 * k, 0, 6.2832); ctx.fill();
         return;
       }
-      const row = Math.min(this.dir, m.r - 1);
+      const v = displayFrame(s, m, this.dir, frame);
+      const vk = v.alias && this.visualRole === 'boss' ? PX * 2 : k;
       const alpha = opts.alpha == null ? 1 : opts.alpha;
       if (alpha <= 0) return;
-      const sx = Math.min(frame, m.n - 1) * m.w, sy = row * m.h;
-      const dx = Math.round(x - m.ax * k), dy = Math.round(y - m.ay * k);
+      const {img,sx,sy,w,h,ax,ay} = v;
+      const dx = Math.round(x - ax * vk), dy = Math.round(y - ay * vk);
       const prev = ctx.globalAlpha;
       if (alpha < 1) ctx.globalAlpha = prev * alpha;
       if (opts.silhouette) {
-        ctx.drawImage(black(s.img), sx, sy, m.w, m.h, dx, dy, m.w * k, m.h * k);
+        ctx.drawImage(black(img), sx, sy, w, h, dx, dy, w * vk, h * vk);
       } else {
         // Hit flash: solid white for enemies or a translucent white overlay for the player.
         const flash = opts.flash && !G.Settings.get('reduceMotion');
-        if (!flash || opts.softFlash) ctx.drawImage(s.img, sx, sy, m.w, m.h, dx, dy, m.w * k, m.h * k);
+        if (!flash || opts.softFlash) ctx.drawImage(img, sx, sy, w, h, dx, dy, w * vk, h * vk);
         if (flash) {
           if (opts.softFlash) ctx.globalAlpha = prev * alpha * 0.55;
-          ctx.drawImage(white(s.img), sx, sy, m.w, m.h, dx, dy, m.w * k, m.h * k);
+          ctx.drawImage(white(img), sx, sy, w, h, dx, dy, w * vk, h * vk);
         }
       }
       ctx.globalAlpha = prev;
     }
   }
 
-  return { PX, meta, hasShiny, hovers, white, black, animMeta, sheet, createScope, portrait, portraitSrc, preload, dirFromAngle, bodyRadius, bodyHeight,
+  return { PX, meta, displayFrame, displayAnchor, displayHeight, hasShiny, hovers, white, black, animMeta, sheet, createScope, portrait, portraitSrc, preload, dirFromAngle, bodyRadius, bodyHeight,
            get resources() { return { cached: sheets.size, borrowed: borrowed.size, pendingBorrowed: pendingCount(), leases: leaseCount }; },
            drawShadow, Animator, ANIMS, get sheetCount() { return sheets.size; } };
 })();

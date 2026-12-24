@@ -1,7 +1,7 @@
 /* "What's new" screen: a feed of article cards with an article pane on wide screens, or a list that opens one article at a time on phones. Unread articles carry a red dot and the menu button shows how many are unread; read state is stored on this device. */
 G.NewsUI = (() => {
   const $ = G.UI.$;
-  const KEY = 'pt.news.read';
+  const KEY = 'halo.news.read';
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const TAG = { new: 'news.tagNew', patch: 'news.tagPatch', update: 'news.tagUpdate' };
   // Catalog text is escaped first; **bold** is the only markup it may carry.
@@ -18,7 +18,7 @@ G.NewsUI = (() => {
   const articleHtml = a => a.blocks ? a.blocks.map(block).join('') : a.body.map(p => `<p>${esc(p)}</p>`).join('');
   let current = null;
   // Articles whose `requires` flag is off stay hidden (T024).
-  const list = () => G.NEWS.filter(a => !a.requires || !!G[a.requires]);
+  const list = () => (G.HALO_NEWS || G.NEWS).filter(a => !a.requires || !!G[a.requires]);
 
   function read() { try { return new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch (e) { return new Set(); } }
   function markRead(id) {

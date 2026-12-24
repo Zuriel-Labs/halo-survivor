@@ -2,11 +2,11 @@
  * kit window. Opened from the "Patch notes" button of the What's new screen; the newest version also opens once per device
  * the first time the menu shows it with no other screen on top. The seen version is a per-device convenience only. */
 G.ChangelogUI = (() => {
-  const KEY = 'pt.changelog.seen';
+  const KEY = 'halo.changelog.seen';
   const SECTIONS = [['new', 'changelog.new'], ['chg', 'changelog.chg'], ['fix', 'changelog.fix']];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   let el = null, opener = null;
-  const list = () => (Array.isArray(G.CHANGELOG) ? G.CHANGELOG : []);
+  const list = () => (Array.isArray(G.HALO_CHANGELOG) ? G.HALO_CHANGELOG : (Array.isArray(G.CHANGELOG) ? G.CHANGELOG : []));
   function seen() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function markSeen(version) { try { localStorage.setItem(KEY, version); } catch (e) { /* Ignored: shown again next time. */ } }
 

@@ -48,7 +48,7 @@ G.ProfileV2 = (() => {
   function html(d, { own = false } = {}) {
     const m = model(d), parts = [];
     const id = [];
-    if (m.title) id.push(`<span class="prof-title">${esc(m.title)}</span>`);
+    if (m.title) id.push(`<span class="prof-title">${esc(G.HaloDynamic?.titleLabel(m.title)||m.title)}</span>`);
     if (m.clan) id.push(`<button type="button" class="pv2-clan" data-pv2-clan="${esc(m.clan.id)}" data-pv2-clan-name="${esc(m.clan.name)}" data-pv2-clan-tag="${esc(m.clan.tag || '')}" aria-label="${esc(t('clan', m.clan.name))}"><span data-pv2-emblem="${esc(m.clan.icon)}"></span>${m.clan.tag ? `<b translate="no">[${esc(m.clan.tag)}]</b> ` : ''}<span translate="no">${esc(m.clan.name)}</span></button>`);
     if (own) id.push(`<button type="button" class="btn small" data-pv2-edit="profile">${esc(t('edit'))}</button>`);
     if (id.length) parts.push(`<div class="pv2-id">${id.join('')}</div>`);
