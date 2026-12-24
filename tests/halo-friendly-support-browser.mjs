@@ -38,10 +38,10 @@ async function populate(p){
  const t=await p.evaluate(()=>{
    const o=Object.entries(window.__haloFriends).map(([kind,n])=>{const rec=G.Sprites.sheet(n.anim.dex,'Idle',false,false,n.anim.visualRole);
     return {kind,role:n.anim.visualRole,src:rec.src,r:rec.visual.r,name:G.HudMap.nameOf(kind),icon:!!G.HudMap.icon(kind,20)}});
-   return {o,coin:G.HaloSupportArt.pickup('coin').src,xp:G.HaloSupportArt.pickup('xp').src,price:G.Balls.price(G.Game.player),region:G.World.biomeName()};
+   return {o,incoming:G.L('text.ba5447a536'),legend:['shiny','thief','goldrock','ambush','altar','hard','lost'].map(k=>G.HudMap.nameOf(k)),salvage:G.ItemIcons.object('goldrock')?.src,coin:G.HaloSupportArt.pickup('coin').src,xp:G.HaloSupportArt.pickup('xp').src,price:G.Balls.price(G.Game.player),region:G.World.biomeName()};
  });
  for(const d of t.o){assert.equal(d.role,'npc:'+d.kind);assert.match(d.src,new RegExp('npc-'+expected[d.kind]+'/Idle.png'));assert.equal(d.r,8);assert.equal(d.icon,true);assert.doesNotMatch(d.name,/Snorlax|Meowth|Ditto|Hypno/i);}
- assert.match(t.coin,/support\/credits\.png/);assert.match(t.xp,/support\/intel\.png/);assert.equal(t.price,30);assert.equal(t.region,'Forerunner Outpost');console.log('Native actor, minimap, pickup asset resolution:',t);
+ assert.equal(t.incoming,' incoming!');assert.deepEqual(t.legend,['Rare service variant','Credit raider','Credit salvage','Ambush cache','Reinforcement beacon','Challenge terminal','Stranded ODST']);assert.match(t.salvage,/support\/credit-cache\.png/);assert.match(t.coin,/support\/credits\.png/);assert.match(t.xp,/support\/intel\.png/);assert.equal(t.price,30);assert.equal(t.region,'Forerunner Outpost');console.log('Native actor, minimap, pickup asset resolution:',t);
 }
 async function interact(p,kind,luck=false){
  await p.evaluate(({kind,luck})=>{
@@ -67,13 +67,16 @@ try{
   else{assert.equal(after.coins-before.coins,60);assert.equal(after.luck,before.luck);}
   console.log(name,'native reward selection exact',before,after);
   if(name==='desktop'){
-   await interact(p,'meowth');assert.equal(await p.locator('#pick-title').innerText(),'ODST Field Merchant');await p.locator('#pick-foot button').last().click();await p.waitForFunction(()=>G.Game.state==='playing');
+   await interact(p,'meowth');assert.equal(await p.locator('#pick-title').innerText(),'ODST Field Merchant');assert.match(await p.locator('#pick-foot').innerText(),/run credits/);await p.locator('#pick-foot button').last().click();await p.waitForFunction(()=>G.Game.state==='playing');
    await interact(p,'ditto');assert.equal(await p.locator('#pick-title').innerText(),'Arbiter Replicator');await p.locator('#pick-foot button').last().click();await p.waitForFunction(()=>G.Game.state==='playing');
    await p.evaluate(()=>{const pl=G.Game.player;pl.coins=100;pl.moves.push(G.Moves.instance('water-gun'));});
    await interact(p,'hypno');assert.equal(await p.locator('#pick-title').innerText(),'UNSC Armory Advisor');await p.locator('#pick-foot button').last().click();await p.waitForFunction(()=>G.Game.state==='playing');
    assert.equal(await p.evaluate(()=>G.Game.player.coins),100);
    const escort=await p.evaluate(()=>{for(let i=0;i<8&&!G.Events.lostAt;i++)G.Events.debugStart('lost');const l=G.Events.captureSolo().lost;if(!l)return null;return {name:l.name,role:l.anim.visualRole,walk:G.HaloVisuals.source(l.dex,'Walk',l.anim.visualRole),icon:!!G.HudMap.icon('lost',20)}});
    assert.ok(escort);assert.equal(escort.name,'Stranded ODST');assert.equal(escort.role,'npc:lost');assert.match(escort.walk,/npc-odst\/Walk\.png/);assert.equal(escort.icon,true);
+   await p.waitForFunction(()=>{const l=G.Events.captureSolo().lost;return l&&G.Sprites.sheet(l.dex,'Walk',false,false,'npc:lost')?.ready;});
+   const walk=await p.evaluate(()=>{const l=G.Events.captureSolo().lost,rec=G.Sprites.sheet(l.dex,'Walk',false,false,'npc:lost'),ctx=rec.visual.img.getContext('2d');let a=ctx.getImageData(0,0,32,32).data,b=ctx.getImageData(32,0,32,32).data;return {frames:rec.visual.n,rows:rec.visual.r,difference:a.reduce((n,v,i)=>n+(v!==b[i]),0)};});
+   assert.equal(walk.frames,2);assert.equal(walk.rows,8);assert.ok(walk.difference>0);console.log('Distinct original native ODST escort walking frames:',walk);
    console.log('Merchant, replicator, armory refit/no-spend and original rescue event checked:',escort);
   }
   await c.close();

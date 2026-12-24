@@ -14,7 +14,7 @@ G.HaloSupportArt=(()=>{
   G.Icons.html=function(id,size=20,cls=''){return id==='coin'?html('credits',size,cls):oldHTML.apply(this,arguments);};
   G.Icons.draw=function(ctx,id,x,y,size){if(id==='coin'&&draw(ctx,'credits',x,y,size))return;return oldDraw.apply(this,arguments);};
   const oldObj=G.ItemIcons.object,oldUi=G.ItemIcons.ui,oldUiHtml=G.ItemIcons.uiHtml;
-  const aliases={'support-credit-cache':'credit-cache','support-quartermaster-badge':'quartermaster-badge','support-odst-badge':'odst-badge','support-arbiter-badge':'arbiter-badge','support-intel':'intel','gold-chest':'credit-cache'};
+  const aliases={'support-credit-cache':'credit-cache','support-quartermaster-badge':'quartermaster-badge','support-odst-badge':'odst-badge','support-arbiter-badge':'arbiter-badge','support-intel':'intel','gold-chest':'credit-cache','goldrock':'credit-cache','goldrock-broken':'credit-cache'};
   G.ItemIcons.object=function(id){return aliases[id]?image(aliases[id]):oldObj.apply(this,arguments);};
   G.ItemIcons.ui=function(id){return id==='gold'?image('credits'):oldUi.apply(this,arguments);};
   G.ItemIcons.uiHtml=function(id,size=16,cls=''){return id==='gold'?html('credits',size,'ui-ic '+cls):oldUiHtml.apply(this,arguments);};

@@ -7929,6 +7929,25 @@
   };
   const supplyKeys=['life.map.d.boss','life.map.d.paid','life.map.d.free','life.map.d.cursed','life.map.d.altar','life.map.d.hard'];
   for(const [language,values] of Object.entries(supplyMap))Object.assign(authored[language],Object.fromEntries(supplyKeys.map((key,i)=>[key,values[i]])));
+  // Remaining native event/legend labels and the merchant transaction copy.
+  const eventCreditCopy={
+    en:['Rare service variant','Credit raider','Credit salvage','Ambush cache','Reinforcement beacon','Challenge terminal','Insufficient run credits','New stock: {0} run credits','Challenge terminal: choose an item','Challenge {0}: +{1}% foes, +{2}% foe health, +{3}% run and supply credits'],
+    es:['Variante de servicio rara','Saqueador de créditos','Recuperación de créditos','Alijo de emboscada','Baliza de refuerzos','Terminal de desafío','Créditos de misión insuficientes','Nuevas existencias: {0} créditos','Terminal de desafío: elige un objeto','Desafío {0}: +{1}% enemigos, +{2}% salud enemiga, +{3}% créditos de misión y suministro'],
+    'pt-BR':['Variante de serviço rara','Saqueador de créditos','Recuperação de créditos','Suprimento de emboscada','Sinalizador de reforços','Terminal de desafio','Créditos de missão insuficientes','Novos itens: {0} créditos','Terminal de desafio: escolha um item','Desafio {0}: +{1}% inimigos, +{2}% vida inimiga, +{3}% créditos de missão e suprimentos'],
+    fr:['Variante de service rare','Pilleur de crédits','Récupération de crédits','Cache d’embuscade','Balise de renforts','Terminal de défi','Crédits de mission insuffisants','Nouveau stock : {0} crédits','Terminal de défi : choisis un objet','Défi {0} : +{1}% ennemis, +{2}% santé ennemie, +{3}% crédits de mission et ravitaillement'],
+    de:['Seltene Dienstvariante','Guthabenräuber','Guthabenbergung','Hinterhalt-Nachschub','Verstärkungssignal','Herausforderungsterminal','Nicht genug Einsatzguthaben','Neuer Bestand: {0} Guthaben','Herausforderungsterminal: Gegenstand wählen','Herausforderung {0}: +{1}% Gegner, +{2}% Gegner-KP, +{3}% Einsatz- und Nachschubguthaben'],
+    it:['Variante rara','Predone di crediti','Recupero crediti','Rifornimento imboscata','Segnale rinforzi','Terminale sfida','Crediti missione insufficienti','Nuove scorte: {0} crediti','Terminale sfida: scegli un oggetto','Sfida {0}: +{1}% nemici, +{2}% salute nemici, +{3}% crediti missione e rifornimento'],
+    tr:['Nadir hizmet varyantı','Kredi yağmacısı','Kredi hurdası','Pusu ikmali','Takviye işareti','Meydan okuma terminali','Yetersiz görev kredisi','Yeni stok: {0} kredi','Meydan okuma terminali: bir eşya seç','Meydan okuma {0}: +%{1} düşman, +%{2} düşman sağlığı, +%{3} görev ve ikmal kredisi'],
+    vi:['Biến thể hiếm','Kẻ cướp tín dụng','Thu hồi tín dụng','Tiếp tế phục kích','Tín hiệu tăng viện','Thiết bị thử thách','Không đủ tín dụng nhiệm vụ','Hàng mới: {0} tín dụng','Thiết bị thử thách: chọn vật phẩm','Thử thách {0}: +{1}% địch, +{2}% HP địch, +{3}% tín dụng nhiệm vụ và tiếp tế'],
+    ru:['Редкий служебный вариант','Налётчик за кредитами','Кредиты для сбора','Запас из засады','Маяк подкрепления','Терминал испытания','Недостаточно кредитов миссии','Новый запас: {0} кредитов','Терминал испытания: выберите предмет','Испытание {0}: +{1}% врагов, +{2}% здоровья врагов, +{3}% кредитов миссии и снабжения'],
+    zh:['稀有服役变体','点数掠夺者','点数残骸','伏击补给箱','增援信标','挑战终端','任务点数不足','新库存：{0} 任务点数','挑战终端：选择一项装备','挑战 {0}：敌人 +{1}%，敌人生命 +{2}%，任务与补给点数 +{3}%'],
+    'zh-Hant':['稀有服役變體','點數掠奪者','點數殘骸','伏擊補給箱','增援信標','挑戰終端','任務點數不足','新庫存：{0} 任務點數','挑戰終端：選擇一項裝備','挑戰 {0}：敵人 +{1}%，敵人生命 +{2}%，任務與補給點數 +{3}%'],
+    ja:['レアサービス変種','クレジット略奪者','クレジット回収物','待ち伏せ補給','増援ビーコン','チャレンジ端末','任務クレジット不足','新規在庫：{0} クレジット','チャレンジ端末：装備を選択','チャレンジ {0}：敵 +{1}%、敵 HP +{2}%、任務・補給クレジット +{3}%']
+  };
+  const eventCreditKeys=['minimap.k.shiny','minimap.k.thief','minimap.k.goldrock','minimap.k.ambush','life.map.k.altar','life.map.k.hard','obj.noGold','obj.refresh','obj.hardTitle','obj.hard'];
+  for(const [language,values] of Object.entries(eventCreditCopy))Object.assign(authored[language],Object.fromEntries(eventCreditKeys.map((key,i)=>[key,values[i]])));
+  const incoming={en:' incoming!',es:' se aproxima!', 'pt-BR':' a caminho!',fr:' en approche !',de:' im Anmarsch!',it:' in arrivo!',tr:' yaklaşıyor!',vi:' đang tiếp cận!',ru:' приближается!',zh:' 正在接近！','zh-Hant':' 正在接近！',ja:' 接近中！'};
+  for(const [language,copy] of Object.entries(incoming))authored[language]['text.ba5447a536']=copy;
   const register = G.I18n.register.bind(G.I18n);
   for (const [language, values] of Object.entries(authored)) register(language, values);
   G.I18n.register = function(language, values) {

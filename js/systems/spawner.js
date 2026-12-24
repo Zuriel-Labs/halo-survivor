@@ -164,7 +164,7 @@ G.Spawner = (() => {
     if (rollShiny(b.dex)) e.makeShiny();
     G.EnemyMgr.add(e);
     edgeFx(e);
-    say('' + e.name + (e.shiny ? ' shiny' : '') + G.L('text.ba5447a536'), 3.2);
+    say('' + e.name + (e.shiny ? ' · '+G.L('minimap.k.shiny') : '') + G.L('text.ba5447a536'), 3.2);
     G.Camera.kick(1.1);
     G.Audio.sfx('boss');
     return e;
