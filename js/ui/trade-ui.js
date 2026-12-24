@@ -33,7 +33,7 @@ G.TradeUI = (() => {
     return `<button class="tr-mon ${on ? 'on' : ''} ${x.shiny ? 'sh' : ''}${locked ? ' lock' : ''}" data-k="${key(x)}"${locked ? ' aria-disabled="true" style="opacity:.55;cursor:not-allowed"' : ''} title="${esc(title)}">
     ${G.UI.portrait(x.dex, x.shiny, 40)}<small translate="no">${esc(G.DEX_BY[x.dex].name)}${x.shiny ? ' ★' : ''}</small>${G.UI.stars(G.DEX_BY[x.dex].rarity, 9)}${x.n ? `<i>×${x.n}</i>` : ''}</button>`;
   };
-  const line = list => list.map(x => `<span class="tr-chip">${G.UI.portrait(x.dex, x.shiny, 24)}<span translate="no">${esc(G.DEX_BY[x.dex] ? G.DEX_BY[x.dex].name : '#' + x.dex)}${x.shiny ? ' ★' : ''}</span></span>`).join('');
+  const line = list => list.map(x => `<span class="tr-chip">${G.UI.portrait(x.dex, x.shiny, 24)}<span translate="no">${esc(G.DEX_BY[x.dex] ? G.DEX_BY[x.dex].name : G.L('halo.entity.unknown'))}${x.shiny ? ' ★' : ''}</span></span>`).join('');
   const err = code => { try { return G.L('trade.err.' + code); } catch (e) { return G.L('online.offline'); } };
 
   /* The offer window. parent: id of the offer this one answers (counter-offer). */

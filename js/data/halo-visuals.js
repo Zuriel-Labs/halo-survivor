@@ -59,8 +59,12 @@ G.HaloVisuals=(()=>{
   return issuing||role==='armor'||isStarter(id)?styles[Math.abs(Number.isFinite(issuer)?issuer:0)%styles.length]:'scout';
  }
  function label(dex,role='armor'){
+  const npcKeys={meowth:'obj.meowth',snorlax:'obj.snorlax',ditto:'obj.ditto',hypno:'hypno.title',lost:'life.map.k.lost'};
+  const npc=typeof role==='string'&&role.startsWith('npc:')?npcKeys[role.slice(4)]:null;
+  if(npc)return G.L(npc);
   const id=baseId(dex),s=skin(dex,role),n=styles.indexOf(s);
-  return n>=0?'Spartan '+names[n]:enemyArt[s]?enemyArt[s].label+' · '+String(id).padStart(4,'0'):(bossRole(role)?'Covenant Commander ':'Covenant Scout ')+String(id).padStart(4,'0');
+  if(!G.DEX_BY?.[id]&&!enemyRole(role))return G.L('halo.entity.unknown');
+  return n>=0?'Spartan '+names[n]:enemyArt[s]?enemyArt[s].label:G.L(bossRole(role)?'halo.entity.commander':'halo.entity.scout');
  }
  function source(dex,anim,role=''){const sc=skin(dex,role),a=sc.startsWith('npc-')?(role==='npc:lost'&&anim==='Walk'?'Walk':'Idle'):['Idle','Walk','Attack','Shoot','Charge','Hurt','Faint'].includes(anim)?anim:'Idle';return 'assets/halo/sprites/'+sc+'/'+a+'.png';}
  function portrait(dex,role='armor'){return 'assets/halo/sprites/'+skin(dex,role)+'/portrait.png';}

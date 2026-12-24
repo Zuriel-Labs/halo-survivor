@@ -45,7 +45,7 @@
 .pc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 12px; overflow: auto; min-height: 0; flex: 1; align-content: start; padding: 2px 5px 5px 2px; }
 .pc-card { background: rgba(0,0,0,.2); border: 1px solid var(--edge-in); border-radius: 9px; padding: 10px; min-width: 0; }
 .pc-protected { border-color: #b39356; }
-.pc-card-top { display: flex; justify-content: space-between; gap: 5px; color: var(--muted); font-size: 11px; }
+.pc-card-top { display: flex; justify-content: flex-end; min-height:1.2em; gap: 5px; color: var(--muted); font-size: 11px; }
 .pc-protected .pc-card-top span { color: #e9c77e; }
 .pc-sprite { min-height: 80px; display: flex; justify-content: center; background: radial-gradient(ellipse, rgba(91,131,214,.35), transparent 65%); }
 .pc-sprite canvas { image-rendering: pixelated; }

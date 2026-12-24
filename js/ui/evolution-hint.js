@@ -26,7 +26,7 @@ G.EvolutionHint = (() => {
     if (!info) return null;
     const doc = options.document || document, win = doc.defaultView;
     const translate = options.translate || ((key, ...args) => G.L(key, ...args));
-    const nameOf = options.nameOf || (dex => G.DEX_BY[dex]?.name || String(dex));
+    const nameOf = options.nameOf || (dex => G.DEX_BY[dex]?.name || G.L('halo.entity.unknown'));
     const title = translate('evolutionHint.title');
     const start = translate('evolutionHint.start', nameOf(starterDex));
     const conditions = info.steps.map(step => translate('evolutionHint.step', nameOf(step.fromDex), nameOf(step.toDex), step.level));

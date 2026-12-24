@@ -25,7 +25,7 @@ rarity=dict(zip(['Common','Uncommon','Rare','Epic','Legendary'],['Standard','Fie
 styles=['mark-v','mark-vi','mark-vi-h3','mark-vi-h4']; armor=['Mark V','Mark VI','Mark VI','Mark VI MOD']
 starters=set(map(int,re.findall(r'\bdex:\s*(\d+)',(ROOT/'js/data/starters.js').read_text().split('G.STARTER_BY')[0])))|{179,228}
 def skin(i): return styles[i%4] if i in starters else 'scout'
-def designation(i): return ('Spartan '+armor[i%4]) if i in starters else f'Covenant Scout {i:04d}'
+def designation(i): return ('Spartan '+armor[i%4]) if i in starters else 'Covenant Scout'
 species={}
 for tr in soup('wiki/creatures/index.html').select('table.filterable tbody tr'):
     cells=tr.find_all('td',recursive=False)
@@ -38,7 +38,8 @@ for p in sorted(Path('wiki/forms').glob('*/index.html')):
     if not m: continue
     id_,form=map(int,m.groups())
     heading=main.h1.get_text(' ',strip=True).removesuffix(' MEGA').removesuffix(' PRIMAL')
-    label=f'MJOLNIR Overcharge · {id_:04d}-{form:02d}'
+    variant=' X' if p.parent.name.endswith('-x') else ' Y' if p.parent.name.endswith('-y') else ' Prime' if p.parent.name.endswith('-primal') else ''
+    label=f'MJOLNIR Overcharge{variant} · {designation(id_)}'
     forms[heading]=label
     concept[p.parent.name]=id_
     if heading.startswith('Mega ') and heading[5:] not in species:forms[heading[5:]]=label
@@ -167,7 +168,7 @@ phrases.update({
 # Actual proper-name map from full original roster. No name/identity/ID data is deleted.
 proper={name:designation(id_) for name,id_ in species.items()}
 proper.update(forms)
-proper.update({'Hisuian Zoroark':'Combined loadout · 0571','Black Kyurem':'Combined loadout · 0646-B','White Kyurem':'Combined loadout · 0646-W'})
+proper.update({'Hisuian Zoroark':'Combined loadout','Black Kyurem':'Combined loadout · Black variant','White Kyurem':'Combined loadout · White variant'})
 phrases.update({
  'MEGA':'OVERCHARGE','PRIMAL':'OVERCHARGE','Wiki':'Manual','WIKI':'FIELD MANUAL','Updates':'Source archive','All updates':'All source updates',
  'Featured: Mega forms':'Featured: MJOLNIR Overcharge','evolutions':'refits','move evolutions':'ability refits','Evolutionist':'Refit specialist','evolving':'refitting',

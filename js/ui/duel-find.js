@@ -11,7 +11,7 @@ G.DuelUI = (() => {
   function partnerList() {
     const starters = (G.STARTERS || []).filter(s => G.DEX_BY && G.DEX_BY[s.dex]);
     return starters.map(s => {
-      const name = (G.DEX_BY[s.dex] && G.DEX_BY[s.dex].name) || ('#' + s.dex);
+      const name = (G.DEX_BY[s.dex] && G.DEX_BY[s.dex].name) || G.L('halo.entity.unknown');
       return `<option value="${s.dex}">${esc(name)}</option>`;
     }).join('');
   }

@@ -230,7 +230,7 @@ G.AtlasUI = (() => {
       : `<p class="atlas-note">${esc(G.L('atlas.notOwned'))}</p>`;
     const pick = c.owned && !c.isPartner ? `<button id="atlas-pick" class="btn gold">${esc(G.L('atlas.choosePartner'))}</button>` :
       c.isPartner ? `<p class="atlas-partner-badge">${G.Icons.html('crown', 14)} ${esc(G.L('atlas.isPartner'))}</p>` : '';
-    body.innerHTML = `<div class="atlas-species-head"><canvas id="atlas-species-sprite" width="96" height="96" aria-hidden="true"></canvas><div class="atlas-species-id"><b>${esc(c.name)}</b><span>№ ${String(selectedDex).padStart(3,'0')} · ${esc(G.L('type.' + c.base.types[0]))}</span></div></div>` +
+    body.innerHTML = `<div class="atlas-species-head"><canvas id="atlas-species-sprite" width="96" height="96" aria-hidden="true"></canvas><div class="atlas-species-id"><b>${esc(c.name)}</b><span>${esc(G.L('type.' + c.base.types[0]))}</span></div></div>` +
       `<div class="atlas-species-badges">${G.UI.typeChips(c.base.types)}${G.UI.stars(c.base.rarity, 12)}</div>` +
       `<h3>${esc(G.L('atlas.baseStats'))}</h3>` +
       `<div class="atlas-stat-head"><span></span><span>${esc(G.L('atlas.baseLabel'))}</span><span>${esc(G.L('atlas.asPartner'))}</span></div>` +

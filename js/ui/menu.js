@@ -559,7 +559,6 @@ G.MenuUI = (() => {
       cell.className = 'cell' + (own ? '' : ' locked');
       cell.dataset.mega = row.formKey;
       if (soon) cell.dataset.preview = '1';
-      cell.insertAdjacentHTML('beforeend', `<span class="no">${String(row.dex).padStart(3, '0')}</span>`);
       if (shiny) cell.insertAdjacentHTML('beforeend', `<span class="badge-r" title="${G.L('collection.ownShiny')}">${G.Icons.html('shiny', 12)}</span>`);
       // A pack-two form without accepted art uses its declared sprite key (the base species); a soon form stays a shadow.
       const sprite = G.MEGA_PACK2?.byDex?.[row.dex]?.spriteKey || row.formKey;
@@ -602,7 +601,6 @@ G.MenuUI = (() => {
 
       const cell = document.createElement('div');
       cell.className = 'cell' + (own ? '' : ' locked') + (p.dex === dexSel ? ' on' : '');
-      cell.insertAdjacentHTML('beforeend', `<span class="no">${String(p.dex).padStart(3, '0')}</span>`);
       const researchedBadge = G.ResearchedBadge && G.ResearchedBadge.create(known, own);
       if (researchedBadge) cell.appendChild(researchedBadge);
       if (p.dex === s.partner) cell.insertAdjacentHTML('beforeend', `<span class="badge-r" title="${G.L('account.partner')}">${G.Icons.html('crown', 14)}</span>`);
@@ -653,7 +651,7 @@ G.MenuUI = (() => {
     const usingThis = isPartner && (!hasSh || !!s.partnerShiny === viewShiny);
 
     const box = $('dex-detail');
-    box.innerHTML = G.L('ui.a0883822b0', hasSh ? G.L('ui.b7a563a9c5', viewShiny ? '' : 'on', viewShiny ? 'on' : '', G.Icons.html('shiny', 12)) : '', String(p.dex).padStart(3, '0'), GEN_NAMES[p.gen - 1], known ? p.name : '???', G.Gacha.RARITY_COLOR[p.rarity], G.UI.stars(p.rarity, 24), G.Gacha.RARITY_NAME[p.rarity], own ? G.UI.typeChips(p.types) : '', own ? G.L('ui.538a3c393e', bar(G.L('ui.518130c35c'), p.hp, max.hp, p.hp), bar(G.L('ui.11170ecb4e'), p.atk, max.atk, '×' + p.atk.toFixed(2)), bar(G.L('ui.c9a5638a13'), p.spd, max.spd, p.spd), G.Moves.BY_ID[G.startMoveOf(dex)].name, G.Moves.poolFor(p).map(id => `<span title="${G.Moves.BY_ID[id].name}">${G.Icons.html('move:' + id, 16)}</span>`).join(''), usingThis
+    box.innerHTML = G.L('ui.a0883822b0', hasSh ? G.L('ui.b7a563a9c5', viewShiny ? '' : 'on', viewShiny ? 'on' : '', G.Icons.html('shiny', 12)) : '', '', GEN_NAMES[p.gen - 1], known ? p.name : '???', G.Gacha.RARITY_COLOR[p.rarity], G.UI.stars(p.rarity, 24), G.Gacha.RARITY_NAME[p.rarity], own ? G.UI.typeChips(p.types) : '', own ? G.L('ui.538a3c393e', bar(G.L('ui.518130c35c'), p.hp, max.hp, p.hp), bar(G.L('ui.11170ecb4e'), p.atk, max.atk, '×' + p.atk.toFixed(2)), bar(G.L('ui.c9a5638a13'), p.spd, max.spd, p.spd), G.Moves.BY_ID[G.startMoveOf(dex)].name, G.Moves.poolFor(p).map(id => `<span title="${G.Moves.BY_ID[id].name}">${G.Icons.html('move:' + id, 16)}</span>`).join(''), usingThis
           ? G.L('ui.23cec82152')
           : G.L('ui.0039415afd', viewShiny ? G.L('ui.a9cb0944f1') : '')) : G.L('ui.cccb1e29fd', GEN_NAMES[p.gen - 1]));
     if (seen) box.insertAdjacentHTML('beforeend', `<p class="note cx6-seen">${G.L('dex.evolutionSeen')}</p>`);

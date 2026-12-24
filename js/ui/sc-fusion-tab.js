@@ -139,7 +139,7 @@ G.SCFusionUI = (() => {
      visible (so the lock is understood) but is never equipped. */
   const lookOf = row => (Number.isInteger(looks[row.formKey]) ? looks[row.formKey] : Math.max(0, MODES.indexOf(row.selected)));
   function cardHtml(row) {
-    const name = G.L(row.nameKey), base = G.DEX_BY[row.baseDex]?.name || '#' + row.baseDex;
+    const name = G.L(row.nameKey), base = G.DEX_BY[row.baseDex]?.name || G.L('halo.entity.unknown');
     const status = row.shinyFusionOwned ? L('status.shiny') : row.fusionOwned ? L('status.owned') : L('status.locked');
     const mode = MODES[lookOf(row)], why = gate(row, mode), on = row.selected === mode, dis = busy ? ' disabled' : '';
     const cardWhy = !row.baseOwned ? 'base' : !row.fusionOwned ? 'entitlement' : !row.regionOpen ? 'region' : null;   // the card-level caption, as before
@@ -147,7 +147,7 @@ G.SCFusionUI = (() => {
     const arrow = (dir, key) => `<button type="button" class="fu26-arrow fu26-arrow-${dir < 0 ? 'prev' : 'next'}" data-sc-step="${dir}" data-sc-form="${esc(row.formKey)}"${dis} aria-label="${esc(tryL(key) || '')}"><i aria-hidden="true"></i></button>`;
     // The four looks stay reachable by name for assistive tech and tests as hidden handles; the visible control is the arrow pair.
     const handles = MODES.map(m => `<button type="button" class="fu26-mode-handle" tabindex="-1" aria-hidden="true" data-sc-mode="${m}" data-sc-form="${esc(row.formKey)}" data-sc-dex="${row.baseDex}" aria-pressed="${row.selected === m}"${gate(row, m) || busy ? ' disabled' : ''}>${esc(G.L(MODE_KEY[m]))}</button>`).join('');
-    return `<article class="pc-card pc-fusion-card" data-sc-card="${esc(row.formKey)}" data-sc-look="${mode}"><div class="pc-card-top"><small>#${String(row.baseDex).padStart(3, '0')}</small><span>${esc(status)}</span></div>
+    return `<article class="pc-card pc-fusion-card" data-sc-card="${esc(row.formKey)}" data-sc-look="${mode}"><div class="pc-card-top"><span>${esc(status)}</span></div>
       <div class="fu26-model-row">${arrow(-1, 'variantPrev')}<div class="pc-sprite fu26-model"></div>${arrow(1, 'variantNext')}</div>
       <div class="fu26-look${why ? ' is-locked' : ''}" role="group" aria-label="${esc(L('switch', name))}"><b class="fu26-look-name" aria-live="polite">${esc(G.L(MODE_KEY[mode]))}${on ? ' ✓' : ''}</b>${lookLock}</div>
       <h3>${esc(name)}</h3><p class="pc-fusion-base">${esc(L('base', base))}</p>${cardWhy ? `<p class="pc-panel-note">${esc(G.L(LOCK_KEY[cardWhy]))}</p>` : ''}<div class="fu26-mode-handles">${handles}</div></article>`;

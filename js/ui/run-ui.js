@@ -286,7 +286,7 @@ G.RunUI = (() => {
       const m = G.DEX_BY[k.dex];
       // rc-1.1b: "new" is a small star on the portrait corner (with the word as its title), so long names and counts never collide.
       const isNew = k.isNew ? `<i class="oe-new" title="${G.L('end.new')}" aria-label="${G.L('end.new')}">${G.Icons.html('star', 12)}</i>` : '';
-      return `<div class="oe-mon${k.isNew ? ' is-new' : ''}"><span class="oe-pic">${G.UI.portrait(k.dex, false, 32)}${isNew}</span><span class="oe-name">${m ? m.name : k.dex}</span><b>×${k.n}</b></div>`;
+      return `<div class="oe-mon${k.isNew ? ' is-new' : ''}"><span class="oe-pic">${G.UI.portrait(k.dex, false, 32)}${isNew}</span><span class="oe-name">${m ? m.name : G.L('halo.entity.unknown')}</span><b>×${k.n}</b></div>`;
     }).join('')}</div>`));
     if (eco.upcoming && eco.upcoming.length) out.push(sec(G.L('end.upcoming'), eco.upcoming.map(u =>
       `<div class="oe-up">${G.ItemIcons.html(u.id, 24)}<div class="grow"><b>${G.Items.name(u.id)}</b><small>${u.met ? G.L('end.readyFor', u.dust) : G.L('lab.cond.' + u.stat, u.need)}</small>

@@ -12,7 +12,7 @@ G.MegaRegionUI = (() => {
   const cfg = () => G.MEGA_REGION_POOLS;
   function formName(key) {
     const dex = parseInt(key, 10), m = (G.MEGAS || []).find(f => f.key === key) || (G.PLAYER_MEGAS || []).find(f => f.key === key);
-    const base = G.DEX_BY?.[dex]?.name || String(dex);
+    const base = G.DEX_BY?.[dex]?.name || G.L('halo.entity.unknown');
     return G.L(m?.kind === 'megaX' ? 'megaRegion.formX' : m?.kind === 'megaY' ? 'megaRegion.formY' : m?.kind === 'primal' ? 'megaRegion.formPrimal' : 'megaRegion.form', base);
   }
   const ownedKey = (save, key) => G.MegaRegion.ownedForms(save).has(key) || G.MegaForms?.owns?.(key) === true;

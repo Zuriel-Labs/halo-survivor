@@ -245,7 +245,7 @@ G.PCUI = (() => {
         <div class="pc-forms">${formsHtml(s, dex)}</div>
         <div class="pc-card-actions"><button data-pc-action="favorite" data-dex="${dex}" aria-pressed="${fav}" ${pending || dialog ? 'disabled' : ''}>${esc(L(pcFav ? 'unfavorite' : 'favorite'))}</button><button data-pc-action="partner" data-dex="${dex}" ${partner && !s.partnerShiny || pending || dialog || G.Copies.of(s, dex) < 1 ? 'disabled' : ''}>${esc(L('partner'))}</button>${G.Copies.of(s, dex, true) ? `<button data-pc-action="partnerShiny" data-dex="${dex}" ${partner && s.partnerShiny || pending || dialog ? 'disabled' : ''}>${esc(L('shinyPartner'))}</button>` : ''}</div>
         ${nav ? `<div class="pc-links">${cardLinks().map(a => `<button data-pc-action="${a}" data-dex="${dex}">${esc(L(a))}</button>`).join('')}</div>` : ''}`;
-      card.innerHTML = `<div class="pc-card-top"><small>#${String(dex).padStart(3, '0')}</small><span>${partner ? '♛ ' : ''}${!picker && fav ? '♥ ' : ''}${!picker && lock ? esc(L('protected')) : ''}</span></div><div class="pc-sprite"></div><h3><button class="pc-open" data-pc-action="info" data-dex="${dex}" aria-controls="pc-panel" ${picker ? 'aria-pressed' : 'aria-expanded'}="${dex === focusDex}">${esc(p.name)}</button></h3>${details}`;
+      card.innerHTML = `<div class="pc-card-top"><span>${partner ? '♛ ' : ''}${!picker && fav ? '♥ ' : ''}${!picker && lock ? esc(L('protected')) : ''}</span></div><div class="pc-sprite"></div><h3><button class="pc-open" data-pc-action="info" data-dex="${dex}" aria-controls="pc-panel" ${picker ? 'aria-pressed' : 'aria-expanded'}="${dex === focusDex}">${esc(p.name)}</button></h3>${details}`;
       card.querySelector('.pc-sprite').appendChild(G.UI.spriteCanvas(dex, 92, 80, { scale: 2, shadow: true, shiny: filters.shiny || partner && s.partnerShiny }));
       kit(card);
       grid.appendChild(card);
@@ -302,7 +302,7 @@ G.PCUI = (() => {
     $('pc-body').classList.toggle('pc-panel-open', panelOpen);
     if (picker) {
       $('pc-picker-next').disabled = !p;
-      el.innerHTML = p ? `<div class="pc-panel-head"><div class="pc-panel-sprite"></div><div><small>#${String(p.dex).padStart(3, '0')}</small><h2 id="pc-panel-name">${esc(p.name)}</h2><div class="pc-panel-tags">${G.UI.typeChips(p.types)}</div></div></div>` : `<p class="pc-panel-hint">${esc(G.L('extractionFlow.partner.none'))}</p>`;
+      el.innerHTML = p ? `<div class="pc-panel-head"><div class="pc-panel-sprite"></div><div><h2 id="pc-panel-name">${esc(p.name)}</h2><div class="pc-panel-tags">${G.UI.typeChips(p.types)}</div></div></div>` : `<p class="pc-panel-hint">${esc(G.L('extractionFlow.partner.none'))}</p>`;
       if (p) el.querySelector('.pc-panel-sprite').appendChild(G.UI.spriteCanvas(p.dex, 176, 150, { scale: 4, shadow: true, shiny: p.dex === s.partner && s.partnerShiny }));
       return;
     }
@@ -318,7 +318,7 @@ G.PCUI = (() => {
     const obtained = (entry, key) => entry ? `<p class="pc-obtained">${esc(L(key, L('panel.src.' + (FROM.includes(entry.from) ? entry.from : 'other')), date(entry.at)))}</p>` : '';
     const stat = (label, base, bonus) => `<tr><th scope="row">${esc(label)}</th><td>${esc(base)}</td><td>${esc(bonus ?? '—')}</td></tr>`;
     el.innerHTML = `<button class="pc-panel-back" data-pc-action="panelBack">${esc(L('back'))}</button>
-      <div class="pc-panel-head"><div class="pc-panel-sprite"></div><div><small>#${String(dex).padStart(3, '0')}</small><h2 id="pc-panel-name">${esc(p.name)}</h2>
+      <div class="pc-panel-head"><div class="pc-panel-sprite"></div><div><h2 id="pc-panel-name">${esc(p.name)}</h2>
         <div class="pc-panel-tags">${G.UI.stars(p.rarity, 12)}${G.UI.typeChips(p.types)}${partner ? `<span class="pc-tag">♛ ${esc(L('partner'))}</span>` : ''}</div></div></div>
       <div class="pc-panel-row"><button data-pc-action="favorite" data-dex="${dex}" aria-pressed="${fav}" ${busy ? 'disabled' : ''}>${fav ? '♥ ' : '♡ '}${esc(L(pcFav ? 'unfavorite' : 'favorite'))}</button>
         <button data-pc-action="trade" data-dex="${dex}" ${tradable && !busy ? '' : 'disabled'}>${esc(L('panel.trade'))}</button></div>

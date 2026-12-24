@@ -78,7 +78,6 @@ G.MegaModeUI = (() => {
       const label = G.L('megaPicker.cardLabel', formName(form), ownText(item));
       return `<button type="button" class="${cls}" data-form="${esc(form.key)}" data-focus="card:${esc(form.key)}"` +
         ` aria-pressed="${on}" aria-label="${esc(label)}">` +
-        `<span class="mp-no">#${String(form.dex).padStart(3, '0')}</span>` +
         `<span class="mp-badge ${item.owned === true ? 'ok' : item.owned === null ? 'unknown' : ''}">${ownLabel(item)}</span>` +
         `<span class="mp-stage">${art(form) ? `<img class="mp-art" src="${esc(art(form))}" alt="" draggable="false" decoding="async">` : ''}` +
         `<span class="mp-sprite" data-sprite="${esc(form.key)}"></span></span>` +
