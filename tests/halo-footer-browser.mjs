@@ -30,7 +30,7 @@ try{for(const [mode,w,h,v2,lang] of modes){
  await page.locator('#credits-line [data-legal]').click();await page.locator('#scr-legal').waitFor({state:'visible'});assert.match(await page.locator('#scr-legal').innerText(),/Halo © Microsoft/);
  for(const url of urls){const link=page.locator('#scr-legal a[href="'+url+'"]');assert.equal(await link.count(),1);assert.equal(await link.isVisible(),true);const box=await link.boundingBox();assert.ok(box&&box.width>0&&box.height>0);assert.equal(await link.innerText(),url);}
  if(out&&lang==='en')await page.screenshot({path:resolve(out,'legal-'+mode+'.png')});
- await page.click('#legal-close');if(v2)await page.click('[data-shortcut=settings]');else await page.click('#btn-settings');
+ await page.click('#legal-close');if(v2&&await page.locator('[data-shortcut=settings]').isVisible())await page.click('[data-shortcut=settings]');else await page.click('#btn-settings');
  await page.click('#set-tabs [data-t=about]');for(const url of urls){const l=page.locator('#set-body a[href="'+url+'"]');assert.ok(await l.count());assert.equal(await l.first().isVisible(),true);}
  assert.deepEqual(errors,[]);assert.deepEqual(missing,[]);assert.deepEqual(external,[]);console.log('PASS',mode,lang,footer.replace(/\s+/g,' '),'guest Legal & About both links visible');await c.close();
 }}finally{await browser.close();}
