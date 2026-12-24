@@ -40,7 +40,7 @@ G.AtlasUI = (() => {
     return inside(target) || active === element;
   }
   const covered = () => ['scr-settings','scr-news','scr-legal','scr-profile'].some(id => $(id) && !$(id).classList.contains('hidden'));
-  const moveIcon = (entry, size) => `<span class="atlas-move-icon${entry.evolved ? ' evolved' : ''}" aria-hidden="true">${G.Icons.html('move:' + entry.baseId, size)}${entry.evolved ? `<span class="atlas-evo-icon">${G.Icons.html('up',12)}</span>` : ''}</span>`;
+  const moveIcon = (entry, size) => `<span class="atlas-move-icon${entry.evolved ? ' evolved' : ''}" aria-hidden="true">${G.Icons.html(G.HaloArsenal?.key(entry.baseId,entry.evolved) || 'move:' + entry.baseId, size)}${entry.evolved ? `<span class="atlas-evo-icon">${G.Icons.html('up',12)}</span>` : ''}</span>`;
   function stopDemo() { if (frame) { frame.remove(); frame = null; } }
   function startDemo() {
     stopDemo();

@@ -144,3 +144,6 @@ footer{max-width:1220px;margin:0 auto;padding:0 16px 32px;font-size:14px;color:v
 .chart-strong{color:#a4dda6;font-weight:700}
 .chart-weak{color:#ffc487;font-weight:700}
 .chart-neutral{color:var(--mut)}
+
+/* Original Halo arsenal previews; native pixel art with unchanged table structure. */
+.wiki-weapon-icon{display:inline-block;vertical-align:middle;image-rendering:pixelated;object-fit:contain;margin-inline-end:6px;flex-shrink:0}

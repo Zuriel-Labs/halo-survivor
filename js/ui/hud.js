@@ -812,7 +812,7 @@ G.HUD = (() => {
         g.forEach((gm, k) => {
           const cx = x + P + (k % 2) * (CELL + P), cy = y + P + Math.floor(k / 2) * (CELL + P);
           const display = G.MegaSignatures?.resolve(pl, gm) || gm;
-          G.Icons.draw(ctx, display.megaSignature ? 'type:' + display.type : 'move:' + gm.id, cx, cy, CELL);
+          G.Icons.draw(ctx, G.HaloArsenal?.key(gm.id,gm.evolved) || (display.megaSignature ? 'type:' + display.type : 'move:' + gm.id), cx, cy, CELL);
           const f = cdOf(gm);
           if (f > 0) { ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(cx, cy, CELL, CELL * f); }
           if (gm.evolved) { ctx.strokeStyle = C.yellow; ctx.lineWidth = 1; ctx.strokeRect(cx + 0.5, cy + 0.5, CELL - 1, CELL - 1); }
@@ -832,7 +832,7 @@ G.HUD = (() => {
         }
 
         // Type emblem and behavior-family badge.
-        G.Icons.draw(ctx, shown.megaSignature ? 'type:' + shown.type : 'move:' + m.id, x + (S - 32) / 2, y + (S - 32) / 2 - 2, 32);
+        G.Icons.draw(ctx, G.HaloArsenal?.key(m.id,m.evolved) || (shown.megaSignature ? 'type:' + shown.type : 'move:' + m.id), x + (S - 32) / 2, y + (S - 32) / 2 - 2, 32);
 
         // Move-level dots.
         const dots = m.def.maxLvl;

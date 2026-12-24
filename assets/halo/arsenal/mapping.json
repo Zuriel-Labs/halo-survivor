@@ -1,0 +1,2614 @@
+{
+  "version": "Halo Survivor arsenal icons review v1",
+  "nativeSize": [
+    32,
+    32
+  ],
+  "originalSlots": 114,
+  "actualBaseCount": 114,
+  "actualRefitCount": 4,
+  "factions": {
+    "U": "UNSC",
+    "C": "Covenant",
+    "B": "Banished",
+    "F": "Forerunner"
+  },
+  "items": [
+    {
+      "id": "tackle",
+      "variant": "base",
+      "name": "Spartan Melee",
+      "faction": "U",
+      "loreAdapted": false,
+      "file": "icons/tackle.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "u1",
+      "sourceCell": 1,
+      "alphaBounds": [
+        2,
+        2,
+        30,
+        29
+      ],
+      "opaquePixels": 447,
+      "sha256": "613c319f749c19b9e8c3dfaf495b99ff9b48528106e086e3bdd52a5dc7858ca5"
+    },
+    {
+      "id": "quick-attack",
+      "variant": "base",
+      "name": "Grapple Pound",
+      "faction": "U",
+      "loreAdapted": false,
+      "file": "icons/quick-attack.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "u1",
+      "sourceCell": 2,
+      "alphaBounds": [
+        2,
+        4,
+        30,
+        27
+      ],
+      "opaquePixels": 257,
+      "sha256": "9c4a043c1fd518d2effa17245d4dd884b5a70c3e6348cc01ce2761e4bb711ef3"
+    },
+    {
+      "id": "swords-dance",
+      "variant": "base",
+      "name": "Damage Boost",
+      "faction": "U",
+      "loreAdapted": false,
+      "file": "icons/swords-dance.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "u1",
+      "sourceCell": 3,
+      "alphaBounds": [
+        2,
+        2,
+        30,
+        30
+      ],
+      "opaquePixels": 664,
+      "sha256": "5239963dd19ad767c3a78a5dfe0ae5d4b30143be4afaad3d9d32ff49927e1353"
+    },
+    {
+      "id": "agility",
+      "variant": "base",
+      "name": "Thruster",
+      "faction": "U",
+      "loreAdapted": false,
+      "file": "icons/agility.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "u1",
+      "sourceCell": 4,
+      "alphaBounds": [
+        2,
+        4,
+        30,
+        27
+      ],
+      "opaquePixels": 505,
+      "sha256": "f31f0e9e316bdcf65b3e687bfd4d684f925ef09eb218b7bff068e98b60e19d2c"
+    },
+    {
+      "id": "harden",
+      "variant": "base",
+      "name": "Armor Lock",
+      "faction": "U",
+      "loreAdapted": false,
+      "file": "icons/harden.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "u1",
+      "sourceCell": 5,
+      "alphaBounds": [
+        2,
+        4,
+        30,
+        27
+      ],
+      "opaquePixels": 457,
+      "sha256": "ef2f3bc8c47128e28f3a7f4a8e668441d68339411dfa4f851f560f154495ac43"
+    },
+    {
+      "id": "flamethrower",
+      "variant": "base",
+      "name": "Flamethrower",
+      "faction": "U",
+      "loreAdapted": false,
+      "file": "icons/flamethrower.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "u1",
+      "sourceCell": 6,
+      "alphaBounds": [
+        2,
+        8,
+        30,
+        24
+      ],
+      "opaquePixels": 284,
+      "sha256": "4c74d5f7424ecdf48e028e6f25f05781d88359186aa2fe4cf84ec2f774d5b90c"
+    },
+    {
+      "id": "water-gun",
+      "variant": "base",
+      "name": "MA5 Assault Rifle",
+      "faction": "U",
+      "loreAdapted": false,
+      "file": "icons/water-gun.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "u1",
+      "sourceCell": 7,
+      "alphaBounds": [
+        2,
+        9,
+        30,
+        22
+      ],
+      "opaquePixels": 201,
+      "sha256": "827a62f136eedaabb57e9049a000929a63a1c92a4b44ebd741fa70030822781f"
+    },
+    {
+      "id": "aqua-ring",
+      "variant": "base",
+      "name": "Repair Field",
+      "faction": "U",
+      "loreAdapted": false,
+      "file": "icons/aqua-ring.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "u1",
+      "sourceCell": 8,
+      "alphaBounds": [
+        2,
+        2,
+        29,
+        30
+      ],
+      "opaquePixels": 447,
+      "sha256": "5ff282281b0f3e65c9b87ae411f4a589366fb4157c8ffb75f73af6e9a4e187c1"
+    },
+    {
+      "id": "gust",
+      "variant": "base",
+      "name": "Wasp Escort",
+      "faction": "U",
+      "loreAdapted": true,
+      "file": "icons/gust.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "u1",
+      "sourceCell": 9,
+      "alphaBounds": [
+        2,
+        8,
+        30,
+        24
+      ],
+      "opaquePixels": 251,
+      "sha256": "8f85b00efb093b2336adf7e32a6ffd2c1603a9c25dba876c88a65d18f1a8bc3c"
+    },
+    {
+      "id": "hyper-voice",
+      "variant": "base",
+      "name": "Concussive Burst",
+      "faction": "U",
+      "loreAdapted": true,
+      "file": "icons/hyper-voice.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "u1",
+      "sourceCell": 10,
+      "alphaBounds": [
+        2,
+        6,
+        30,
+        26
+      ],
+      "opaquePixels": 426,
+      "sha256": "55dae18e28431a73d08c428d0b4899ee18720b466efbcd473a35c162a7184fe8"
+    },
+    {
+      "id": "bulldoze",
+      "variant": "base",
+      "name": "Scorpion Shockwave",
+      "faction": "U",
+      "loreAdapted": true,
+      "file": "icons/bulldoze.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "u1",
+      "sourceCell": 11,
+      "alphaBounds": [
+        2,
+        8,
+        30,
+        24
+      ],
+      "opaquePixels": 331,
+      "sha256": "bcf842313d21f05ca8c47581d177b5543e49b12b14a62c891c311d5b272cb8d5"
+    },
+    {
+      "id": "ice-beam",
+      "variant": "base",
+      "name": "Cryo Beam",
+      "faction": "U",
+      "loreAdapted": true,
+      "file": "icons/ice-beam.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "u1",
+      "sourceCell": 12,
+      "alphaBounds": [
+        2,
+        8,
+        30,
+        24
+      ],
+      "opaquePixels": 327,
+      "sha256": "c961d2510c7455d3d73688628687a199515e1d1e74235688ae9374e2fb681f35"
+    },
+    {
+      "id": "powder-snow",
+      "variant": "base",
+      "name": "Cryo Field",
+      "faction": "U",
+      "loreAdapted": true,
+      "file": "icons/powder-snow.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "u1",
+      "sourceCell": 13,
+      "alphaBounds": [
+        3,
+        2,
+        29,
+        30
+      ],
+      "opaquePixels": 564,
+      "sha256": "ba0f796cc913d5906262ae2c48d045897986a0a472f730e53e49cb5cd0fcc14c"
+    },
+    {
+      "id": "karate-chop",
+      "variant": "base",
+      "name": "Combat Knife",
+      "faction": "U",
+      "loreAdapted": false,
+      "file": "icons/karate-chop.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "u1",
+      "sourceCell": 14,
+      "alphaBounds": [
+        2,
+        2,
+        30,
+        29
+      ],
+      "opaquePixels": 248,
+      "sha256": "7ea2c21cbd97c61986ec51bc900b0141007e22ccb998ccf756d762ddeab84c9d"
+    },
+    {
+      "id": "aura-sphere",
+      "variant": "base",
+      "name": "Pursuit Hydra",
+      "faction": "U",
+      "loreAdapted": false,
+      "file": "icons/aura-sphere.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "u1",
+      "sourceCell": 15,
+      "alphaBounds": [
+        2,
+        7,
+        30,
+        24
+      ],
+      "opaquePixels": 310,
+      "sha256": "d87dd60a843f00c65d4e674013296a60dad0e178e826f8a3eb1209a61a7219e3"
+    },
+    {
+      "id": "fairy-wind",
+      "variant": "base",
+      "name": "Drop Shield Pulse",
+      "faction": "U",
+      "loreAdapted": true,
+      "file": "icons/fairy-wind.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "u1",
+      "sourceCell": 16,
+      "alphaBounds": [
+        2,
+        4,
+        30,
+        27
+      ],
+      "opaquePixels": 543,
+      "sha256": "7d490f34f8ceae597e23773c3d1055cd89273498f751707a433e5e4f0c7c0117"
+    },
+    {
+      "id": "metal-claw",
+      "variant": "base",
+      "name": "Mutilator Bash",
+      "faction": "U",
+      "loreAdapted": false,
+      "file": "icons/metal-claw.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "u2",
+      "sourceCell": 1,
+      "alphaBounds": [
+        2,
+        6,
+        30,
+        25
+      ],
+      "opaquePixels": 371,
+      "sha256": "32c20bb1388321229742459fd536d5b394e4b078dd692239db9100649218eb2b"
+    },
+    {
+      "id": "flash-cannon",
+      "variant": "base",
+      "name": "Railgun",
+      "faction": "U",
+      "loreAdapted": false,
+      "file": "icons/flash-cannon.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "u2",
+      "sourceCell": 2,
+      "alphaBounds": [
+        2,
+        10,
+        30,
+        22
+      ],
+      "opaquePixels": 227,
+      "sha256": "fc75a3e46b41a3c4df8a257bdd7ae11c93e888afa915fb5c18f9dbb4ad3453d3"
+    },
+    {
+      "id": "dark-pulse",
+      "variant": "base",
+      "name": "Shroud Screen Shockwave",
+      "faction": "U",
+      "loreAdapted": true,
+      "file": "icons/dark-pulse.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "u2",
+      "sourceCell": 3,
+      "alphaBounds": [
+        5,
+        2,
+        26,
+        30
+      ],
+      "opaquePixels": 464,
+      "sha256": "805f06cf2b5c49c4f43a75ae7db1262f806d990e6837e16f896aad76e6235b20"
+    },
+    {
+      "id": "bonemerang",
+      "variant": "base",
+      "name": "Fusion Coil Return",
+      "faction": "U",
+      "loreAdapted": true,
+      "file": "icons/bonemerang.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "u2",
+      "sourceCell": 4,
+      "alphaBounds": [
+        4,
+        2,
+        27,
+        30
+      ],
+      "opaquePixels": 511,
+      "sha256": "9b7c51f6d91d6fc4b0d745392ff85f90f0f5c75c0632ffae439b1b5e10778cce"
+    },
+    {
+      "id": "hail",
+      "variant": "base",
+      "name": "Cryo Bombardment",
+      "faction": "U",
+      "loreAdapted": true,
+      "file": "icons/hail.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "u2",
+      "sourceCell": 5,
+      "alphaBounds": [
+        3,
+        2,
+        28,
+        30
+      ],
+      "opaquePixels": 329,
+      "sha256": "d419b47f7087d803280314d61b49cdcd2eed7c3950fb6642382492f1be186ab0"
+    },
+    {
+      "id": "meteor-mash",
+      "variant": "base",
+      "name": "Archer Missile Barrage",
+      "faction": "U",
+      "loreAdapted": true,
+      "file": "icons/meteor-mash.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "u2",
+      "sourceCell": 6,
+      "alphaBounds": [
+        2,
+        2,
+        30,
+        30
+      ],
+      "opaquePixels": 492,
+      "sha256": "a38856c051b7952f0eaa1822f2e8ecc19b7bba924ba92bd2e78ea0be9f29c879"
+    },
+    {
+      "id": "aerial-ace",
+      "variant": "base",
+      "name": "Thruster Melee",
+      "faction": "U",
+      "loreAdapted": false,
+      "file": "icons/aerial-ace.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "u2",
+      "sourceCell": 7,
+      "alphaBounds": [
+        2,
+        6,
+        30,
+        25
+      ],
+      "opaquePixels": 358,
+      "sha256": "ace44e0b12e2f05d370dbf76545d733560173fb98cc29add4dd5eae7343b1933"
+    },
+    {
+      "id": "bubble-beam",
+      "variant": "base",
+      "name": "CQS48 Bulldog",
+      "faction": "U",
+      "loreAdapted": false,
+      "file": "icons/bubble-beam.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "u2",
+      "sourceCell": 8,
+      "alphaBounds": [
+        2,
+        9,
+        30,
+        23
+      ],
+      "opaquePixels": 246,
+      "sha256": "93b5cd6d5b1fae49a2524ecadf84867f9612aae4c6145c55cfd17dd3bd6675af"
+    },
+    {
+      "id": "hyper-beam",
+      "variant": "base",
+      "name": "Spartan Laser",
+      "faction": "U",
+      "loreAdapted": false,
+      "file": "icons/hyper-beam.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "u2",
+      "sourceCell": 9,
+      "alphaBounds": [
+        2,
+        8,
+        30,
+        24
+      ],
+      "opaquePixels": 325,
+      "sha256": "f5a540baa434f38239145a015d01a50eb85a4d0c0bd2e4207cc334ee3bfbb508"
+    },
+    {
+      "id": "seed-bomb",
+      "variant": "base",
+      "name": "Pursuit Rocket",
+      "faction": "U",
+      "loreAdapted": true,
+      "file": "icons/seed-bomb.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "u2",
+      "sourceCell": 10,
+      "alphaBounds": [
+        2,
+        8,
+        30,
+        23
+      ],
+      "opaquePixels": 281,
+      "sha256": "ca04111157e8edd30147d5bb66e41438c7acf0c6fc15610fb484f14c19e0340c"
+    },
+    {
+      "id": "extrasensory",
+      "variant": "base",
+      "name": "Repulsor",
+      "faction": "U",
+      "loreAdapted": false,
+      "file": "icons/extrasensory.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "u2",
+      "sourceCell": 11,
+      "alphaBounds": [
+        2,
+        3,
+        30,
+        28
+      ],
+      "opaquePixels": 511,
+      "sha256": "3e94c343a1292b95ad30578f93c3e328ac9e79804b69b0c77dd8327cb5e396c7"
+    },
+    {
+      "id": "mist-ball",
+      "variant": "base",
+      "name": "Shroud Screen Charge",
+      "faction": "U",
+      "loreAdapted": true,
+      "file": "icons/mist-ball.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "u2",
+      "sourceCell": 12,
+      "alphaBounds": [
+        3,
+        2,
+        28,
+        30
+      ],
+      "opaquePixels": 315,
+      "sha256": "6e149b3ee7e28a2c24c089abd28f0f8cceaed202a98eef3300177a9885c31dff"
+    },
+    {
+      "id": "air-slash",
+      "variant": "base",
+      "name": "Hydra",
+      "faction": "U",
+      "loreAdapted": false,
+      "file": "icons/air-slash.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "u2",
+      "sourceCell": 13,
+      "alphaBounds": [
+        2,
+        6,
+        30,
+        26
+      ],
+      "opaquePixels": 341,
+      "sha256": "f617190329ae24ca38bad7a4108808b5a1acbf4b20a2d7395709d331025e96ef"
+    },
+    {
+      "id": "rock-tomb",
+      "variant": "base",
+      "name": "Frag Grenade",
+      "faction": "U",
+      "loreAdapted": false,
+      "file": "icons/rock-tomb.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "u2",
+      "sourceCell": 14,
+      "alphaBounds": [
+        4,
+        2,
+        28,
+        30
+      ],
+      "opaquePixels": 478,
+      "sha256": "c05375944640ce4d04b05eef4e00c15690f8fe5ab1832ebad5cfffb7664bdeb5"
+    },
+    {
+      "id": "ice-shard",
+      "variant": "base",
+      "name": "Cryo Missile",
+      "faction": "U",
+      "loreAdapted": true,
+      "file": "icons/ice-shard.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "u2",
+      "sourceCell": 15,
+      "alphaBounds": [
+        5,
+        2,
+        26,
+        30
+      ],
+      "opaquePixels": 411,
+      "sha256": "1ecd9c511e5167e1d705dbc13e5854fe49d91e4df1636d7fd9296944ea16e472"
+    },
+    {
+      "id": "freeze-dry",
+      "variant": "base",
+      "name": "Cryo Bomb",
+      "faction": "U",
+      "loreAdapted": true,
+      "file": "icons/freeze-dry.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "u2",
+      "sourceCell": 16,
+      "alphaBounds": [
+        3,
+        2,
+        28,
+        30
+      ],
+      "opaquePixels": 543,
+      "sha256": "67d2acd0fa787128478eac808bd230950d35e2ad8f873dd305f92e529c3eccfd"
+    },
+    {
+      "id": "dynamic-punch",
+      "variant": "base",
+      "name": "Grapple Shock Pound",
+      "faction": "U",
+      "loreAdapted": true,
+      "file": "icons/dynamic-punch.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "u3",
+      "sourceCell": 1,
+      "alphaBounds": [
+        2,
+        3,
+        30,
+        29
+      ],
+      "opaquePixels": 421,
+      "sha256": "000df941fe7bb6d5eed7c635175b50d721177fecbdf9457ab62c59ef848eed1e"
+    },
+    {
+      "id": "draining-kiss",
+      "variant": "base",
+      "name": "Repair Field Drone",
+      "faction": "U",
+      "loreAdapted": true,
+      "file": "icons/draining-kiss.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "u3",
+      "sourceCell": 2,
+      "alphaBounds": [
+        2,
+        6,
+        30,
+        26
+      ],
+      "opaquePixels": 339,
+      "sha256": "25a227e6564c8d310613ddea2db916bbee47ea7b2b107d683c223168ce28515f"
+    },
+    {
+      "id": "sucker-punch",
+      "variant": "base",
+      "name": "M41 Tracker",
+      "faction": "U",
+      "loreAdapted": false,
+      "file": "icons/sucker-punch.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "u3",
+      "sourceCell": 3,
+      "alphaBounds": [
+        2,
+        5,
+        30,
+        26
+      ],
+      "opaquePixels": 374,
+      "sha256": "f4b7d406488aeb800c62d32b8f8e02d86d7f8a1f7c9f986b9170b4e1406c50da"
+    },
+    {
+      "id": "metal-burst",
+      "variant": "base",
+      "name": "Spartan Shield Counterburst",
+      "faction": "U",
+      "loreAdapted": true,
+      "file": "icons/metal-burst.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "u3",
+      "sourceCell": 4,
+      "alphaBounds": [
+        2,
+        3,
+        30,
+        28
+      ],
+      "opaquePixels": 593,
+      "sha256": "9841c23d4c09de3b99a3e7aeb3e552014c0c56b7b949dc961fdab43f77e511bc"
+    },
+    {
+      "id": "avalanche",
+      "variant": "base",
+      "name": "Cryo Barrier",
+      "faction": "U",
+      "loreAdapted": true,
+      "file": "icons/avalanche.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "u3",
+      "sourceCell": 5,
+      "alphaBounds": [
+        2,
+        3,
+        30,
+        29
+      ],
+      "opaquePixels": 510,
+      "sha256": "f82c4ca039eb868bec1f4bb4dcc6cd41bb0b0eae6fc2f4a34871cc21f8ac96a2"
+    },
+    {
+      "id": "phantom-force",
+      "variant": "base",
+      "name": "Quantum Translocator",
+      "faction": "U",
+      "loreAdapted": true,
+      "file": "icons/phantom-force.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "u3",
+      "sourceCell": 6,
+      "alphaBounds": [
+        2,
+        2,
+        29,
+        30
+      ],
+      "opaquePixels": 633,
+      "sha256": "3e94ae25e465e9ae9dd229e0e3a7d061b939ef227555cbabe46cb18782f4a584"
+    },
+    {
+      "id": "tailwind",
+      "variant": "base",
+      "name": "Thruster Acceleration Lane",
+      "faction": "U",
+      "loreAdapted": true,
+      "file": "icons/tailwind.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "u3",
+      "sourceCell": 7,
+      "alphaBounds": [
+        2,
+        5,
+        30,
+        26
+      ],
+      "opaquePixels": 307,
+      "sha256": "928979c1c00cf236d1f06cc4d02fc085555c29951e45642267a68df4aca6fd13"
+    },
+    {
+      "id": "rollout",
+      "variant": "base",
+      "name": "Scorpion Ordnance Sphere",
+      "faction": "U",
+      "loreAdapted": true,
+      "file": "icons/rollout.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "u3",
+      "sourceCell": 8,
+      "alphaBounds": [
+        2,
+        4,
+        30,
+        28
+      ],
+      "opaquePixels": 518,
+      "sha256": "6168b9ed72ce3b46830ef1f35edd4a4700bdf11dbacc65716608f7c74477839f"
+    },
+    {
+      "id": "circle-throw",
+      "variant": "base",
+      "name": "Repulsor Throw",
+      "faction": "U",
+      "loreAdapted": true,
+      "file": "icons/circle-throw.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "u3",
+      "sourceCell": 9,
+      "alphaBounds": [
+        2,
+        2,
+        30,
+        30
+      ],
+      "opaquePixels": 392,
+      "sha256": "d4cfb728bff39b9ec398fce652c0216fff9fea9bc88841fe148e2b6962c58a5d"
+    },
+    {
+      "id": "water-gun",
+      "variant": "refit",
+      "name": "MA40 Longshot",
+      "faction": "U",
+      "loreAdapted": false,
+      "file": "icons/refit-water-gun.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "u3",
+      "sourceCell": 10,
+      "alphaBounds": [
+        2,
+        9,
+        30,
+        23
+      ],
+      "opaquePixels": 195,
+      "sha256": "2839c9c4733e4280938ac734cc9429930aee9546394170d27ff35911c3de798f"
+    },
+    {
+      "id": "ember",
+      "variant": "base",
+      "name": "Plasma Rifle",
+      "faction": "C",
+      "loreAdapted": false,
+      "file": "icons/ember.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "c1",
+      "sourceCell": 1,
+      "alphaBounds": [
+        2,
+        6,
+        30,
+        25
+      ],
+      "opaquePixels": 344,
+      "sha256": "6fac37eb6d5f29ccc056545dd318ca7ec7c3ea27f4b7accb847cc563a1b31def"
+    },
+    {
+      "id": "fire-spin",
+      "variant": "base",
+      "name": "Plasma Capacitor Orbit",
+      "faction": "C",
+      "loreAdapted": true,
+      "file": "icons/fire-spin.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "c1",
+      "sourceCell": 2,
+      "alphaBounds": [
+        2,
+        2,
+        29,
+        30
+      ],
+      "opaquePixels": 581,
+      "sha256": "8078d024f7eaba1943f09735da42f4361ac644e9058dc50d732f96c65ce3a4ce"
+    },
+    {
+      "id": "heat-wave",
+      "variant": "base",
+      "name": "Plasma Discharge",
+      "faction": "C",
+      "loreAdapted": true,
+      "file": "icons/heat-wave.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "c1",
+      "sourceCell": 3,
+      "alphaBounds": [
+        2,
+        7,
+        30,
+        25
+      ],
+      "opaquePixels": 325,
+      "sha256": "0eb9ddad0d6da21ba2c2f08014e7342d9a733b816e9a9085437eb5892b841947"
+    },
+    {
+      "id": "bubble",
+      "variant": "base",
+      "name": "Needler",
+      "faction": "C",
+      "loreAdapted": false,
+      "file": "icons/bubble.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "c1",
+      "sourceCell": 4,
+      "alphaBounds": [
+        2,
+        3,
+        30,
+        28
+      ],
+      "opaquePixels": 414,
+      "sha256": "a549af0c7562dede75206d7a9e33c7933c7809130b4b4d8c1c5d8ecd576ffb53"
+    },
+    {
+      "id": "hydro-pump",
+      "variant": "base",
+      "name": "Beam Rifle",
+      "faction": "C",
+      "loreAdapted": false,
+      "file": "icons/hydro-pump.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "c1",
+      "sourceCell": 5,
+      "alphaBounds": [
+        2,
+        10,
+        30,
+        22
+      ],
+      "opaquePixels": 196,
+      "sha256": "f25c0dd7fa10ed44b69bb0e84cdafec012149a5d87d03bb11061eb4142d488df"
+    },
+    {
+      "id": "vine-whip",
+      "variant": "base",
+      "name": "Plasma Sword",
+      "faction": "C",
+      "loreAdapted": false,
+      "file": "icons/vine-whip.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "c1",
+      "sourceCell": 6,
+      "alphaBounds": [
+        2,
+        8,
+        30,
+        24
+      ],
+      "opaquePixels": 223,
+      "sha256": "23ef2b27619b00a65c3ccc18e452c80e3bdb98ed7b4739a92de59b9e7f48daab"
+    },
+    {
+      "id": "mud-shot",
+      "variant": "base",
+      "name": "Plasma Grenade",
+      "faction": "C",
+      "loreAdapted": false,
+      "file": "icons/mud-shot.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "c1",
+      "sourceCell": 7,
+      "alphaBounds": [
+        2,
+        2,
+        30,
+        29
+      ],
+      "opaquePixels": 575,
+      "sha256": "d70e4dd636bae47bfefc7e12ff45cba262f866a5fd2b7787f2b6fbc4bbf4c321"
+    },
+    {
+      "id": "wing-attack",
+      "variant": "base",
+      "name": "Banshee Strafing Sweep",
+      "faction": "C",
+      "loreAdapted": true,
+      "file": "icons/wing-attack.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "c1",
+      "sourceCell": 8,
+      "alphaBounds": [
+        2,
+        7,
+        30,
+        25
+      ],
+      "opaquePixels": 197,
+      "sha256": "17259a1e52c94a1c83371ca245acfc51970b41ab8183af123f9b9d4a72e5c8bc"
+    },
+    {
+      "id": "rock-slide",
+      "variant": "base",
+      "name": "Wraith Mortar",
+      "faction": "C",
+      "loreAdapted": true,
+      "file": "icons/rock-slide.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "c1",
+      "sourceCell": 9,
+      "alphaBounds": [
+        2,
+        6,
+        30,
+        26
+      ],
+      "opaquePixels": 326,
+      "sha256": "139a74dfa2cbc5828cdb2c6e7d604521de733d370b53a9aedbfb84c9aeb2c0bb"
+    },
+    {
+      "id": "lick",
+      "variant": "base",
+      "name": "Stun Baton",
+      "faction": "C",
+      "loreAdapted": true,
+      "file": "icons/lick.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "c1",
+      "sourceCell": 10,
+      "alphaBounds": [
+        3,
+        2,
+        28,
+        30
+      ],
+      "opaquePixels": 159,
+      "sha256": "e62fc1aa64032bd1589b64c2af09158390dd81afc6af4ad2c454b4194f2583af"
+    },
+    {
+      "id": "dragon-rage",
+      "variant": "base",
+      "name": "Focus Rifle",
+      "faction": "C",
+      "loreAdapted": false,
+      "file": "icons/dragon-rage.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "c1",
+      "sourceCell": 11,
+      "alphaBounds": [
+        2,
+        10,
+        30,
+        22
+      ],
+      "opaquePixels": 202,
+      "sha256": "6c9e965e5166da69d0c44e9e2c1a9b0476c27ab65e661127757798c04da0125a"
+    },
+    {
+      "id": "night-shade",
+      "variant": "base",
+      "name": "Active Camo Disruption",
+      "faction": "C",
+      "loreAdapted": true,
+      "file": "icons/night-shade.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "c1",
+      "sourceCell": 12,
+      "alphaBounds": [
+        4,
+        2,
+        28,
+        30
+      ],
+      "opaquePixels": 544,
+      "sha256": "91d229c0358516c666c9ea612b972368a9cfa7ff72f70aad48e9474a1be8ce65"
+    },
+    {
+      "id": "u-turn",
+      "variant": "base",
+      "name": "Evade Strike",
+      "faction": "C",
+      "loreAdapted": true,
+      "file": "icons/u-turn.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "c1",
+      "sourceCell": 13,
+      "alphaBounds": [
+        2,
+        3,
+        30,
+        29
+      ],
+      "opaquePixels": 480,
+      "sha256": "9e920d5d6e85875474ed3dae1648d4b5b04f1ce50b35b4284183783488c8b0a0"
+    },
+    {
+      "id": "shadow-sneak",
+      "variant": "base",
+      "name": "Needle Rifle",
+      "faction": "C",
+      "loreAdapted": false,
+      "file": "icons/shadow-sneak.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "c1",
+      "sourceCell": 14,
+      "alphaBounds": [
+        2,
+        8,
+        30,
+        23
+      ],
+      "opaquePixels": 219,
+      "sha256": "57cb2d3b2de96ffbb1d1fea0a404aaab012e7e45b2c61d3a3670de26f27f7946"
+    },
+    {
+      "id": "dragon-breath",
+      "variant": "base",
+      "name": "Fuel Rod Cannon",
+      "faction": "C",
+      "loreAdapted": false,
+      "file": "icons/dragon-breath.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "c1",
+      "sourceCell": 15,
+      "alphaBounds": [
+        2,
+        7,
+        30,
+        25
+      ],
+      "opaquePixels": 348,
+      "sha256": "ba22703f41db8af7f93837461f814cca2f8da62f34de56d259123bdd603f0657"
+    },
+    {
+      "id": "dragon-claw",
+      "variant": "base",
+      "name": "Duelist Energy Sword",
+      "faction": "C",
+      "loreAdapted": false,
+      "file": "icons/dragon-claw.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "c1",
+      "sourceCell": 16,
+      "alphaBounds": [
+        2,
+        8,
+        30,
+        23
+      ],
+      "opaquePixels": 213,
+      "sha256": "0e6a65606bc9117feb043fc889337ac1ecb2cadef745ee1e0a9678826e398db6"
+    },
+    {
+      "id": "play-rough",
+      "variant": "base",
+      "name": "Elite Bloodblade",
+      "faction": "C",
+      "loreAdapted": false,
+      "file": "icons/play-rough.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "c2",
+      "sourceCell": 1,
+      "alphaBounds": [
+        2,
+        8,
+        30,
+        24
+      ],
+      "opaquePixels": 229,
+      "sha256": "51fdf7c2cbeefb30b5c137287ef3c79d5aac5bef08d44486f9033285e2ad2dd9"
+    },
+    {
+      "id": "bubble",
+      "variant": "refit",
+      "name": "Pinpoint Needler",
+      "faction": "C",
+      "loreAdapted": false,
+      "file": "icons/refit-bubble.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "c2",
+      "sourceCell": 2,
+      "alphaBounds": [
+        2,
+        5,
+        29,
+        27
+      ],
+      "opaquePixels": 287,
+      "sha256": "52a9a6f3707f8e46f7e8dba9b4d44098b30618ce28dbcb979740512c924527bf"
+    },
+    {
+      "id": "ember",
+      "variant": "refit",
+      "name": "Brute Plasma Rifle",
+      "faction": "B",
+      "loreAdapted": false,
+      "file": "icons/refit-ember.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "c2",
+      "sourceCell": 3,
+      "alphaBounds": [
+        2,
+        6,
+        30,
+        25
+      ],
+      "opaquePixels": 340,
+      "sha256": "c1b7a010611d0d197ee1b28d5aed6027d5a33e96d5e780f53e671ef6ad563d83"
+    },
+    {
+      "id": "thunder-shock",
+      "variant": "base",
+      "name": "Shock Rifle",
+      "faction": "B",
+      "loreAdapted": false,
+      "file": "icons/thunder-shock.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "b1",
+      "sourceCell": 1,
+      "alphaBounds": [
+        2,
+        10,
+        30,
+        22
+      ],
+      "opaquePixels": 222,
+      "sha256": "44f9b47007d25673a231028d79dac0b72944836c720537a8cd57dd497f2e6c17"
+    },
+    {
+      "id": "discharge",
+      "variant": "base",
+      "name": "Dynamo Field",
+      "faction": "B",
+      "loreAdapted": true,
+      "file": "icons/discharge.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "b1",
+      "sourceCell": 2,
+      "alphaBounds": [
+        3,
+        2,
+        29,
+        30
+      ],
+      "opaquePixels": 446,
+      "sha256": "e914039f60a5e7b15c63d7121ed17eb759ec61f2fcd48a27bc7859a4d1c3dc94"
+    },
+    {
+      "id": "thunderbolt",
+      "variant": "base",
+      "name": "Disruptor",
+      "faction": "B",
+      "loreAdapted": false,
+      "file": "icons/thunderbolt.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "b1",
+      "sourceCell": 3,
+      "alphaBounds": [
+        2,
+        6,
+        30,
+        25
+      ],
+      "opaquePixels": 336,
+      "sha256": "01c8e5c10657682770eb2e593a8403fef794918c2d70b4920f397ee06abe82e0"
+    },
+    {
+      "id": "confusion",
+      "variant": "base",
+      "name": "Pulse Carbine",
+      "faction": "B",
+      "loreAdapted": false,
+      "file": "icons/confusion.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "b1",
+      "sourceCell": 4,
+      "alphaBounds": [
+        2,
+        7,
+        30,
+        24
+      ],
+      "opaquePixels": 296,
+      "sha256": "ce0fdda97be58145217d0a1356b2edb4452fac2c5e88cb741a216bd323f0c795"
+    },
+    {
+      "id": "sludge",
+      "variant": "base",
+      "name": "Infusion Launcher",
+      "faction": "B",
+      "loreAdapted": true,
+      "file": "icons/sludge.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "b1",
+      "sourceCell": 5,
+      "alphaBounds": [
+        2,
+        9,
+        30,
+        23
+      ],
+      "opaquePixels": 296,
+      "sha256": "04a457a9049e403c529a7f84b8008e752cb7ecf95f06729e0453018f2861b730"
+    },
+    {
+      "id": "body-slam",
+      "variant": "base",
+      "name": "Gravity Hammer",
+      "faction": "B",
+      "loreAdapted": false,
+      "file": "icons/body-slam.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "b1",
+      "sourceCell": 6,
+      "alphaBounds": [
+        2,
+        2,
+        30,
+        29
+      ],
+      "opaquePixels": 260,
+      "sha256": "7d390a385eeb932538c5c7e96c7abbf52844600db062445e21464e61fe779b3b"
+    },
+    {
+      "id": "poison-sting",
+      "variant": "base",
+      "name": "Spiker",
+      "faction": "B",
+      "loreAdapted": false,
+      "file": "icons/poison-sting.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "b1",
+      "sourceCell": 7,
+      "alphaBounds": [
+        2,
+        8,
+        30,
+        24
+      ],
+      "opaquePixels": 276,
+      "sha256": "eb9708043db21148db662482fe4afc1522de723f365b3b9e2d54ce5d7f4cf1a4"
+    },
+    {
+      "id": "toxic",
+      "variant": "base",
+      "name": "Infusion Trail",
+      "faction": "B",
+      "loreAdapted": true,
+      "file": "icons/toxic.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "b1",
+      "sourceCell": 8,
+      "alphaBounds": [
+        8,
+        2,
+        24,
+        30
+      ],
+      "opaquePixels": 343,
+      "sha256": "769ebb2cfb9233f4bc7c2237d8d01d98b7bbf2aea5c0cc1b3ca487643412a0be"
+    },
+    {
+      "id": "rock-throw",
+      "variant": "base",
+      "name": "Brute Shot",
+      "faction": "B",
+      "loreAdapted": false,
+      "file": "icons/rock-throw.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "b1",
+      "sourceCell": 9,
+      "alphaBounds": [
+        2,
+        7,
+        30,
+        25
+      ],
+      "opaquePixels": 323,
+      "sha256": "96cfe1839c31b8369138e469abe32c134f68fd09c4a4bcc1a40deaf60556ba69"
+    },
+    {
+      "id": "shadow-ball",
+      "variant": "base",
+      "name": "Stalker Rifle",
+      "faction": "B",
+      "loreAdapted": false,
+      "file": "icons/shadow-ball.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "b1",
+      "sourceCell": 10,
+      "alphaBounds": [
+        2,
+        10,
+        30,
+        21
+      ],
+      "opaquePixels": 175,
+      "sha256": "9a2d658bb4b3873fa190fb3f6d3fb481d112d0b39202465d644aba6b8ec0c042"
+    },
+    {
+      "id": "dragon-dance",
+      "variant": "base",
+      "name": "Siege Overdrive",
+      "faction": "B",
+      "loreAdapted": true,
+      "file": "icons/dragon-dance.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "b1",
+      "sourceCell": 11,
+      "alphaBounds": [
+        2,
+        2,
+        29,
+        30
+      ],
+      "opaquePixels": 592,
+      "sha256": "4693324ff9b34c1de2ae389a763f0fecab3df28310fe610f5907e66550717c13"
+    },
+    {
+      "id": "bite",
+      "variant": "base",
+      "name": "Brute Mauler Bash",
+      "faction": "B",
+      "loreAdapted": true,
+      "file": "icons/bite.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "b1",
+      "sourceCell": 12,
+      "alphaBounds": [
+        3,
+        6,
+        30,
+        26
+      ],
+      "opaquePixels": 264,
+      "sha256": "d49dacfb2401986c379e92a3b52677e25cec5edec1af334513574434a4745d64"
+    },
+    {
+      "id": "spikes",
+      "variant": "base",
+      "name": "Spike Grenade Mine",
+      "faction": "B",
+      "loreAdapted": true,
+      "file": "icons/spikes.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "b1",
+      "sourceCell": 13,
+      "alphaBounds": [
+        5,
+        2,
+        27,
+        30
+      ],
+      "opaquePixels": 360,
+      "sha256": "bf0c1fdd2a0ec8bc070e8748e01610d1d08c13b007d244295b01ad1849dea1f8"
+    },
+    {
+      "id": "toxic-spikes",
+      "variant": "base",
+      "name": "Infusion Mine",
+      "faction": "B",
+      "loreAdapted": true,
+      "file": "icons/toxic-spikes.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "b1",
+      "sourceCell": 14,
+      "alphaBounds": [
+        2,
+        8,
+        30,
+        24
+      ],
+      "opaquePixels": 332,
+      "sha256": "e6181e195c69c6492fc1f195983b1e6b50e94cb365a7526831f26b6ffb6443e9"
+    },
+    {
+      "id": "will-o-wisp",
+      "variant": "base",
+      "name": "Plasma Turret",
+      "faction": "B",
+      "loreAdapted": false,
+      "file": "icons/will-o-wisp.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "b1",
+      "sourceCell": 15,
+      "alphaBounds": [
+        2,
+        3,
+        30,
+        29
+      ],
+      "opaquePixels": 398,
+      "sha256": "f33b27837d6255a6332a09d6dcbe6b20f6159a145a36e25c4409242be194cd76"
+    },
+    {
+      "id": "flame-wheel",
+      "variant": "base",
+      "name": "Ravager Burn Trail",
+      "faction": "B",
+      "loreAdapted": true,
+      "file": "icons/flame-wheel.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "b1",
+      "sourceCell": 16,
+      "alphaBounds": [
+        2,
+        5,
+        30,
+        27
+      ],
+      "opaquePixels": 392,
+      "sha256": "cfb83c4b2af01f283a16b6c8e242953e26a172266436241031c6d6fe4356553b"
+    },
+    {
+      "id": "hex",
+      "variant": "base",
+      "name": "Calcine Disruptor",
+      "faction": "B",
+      "loreAdapted": false,
+      "file": "icons/hex.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "b2",
+      "sourceCell": 1,
+      "alphaBounds": [
+        2,
+        6,
+        30,
+        25
+      ],
+      "opaquePixels": 328,
+      "sha256": "e721405791f23321f1107bc374d8e3e4425a006b13c5ed76facc39c26f17ce36"
+    },
+    {
+      "id": "flame-charge",
+      "variant": "base",
+      "name": "Brute Charge",
+      "faction": "B",
+      "loreAdapted": true,
+      "file": "icons/flame-charge.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "b2",
+      "sourceCell": 2,
+      "alphaBounds": [
+        2,
+        4,
+        30,
+        28
+      ],
+      "opaquePixels": 440,
+      "sha256": "2efaf30291ca1391386941dda757d6c60a3b67b552c3c1bb8f74e34081202cd7"
+    },
+    {
+      "id": "thunder-wave",
+      "variant": "base",
+      "name": "Dynamo Grenade",
+      "faction": "B",
+      "loreAdapted": true,
+      "file": "icons/thunder-wave.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "b2",
+      "sourceCell": 3,
+      "alphaBounds": [
+        6,
+        2,
+        26,
+        30
+      ],
+      "opaquePixels": 401,
+      "sha256": "8419680139530b9ce5d98db97539329fa5ea3556b24244ddc22058c5b2395672"
+    },
+    {
+      "id": "electro-ball",
+      "variant": "base",
+      "name": "Arcing Disruptor Charge",
+      "faction": "B",
+      "loreAdapted": true,
+      "file": "icons/electro-ball.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "b2",
+      "sourceCell": 4,
+      "alphaBounds": [
+        2,
+        7,
+        30,
+        25
+      ],
+      "opaquePixels": 373,
+      "sha256": "91df7e9a891a37e57ccf847be09bdc92e69db560b613a957558e5032663b483f"
+    },
+    {
+      "id": "acid-spray",
+      "variant": "base",
+      "name": "Infusion Rebound",
+      "faction": "B",
+      "loreAdapted": true,
+      "file": "icons/acid-spray.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "b2",
+      "sourceCell": 5,
+      "alphaBounds": [
+        5,
+        2,
+        27,
+        30
+      ],
+      "opaquePixels": 461,
+      "sha256": "8f321f44f03c1402900d204c400c46a9cd763b85fbbf30e4cd807c1c8a166caa"
+    },
+    {
+      "id": "magnitude",
+      "variant": "base",
+      "name": "Seismic Strike",
+      "faction": "B",
+      "loreAdapted": true,
+      "file": "icons/magnitude.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "b2",
+      "sourceCell": 6,
+      "alphaBounds": [
+        2,
+        3,
+        30,
+        29
+      ],
+      "opaquePixels": 503,
+      "sha256": "db5db6e30dbc220e41d93a8a326f9a77a9e2e800c3f6b8629e3a9e57119f8e69"
+    },
+    {
+      "id": "whirlwind",
+      "variant": "base",
+      "name": "Grav Hammer Pulse",
+      "faction": "B",
+      "loreAdapted": true,
+      "file": "icons/whirlwind.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "b2",
+      "sourceCell": 7,
+      "alphaBounds": [
+        2,
+        3,
+        30,
+        29
+      ],
+      "opaquePixels": 259,
+      "sha256": "e9f27266772bf49aace5386f66668ccd6924a6e8c6e45b388fd48c09d616eaf5"
+    },
+    {
+      "id": "rolling-kick",
+      "variant": "base",
+      "name": "Rushdown Hammer",
+      "faction": "B",
+      "loreAdapted": false,
+      "file": "icons/rolling-kick.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "b2",
+      "sourceCell": 8,
+      "alphaBounds": [
+        2,
+        3,
+        30,
+        28
+      ],
+      "opaquePixels": 253,
+      "sha256": "dd466acbb46b467c5d4bab2bfa504d6c86c2e6054eb5dbb95a41f234ab05b3ad"
+    },
+    {
+      "id": "outrage",
+      "variant": "base",
+      "name": "Diminisher of Hope",
+      "faction": "B",
+      "loreAdapted": false,
+      "file": "icons/outrage.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "b2",
+      "sourceCell": 9,
+      "alphaBounds": [
+        2,
+        2,
+        30,
+        29
+      ],
+      "opaquePixels": 322,
+      "sha256": "cc3cfaad2f9d88706d347f63f2fdde59de059f7b54fa65c8353442c61e688cb3"
+    },
+    {
+      "id": "mirror-shot",
+      "variant": "base",
+      "name": "Ravager Rebound",
+      "faction": "B",
+      "loreAdapted": false,
+      "file": "icons/mirror-shot.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "b2",
+      "sourceCell": 10,
+      "alphaBounds": [
+        2,
+        6,
+        30,
+        25
+      ],
+      "opaquePixels": 374,
+      "sha256": "5999751d4e170bc8ce6d214926ff2ed5aec1c174bb63415836c6c0e21c6224d0"
+    },
+    {
+      "id": "night-slash",
+      "variant": "base",
+      "name": "Infected Energy Sword",
+      "faction": "B",
+      "loreAdapted": false,
+      "file": "icons/night-slash.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "b2",
+      "sourceCell": 11,
+      "alphaBounds": [
+        2,
+        5,
+        30,
+        27
+      ],
+      "opaquePixels": 211,
+      "sha256": "a861cf1aeb2b82661353ae31e3dd9410056befded4056df7d1dcb8913dcba7f8"
+    },
+    {
+      "id": "venoshock",
+      "variant": "base",
+      "name": "Infusion Detonator",
+      "faction": "B",
+      "loreAdapted": true,
+      "file": "icons/venoshock.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "b2",
+      "sourceCell": 12,
+      "alphaBounds": [
+        2,
+        6,
+        30,
+        25
+      ],
+      "opaquePixels": 398,
+      "sha256": "f7789ca541166a15a8d175dda318872796f64957df707faf3b36e65e4133cdcd"
+    },
+    {
+      "id": "electroweb",
+      "variant": "base",
+      "name": "Purging Shock Rifle",
+      "faction": "B",
+      "loreAdapted": true,
+      "file": "icons/electroweb.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "b2",
+      "sourceCell": 13,
+      "alphaBounds": [
+        2,
+        9,
+        30,
+        23
+      ],
+      "opaquePixels": 234,
+      "sha256": "20504ecb3d6aab64e93102186e00759fe0eb7bc29074ae0fb52efe7356523b5b"
+    },
+    {
+      "id": "knock-off",
+      "variant": "base",
+      "name": "Skewer",
+      "faction": "B",
+      "loreAdapted": true,
+      "file": "icons/knock-off.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "b2",
+      "sourceCell": 14,
+      "alphaBounds": [
+        2,
+        8,
+        30,
+        23
+      ],
+      "opaquePixels": 226,
+      "sha256": "5ee479997a6b39fd5814edcfd6264c851229ce3a042640ec55d95b05b211dbb7"
+    },
+    {
+      "id": "razor-leaf",
+      "variant": "base",
+      "name": "Hardlight Returning Discs",
+      "faction": "F",
+      "loreAdapted": true,
+      "file": "icons/razor-leaf.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "f1",
+      "sourceCell": 1,
+      "alphaBounds": [
+        2,
+        5,
+        30,
+        27
+      ],
+      "opaquePixels": 343,
+      "sha256": "6c0892acfc86fcaee65ae9a7c637c9a804aebfea0f4813498a04e8be956646dc"
+    },
+    {
+      "id": "leaf-storm",
+      "variant": "base",
+      "name": "Sentinel Escort Formation",
+      "faction": "F",
+      "loreAdapted": true,
+      "file": "icons/leaf-storm.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "f1",
+      "sourceCell": 2,
+      "alphaBounds": [
+        2,
+        4,
+        30,
+        27
+      ],
+      "opaquePixels": 268,
+      "sha256": "6381a5a720e607f0e04396595ce0c7dca7488b5d496e2f595b87f05e8ac82d88"
+    },
+    {
+      "id": "giga-drain",
+      "variant": "base",
+      "name": "Containment Field",
+      "faction": "F",
+      "loreAdapted": true,
+      "file": "icons/giga-drain.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "f1",
+      "sourceCell": 3,
+      "alphaBounds": [
+        2,
+        3,
+        30,
+        29
+      ],
+      "opaquePixels": 605,
+      "sha256": "ebad7d380e17f65feb81609da63f9a61df43e9513e402b8361a7bdc51daeae21"
+    },
+    {
+      "id": "psybeam",
+      "variant": "base",
+      "name": "Sentinel Beam",
+      "faction": "F",
+      "loreAdapted": false,
+      "file": "icons/psybeam.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "f1",
+      "sourceCell": 4,
+      "alphaBounds": [
+        2,
+        8,
+        30,
+        23
+      ],
+      "opaquePixels": 238,
+      "sha256": "e74e361797897fc100b48bb717563718998d63e02da9f2a6d9480f185fbbe899"
+    },
+    {
+      "id": "psychic",
+      "variant": "base",
+      "name": "Sentinel Pulse",
+      "faction": "F",
+      "loreAdapted": false,
+      "file": "icons/psychic.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "f1",
+      "sourceCell": 5,
+      "alphaBounds": [
+        2,
+        2,
+        30,
+        30
+      ],
+      "opaquePixels": 435,
+      "sha256": "52d30a066eb4e4b85756186f8dda665850eed5cfe93d5128c4e8ab0c4951660c"
+    },
+    {
+      "id": "bug-bite",
+      "variant": "base",
+      "name": "Aggressor Sentinel Strike",
+      "faction": "F",
+      "loreAdapted": true,
+      "file": "icons/bug-bite.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "f1",
+      "sourceCell": 6,
+      "alphaBounds": [
+        2,
+        6,
+        30,
+        25
+      ],
+      "opaquePixels": 277,
+      "sha256": "8b433f82c2cbbc6f605e36c9a73364a4499ee1a4b074762ad14c2c99923cc04a"
+    },
+    {
+      "id": "string-shot",
+      "variant": "base",
+      "name": "Stasis Mine",
+      "faction": "F",
+      "loreAdapted": true,
+      "file": "icons/string-shot.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "f1",
+      "sourceCell": 7,
+      "alphaBounds": [
+        2,
+        7,
+        30,
+        25
+      ],
+      "opaquePixels": 295,
+      "sha256": "f9870dcb62e679d138e4bdd5e3d7610a3c305abb635932071bab5a258bb5d450"
+    },
+    {
+      "id": "bug-buzz",
+      "variant": "base",
+      "name": "Enforcer Sentinel Field",
+      "faction": "F",
+      "loreAdapted": true,
+      "file": "icons/bug-buzz.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "f1",
+      "sourceCell": 8,
+      "alphaBounds": [
+        2,
+        5,
+        30,
+        27
+      ],
+      "opaquePixels": 358,
+      "sha256": "4270f44b41fdfc5f337966d691ba51092522752c24145a9c32320ac6994d056b"
+    },
+    {
+      "id": "dazzling-gleam",
+      "variant": "base",
+      "name": "Hardlight Defense Field",
+      "faction": "F",
+      "loreAdapted": true,
+      "file": "icons/dazzling-gleam.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "f1",
+      "sourceCell": 9,
+      "alphaBounds": [
+        2,
+        3,
+        30,
+        28
+      ],
+      "opaquePixels": 520,
+      "sha256": "ea34618ccac1b2213aa6be57f8cb2f491bff9b4cc550be3a5cea6c3f937f532c"
+    },
+    {
+      "id": "psycho-cut",
+      "variant": "base",
+      "name": "Hardlight Blade Return",
+      "faction": "F",
+      "loreAdapted": true,
+      "file": "icons/psycho-cut.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "f1",
+      "sourceCell": 10,
+      "alphaBounds": [
+        2,
+        5,
+        30,
+        27
+      ],
+      "opaquePixels": 260,
+      "sha256": "dd518f0991f49d2fac29fb1fa0344360aa55ee792537f4cd21af6e1ca0e68cbb"
+    },
+    {
+      "id": "substitute",
+      "variant": "base",
+      "name": "Autosentry",
+      "faction": "F",
+      "loreAdapted": false,
+      "file": "icons/substitute.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "f1",
+      "sourceCell": 11,
+      "alphaBounds": [
+        2,
+        3,
+        30,
+        29
+      ],
+      "opaquePixels": 394,
+      "sha256": "73a3f5c2cdfdca1c45a48d6ad21070a977e12c38b9af5baf41e6da7e50a2f102"
+    },
+    {
+      "id": "rapid-spin",
+      "variant": "base",
+      "name": "Hardlight Rotary Blade",
+      "faction": "F",
+      "loreAdapted": true,
+      "file": "icons/rapid-spin.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "f1",
+      "sourceCell": 12,
+      "alphaBounds": [
+        2,
+        4,
+        30,
+        28
+      ],
+      "opaquePixels": 328,
+      "sha256": "e7060579a202083cdfce2b499beaedb1c32815e01d8c9c0abd1065f026d81506"
+    },
+    {
+      "id": "whirlpool",
+      "variant": "base",
+      "name": "Gravity Well",
+      "faction": "F",
+      "loreAdapted": true,
+      "file": "icons/whirlpool.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "f1",
+      "sourceCell": 13,
+      "alphaBounds": [
+        3,
+        2,
+        29,
+        30
+      ],
+      "opaquePixels": 537,
+      "sha256": "f60e28e10d85115bf9f6e47322507bc3c5ad4eb3695e60ebf2e62fff80153e84"
+    },
+    {
+      "id": "energy-ball",
+      "variant": "base",
+      "name": "Boltshot",
+      "faction": "F",
+      "loreAdapted": false,
+      "file": "icons/energy-ball.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "f1",
+      "sourceCell": 14,
+      "alphaBounds": [
+        2,
+        6,
+        30,
+        26
+      ],
+      "opaquePixels": 381,
+      "sha256": "1265fead06a22fefbc204d5933d0dc2a3447575634290f05c643c9293042fc5b"
+    },
+    {
+      "id": "solar-beam",
+      "variant": "base",
+      "name": "Binary Rifle",
+      "faction": "F",
+      "loreAdapted": false,
+      "file": "icons/solar-beam.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "f1",
+      "sourceCell": 15,
+      "alphaBounds": [
+        2,
+        9,
+        30,
+        22
+      ],
+      "opaquePixels": 220,
+      "sha256": "b5cc338d7b4c3321a0bf9e966fa0fe82718659bd5dafb1b7be6e2995445cbb77"
+    },
+    {
+      "id": "sand-tomb",
+      "variant": "base",
+      "name": "Grav Lift Containment",
+      "faction": "F",
+      "loreAdapted": true,
+      "file": "icons/sand-tomb.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "f1",
+      "sourceCell": 16,
+      "alphaBounds": [
+        2,
+        2,
+        30,
+        29
+      ],
+      "opaquePixels": 394,
+      "sha256": "dfd27bd6984f0852040265855992a5f38aa8d8f8ae1e3318d7bf490b40605389"
+    },
+    {
+      "id": "signal-beam",
+      "variant": "base",
+      "name": "Scatterbound Heatwave",
+      "faction": "F",
+      "loreAdapted": false,
+      "file": "icons/signal-beam.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "f2",
+      "sourceCell": 1,
+      "alphaBounds": [
+        2,
+        8,
+        30,
+        24
+      ],
+      "opaquePixels": 319,
+      "sha256": "ca22cffbf1044ea36779c2324b796c821c1d68bb06c32805390f07ac83b672fb"
+    },
+    {
+      "id": "ancient-power",
+      "variant": "base",
+      "name": "Promethean Escort",
+      "faction": "F",
+      "loreAdapted": true,
+      "file": "icons/ancient-power.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "f2",
+      "sourceCell": 2,
+      "alphaBounds": [
+        3,
+        2,
+        29,
+        30
+      ],
+      "opaquePixels": 494,
+      "sha256": "94f4f1fc414572fa09702740f548ce8db3411374ca8c97bc8822290d2ee212ec"
+    },
+    {
+      "id": "power-gem",
+      "variant": "base",
+      "name": "Cindershot",
+      "faction": "F",
+      "loreAdapted": false,
+      "file": "icons/power-gem.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "f2",
+      "sourceCell": 3,
+      "alphaBounds": [
+        2,
+        7,
+        30,
+        24
+      ],
+      "opaquePixels": 343,
+      "sha256": "976d1edf6a106b316bfff067cf79e7a3ba1f7a0fa505b1ed39ce0a5aa82ae4ad"
+    },
+    {
+      "id": "vacuum-wave",
+      "variant": "base",
+      "name": "Gravity Repulsion",
+      "faction": "F",
+      "loreAdapted": true,
+      "file": "icons/vacuum-wave.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "f2",
+      "sourceCell": 4,
+      "alphaBounds": [
+        2,
+        3,
+        30,
+        29
+      ],
+      "opaquePixels": 541,
+      "sha256": "13d02549ed201c4a72bea3aa7d590506c6b13e2f36da00c9690b1fdac38bd721"
+    },
+    {
+      "id": "ominous-wind",
+      "variant": "base",
+      "name": "Containment Singularity",
+      "faction": "F",
+      "loreAdapted": true,
+      "file": "icons/ominous-wind.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "f2",
+      "sourceCell": 5,
+      "alphaBounds": [
+        2,
+        2,
+        30,
+        30
+      ],
+      "opaquePixels": 571,
+      "sha256": "675d5809c1dd00d06f18716249655132ae5a8e3e26b5b904d2500cb62ae7182f"
+    },
+    {
+      "id": "disarming-voice",
+      "variant": "base",
+      "name": "Sentinel Repulsion",
+      "faction": "F",
+      "loreAdapted": true,
+      "file": "icons/disarming-voice.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "f2",
+      "sourceCell": 6,
+      "alphaBounds": [
+        2,
+        3,
+        30,
+        28
+      ],
+      "opaquePixels": 299,
+      "sha256": "b6ce395da2bbbce7d588cbf65c3a107c86a83bf89ce693796c8836b580b9a8f7"
+    },
+    {
+      "id": "gyro-ball",
+      "variant": "base",
+      "name": "Hardlight Rotor",
+      "faction": "F",
+      "loreAdapted": true,
+      "file": "icons/gyro-ball.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "f2",
+      "sourceCell": 7,
+      "alphaBounds": [
+        2,
+        3,
+        30,
+        28
+      ],
+      "opaquePixels": 380,
+      "sha256": "af8304a834765a3a095383a75aea1309d7122781098f55089eda48e14a2d3eea"
+    },
+    {
+      "id": "attack-order",
+      "variant": "base",
+      "name": "Sentinel Command",
+      "faction": "F",
+      "loreAdapted": true,
+      "file": "icons/attack-order.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "f2",
+      "sourceCell": 8,
+      "alphaBounds": [
+        3,
+        2,
+        29,
+        30
+      ],
+      "opaquePixels": 336,
+      "sha256": "c88640ce1afce589bef5a35e98eead83f2c8242e16081fb3f2b883ac462e89bb"
+    },
+    {
+      "id": "charm",
+      "variant": "base",
+      "name": "Forerunner Control Pulse",
+      "faction": "F",
+      "loreAdapted": true,
+      "file": "icons/charm.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "f2",
+      "sourceCell": 9,
+      "alphaBounds": [
+        2,
+        3,
+        30,
+        29
+      ],
+      "opaquePixels": 461,
+      "sha256": "ea79917628889be683c4f4bbf46839ceb025851e1a43c0b913233f771ffc8ee1"
+    },
+    {
+      "id": "scale-shot",
+      "variant": "base",
+      "name": "Hardlight Armor Shard Volley",
+      "faction": "F",
+      "loreAdapted": true,
+      "file": "icons/scale-shot.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "f2",
+      "sourceCell": 10,
+      "alphaBounds": [
+        2,
+        7,
+        30,
+        25
+      ],
+      "opaquePixels": 281,
+      "sha256": "2d110af35ad9163c2369de54e37fbd0da89eb6c7df19155330b1c6154b5ed1db"
+    },
+    {
+      "id": "psybeam",
+      "variant": "refit",
+      "name": "Arcane Sentinel Beam",
+      "faction": "F",
+      "loreAdapted": false,
+      "file": "icons/refit-psybeam.png",
+      "size": [
+        32,
+        32
+      ],
+      "sourceSheet": "f2",
+      "sourceCell": 11,
+      "alphaBounds": [
+        2,
+        8,
+        30,
+        24
+      ],
+      "opaquePixels": 267,
+      "sha256": "22c7888601758b7b91071cd2f262e5c048a1fc732c559db00db95142383362e4"
+    }
+  ]
+}

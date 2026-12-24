@@ -174,7 +174,7 @@ G.RunUI = (() => {
       const rows = (c.rows || []).slice(0, 4).map(r =>
         `<span class="delta"><span class="dl">${r.label}</span> <span class="dv">${r.from}</span> → <b class="dv to">${r.to}</b></span>`).join('');
       el.innerHTML =
-        `<div class="ico" style="background:${c.color}33">${G.Icons.html(c.icon, 32)}</div>
+        `<div class="ico" style="background:${c.color}33">${G.Icons.html(c.type === 'evo' && c.icon.startsWith('move:') ? (G.HaloArsenal?.key(c.icon.slice(5),true) || c.icon) : c.icon, 32)}</div>
          <div class="txt"><div class="nm">${c.title} ${tag}</div><div class="ds">${c.desc}</div>${rows ? `<div class="deltas">${rows}</div>` : ''}</div>
          <span class="key">${i + 1}</span>${banMode ? `<span class="ban-tag">${G.L('eco.ban')}</span>` : ''}`;
       el.dataset.sfx = 'none';             // The game plays its own selection sound.
@@ -276,7 +276,7 @@ G.RunUI = (() => {
     }
     const ids = Object.keys(r.items || {});
     const build = (ids.length ? `<div class="oe-items">${ids.map(id => `<span class="oe-item" title="${G.Items.name(id)}">${G.ItemIcons.html(id, 28)}<b>${r.items[id]}</b></span>`).join('')}</div>` : '')
-      + `<div class="oe-moves">${(r.moves || []).map(m => `<span>${G.Icons.html(m.megaSignature ? 'type:' + m.type : 'move:' + m.id, 16)} ${m.name} <small>${G.L('stats.level', m.lvl)}</small></span>`).join('')}</div>`;
+      + `<div class="oe-moves">${(r.moves || []).map(m => `<span>${G.Icons.html(G.HaloArsenal?.key(m.id,m.evolved) || (m.megaSignature ? 'type:' + m.type : 'move:' + m.id), 16)} ${m.name} <small>${G.L('stats.level', m.lvl)}</small></span>`).join('')}</div>`;
     out.push(sec(G.L('end.build'), build));
     const eco = r.eco || {};
     const koNew = eco.ko && eco.ko.some(k => k.isNew) ? ` <small class="oe-legend">${G.Icons.html('star', 10)} ${G.L('end.new')}</small>` : '';
@@ -337,7 +337,7 @@ G.RunUI = (() => {
     clearTimeout(overKeyTimer);
     if (overKeyListener) removeEventListener('keydown', overKeyListener, true);
     $('over-title').textContent = r.dead ? G.L('ui.974105d34c') : G.L('ui.5082ab0c35');
-    $('over-stats').innerHTML = G.L('ui.8d9ad43de7', G.U.mmss(r.time), r.level, r.kills, r.bosses, r.judge ? G.L('ui.aecb973bbe', G.U.mmss(r.judge.time), r.judge.bosses, r.judge.bosses === 1 ? G.L('run.legend') : G.L('run.legends')) : '', r.coins, r.breakdown, G.PROTO.gacha && !r.noRewards && (r.t1 || r.t10) ? G.L('ui.628a676818', r.t1 ? G.Icons.html('ticket', 22) + ' +' + r.t1 + ' ' : '', r.t10 ? G.Icons.html('ticket10', 22) + ' +' + r.t10 + ' ×10' : '') : '', r.moves.map(m => G.L('ui.4294339de6', G.Icons.html(m.megaSignature ? 'type:' + m.type : 'move:' + m.id, 16), m.name, m.lvl)).join(' · ') || '—', r.caught && r.caught.length ? G.L('ui.0c2bc6ae49', G.Icons.html('shiny', 12)) : '', r.record ? G.L('ui.175ab7f201') : '', '');
+    $('over-stats').innerHTML = G.L('ui.8d9ad43de7', G.U.mmss(r.time), r.level, r.kills, r.bosses, r.judge ? G.L('ui.aecb973bbe', G.U.mmss(r.judge.time), r.judge.bosses, r.judge.bosses === 1 ? G.L('run.legend') : G.L('run.legends')) : '', r.coins, r.breakdown, G.PROTO.gacha && !r.noRewards && (r.t1 || r.t10) ? G.L('ui.628a676818', r.t1 ? G.Icons.html('ticket', 22) + ' +' + r.t1 + ' ' : '', r.t10 ? G.Icons.html('ticket10', 22) + ' +' + r.t10 + ' ×10' : '') : '', r.moves.map(m => G.L('ui.4294339de6', G.Icons.html(G.HaloArsenal?.key(m.id,m.evolved) || (m.megaSignature ? 'type:' + m.type : 'move:' + m.id), 16), m.name, m.lvl)).join(' · ') || '—', r.caught && r.caught.length ? G.L('ui.0c2bc6ae49', G.Icons.html('shiny', 12)) : '', r.record ? G.L('ui.175ab7f201') : '', '');
     // T114: a run that credits nothing (Endless) shows no "earned" row: its dust/coins row would read +0 next to the run's real numbers.
     if (r.noRewards) $('over-stats').querySelector('b.gold')?.parentElement?.remove();
     // An ordinary run that reached the time limit finished, it did not stop short.
@@ -482,7 +482,7 @@ G.RunUI = (() => {
       const el = document.createElement('div');
       el.className = 'card' + (opt.mode === 'add' || step2 ? ' bond' : '');
       el.innerHTML =
-        G.L('ui.3286b1c177', col, G.Icons.html('move:' + m.id, 32), m.name, col, m.lvl, desc) +
+        G.L('ui.3286b1c177', col, G.Icons.html(G.HaloArsenal?.key(m.id,m.evolved) || 'move:' + m.id, 32), m.name, col, m.lvl, desc) +
         `<span class="key" aria-hidden="true">${i + 1}</span>`;
       el.dataset.sfx = 'none';
       el.setAttribute('aria-keyshortcuts', String(i + 1));
