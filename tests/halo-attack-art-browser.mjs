@@ -69,7 +69,7 @@ try{
  // Actual native login and starter flow, fixture only. Exercise rendering atop
  // the original game canvas while drawing explicit representative projectiles.
  await p.click('#btn-guest');await p.click('#first-begin');const cards=p.locator('.first-egg');for(let i=0;i<6;i++)await cards.first().click();await p.click('#first-confirm');await p.locator('#scr-menu').waitFor({state:'visible'});
- await p.locator('#scr-changelog').waitFor({state:'visible'});assert.match(await p.locator('#cl-body').innerText(),/0\.3\.0-alpha/);await p.click('#cl-close');
+ await p.locator('#scr-changelog').waitFor({state:'visible'});assert.match(await p.locator('#cl-body').innerText(),/0\.3\.1-alpha/);await p.click('#cl-close');
  await p.click('[data-go=play]');await p.locator('#scr-regions').waitFor({state:'visible'});await p.click('#regions-play');await p.waitForFunction(()=>G.Game.state==='playing');
  const hud=await p.evaluate(async()=>{
    const names=G.Regions.ALL.flatMap(r=>G.Tiles.REGION_LOOKS[r.id].map(i=>({actual:G.Tiles.BIOMES[i].name,expected:r.name})));
