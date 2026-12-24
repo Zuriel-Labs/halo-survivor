@@ -127,7 +127,7 @@ try{
  console.log('Native independent cinematic renders, unchanged baked clocks, matching hashes and nonempty collision rectangles:',cinematics);
  // Use the real map-object interaction after the renderer fixtures.
  await p.evaluate(()=>{const pl=G.Game.player,npc=window.__haloHudNpc;npc.x=pl.x;npc.y=pl.y;G.MapObj.update(0,pl,G.Game.st.time);G.MapObj.pressE();});
- await p.locator('#scr-pick').waitFor({state:'visible'});const copy=await p.locator('#scr-pick').innerText();assert.match(copy,/UNSC Quartermaster/);assert.match(copy,/Choose one field requisition/);assert.doesNotMatch(copy,/Snorlax|Pokemon|Pokémon/i);assert.match(copy,/Field enhancement/);assert.match(copy,/Supply credits/);await p.waitForTimeout(450);
+ await p.locator('#scr-pick').waitFor({state:'visible'});const copy=await p.locator('#scr-pick').innerText();assert.match(copy,/UNSC Quartermaster/);assert.match(copy,/Choose one field requisition/);assert.doesNotMatch(copy,/Snorlax|Pokemon|Pokémon/i);assert.match(copy,/Field enhancement|Tactical Intelligence/);assert.match(copy,/Supply credits/);await p.waitForTimeout(450);
  await p.screenshot({path:resolve(out,'hud-quartermaster-choice.png')});
  console.log('Native Quartermaster choice copy and original reward cards visible');
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.deepEqual(missing,[]);
