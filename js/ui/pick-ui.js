@@ -134,9 +134,9 @@ G.PickUI = (() => {
   /* Snorlax: a run buff or a bag of gold. */
   function snorlax({ buff, gold }, cb) {
     const cards = [
-      { html: `<div class="ico" style="background:#5fb0ff33">${G.Icons.html(buff.icon, 32)}</div><div class="txt"><div class="nm">${G.L('obj.buffTitle')}</div><div class="ds">${buff.text}</div></div><span class="key">1</span>`,
+      { html: `<div class="ico" style="background:#5fb0ff33">${G.HaloSupportArt?.rewardIcon(buff.icon,32)||G.Icons.html(buff.icon, 32)}</div><div class="txt"><div class="nm">${G.L(buff.icon==='star'?'halo.support.intelReward':'obj.buffTitle')}</div><div class="ds">${buff.text}</div></div><span class="key">1</span>`,
         onClick: () => { G.Audio.sfx('confirm'); close(); cb('buff'); } },
-      { html: `<div class="ico" style="background:#ffcb3d33">${(G.ITEM_ART && G.ITEM_ART.objects.includes('gold-chest')) ? '<img class="pix" src="assets/objects/gold-chest.png" width="32" height="32" alt="">' : G.Icons.html('coin', 32)}</div><div class="txt"><div class="nm">${G.L('obj.goldTitle')}</div><div class="ds">${G.L('eco.goldN', gold)}</div></div><span class="key">2</span>`,
+      { html: `<div class="ico" style="background:#5fd4ff33">${G.HaloSupportArt?.html('credit-cache',32)||(G.ITEM_ART && G.ITEM_ART.objects.includes('gold-chest') ? '<img class="pix" src="assets/objects/gold-chest.png" width="32" height="32" alt="">' : G.Icons.html('coin', 32))}</div><div class="txt"><div class="nm">${G.L('obj.goldTitle')}</div><div class="ds">${G.L('eco.goldN', gold)}</div></div><span class="key">2</span>`,
         onClick: () => { G.Audio.sfx('confirm'); close(); cb('gold'); } }
     ];
     show(G.L('obj.snorlax'), G.L('obj.snorlaxSub'), cards);

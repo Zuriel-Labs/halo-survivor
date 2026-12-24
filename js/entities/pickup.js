@@ -201,6 +201,7 @@ G.Pickups = (() => {
   function drawArt(ctx, p) {
     const PX = G.Sprites.PX, frames = art[p.kind], y = p.y - 6 - Math.abs(Math.sin(p.t * 0.8)) * 3;
     const img = frames[p.kind === 'coin' ? Math.floor(p.t * 1.2) % frames.length : 0];
+    const support=G.HaloSupportArt?.pickup(p.kind);
     const x0 = Math.round(p.x / PX) * PX - Math.floor(img.width / PX / 2) * PX, y0 = Math.round((y + 2) / PX) * PX - img.height;
     ctx.globalAlpha = 0.28; ctx.fillStyle = '#000';
     ctx.fillRect(Math.round(p.x / PX - 2) * PX, Math.round(p.y / PX) * PX, 5 * PX, PX);
@@ -210,7 +211,7 @@ G.Pickups = (() => {
       ctx.drawImage(frames.glow, p.x - 12, y - 14);
       ctx.globalCompositeOperation = 'source-over';
     }
-    ctx.drawImage(img, x0, y0);
+    if(support){ctx.imageSmoothingEnabled=false;ctx.drawImage(support,x0,y0,img.width,img.height);}else ctx.drawImage(img,x0,y0);
     // A one-pixel glint now and then on crystals.
     if (p.kind !== 'coin' && Math.floor(p.t * 2) % 7 === 0) { ctx.fillStyle = '#ffffff'; ctx.fillRect(x0 + img.width - PX, y0 + PX, PX, PX); }
   }

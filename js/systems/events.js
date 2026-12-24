@@ -137,8 +137,8 @@ G.Events = (() => {
   function makeLost(o) {
     const mon = G.DEX_BY[o.dex];
     closeLost();
-    lost = Object.assign({ name: mon ? mon.name : '', maxHp: 100, t: 0, hitCd: 0, netT: 0, follow: null,
-                           anim: new G.Sprites.Animator(o.dex, 1, false, G.Sprites.createScope()), r: G.Sprites.bodyRadius(o.dex) }, o);
+    lost = Object.assign({ name: G.L('halo.support.lostName'), maxHp: 100, t: 0, hitCd: 0, netT: 0, follow: null,
+                           anim: new G.Sprites.Animator(o.dex, 1, false, G.Sprites.createScope(), 'npc:lost'), r: G.Sprites.bodyRadius(o.dex) }, o);
   }
 
   function lostTick(dt, players) {
@@ -207,7 +207,7 @@ G.Events = (() => {
     G.FX.burst(lost ? lost.tx : pl.x, lost ? lost.ty - 10 : pl.y, '#7dffb0', 24, 180);
     G.Audio.sfx('legend');
     if (grant && G.onRescue) G.onRescue(dex, name);
-    else say(G.L('text.9a7655475b') + name + G.L('text.72ff17b6c9'), 3.2, '#7dffb0');
+    else say(G.L('text.9a7655475b') + G.L('halo.support.lostName') + G.L('text.72ff17b6c9'), 3.2, '#7dffb0');
   }
 
   function gone(msg) {

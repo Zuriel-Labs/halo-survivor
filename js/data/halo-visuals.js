@@ -10,6 +10,8 @@ G.HaloVisuals=(()=>{
  // An actor can keep the same armor through its original species/upgrade forms.
  // UI calls may identify an issued suit independently of a battlefield enemy.
  function skin(dex,role=''){
+  const support={meowth:'odst',snorlax:'quartermaster',ditto:'arbiter',hypno:'intel-officer',lost:'odst'};
+  if(typeof role==='string'&&role.startsWith('npc:')&&support[role.slice(4)])return 'npc-'+support[role.slice(4)];
   if(role==='enemy'||role==='boss')return 'scout';
   const id=baseId(dex),save=G.DB?.save;
   const issuing=typeof role==='string'&&role.startsWith('player:');
@@ -22,7 +24,7 @@ G.HaloVisuals=(()=>{
   const id=baseId(dex),s=skin(dex,role),n=styles.indexOf(s);
   return n>=0?'Spartan '+names[n]+' · S'+String(id).padStart(4,'0'):(role==='boss'?'Covenant Commander ':'Covenant Scout ')+String(id).padStart(4,'0');
  }
- function source(dex,anim,role=''){const a=['Idle','Walk','Attack','Shoot','Charge','Hurt','Faint'].includes(anim)?anim:'Idle';return 'assets/halo/sprites/'+skin(dex,role)+'/'+a+'.png';}
+ function source(dex,anim,role=''){const sc=skin(dex,role),a=sc.startsWith('npc-')?(role==='npc:lost'&&anim==='Walk'?'Walk':'Idle'):['Idle','Walk','Attack','Shoot','Charge','Hurt','Faint'].includes(anim)?anim:'Idle';return 'assets/halo/sprites/'+sc+'/'+a+'.png';}
  function portrait(dex,role='armor'){return 'assets/halo/sprites/'+skin(dex,role)+'/portrait.png';}
  return {skin,label,isStarter,source,portrait};
 })();

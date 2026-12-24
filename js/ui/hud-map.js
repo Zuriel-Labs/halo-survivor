@@ -24,14 +24,14 @@ G.HudMap = (() => {
     free:     { col: '#ffffff', glyph: 'dot', size: 2.5, icon: 'pokeball-free' },
     cursed:   { col: '#a65cff', glyph: 'dot', size: 2.5, icon: 'pokeball-cursed' },
     ambush:   { col: '#a65cff', glyph: 'ring', size: 4, icon: 'pokeball-cursed-open', blink: true },
-    meowth:   { col: '#ffe1a0', glyph: 'square', size: 3, icon: 'meowth-stall' },
-    snorlax:  { col: '#5fd4c8', glyph: 'square', size: 3, icon: 'snorlax-marker' },
-    ditto:    { col: '#f0a6ff', glyph: 'square', size: 3, icon: 'ditto-marker' },
-    hypno:    { col: '#ffe065', glyph: 'square', size: 3 },
+    meowth:   { col: '#ffe1a0', glyph: 'square', size: 3, icon: 'support-odst-badge' },
+    snorlax:  { col: '#5fd4c8', glyph: 'square', size: 3, icon: 'support-quartermaster-badge' },
+    ditto:    { col: '#f0a6ff', glyph: 'square', size: 3, icon: 'support-arbiter-badge' },
+    hypno:    { col: '#7fddff', glyph: 'square', size: 3, icon:'support-intel' },
     altar:    { col: '#ff9a3d', glyph: 'triangle', size: 3.5, icon: 'altar-summon' },
     hard:     { col: '#ff3b3b', glyph: 'triangle', size: 3.5, icon: 'altar-challenge' },
     goldrock: { col: '#e8b84a', glyph: 'dot', size: 2.5, icon: 'goldrock' },
-    lost:     { col: '#7dffb0', glyph: 'dot', size: 3 }
+    lost:     { col: '#7dffb0', glyph: 'dot', size: 3, icon:'support-odst-badge' }
   };
   /* Kinds added in 1.15; their names use minimap.k.* keys, the older ones life.map.k.*. */
   const NEW_KINDS = new Set(['shiny', 'thief', 'ambush', 'goldrock']);

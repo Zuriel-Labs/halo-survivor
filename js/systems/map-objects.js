@@ -85,7 +85,7 @@ G.MapObj = (() => {
     const o = { id: nextId++, kind, x: at[0], y: at[1], t: 0, used: false, gone: 0 };
     if (DEX[kind]) {
       G.Sprites.preload([DEX[kind]]);
-      o.anim = new G.Sprites.Animator(DEX[kind], 1, false, G.Sprites.createScope());
+      o.anim = new G.Sprites.Animator(DEX[kind], 1, false, G.Sprites.createScope(), 'npc:'+kind);
       o.r = G.Sprites.bodyRadius(DEX[kind]);
     } else o.r = kind === 'altar' ? 14 : 10;
     list.push(o);
@@ -512,19 +512,20 @@ G.MapObj = (() => {
         break;
       }
       default: {
-        const h = G.Sprites.bodyHeight(DEX[o.kind], 1);
+        const h = G.Sprites.displayHeight(o.anim)||G.Sprites.bodyHeight(DEX[o.kind], 1);
         // Ground markers: Meowth's stall stands behind it, Ditto sits on its puddle, Snorlax on its pillow.
-        if (o.kind === 'meowth') art(ctx, 'meowth-stall', o.x + 22, o.y - 2, 48);      // 48x48 art at 1:1 world px (rc-1.1b art)
-        if (o.kind === 'ditto') art(ctx, 'ditto-marker', o.x, o.y + 10, 30);
-        if (o.kind === 'snorlax') art(ctx, 'snorlax-marker', o.x, o.y + 8, 40);
+        if (o.kind === 'meowth') art(ctx, 'support-credit-cache', o.x + 22, o.y - 2, 40);      // 48x48 art at 1:1 world px (rc-1.1b art)
+        if (o.kind === 'ditto') art(ctx, 'support-arbiter-badge', o.x, o.y + 10, 26);
+        if (o.kind === 'snorlax') art(ctx, 'support-credit-cache', o.x+22, o.y + 8, 32);
+        if (o.kind === 'hypno') art(ctx, 'support-intel', o.x+19, o.y+5, 26);
         G.Sprites.drawShadow(ctx, DEX[o.kind], o.x, o.y, 1);
         o.anim.draw(ctx, o.x, o.y, { alpha: fade });
-        if (o.kind === 'snorlax' && !o.used) label(ctx, 'z z', o.x + 10, o.y - h - 2 - Math.abs(Math.sin(now * 2)) * 4, '#c9d6ff');
-        if (o.kind === 'meowth' && !o.used) label(ctx, G.L('obj.meowthTag'), o.x, o.y - h - 4, '#ffd23f');
+        if (o.kind === 'snorlax' && !o.used) label(ctx, G.L('life.map.k.snorlax'), o.x, o.y - h - 4, '#c9d6ff');
+        if (o.kind !== 'snorlax' && !o.used) label(ctx, G.L('life.map.k.'+o.kind), o.x, o.y - h - 4, '#c9d6ff');
         progress(ctx, o, o.x, o.y - h / 2, '#ffd23f');
       }
     }
-    if (o === keyTarget && !o.used && !o.gone) keyCap(ctx, o.x, o.y - (DEX[o.kind] ? G.Sprites.bodyHeight(DEX[o.kind], 1) + 18 : 44), now);
+    if (o === keyTarget && !o.used && !o.gone) keyCap(ctx, o.x, o.y - (DEX[o.kind] ? (G.Sprites.displayHeight(o.anim)||G.Sprites.bodyHeight(DEX[o.kind], 1)) + 18 : 44), now);
     ctx.restore();
   }
 
@@ -616,7 +617,7 @@ G.MapObj = (() => {
            debugPlace(kind, dx = 40, dy = 0) {
              const pl = G.Game.player;
              const o = { id: nextId++, kind, x: pl.x + dx, y: pl.y + dy, t: 0, used: false, gone: 0, r: 10 };
-             if (DEX[kind]) { o.anim = new G.Sprites.Animator(DEX[kind], 1, false, G.Sprites.createScope()); o.r = G.Sprites.bodyRadius(DEX[kind]); }
+             if (DEX[kind]) { o.anim = new G.Sprites.Animator(DEX[kind], 1, false, G.Sprites.createScope(), 'npc:'+kind); o.r = G.Sprites.bodyRadius(DEX[kind]); }
              list.push(o); return o;
            } };
 })();
