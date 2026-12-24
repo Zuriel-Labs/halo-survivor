@@ -5,15 +5,15 @@
   const descriptions = Object.fromEntries(`tackle|Strikes every hostile in an arc ahead of you.
 quick-attack|Thruster-charge a hostile, striking everything along your route.
 swords-dance|Deals no damage: builds weapon damage while active.
-agility|Deals no damage: boosts movement speed while active.
-harden|Deals no damage: builds armor protection while active.
+agility|Deals no damage: builds movement-speed stacks while active; this is a sustained thruster boost, not a directional dash.
+harden|Deals no damage: builds temporary armor protection. This sustained armor-lock adaptation does not grant invulnerability.
 ember|Launches a plasma bolt at the nearest hostile.
 flamethrower|Projects a short cone of flame that burns hostiles.
 fire-spin|Plasma charges orbit your armor, providing constant defense.
 heat-wave|Releases a burst of plasma in every direction.
-water-gun|Fires a piercing round, reliable at any range.
+water-gun|Fires a piercing assault-rifle round. Best at close-to-medium range; weapon upgrades add damage, rounds and piercing.
 bubble|Fires a spread of needles that slow targets on first impact; embedded needles burst after 0.44 s. Damage splits 40% on impact and 60% in the delayed burst.
-hydro-pump|Fires a slow but devastating concussion beam.
+hydro-pump|Fires a powerful precision beam through hostiles in its path. The beam stops at walls.
 aqua-ring|Deals no damage: builds health regeneration.
 vine-whip|Sweeps an energy blade in a wide, long-range arc.
 razor-leaf|Fires two returning hardlight discs that strike in both directions.
@@ -22,38 +22,38 @@ giga-drain|A containment field damages hostiles close to your armor. It does not
 thunder-shock|A fast arc bolt pierces several hostiles.
 discharge|Maintains an EMP damage field around your armor.
 thunderbolt|An arc discharge jumps from hostile to hostile.
-confusion|Fires a homing signal pulse.
+confusion|Fires a guided plasma pulse that curves toward a hostile.
 psybeam|Projects a broad, heavy-hitting hardlight beam.
-psychic|A radial gravity pulse seeks hostiles.
+psychic|Releases a radial energy pulse whose bolts seek nearby hostiles.
 sludge|Launches corrosive material that poisons on impact.
-mud-shot|Throws sticky plasma grenades that attach to enemies, walls or props. Each detonates after 0.68 s, spreading the shot’s original damage across targets within the blast; the slow effect is retained.
+mud-shot|Throws sticky plasma grenades that attach to enemies, walls or props. Each detonates after 0.68 s, sharing damage among targets in the blast. Each piercing upgrade adds 40% to the shared splash budget; individual targets cannot exceed direct hit damage. The slow effect is retained.
 gust|Orbiting repulsor charges escort your armor.
 wing-attack|A wide aerial sweep knocks hostiles back.
 body-slam|A slow, short-range, powerful armored strike.
 hyper-voice|A sonic burst spreads in every direction.
-poison-sting|Fires a fast toxin dart.
+poison-sting|Fires a fast infusion-coated spike that applies poison on impact. This is a survivor adaptation of the Spiker.
 toxic|Leaves biohazard pools that severely poison hostiles that cross them.
 bulldoze|A seismic field damages and slows nearby hostiles.
 bug-bite|A fast drone strike hits in a short arc.
 string-shot|Deploys restraint mines that trap and greatly slow hostiles.
 bug-buzz|A continuous drone pulse damages nearby hostiles.
-rock-throw|Fires heavy ordnance that knocks the target back.
+rock-throw|Fires heavy knockback ordnance. The current attack damages targets on contact, not with an additional splash explosion.
 rock-slide|Heavy payloads fall onto nearby hostiles.
 ice-beam|Projects a cryogenic beam that severely slows hostiles.
 powder-snow|A cryogenic field around your armor slows hostiles.
 karate-chop|A sharp, powerful close-quarters strike ahead.
-aura-sphere|A homing concussion orb tracks its target.
+aura-sphere|Fires a guided micro-missile that tracks nearby hostiles.
 lick|A phase lash briefly paralyzes targets.
-shadow-ball|A phase orb pierces multiple hostiles.
-dragon-rage|Projects a straight-line siege flame.
-dragon-dance|Deals no damage: builds weapon damage faster than Combat Focus.
-fairy-wind|Releases a support pulse in every direction.
+shadow-ball|Fires a piercing plasma bolt at ranged hostiles.
+dragon-rage|Projects a focused plasma beam through targets in its path. The beam stops at walls.
+dragon-dance|Deals no damage: builds weapon-damage stacks more frequently than Damage Boost, with less damage per stack.
+fairy-wind|Releases shield-powered offensive bolts in every direction. This adapted attack does not provide a protective barrier.
 dazzling-gleam|A light burst damages hostiles around your armor.
 metal-claw|An armored strike sweeps through hostiles in an arc.
-flash-cannon|Projects a piercing hardlight beam.
+flash-cannon|Fires a straight piercing railgun blast through targets in its path. The blast stops at walls.
 bite|A quick close-quarters strike knocks hostiles back.
-dark-pulse|A disruption pulse strikes in every direction.
-night-shade|A phase field damages targets near your armor.
+dark-pulse|A shroud-themed offensive burst strikes in every direction. It does not conceal the player.
+night-shade|A camouflage-themed disruption field damages targets near your armor. It does not grant invisibility.
 bonemerang|A returning blade strikes hard on the way out and back.
 psycho-cut|Signal blades return to your armor.
 spikes|Deploys spike mines that detonate on contact.
@@ -64,45 +64,45 @@ will-o-wisp|Deploys a floating ignition turret that fires automatically and burn
 substitute|Deploys a holographic decoy that remains behind and fires automatically.
 aerial-ace|Thrusts ahead and strikes everything along the route.
 flame-wheel|Moves through a thermal field, leaving a damaging flame trail.
-bubble-beam|Fires a short fan of carbine bursts that slow targets.
-hex|A phase charge jumps between hostiles, dealing much more damage to burned, poisoned or slowed targets.
+bubble-beam|Fires a close-range fan of shotgun pellets that slow targets on impact.
+hex|An arc charge jumps between hostiles and deals extra damage to targets already burned, poisoned or slowed.
 hyper-beam|After a brief wind-up, a broad Spartan Laser beam cuts through targets in its path.
 rapid-spin|Each rotary sweep strikes every target within reach.
 flame-charge|Rushes ahead and hits hostiles along the route, inflicting a burn.
 whirlpool|A vortex pulls hostiles to its center and damages them in pulses.
 seed-bomb|After impact, the charge seeks another hostile. Each target can be hit once.
 energy-ball|Hardlight rounds curve toward nearby targets.
-solar-beam|After a brief wind-up, a broad solar beam cuts through targets in its path.
-thunder-wave|An indicated impact zone erupts after a delay, briefly immobilizing survivors.
+solar-beam|After a brief wind-up, a broad precision hardlight beam cuts through targets in its path.
+thunder-wave|A marked electric impact zone erupts once after a brief delay and immobilizes survivors. This is a survivor adaptation of the Dynamo Grenade.
 electro-ball|After impact, the arc charge seeks another hostile. Each target can be hit once.
 extrasensory|A sensor shockwave damages nearby targets and knocks them back.
-mist-ball|Obscurant charges curve toward nearby targets and slow them on impact.
+mist-ball|A shroud-themed guided disruption charge curves toward hostiles and slows them on impact. It does not obscure vision.
 acid-spray|Corrosive rounds rebound to a different target after impact. Each target can be hit once and is poisoned on impact.
 sand-tomb|An entrapment field draws hostiles to the center and damages them in pulses.
 magnitude|Successive seismic pulses travel ahead, damaging hostiles and destructible objects.
 whirlwind|A repulsor burst damages nearby hostiles and knocks them back.
-air-slash|Aerial blades curve toward nearby targets.
+air-slash|Launches guided micro-missiles that curve toward nearby hostiles.
 signal-beam|After impact, the signal charge seeks another hostile. Each target can be hit once.
 u-turn|Rushes ahead, striking hostiles along the route.
-rock-tomb|An indicated ordnance strike erupts after a delay, briefly immobilizing survivors.
+rock-tomb|A marked ordnance strike detonates after a short warning and briefly immobilizes survivors. This is a fixed-impact adaptation of the Frag Grenade.
 ancient-power|Orbiting Forerunner charges strike nearby targets.
-power-gem|After impact, the hardlight charge seeks another hostile. Each target can be hit once.
+power-gem|A hardlight charge ricochets to a different hostile after impact. Each target is hit once; the current attack does not add a separate splash explosion.
 ice-shard|Cryogenic shards curve toward nearby targets.
 freeze-dry|An indicated cryogenic strike erupts after a delay, briefly immobilizing survivors.
 rolling-kick|Each rotary strike hits every hostile within reach.
 vacuum-wave|A vacuum pulse damages nearby hostiles and knocks them back.
 dynamic-punch|An indicated impact zone erupts after a delay, briefly immobilizing survivors.
-shadow-sneak|Phase charges curve toward nearby targets.
+shadow-sneak|Fires seeking crystalline rounds that curve toward nearby hostiles. This adapted attack does not use the Needler’s delayed burst.
 ominous-wind|A disruption field draws hostiles to the center and damages them in pulses.
-dragon-breath|Siege rounds spread in a short cone and slow targets on impact.
+dragon-breath|Fires a short cone of fuel-rod scatter rounds that slow on impact. This adapted attack does not use the standard launcher’s splash explosion.
 dragon-claw|A sweeping siege blade strikes hostiles in an arc ahead.
 outrage|Each siege sweep strikes every target within reach.
 draining-kiss|Homing rounds curve toward nearby targets. A hit restores health.
 play-rough|A sweeping breach strike hits hostiles in an arc ahead.
 disarming-voice|A disarm pulse damages nearby hostiles and knocks them back.
-mirror-shot|After impact, the reflective charge seeks another hostile. Each target can be hit once.
+mirror-shot|A plasma charge ricochets to a different hostile after impact. Each target can be hit once.
 gyro-ball|Each gyro rotation hits every hostile within reach.
-sucker-punch|Counterstrike charges curve toward nearby targets.
+sucker-punch|Launches a guided rocket toward a nearby hostile. In this survivor adaptation the current rocket damages on contact, without an additional splash explosion.
 night-slash|Each covert blade sweep strikes any hostile within reach.`.split('\n').map(s=>s.split('|')));
   const native = {
     'venoshock': ['Detonate accumulated poison on hostiles within {radius}, dealing damage ×(1 + {tickFactor} × ticks left) and removing it. If no poison is present, deal {fallbackPercent}% damage within {fallbackRadius}.','Poison also spreads to hostiles within {spreadRadius}.'],
