@@ -31,6 +31,10 @@ G.Input = (() => {
     const c = code(e);
     // Menu focus belongs to the browser. During a run, Tab retains the existing input handling.
     // T134: with the interface choice the old look needs it too, or the switch cannot be reached from the keyboard.
+    const ui=G.SelectionKeys?.root?.();
+    if (editable(e.target)) return;
+    if (ui && (c==='tab'||c.startsWith('arrow')||
+      (['space','enter','numpadenter'].includes(c)&&e.target?.closest?.('button,a[href],[role=button],[tabindex="0"]')))) return;
     if (c === 'tab' && (G.UI_V2_ENABLED === true || G.UI_V2_CHOICE === true) && G.Game?.state === 'ui') return;
     if (suppressed.has(c)) { e.preventDefault(); return; }
     if (G.PROTO && /^(keyq|keye)$/.test(c)) return;

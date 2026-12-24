@@ -64,9 +64,9 @@ G.LevelUp = (() => {
     }
     return rows;
   }
-  // Keep the compact card unchanged; details include current values even when an upgrade leaves them unchanged.
+  // Show all changed values; details include current values even when an upgrade leaves them unchanged.
   function movePreview(pl, before, after) {
-    return { rows: moveRows(pl, before, after).slice(0, 4), details: moveRows(pl, null, after) };
+    return { rows: moveRows(pl, before, after), details: moveRows(pl, null, after) };
   }
   function copyMove(m) { return Object.assign({}, m); }
   const STAT_ROWS = [

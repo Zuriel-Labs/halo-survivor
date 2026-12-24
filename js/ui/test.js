@@ -86,6 +86,7 @@ G.TestUI = (() => {
     });
     $('first-status').textContent = o.selected == null ? G.L('first.choose') : G.L('first.chosen', (G.HaloVisuals?.label(o.ids[o.selected])||G.DEX_BY[o.ids[o.selected]].name));
     $('first-confirm').disabled = o.selected == null;
+    G.SelectionKeys?.schedule();
   }
   return { init, start };
 })();

@@ -43,7 +43,11 @@ G.MapObj = (() => {
   let keyTarget = null, keyHint = 0;
 
   // E opens the object in reach. The game's input map drops E (G.PROTO), so the key is read here.
-  addEventListener('keydown', e => { if ((e.code || e.key) === 'KeyE' && !e.repeat) pressE(); });
+  addEventListener('keydown', e => {
+    if ((e.code || e.key) !== 'KeyE' || e.repeat || e.target?.isContentEditable ||
+        /^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName||'') || G.SelectionKeys?.root?.()) return;
+    pressE();
+  });
 
   const blocked = () => G.Game.localExtractionActive || G.Rift.inArena || G.Judgment.active;
   // Map objects stay local to each player, but their enemies are host-owned in co-op: a guest asks the host,

@@ -64,6 +64,7 @@ G.CastMode = (() => {
   addEventListener('keydown', e => {
     const k = /^(?:Digit|Numpad)([1-4])$/.exec(e.code);
     if (!k || e.repeat || !G.Game || G.Game.state !== 'playing' || !G.Game.player) return;
+    if(e.target?.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName||'')||G.SelectionKeys?.root?.())return;
     if ((G.SettingsUI && G.SettingsUI.isOpen) || (G.Judgment && G.Judgment.cinematic)) return;
     if (['scr-levelup', 'scr-bond', 'scr-item', 'scr-pause'].some(id => G.UI.isOpen(id))) return;
     if (cardsDue(G.Game.player)) return;

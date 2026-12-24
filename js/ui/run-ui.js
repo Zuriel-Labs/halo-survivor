@@ -153,6 +153,8 @@ G.RunUI = (() => {
     $('lvl-ban').classList.toggle('on', banMode);
     $('cards').classList.toggle('banning', banMode);
     const box = $('cards');
+    const hint=document.querySelector('#scr-levelup .box > p.sub');
+    if(hint){hint.querySelectorAll('kbd').forEach(x=>x.remove());for(let i=1;i<=Math.min(list.length,9);i++){const k=document.createElement('kbd');k.textContent=i;hint.append(' ',k);}}
     box.innerHTML = '';
     list.forEach((c, i) => {
       const el = document.createElement('div');
@@ -171,26 +173,26 @@ G.RunUI = (() => {
         el.setAttribute('aria-keyshortcuts', String(i + 1));
       }
       el.style.setProperty('--rc', c.color);
-      const rows = (c.rows || []).slice(0, 4).map(r =>
-        `<span class="delta"><span class="dl">${r.label}</span> <span class="dv">${r.from}</span> → <b class="dv to">${r.to}</b></span>`).join('');
+      const esc=v=>String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+      const changed=c.rows||[], all=[...changed,...(c.details||[]).filter(r=>!changed.some(x=>x.label===r.label&&x.to===r.to))];
+      const rows=all.map(r=>`<span class="delta"><span class="dl">${esc(r.label)}</span> ${r.from==='—'?'':`<span class="dv">${esc(r.from)}</span> → `}<b class="dv to">${esc(r.to)}</b></span>`).join('');
+      const stat = c.type === 'stat' && G.LevelUp.STATS?.find(s => 'stat:' + s.id === c.key);
+      const moveId = /^(?:new|up|evo):(.+)$/.exec(c.key)?.[1], moveDef=moveId&&G.Moves?.BY_ID?.[moveId];
+      const cap=stat?.max?G.L('eco.stacks',G.Game.player?.statsTaken?.[stat.id]||0,stat.max):
+        moveDef?.maxLvl?G.L('eco.stacks',G.Game.player?.moves?.find(m=>m.id===moveId)?.lvl||0,moveDef.maxLvl):'';
+      el.setAttribute('aria-keyshortcuts',String(i+1));
       el.innerHTML =
         `<div class="ico" style="background:${c.color}33">${G.Icons.html(c.type === 'evo' && c.icon.startsWith('move:') ? (G.HaloArsenal?.key(c.icon.slice(5),true) || c.icon) : c.icon, 32)}</div>
-         <div class="txt"><div class="nm">${c.title} ${tag}</div><div class="ds">${c.desc}</div>${rows ? `<div class="deltas">${rows}</div>` : ''}</div>
+         <div class="txt"><div class="nm">${c.title} ${tag}</div><div class="ds">${c.desc}</div>${rows||cap ? `<div class="deltas">${rows}${cap?`<span class="delta">${esc(cap)}</span>`:''}</div>` : ''}</div>
          <span class="key">${i + 1}</span>${banMode ? `<span class="ban-tag">${G.L('eco.ban')}</span>` : ''}`;
       el.dataset.sfx = 'none';             // The game plays its own selection sound.
       el.onclick = () => pick(i);
       el.onkeydown = e => {
         if (e.code === 'Enter' || e.code === 'NumpadEnter' || e.code === 'Space') { e.preventDefault(); pick(i); }
       };
-      const details = [c.desc, ...(c.details || c.rows || []).map(r => `${r.label}: ${r.from} \u2192 ${r.to}`)];
-      const stat = c.type === 'stat' && G.LevelUp.STATS?.find(s => 'stat:' + s.id === c.key);
-      if (stat?.max) details.push(G.L('eco.stacks', G.Game.player?.statsTaken?.[stat.id] || 0, stat.max));
-      const moveId = /^(?:new|up|evo):(.+)$/.exec(c.key)?.[1];
-      const moveDef = moveId && G.Moves?.BY_ID?.[moveId];
-      if (moveDef?.maxLvl) details.push(G.L('eco.stacks', G.Game.player?.moves?.find(m => m.id === moveId)?.lvl || 0, moveDef.maxLvl));
-      G.CardTip?.attach(el, c.title, details);
       box.appendChild(el);
     });
+    G.SelectionKeys?.schedule();
   }
 
   function pick(i) {
@@ -212,7 +214,7 @@ G.RunUI = (() => {
 
   // Number keys 1-9 choose the matching card while the level-up screen is open; in ban mode they ban it.
   addEventListener('keydown', e => {
-    if (!offers || editableKey(e.target) || G.Game?.megaEvolutionPaused || !G.UI.isOpen('scr-levelup')) return;
+    if (G.SelectionKeys || !offers || editableKey(e.target) || G.Game?.megaEvolutionPaused || !G.UI.isOpen('scr-levelup')) return;
     const m = /^(?:Digit|Numpad)([1-9])$/.exec(e.code);
     if (!m || +m[1] > offers.length) return;
     e.preventDefault(); e.stopPropagation();
@@ -397,7 +399,6 @@ G.RunUI = (() => {
   let itemChoice = null;    // { list, cb, render }
 
   function focusChoice(card) {
-    if (G.UI_V2_ENABLED !== true) return;
     card.tabIndex = 0;
     card.setAttribute('role', 'button');
     card.onkeydown = e => {
@@ -491,6 +492,7 @@ G.RunUI = (() => {
       focusChoice(el);
       box.appendChild(el);
     });
+    G.SelectionKeys?.schedule();
   }
 
   /* Accept the public numeric form pickBond(i) and the card form pickBond(offer, i, render). A card from the first
@@ -535,6 +537,7 @@ G.RunUI = (() => {
      one keeps digits away from text fields and from the gameplay cast keys while a choice is open. Only a fresh press
      counts: a held key's auto-repeat cannot pick the second step of a pair, and a Mega pause keeps the choice. */
   addEventListener('keydown', e => {
+    if(G.SelectionKeys)return;
     const m = /^(?:Digit|Numpad)([1-9])$/.exec(e.code);
     if (!m || editableKey(e.target)) return;
     const i = +m[1] - 1;
@@ -593,5 +596,5 @@ G.RunUI = (() => {
     $('btn-quit').onclick = onQuit;
   }
 
-  return { duelCheckpoint: () => offers?.map(c => c.key) || [], openFor: () => (performance.now() - openedAt) / 1000, closedFor: () => (performance.now() - closedAt) / 1000, portraitHtml, showLevelUp, reroll, skip, toggleBan, showItemChoice, pickItem, showBond, pickBond, bondBack, skipBond, pick, setWaiting, closeLevelUp, showOver, wirePause, showPause };
+  return { cancelAuto, duelCheckpoint: () => offers?.map(c => c.key) || [], openFor: () => (performance.now() - openedAt) / 1000, closedFor: () => (performance.now() - closedAt) / 1000, portraitHtml, showLevelUp, reroll, skip, toggleBan, showItemChoice, pickItem, showBond, pickBond, bondBack, skipBond, pick, setWaiting, closeLevelUp, showOver, wirePause, showPause };
 })();

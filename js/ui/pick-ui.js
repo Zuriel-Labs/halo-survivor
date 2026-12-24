@@ -45,6 +45,7 @@ G.PickUI = (() => {
       el.className = 'btn small' + (b.gold ? ' gold' : ' ghost');
       el.innerHTML = b.label;
       el.disabled = !!b.disabled;
+      if(b.key)el.dataset.haloActionKey=b.key;
       el.dataset.sfx = 'none';
       el.onclick = b.onClick;
       f.appendChild(el);
@@ -55,7 +56,7 @@ G.PickUI = (() => {
   function close() { cancelAuto(); $('scr-pick').classList.remove('hypno-pick'); keys = null; G.UI.hide('scr-pick'); }
 
   addEventListener('keydown', e => {
-    if (!keys || !G.UI.isOpen('scr-pick') || editable(e.target) || G.Game?.megaEvolutionPaused) return;
+    if (G.SelectionKeys || !keys || !G.UI.isOpen('scr-pick') || editable(e.target) || G.Game?.megaEvolutionPaused) return;
     const m = /^(?:Digit|Numpad)([1-9])$/.exec(e.code);
     if (m) {
       const c = keys.cards[+m[1] - 1];
@@ -165,5 +166,5 @@ G.PickUI = (() => {
     list();
   }
 
-  return { items, shop, ditto, snorlax, hypno, show, close, get open() { return !!keys; } };
+  return { items, shop, ditto, snorlax, hypno, show, close, cancelAuto, get open() { return !!keys; } };
 })();

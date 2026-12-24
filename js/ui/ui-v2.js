@@ -318,6 +318,7 @@ G.UIV2 = (() => {
       addOption(source, label, source.querySelector('small')?.textContent || '', () => source.click());
     }
     playDialog.showModal();
+    G.SelectionKeys?.schedule();
     playDialog.querySelector('.v2-primary').focus();
   }
 
