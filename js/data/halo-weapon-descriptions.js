@@ -499,7 +499,22 @@ night-slash|Each covert blade sweep strikes any hostile within reach.`.split('\n
     'text.b97898769f':'+12% experience gain.',
     'text.fe8a088965':'Restore 45% of maximum HP before healing modifiers.'
   });
+  Object.assign(displayCopy, {
+    'cards.gold.desc':'All capped stat upgrades are exhausted. Take mission credits instead.',
+    'halo.power.dmg.name':'Damage Boost','halo.power.dmg.desc':'×2 weapon damage',
+    'halo.power.spd.name':'Sprint Boost','halo.power.spd.desc':'+45% movement speed',
+    'halo.power.mag.name':'Salvage Magnet Boost','halo.power.mag.desc':'×4 pickup radius',
+    'halo.power.cd.name':'Rapid Cycle','halo.power.cd.desc':'−40% weapon cooldown',
+    'text.f9251806b1':'Medical station depleted; it recharges automatically.'
+  });
   for(const lang of locales)G.HaloLocales.extend(lang,displayCopy);
+  // Native world beacons share old move/item localization keys. Retitle the
+  // actual reward copy only; on/off functions and 25 s duration stay intact.
+  for(const p of G.Interact?.POWERS||[]){
+    p.name=G.L('halo.power.'+p.id+'.name');
+    p.desc=G.L('halo.power.'+p.id+'.desc');
+  }
+  if(G.LevelUp?.GOLD)G.LevelUp.GOLD.desc=G.L('cards.gold.desc');
   // LevelUp is loaded earlier and caches stat card strings. Refresh display
   // content only; card eligibility, cap, apply functions and save IDs remain.
   const statKeys={crit:'moves12.critDesc',hp:'text.54b4b14bf2',atk:'text.a7d0b580ee',spd:'text.80c4cddc7f',cd:'eco.card.cd',def:'text.50bf80b1de',rgn:'text.0ccdab12c6',mag:'text.6b267f4615',xp:'text.b97898769f',heal:'text.fe8a088965'};

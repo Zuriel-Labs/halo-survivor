@@ -37,6 +37,8 @@ async function inspect(lang, baseline=false) {
       });
       return {locale:G.I18n.lang,themeIds:G.HaloWeaponDescriptions?.ids,moves,
         stats:G.LevelUp.STATS.map(d=>({id:d.id,title:d.title,desc:d.desc,max:d.max})),
+        gold:G.LevelUp.GOLD.desc,
+        rewards:G.Interact.POWERS.map(d=>{const p={atkMul:1,spdMul:1,magnet:1,cdMul:1};d.on(p);const on={...p};d.off(p);return {id:d.id,name:d.name,desc:d.desc,on,off:p};}),
         solo:(G.MegaPassivesDraft?.list||[]).map(row=>({form:row.key,copy:G.HaloWeaponDescriptions?.soloPassive(row.key)})),
         coop:G.HaloWeaponDescriptions?(G.COOP_MEGA_PASSIVES||[]).map(row=>({name:G.L(row.nameKey),desc:G.L(row.descKey)})):[],
         activeSignatures:(G.MegaSignatures?.list?.()||[]).map(row=>({name:G.L(row.nameKey),desc:G.L(row.descriptionKey)}))};
@@ -62,6 +64,10 @@ try{
    assert.deepEqual(cur.stats.map(({id,max})=>({id,max})),base.stats.map(({id,max})=>({id,max})));
    assert.ok(cur.stats.every(s=>s.title&&s.desc&&!/sitrus berry|Pokémon|\bberry\b/i.test(s.title+s.desc)));
    assert.equal(cur.stats.find(s=>s.id==='heal').title,awaitableHealNames[lang]);
+   assert.match(cur.gold,/capped stat upgrades/);
+   assert.deepEqual(cur.rewards.map(({id,on,off})=>({id,on,off})),base.rewards.map(({id,on,off})=>({id,on,off})));
+   assert.deepEqual(cur.rewards.map(r=>r.name),['Damage Boost','Sprint Boost','Salvage Magnet Boost','Rapid Cycle']);
+   assert.deepEqual(cur.rewards.map(r=>r.desc),['×2 weapon damage','+45% movement speed','×4 pickup radius','−40% weapon cooldown']);
    assert.equal(cur.solo.length,36);assert.ok(cur.solo.every(r=>r.copy?.name&&r.copy.desc&&!invalid.test(r.copy.name+' '+r.copy.desc)));
    assert.equal(cur.coop.length,29);assert.ok(cur.coop.every(r=>r.name.startsWith('Overcharge passive')&&r.desc.startsWith('Conditional co-op passive')));
    assert.ok(cur.activeSignatures.length>=30);assert.ok(cur.activeSignatures.every(r=>r.name.startsWith('Overcharge · ')&&!invalid.test(r.desc)));
