@@ -929,11 +929,57 @@ G.Combat = (() => {
     return qx * qx + qy * qy;
   }
 
+  // Halo variants: preserve base stats, original stable IDs and upgrade budgets.
+  function haloBlast(p,pl) {
+    const f=p.haloFuse,needle=p.mid==='bubble',owner=p.owner||pl;
+    const color=needle?'#ff67cb':'#53dfff',family=needle?'needler-burst':'emp';
+    G.FX.withAlly(owner!==G.Game.player,()=>{
+      G.FX.sp('halo-attack-'+family,'halo_attack_'+family,p.x,p.y-G.LIFT,{life:.3,scale:1.4});
+      G.FX.ring(p.x,p.y,4,needle?22:42,color,.32,3);
+      G.FX.burst(p.x,p.y-G.LIFT,color,7,90);
+    });
+    if(p.ghost||owner.dead)return;
+    if(needle) {
+      const e=f.enemy;if(!e||e.dead||G.Moves12Combat?.control(e)?.kind==='charm')return;
+      const d=f.damage,apply=()=>e.hurt(d,color,e.x-owner.x,e.y-owner.y,0,null);
+      if(G.Moves12Bridge)G.Moves12Bridge.withHit({owner,move:G.Moves.BY_ID[p.mid],source:'halo-needle-burst'},apply);else apply();
+      owner.dmgDealt+=d;owner.onDealt(d);
+      if(owner===G.Game.player)G.RunStats?.damage(p.sid||p.mid,d);
+      return;
+    }
+    const r=42,m={...G.Moves.BY_ID[p.mid],...p,type:p.mtype,id:p.mid};
+    const es=G.EnemyMgr.queryCircle(p.x,p.y,r).filter(e=>!e.dead&&!G.Moves12Combat?.control(e)&&G.U.dist2(e.x,e.y,p.x,p.y)<=(r+e.r)**2);
+    const prop=f.prop?.destructible&&!f.prop.dead?f.prop:null;
+    const num=es.length+(prop?1:0),budget=p.dmg*(1+Math.max(0,p.pierce|0));
+    if(!num)return;
+    const share=Math.min(p.dmg,budget/num);
+    for(const e of es)hit(owner,e,share,color,e.x-p.x,e.y-p.y,p.knock,m);
+    if(prop)G.World.damageProp(prop,share,color);
+  }
+
+  // Sweep the grenades along the original path and stick at the first obstruction.
+  function haloStick(p) {
+    const sx=p.px??p.x,sy=p.py??p.y,dx=p.x-sx,dy=p.y-sy,steps=Math.max(1,Math.ceil(Math.hypot(dx,dy)/4));
+    for(let i=0;i<=steps;i++){
+      const x=sx+dx*i/steps,y=sy+dy*i/steps,block=G.World.projectileBlock(x,y,p.r);
+      if(block){p.x=x;p.y=y;G.Projectiles.attach(p,null,block==='wall'?null:block,.68);return true;}
+      const e=G.EnemyMgr.queryCircle(x,y,p.r).find(e=>!e.dead&&!G.Moves12Combat?.control(e)&&G.U.dist2(e.x,e.y,x,y)<=(p.r+e.r)**2);
+      if(e){p.x=x;p.y=y;G.Projectiles.attach(p,e,null,.68);return true;}
+    }
+    return false;
+  }
+
   function resolve(dt, pl, now) {
     const projectiles = G.Projectiles.all();
 
     for (let i = projectiles.length - 1; i >= 0; i--) {
       const p = projectiles[i];
+
+      if(p.haloFuse){
+        if(p.t>=p.haloFuse.until){projectiles.splice(i,1);haloBlast(p,pl);}
+        continue;
+      }
+      if(p.friendly&&p.mid==='mud-shot'&&!p.orb){haloStick(p);continue;}
 
       // Walls and solid props provide cover from enemy shots.
       if (!p.friendly) {
@@ -1024,7 +1070,14 @@ G.Combat = (() => {
         const k = tk * G.RunItems.superK(pl, tk) * (crit ? pl.critMul : 1);
         const passive = G.MegaPassives?.FLAG === true && p.owner === pl
           ? G.MegaPassives.prepareHit?.(pl, e, p.dmg * k, p.isExtra, targetReach(G.Moves?.BY_ID?.[p.mid])) : null;
-        const damage = passive?.damage ?? p.dmg * k;
+        const fullDamage = passive?.damage ?? p.dmg * k;
+        const needle=p.mid==='bubble'&&!p.orb;
+        const damage=needle?fullDamage*.4:fullDamage;
+        if(needle){
+          const residue=G.Projectiles.spawn({x:p.x,y:p.y,vx:0,vy:0,dmg:0,r:p.r,
+            friendly:true,ghost:p.ghost,owner:p.owner||pl,vis:p.vis,mid:p.mid,sid:p.sid,mtype:p.mtype});
+          G.Projectiles.attach(residue,e,null,.44,fullDamage*.6);
+        }
         const apply=()=>e.hurt(damage,p.color,p.vx||(e.x-pl.x),p.vy||(e.y-pl.y),p.knock,
                crit?'crit':p.mtype?G.Types.label(G.Types.mult(p.mtype,e.types)):null);
         if(G.Moves12Bridge)G.Moves12Bridge.withHit({owner:pl,move:G.Moves.BY_ID[p.mid],source:'primary'},apply);else apply();

@@ -9,8 +9,10 @@ G.HaloAttackArt = (() => {
     needler:[18,6,1,0,['#5d0b43','#9b206c','#e849ad','#ff94d9','#fff1fa']],
     shock:[18,8,1,0,['#123864','#246fc0','#50bcff','#9ce8ff','#f7ffff']],
     grenade:[12,13,0,1,['#2c3228','#5b6743','#a1a76a','#e3b45a','#fff1b4']],
+    'plasma-grenade':[13,13,0,1,['#101b42','#17477c','#25a0dd','#66e7ff','#eaffff']],
+    'needler-burst':[17,16,0,0,['#4f104d','#84216d','#eb55cd','#ff9cea','#fff3ff']],
     rocket:[19,8,1,0,['#3a3029','#716c67','#d18d30','#ffbe60','#fff0ca']],
-    sword:[19,16,1,0,['#125269','#258cb4','#67dafa','#9ff8ff','#f7ffff']],
+    sword:[24,10,1,0,['#125269','#258cb4','#67dafa','#9ff8ff','#f7ffff']],
     hammer:[17,16,0,0,['#66330a','#a75310','#ff9c36','#ffd07a','#fff9dc']],
     laser:[19,5,1,0,['#5d1208','#ab2c16','#f05e26','#ffad83','#fff7e5']],
     cryo:[18,9,1,0,['#123e60','#2d87a8','#62d5f4','#bdffff','#f5ffff']],
@@ -24,7 +26,7 @@ G.HaloAttackArt = (() => {
   const prefixes='halo-attack-', PALETTE='halo_attack_';
   const images={},ready=Promise.all(Object.keys(FAMILIES).map(name=>new Promise(resolve=>{
     const img=images[name]=new Image();img.onload=()=>resolve(name);img.onerror=()=>resolve(null);
-    img.src='assets/halo/attacks/'+name+'.png?v=attack-01';
+    img.src='assets/halo/attacks/'+name+'.png?v=attack-02';
   }))).then(results=>results.every(Boolean));
   const loaded=name=>images[name]?.complete&&images[name].naturalWidth>0;
   const TYPES={normal:'tracer',fire:'plasma',water:'tracer',grass:'tracer',electric:'shock',psychic:'hardlight',poison:'toxin',ground:'grenade',flying:'rocket',bug:'needler',rock:'rocket',ice:'cryo',fighting:'hammer',ghost:'hardlight',dragon:'plasma',fairy:'shield',steel:'tracer',dark:'hardlight',aura:'hardlight'};
@@ -35,7 +37,8 @@ G.HaloAttackArt = (() => {
   group('plasma','ember flamethrower fire-spin heat-wave flame-wheel dragon-rage dragon-breath');
   group('needler','bubble');
   group('shock','thunder-shock thunderbolt thunder-wave electroweb');
-  group('grenade','seed-bomb mud-shot sand-tomb rock-tomb rollout');
+  group('grenade','seed-bomb sand-tomb rock-tomb rollout');
+  group('plasma-grenade','mud-shot');
   group('rocket','rock-throw rock-slide leaf-storm');
   group('sword','vine-whip karate-chop bonemerang psycho-cut dragon-claw air-slash u-turn night-slash wing-attack metal-claw');
   group('hammer','tackle body-slam meteor-mash dynamic-punch rapid-spin rolling-kick outrage play-rough bug-bite bite knock-off circle-throw');

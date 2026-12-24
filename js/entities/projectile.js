@@ -44,7 +44,16 @@ G.Projectiles = (() => {
         continue;
       }
 
-      if (p.t >= p.life) { list.splice(i, 1); continue; }
+      if (p.haloFuse) {
+        const e=p.haloFuse.enemy;
+        if(e&&!e.dead){p.x=e.x+p.haloFuse.dx;p.y=e.y+p.haloFuse.dy;}
+        else if(e?.dead)p.haloFuse.enemy=null;
+        continue;
+      }
+      if (p.t >= p.life) {
+        if(p.friendly&&p.mid==='mud-shot') { attach(p,null,null,.68); continue; }
+        list.splice(i, 1); continue;
+      }
 
       // A boomerang reverses after its boom delay and can hit targets again
       // while returning, then disappears on reaching its owner.
@@ -60,7 +69,15 @@ G.Projectiles = (() => {
       }
 
       // Homing gradually bends velocity toward the nearest enemy.
-      if (p.homing > 0 && p.friendly) {
+      if(p.friendly&&p.mid==='bubble'&&!p.orb) {
+        const tg=nearest(enemies,p.x,p.y,340);
+        if(tg){
+          const heading=Math.atan2(p.vy,p.vx), wanted=Math.atan2(tg.cy()-p.y,tg.x-p.x);
+          const diff=Math.atan2(Math.sin(wanted-heading),Math.cos(wanted-heading));
+          const turn=Math.max(-2.25*dt,Math.min(2.25*dt,diff)),speed=Math.hypot(p.vx,p.vy);
+          p.vx=Math.cos(heading+turn)*speed;p.vy=Math.sin(heading+turn)*speed;
+        }
+      } else if (p.homing > 0 && p.friendly) {
         const tg = nearest(enemies, p.x, p.y, 340);
         if (tg) {
           const [dx, dy] = G.U.norm(tg.x - p.x, tg.cy() - p.y);
@@ -84,6 +101,11 @@ G.Projectiles = (() => {
     }
   }
 
+  function attach(p,enemy,prop,delay,damage=null) {
+    p.haloFuse={enemy,prop,dx:enemy?p.x-enemy.x:0,dy:enemy?p.y-enemy.y:0,
+      until:p.t+delay,damage};p.vx=0;p.vy=0;p.life=p.haloFuse.until+.02;
+    return p;
+  }
   function nearest(enemies, x, y, maxDist) {
     let best = null, bd = maxDist * maxDist;
     for (const e of enemies) {
@@ -124,7 +146,7 @@ G.Projectiles = (() => {
     for (const p of list) {
       const v = p.vis || G.VFX.forType('normal');
       const shape = v.proj;
-      const a = p.orb ? 1 : Math.min(1, (p.life - p.t) * 4);
+      const a = p.orb || p.haloFuse ? 1 : Math.min(1, (p.life - p.t) * 4);
       let angle = 0;
       if (G.VFX.isDir(shape)) angle = p.orb ? p.oa + Math.PI / 2 : Math.atan2(p.vy, p.vx);
       else if (G.VFX.spins(shape)) angle = p.t * 9;
@@ -137,6 +159,6 @@ G.Projectiles = (() => {
   }
 
   return { captureSolo() { return {list,nextId}; },
-    restoreSolo(s) { ({list,nextId}=s); },  duelCheckpoint(s) { if (s) ({ list, nextId } = s); return { list, nextId }; },  clear, all, spawn, spawnOrb, clearOrbs, update, remove, draw, nearest,
+    restoreSolo(s) { ({list,nextId}=s); },  duelCheckpoint(s) { if (s) ({ list, nextId } = s); return { list, nextId }; },  clear, all, spawn, spawnOrb, clearOrbs, update, remove, draw, nearest, attach,
            get count() { return list.length; } };
 })();

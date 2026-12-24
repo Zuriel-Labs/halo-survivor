@@ -27,22 +27,22 @@ const audit=p=>p.evaluate(async()=>{
  return { moves:G.Moves.ALL.map(clean),typeMatrix:G.U.TYPE_MATRIX||G.U.TYPES, flags:G.PROTO, dex:G.DEX.map(({name,...v})=>v),base:G.SPRITE_META,
   biteRects: Array.from({length:120},(_,i)=>Recipe310.biteRects({chain:[{x:60,y:8}],bodyH:30,jawS:3},0,i/60)),
   kind:[...new Set(G.Moves.ALL.map(m=>m.kind))].sort(),
-  engine:await hash([G.Combat.tick,G.Combat.resolve,G.Combat.castManual,G.Combat.updateFields,G.Projectiles.spawn,G.Projectiles.update,G.Enemy.prototype.shoot,G.Enemy.prototype.special,G.Moves12Combat.cast,G.Moves12Combat.update].map(f=>String(f))),
+  engine:await hash([G.Combat.tick,G.Combat.castManual,G.Combat.updateFields,G.Projectiles.spawn,G.Enemy.prototype.shoot,G.Enemy.prototype.special,G.Moves12Combat.cast,G.Moves12Combat.update].map(f=>String(f))),
   levels: G.Moves.ALL.map(m=>{let x=G.Moves.instance(m.id);const out=[clean(x)];for(let i=0;i<4;i++){G.Moves.levelUp(x);out.push(clean(x));}G.Moves.evolve(x);out.push(clean(x));return out;})};
 });
 try{
  const base=await setup(true);const before=await audit(base.p);await base.c.close();
  const {c,p}=await setup();const after=await audit(p);assert.deepEqual(after,before);
- assert.equal(after.moves.length,114);console.log('Exact attack mechanics and every move-level record matched; kinds:',after.kind.join(', '));
+ assert.equal(after.moves.length,114);console.log('Unchanged combat functions and every move-level record matched; kinds:',after.kind.join(', '));
  assert.equal(await p.evaluate(()=>G.HaloAttackArt.ready),true);
  const mapping=await p.evaluate(()=>{
   const A=G.HaloAttackArt, rows=G.Moves.ALL.map(m=>({id:m.id,name:m.name,kind:m.kind,family:A.family(m),projectile:G.VFX.forMove(m).proj}));
   return {loaded:A.loaded(),families:A.families,rows,hostile:Object.entries(G.U.TYPE_COLOR).map(([type])=>({type,v:G.VFX.forType(type)})),pack:Object.keys(A.pack),signatures:Object.keys(A.signatureTypes)};
  });
- assert.equal(mapping.loaded.length,16);assert.equal(mapping.pack.length,14);assert.equal(mapping.rows.length,114);
+ assert.equal(mapping.loaded.length,18);assert.equal(mapping.pack.length,14);assert.equal(mapping.rows.length,114);
  for(const m of mapping.rows)assert.ok(mapping.loaded.includes(m.family)&&m.projectile==='halo-attack-'+m.family);
  for(const t of mapping.hostile)assert.ok(mapping.loaded.includes(t.v.haloFamily));
- for(const [id,f] of [['water-gun','tracer'],['ember','plasma'],['bubble','needler'],['vine-whip','sword'],['hyper-beam','laser'],['rock-throw','rocket'],['spikes','beacon'],['ice-beam','cryo']]){
+ for(const [id,f] of [['water-gun','tracer'],['ember','plasma'],['bubble','needler'],['vine-whip','sword'],['hyper-beam','laser'],['rock-throw','rocket'],['spikes','beacon'],['ice-beam','cryo'],['mud-shot','plasma-grenade']]){
    assert.equal(mapping.rows.find(m=>m.id===id).family,f,id);
  }
  console.log('Art routing:',mapping.rows.length,'moves;',mapping.hostile.length,'hostile palettes;',mapping.pack.length,'pack sprites;',mapping.signatures.length,'signature aliases');
@@ -69,6 +69,6 @@ try{
  assert.equal(evidence.n,16);await p.locator('#halo-attack-render-test').screenshot({path:resolve(out,'native-attack-gallery.png')});
  await p.evaluate(()=>document.getElementById('halo-attack-render-test').remove());
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.deepEqual(missing,[]);
- console.log('PASS native rendering, catalog and all move mechanics, 16 generated sprite families, no missing assets/errors/external requests.');
+ console.log('PASS native rendering, catalog and all move mechanics, 18 generated sprite families, no missing assets/errors/external requests.');
  await c.close();
 }finally{await b.close();}

@@ -30,3 +30,12 @@ waves, lightning, portals, toxin clouds, tornadoes, and impact fields in
 telegraphs. Native warning geometry, range indicators, damage text, and all
 accessibility settings remain. Some fallback art remains in the upstream
 source, not removed or reconstructed. No audio was added.
+
+Second ImageGen two-cell atlas: straight angular plasma sword and compact
+blue plasma grenade; each cropped and alpha-area-resampled to 24×10 and
+13×13 respectively. Pink Needler burst is a palette variant of the
+original generated explosion sprite. The two specifically requested gameplay
+variants are scoped to stable IDs bubble and mud-shot only: Needler impact
+uses 40% of existing hit damage and embedded burst 60%; sticky grenades
+reserve the original damage/pierce budget for detonation. Other IDs,
+base data, status types, cooldown and unlock ladders are unchanged.

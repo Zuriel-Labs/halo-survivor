@@ -1,0 +1,57 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import fs from 'node:fs';
+function fixture(base=false){
+ const log=[],fx=[],props=[],enemies=[];let wall=null;
+ const noop=()=>{},distance=(a,b,c,d)=>(a-c)**2+(b-d)**2;
+ const pl={x:-500,y:-500,hitR:10,r:10,dead:false,critChance:0,critMul:1.75,dmgDealt:0,S:{},onDealt:noop,heal:noop};
+ const G={LIFT:18,U:{dist2:distance,norm:(x,y)=>{const d=Math.hypot(x,y)||1;return[x/d,y/d]},damp:(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt)),fxRandom:()=>1,TYPE_COLOR:{ground:'#555',water:'#aaf',normal:'#aaa'}},Game:{player:pl},FX:{sp:(...a)=>fx.push(a),ring:noop,burst:noop,withAlly:(_,f)=>f(),spark:noop},Types:{mult:()=>1,label:()=>null},Weather:{mult:()=>1},RunItems:{superK:()=>1},Moves:{BY_ID:{'bubble':{id:'bubble',type:'water'},'mud-shot':{id:'mud-shot',type:'ground'},'water-gun':{id:'water-gun',type:'water'}}},Camera:{baseSees:()=>true,sees:()=>true},EnemyMgr:{all:()=>enemies,queryCircle:(x,y,r)=>enemies.filter(e=>!e.dead&&distance(x,y,e.x,e.y)<=(r+e.r)**2)},World:{projectileBlock:(x,y,r)=>wall?.(x,y,r)||null,propsInCircle:(x,y,r)=>props.filter(p=>distance(x,y,p.x,p.y)<=(r+p.r)**2),damageProp:(p,d)=>{p.hp-=d;log.push(['prop',p.id,d]);}},RunStats:{damage:(id,d)=>log.push(['stat',id,d])}};
+ const ctx=vm.createContext({G,console});
+ for(const f of ['js/entities/projectile.js','js/systems/combat.js']){
+   const code=base?globalThis.baseline[f]:fs.readFileSync(f,'utf8');vm.runInContext(code,ctx);
+ }
+ const enemy=(x,y,hp=1000)=>{const e={id:enemies.length+1,x,y,r:12,bodyH:24,hp,dead:false,types:['normal'],cy(){return this.y},hurt(d){this.hp-=d;log.push(['hit',this.id,d]);if(this.hp<=0)this.dead=true;},applySlow(){log.push(['slow',this.id])},applyBurn:noop,applyPoison:noop};enemies.push(e);return e};
+ let now=0;const step=(dt)=>{now+=dt;G.Projectiles.update(dt,pl,enemies);G.Combat.resolve(dt,pl,now);};
+ const shoot=(mid,o={})=>G.Projectiles.spawn({mid,mtype:G.Moves.BY_ID[mid]?.type||'normal',x:0,y:0,vx:100,vy:0,dmg:10,r:6,life:2,hits:new Set(),friendly:true,owner:pl,...o});
+ return {G,enemy,shoot,step,log,fx,props,pl,wall:f=>wall=f};
+}
+test('Needler turns gradually, preserves speed and non-Needler trajectory',()=>{
+ const f=fixture(),e=f.enemy(90,120);
+ const n=f.shoot('bubble'),b=f.shoot('water-gun',{y:-50});let angle=0,dist0=Math.hypot(e.x,e.y);
+ for(let i=0;i<8;i++){f.step(.04);const a=Math.atan2(n.vy,n.vx);assert.ok(a>angle&&a-angle<=.091);angle=a;assert.ok(Math.abs(Math.hypot(n.vx,n.vy)-100)<1e-9);}
+ assert.ok(Math.hypot(e.x-n.x,e.y-n.y)<dist0);assert.equal(b.vy,0);assert.equal(b.y,-50);
+});
+test('Needler impact + delayed explosion exactly twice, follows moving foe, preserves original budget and single status proc',()=>{
+ const f=fixture(),e=f.enemy(20,0);f.shoot('bubble',{slow:.45});
+ f.step(.1);assert.equal(e.hp,996);let res=f.G.Projectiles.all().find(p=>p.haloFuse);assert.ok(res);
+ e.x+=35;e.y+=10;f.step(.2);assert.equal(e.hp,996);assert.equal(res.x,e.x+res.haloFuse.dx);
+ f.step(.25);assert.equal(e.hp,990);f.step(.7);assert.equal(e.hp,990);
+ assert.deepEqual(f.log.filter(x=>x[0]==='hit').map(x=>x[2]),[4,6]);
+ assert.equal(f.log.filter(x=>x[0]==='slow').length,1);assert.equal(f.pl.dmgDealt,10);
+ assert.ok(f.fx.some(x=>x[0]==='halo-attack-needler-burst'));
+});
+test('Needler pierce retains additional native collision budget; death and ghost cannot repeat damage',()=>{
+ const f=fixture(),a=f.enemy(20,0),b=f.enemy(55,0);f.shoot('bubble',{pierce:1});
+ f.step(.1);f.step(.30);f.step(.45);assert.equal(a.hp+b.hp,1980);
+ const d=fixture(),e=d.enemy(20,0,3);d.shoot('bubble');d.step(.1);assert.equal(e.dead,true);d.step(.6);assert.equal(d.log.filter(x=>x[0]==='hit').length,1);
+ const g=fixture(),v=g.enemy(20,0);g.shoot('bubble',{ghost:true});g.step(.1);g.step(.6);assert.equal(v.hp,1000);
+});
+test('Plasma grenade adheres to moving enemy, delays, divides existing damage budget, no duplicate damage',()=>{
+ const f=fixture(),e=f.enemy(30,0),n=f.enemy(60,0);const p=f.shoot('mud-shot');
+ f.step(.2);assert.ok(p.haloFuse);assert.equal(p.haloFuse.enemy,e);assert.equal(e.hp,1000);
+ e.x+=10;f.step(.4);assert.equal(p.x,e.x+p.haloFuse.dx);assert.equal(e.hp,1000);
+ f.step(.29);assert.equal(e.hp+n.hp,1990);f.step(1);assert.equal(e.hp+n.hp,1990);
+ assert.equal(f.G.Projectiles.all().length,0);
+});
+test('Plasma grenade sweeps walls, sticks to destructible prop, drops when enemy dies, arms on flight expiry',()=>{
+ const f=fixture(),e=f.enemy(50,10);f.wall((x)=>x>=25&&x<=30?'wall':null);const p=f.shoot('mud-shot',{vx:200});f.step(.2);
+ assert.ok(p.haloFuse);assert.ok(p.x>=25&&p.x<=30);f.step(.69);assert.equal(e.hp,990);
+ const g=fixture(),prop={id:9,x:20,y:0,r:10,hp:100,destructible:true};g.props.push(prop);g.wall((x)=>x>=15&&x<=30?prop:null);
+ g.shoot('mud-shot');g.step(.2);assert.equal(prop.hp,100);g.step(.69);assert.equal(prop.hp,90);
+ const h=fixture(),d=h.enemy(30,0),k=h.enemy(55,0);const q=h.shoot('mud-shot');h.step(.2);d.dead=true;const x=q.x;h.step(.2);assert.equal(q.x,x);h.step(.5);assert.equal(k.hp,990);
+ const j=fixture();const r=j.shoot('mud-shot',{life:.1});j.step(.11);assert.ok(r.haloFuse);j.step(.7);assert.equal(j.G.Projectiles.all().length,0);
+});
+test('Non-opted-in ballistic projectile unchanged',()=>{
+ const f=fixture(),e=f.enemy(30,0);f.shoot('water-gun');f.step(.2);assert.equal(e.hp,990);f.step(.6);assert.equal(e.hp,990);
+});
