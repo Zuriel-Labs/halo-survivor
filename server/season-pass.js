@@ -33,7 +33,7 @@ function grant(save, reward, season, level, now) {
     if (save.eggs !== undefined && !plain(save.eggs)) throw Error('invalid-pass-economy');
     save.eggs ||= { slots: [], hatched: [], distance: 0 };
     if (save.eggs.waiting !== undefined && !Array.isArray(save.eggs.waiting)) throw Error('invalid-pass-economy');
-    (save.eggs.waiting ||= []).push({ tier: reward.egg, steps: 0, source: passProvenance(season, level, 'egg') });
+    (save.eggs.waiting ||= []).push({ tier: reward.egg, kills: 0, source: passProvenance(season, level, 'egg') });
   }
   if (reward.mon) {
     const { dex, shiny } = reward.mon, key = shiny ? 'shiny' : 'owned';

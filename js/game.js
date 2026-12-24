@@ -567,7 +567,7 @@ G.Game = (() => {
       megaKills: c.megaKills, megaForms: c.megaForms, newSeen: c.newSeen, evolutionStage: c.evo, starterDex: c.starterDex || partnerDex || 0, mon: { types: c.types } };
     if (G.Eco.resetRunCounters) G.Eco.resetRunCounters(stand, c.legends);
     return settleRunRewards(stand, c.time, { coop: true, megaMode: false, region: null, shinies: c.shinies, hardK: c.hardReward ? { reward: c.hardReward } : null,
-      judge: c.judge, eggCargo: (c.eggCargo || []).map(tier => ({ tier, steps: 0 })), bank: false, evKey: evBase ? evKey : null, evRegion: c.region || null, evBase });
+      judge: c.judge, eggCargo: (c.eggCargo || []).map(tier => ({ tier, kills: 0 })), bank: false, evKey: evBase ? evKey : null, evRegion: c.region || null, evBase });
   }
 
   /* Bank collected tickets immediately so closing the tab cannot lose them. banked tracks tickets from this run that are already stored in the save. */

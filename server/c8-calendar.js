@@ -56,7 +56,7 @@ export async function claimCalendar(db, account, { created, rev, recover = false
     save.eggs ||= { slots: [], hatched: [], distance: 0, waiting: [] };
     // A gift queues when slots are full; it is never converted to a duplicate refund.
     save.eggs.waiting ||= [];
-    save.eggs.waiting.push({ tier: reward.egg, steps: 0 });
+    save.eggs.waiting.push({ tier: reward.egg, kills: 0 });
   }
   save.c8Economy = { ...(save.c8Economy || {}), calendar: ordinal };
   save.updated = now;

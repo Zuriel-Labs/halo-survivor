@@ -658,13 +658,10 @@ G.Player = class Player {
     this.svx = slide ? G.U.damp(this.svx || 0, ax * s * 1.15, 1.6, dt) : ax * s;
     this.svy = slide ? G.U.damp(this.svy || 0, ay * s * 1.15, 1.6, dt) : ay * s;
     const oldX=this.x,oldY=this.y;
-    let distance=0;
-    if (this.dashLeft > 0) distance=this.dashStep(dt);
+    if (this.dashLeft > 0) this.dashStep(dt);
     else {
       G.World.moveCircle(this,this.svx*dt,this.svy*dt);
-      distance=Math.hypot(this.x-oldX,this.y-oldY);
     }
-    G.Eggs.walk(distance);
     if (G.MegaPassives?.FLAG === true) G.MegaPassives.update?.(this, dt, this.x !== oldX || this.y !== oldY);
     if (this.walking) this.moveAngle = Math.atan2(ay, ax);
 

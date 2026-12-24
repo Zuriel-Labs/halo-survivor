@@ -196,6 +196,10 @@ G.Eco = (() => {
     // 1.1b difficulty altars: +20% stardust per altar on top of the run's dust.
     if (o.hardK) { parts.hard = Math.round(coins * (o.hardK.reward - 1)); coins += parts.hard; dustRun.dust = coins; }
     const record = !o.megaMode && t > save.stats.bestTime;
+    // The native run/kill settlement is already gated and committed once by
+    // Game.endRun or the server reward receipt. No movement, mid-run save or
+    // reveal action can grant progress. Do this before new research/cargo pods.
+    const recovered = G.Eggs.advance(save, p.kills);
     const runEnd = G.Eco.endOfRun(save, p, t, o.region, { records: !o.megaMode, summary: !o.silent, evKey: o.evKey || null, evRegion: o.evRegion ?? o.region, evBase: o.evBase ?? null });
     // 1.6: species mastery for this player's partner (each co-op player records their own).
     const mastery = G.Mastery.record(save, p.starterDex, { time: t, ko: p.kills, evo: p.evolutionStage || 0 });
@@ -212,7 +216,7 @@ G.Eco = (() => {
     if (o.afterJudge) o.afterJudge();
     G.Progress.event('runEnd', { time: t, level: p.level, coins: p.goldTotal || 0, types: p.mon.types, group: o.coop }, o);
     G.Progress.checkAch(o);
-    return { dustRun, parts, coins, record, runEnd, mastery };
+    return { dustRun, parts, coins, record, runEnd, mastery, recovered };
   }
 
   return { GOLD, onKill, endOfRun, settleRunRewards, BALL, SHOP_K, SHOP, DUST, utcDay, resetRunCounters, runCounters, claimDailyGift, migrate, lab, runDust, firstRunToday, ballPrice, shopPrice, refreshPrice,

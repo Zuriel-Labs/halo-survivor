@@ -78,7 +78,7 @@ G.Research = (() => {
     }
     const eggs = G.Eggs.ensure(save);
     eggs.ready = eggs.ready || [];
-    const egg = { tier: eggTier(G.DEX_BY[dex].rarity), steps: 0, fixedDex: dex };
+    const egg = { tier: eggTier(G.DEX_BY[dex].rarity), kills: 0, fixedDex: dex };
     if (eggs.slots.length < G.EGGS.slots) eggs.slots.push(egg);
     else if (eggs.ready.length < R().ready) eggs.ready.push(egg);
     else return out;                                   // No room: the egg waits on the research tile.

@@ -115,7 +115,7 @@ export async function claimDailyCalendar(db, account, input, now) {
     save.eggs ||= { slots: [], hatched: [], distance: 0 };
     if (typeof save.eggs !== 'object' || Array.isArray(save.eggs)) return { status: 409, error: 'invalid-economy' };
     if (!Array.isArray(save.eggs.waiting)) save.eggs.waiting = [];
-    save.eggs.waiting.push({ tier: reward.egg, steps: 0 });
+    save.eggs.waiting.push({ tier: reward.egg, kills: 0 });
   }
   save.updated = now;
   const encoded = JSON.stringify(save);

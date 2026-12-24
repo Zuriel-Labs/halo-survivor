@@ -366,6 +366,7 @@ G.DB = (() => {
     s.tickets = Object.assign({ t1: 0, t10: 0 }, s.tickets);
     // 1.1: one account Lab; per-species upgrades become the highest level, the rest is refunded as stardust.
     if (G.Eco) G.Eco.migrate(s);
+    if (s.eggs) G.Eggs?.ensure(s);
     sanitize(s);
     s.v = VERSION;
     return s;
