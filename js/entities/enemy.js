@@ -17,7 +17,8 @@
       this.id = nextId++;
       this.def = def;
       this.dex = def.dex;
-      this.name = G.HaloVisuals?.label(def.dex, boss ? 'boss' : 'enemy') || (G.DEX_BY[def.dex] && G.DEX_BY[def.dex].name) || def.name;
+      this.visualRole=G.HaloVisuals?.enemyVisualRole(def.dex,def.behavior,boss)||(boss?'boss':'enemy');
+      this.name = G.HaloVisuals?.label(def.dex, this.visualRole) || (G.DEX_BY[def.dex] && G.DEX_BY[def.dex].name) || def.name;
       this.x = x; this.y = y;
       this.boss = boss;
       this.scale = boss ? bossScale(def.dex) : 1;
@@ -86,7 +87,7 @@
 
     createVisuals(dex, scale, shiny) {
       const scope = G.Sprites.createScope({ critical: this.visualCritical });
-      this.anim = new G.Sprites.Animator(dex, scale, shiny, scope, this.boss ? 'boss' : 'enemy');
+      this.anim = new G.Sprites.Animator(dex, scale, shiny, scope, this.visualRole || (this.boss ? 'boss' : 'enemy'));
       this.visualProbe = G.Sprites.createScope({ critical: this.visualCritical });
     }
 

@@ -557,7 +557,7 @@ G.HUD = (() => {
       if (room >= 180) { x = left + P + 10; barW = room; } else y = Math.round((G.KoMegaUI?.rect?.anchor === 'minimap' ? G.KoMegaUI.rect.bottom + 4 : map.y + map.size) + 30);
     }
     const ax = x - P - 10, ay = y - 9;
-    const pt = G.Sprites.portrait(boss.dex, boss.shiny, 'boss');
+    const pt = G.Sprites.portrait(boss.dex, boss.shiny, boss.visualRole||'boss');
     circle(ctx, ax - 3, ay - 3, P + 6); ctx.fillStyle = C.ink; ctx.fill();
     circle(ctx, ax - 1, ay - 1, P + 2); ctx.fillStyle = C.yellow; ctx.fill();
     ctx.save(); circle(ctx, ax, ay, P); ctx.fillStyle = C.deep; ctx.fill(); ctx.clip();

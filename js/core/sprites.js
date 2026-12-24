@@ -109,9 +109,19 @@ G.Sprites = (() => {
      cell dimensions must not shrink or distort the new armor. Normalize the
      upright art once per generated asset, preserving aspect ratio, not silhouettes. */
   const visualSheets = new Map(), MAX_VISUAL_SHEETS = 80;
-  function canonicalAlias(source, path, shiny) {
+  function canonicalAlias(source, path, shiny, spec=null) {
     const key = path + (shiny ? '/service' : '');
     if (visualSheets.has(key)) return visualSheets.get(key);
+    if(spec){
+      if(!source.width||source.width%80||source.height!==640)throw Error('Invalid verified enemy sprite sheet '+path);
+      const c=document.createElement('canvas');c.width=source.width;c.height=source.height;
+      const ctx=c.getContext('2d');ctx.imageSmoothingEnabled=false;
+      if(shiny)ctx.filter='hue-rotate(38deg) saturate(1.2)';
+      ctx.drawImage(source,0,0);
+      const visual={img:c,w:80,h:80,n:c.width/80,r:8,ax:40,ay:64,target:spec.height};
+      if(visualSheets.size>=MAX_VISUAL_SHEETS)visualSheets.delete(visualSheets.keys().next().value);
+      visualSheets.set(key,visual);return visual;
+    }
     if (!source.width || !source.height || source.width % 32 || source.height % 32) return null;
     const c = document.createElement('canvas');
     c.width = source.width; c.height = source.height;
@@ -180,14 +190,14 @@ G.Sprites = (() => {
     if (!record?.ready || !original) return null;
     const v=record.visual, m=v||original;
     const row=v?Math.min(((Math.floor(dir)%8)+8)%8,m.r-1):Math.min(dir,m.r-1);
-    const f=v?Math.min(m.n-1,Math.floor(Math.min(frame,original.n-1)*m.n/original.n)):Math.min(frame,m.n-1);
+    const f=v?Math.min(m.n-1,original.n===1&&record.name==='Faint'?m.n-1:Math.floor(Math.min(frame,original.n-1)*m.n/original.n)):Math.min(frame,m.n-1);
     return {img:v?v.img:record.img,w:m.w,h:m.h,ax:m.ax,ay:m.ay,sx:f*m.w,sy:row*m.h,n:m.n,r:m.r,frame:f,row,alias:!!v,target:v?.target};
   }
   const displayHeight = animator => {
     if(!animator)return 0;
     if(!G.HaloVisuals)return bodyHeight(animator.dex,animator.scale);
-    const scout=G.HaloVisuals.skin(animator.dex,animator.visualRole)==='scout';
-    return (scout?24:28)*PX*(animator.visualRole==='boss'?2:animator.scale);
+    const scout=G.HaloVisuals.skin(animator.dex,animator.visualRole)==='scout',spec=G.HaloVisuals.spec(animator.dex,animator.visualRole);
+    return (spec?.height||(scout?24:28))*PX*G.HaloVisuals.visualScale(animator.dex,animator.visualRole,animator.scale);
   };
   const displayAnchor = (dex,anim='Idle',shiny=false) =>
     G.HaloVisuals?31:(animMeta(dex,anim,shiny)?.ay||24);
@@ -196,7 +206,7 @@ G.Sprites = (() => {
     const s = { key, dex, name, shiny, ready: false, failed: false, img: loader, loader, tries: 0, retryAt: 0,
       at: now, used, owners: new Set(), src: alias || `assets/pokemon/${dex}/${shiny ? 's/' : ''}${name}.png` };
     const fail=()=>{s.failed=true;s.retryAt=performance.now()+1000*Math.min(8,2**s.tries++);releaseBorrowed(s);};
-    loader.onload=()=>{try{if(alias){s.img=packAlias(loader,animMeta(dex,name,shiny),shiny);s.visual=canonicalAlias(loader,alias,shiny);}s.ready=true;s.failed=false;releaseBorrowed(s);}catch{fail();}};
+    loader.onload=()=>{try{if(alias){const spec=G.HaloVisuals.spec(dex,role);s.visual=canonicalAlias(loader,alias,shiny,spec);s.img=spec?s.visual.img:packAlias(loader,animMeta(dex,name,shiny),shiny);}s.ready=true;s.failed=false;releaseBorrowed(s);}catch{fail();}};
     loader.onerror=fail;
     return s;
   }
@@ -467,7 +477,7 @@ G.Sprites = (() => {
         return;
       }
       const v = displayFrame(s, m, this.dir, frame);
-      const vk = v.alias && this.visualRole === 'boss' ? PX * 2 : k;
+      const vk = v.alias && G.HaloVisuals ? PX*G.HaloVisuals.visualScale(this.dex,this.visualRole,this.scale) : k;
       const alpha = opts.alpha == null ? 1 : opts.alpha;
       if (alpha <= 0) return;
       const {img,sx,sy,w,h,ax,ay} = v;

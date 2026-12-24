@@ -1,18 +1,45 @@
 /* Presentation aliases for the full original Dex. All identities, stats,
    types, moves, rarity, forms, frames and original simulation remain intact.
-   Only four Spartan variants and one scout family are authored so far. */
+   Enemy visual families are assigned deterministically while preserving original IDs, waves and behaviors. */
 G.HaloVisuals=(()=>{
  const styles=['mark-v','mark-vi','mark-vi-h3','mark-vi-h4'];
  const names=['Mark V (CE)','Mark VI (H2)','Mark VI (H3)','Mark VI (H4)'];
  const prior={'mkv':'mark-v','mkvi':'mark-vi','mkvi-h3':'mark-vi-h3','mkvi-h4':'mark-vi-h4'};
  const baseId=dex=>parseInt(String(dex),10);
+ const enemyArt = Object.freeze({"skirmisher":{"height":28,"label":"Skirmisher"},"elite-minor":{"height":32,"label":"Elite Minor"},"infection-form":{"height":13,"label":"Infection Form"},"enforcer-sentinel":{"height":35,"label":"Enforcer Sentinel"},"jackal":{"height":28,"label":"Jackal"},"grunt-minor":{"height":21,"label":"Grunt Minor"},"grunt-heavy":{"height":24,"label":"Grunt Heavy"},"carrier-form":{"height":26,"label":"Carrier Form"},"human-combat-form":{"height":30,"label":"Human Combat Form"},"aggressor-sentinel":{"height":20,"label":"Aggressor Sentinel"}});
+ const available=key=>!!enemyArt[key];
+ const bossRole=role=>role==='boss'||String(role).startsWith('boss:');
+ const enemyRole=role=>role==='enemy'||bossRole(role)||String(role).startsWith('enemy:');
+ const spec=(dex,role='')=>enemyArt[skin(dex,role)]||null;
+ function visualScale(dex,role,scale=1){const a=spec(dex,role);return bossRole(role)?(a?Math.max(1,Math.min(2,56/a.height)):2):scale;}
+ function enemyFamily(dex,behavior='chase',boss=false){
+  const id=baseId(dex),mon=G.DEX_BY?.[id]||{},gen=mon.gen||1,hover=Boolean(G.Sprites?.hovers(dex)),role=String(behavior);
+  const mixed=(id*2654435761)>>>0;
+  const cov={chase:mon.bst<340?['grunt-minor','grunt-heavy']:['elite-minor','elite-major','brute-minor','grunt-heavy'],charger:['elite-major','brute-minor','grunt-heavy'],runner:['skirmisher','skirmisher-major'],ranged:['jackal','grunt-heavy','elite-ranger'],fan:['jackal','elite-ranger'],beamer:['elite-zealot','grunt-heavy'],zoner:['elite-zealot','jackal'],jumper:['brute-jump-pack','skirmisher'],tank:['hunter','banished-hunter'],healer:['engineer'],shielder:['jackal','engineer'],summoner:['grunt-mule','elite-major'],bomber:['grunt-heavy']};
+  const flood={chase:['infection-form','human-combat-form','elite-combat-form','brute-combat-form'],runner:['stalker-form'],charger:['stalker-form','brute-combat-form'],jumper:['stalker-form'],ranged:['ranged-form'],fan:['ranged-form'],beamer:['ranged-form'],zoner:['ranged-form'],tank:['tank-form'],bomber:['carrier-form'],summoner:['carrier-form'],healer:['promethean-watcher','engineer'],shielder:['promethean-watcher','engineer']};
+  const forerunner={chase:['promethean-crawler','crawler-alpha','promethean-soldier'],runner:['crawler-alpha'],charger:['promethean-knight'],jumper:['promethean-knight'],ranged:['promethean-soldier','aggressor-sentinel'],fan:['promethean-soldier','aggressor-sentinel'],beamer:['enforcer-sentinel','promethean-soldier'],zoner:['promethean-soldier'],tank:['promethean-knight'],healer:['promethean-watcher'],shielder:['promethean-watcher'],summoner:['promethean-watcher'],bomber:['crawler-alpha']};
+  let faction=gen>=8?'forerunner':gen===6||gen===7?'flood':'covenant';
+  if(hover&&!boss) return choose(faction==='forerunner'?['aggressor-sentinel','enforcer-sentinel','promethean-watcher']:['drone','engineer','elite-ranger'],['scout']);
+  const table=faction==='forerunner'?forerunner:faction==='flood'?flood:cov;
+  let candidates=table[role]||table.chase;
+  if(boss){
+   if(id===150)candidates=['harbinger','elite-zealot','brute-chieftain'];
+   else if(faction==='flood')candidates=role==='ranged'?['ranged-form']:['flood-juggernaut','tank-form'];
+   else if(faction==='forerunner')candidates=role==='ranged'?['enforcer-sentinel']:['knight-commander','promethean-knight'];
+   else candidates=role==='ranged'?['elite-zealot','elite-ranger']:['brute-chieftain','hunter','elite-zealot'];
+  }
+  const fallback=role==='ranged'||role==='fan'||role==='shielder'||role==='beamer'||role==='zoner'?['jackal','grunt-heavy']:role==='runner'||role==='jumper'?['skirmisher']:boss?['grunt-heavy','jackal']:['grunt-minor','grunt-heavy','skirmisher'];
+  return choose(candidates,fallback);
+  function choose(primary,backup){let keys=primary.filter(available);if(!keys.length)keys=backup.filter(available);return keys.length?keys[mixed%keys.length]:'scout';}
+ }
+ function enemyVisualRole(dex,behavior,boss){return (boss?'boss:':'enemy:')+enemyFamily(dex,behavior,boss);}
  function isStarter(dex){return !!G.STARTER_BY?.[baseId(dex)]||G.FIRST_PARTNER?.extra?.includes(baseId(dex));}
  // An actor can keep the same armor through its original species/upgrade forms.
  // UI calls may identify an issued suit independently of a battlefield enemy.
  function skin(dex,role=''){
   const support={meowth:'odst',snorlax:'quartermaster',ditto:'arbiter',hypno:'intel-officer',lost:'odst'};
   if(typeof role==='string'&&role.startsWith('npc:')&&support[role.slice(4)])return 'npc-'+support[role.slice(4)];
-  if(role==='enemy'||role==='boss')return 'scout';
+  if(enemyRole(role)){const chosen=String(role).split(':')[1];return chosen==='scout'||chosen&&available(chosen)?chosen:enemyFamily(dex,'chase',bossRole(role));}
   const id=baseId(dex),save=G.DB?.save;
   const issuing=typeof role==='string'&&role.startsWith('player:');
   const issuer=issuing?baseId(role.slice(7)):id;
@@ -22,9 +49,9 @@ G.HaloVisuals=(()=>{
  }
  function label(dex,role='armor'){
   const id=baseId(dex),s=skin(dex,role),n=styles.indexOf(s);
-  return n>=0?'Spartan '+names[n]+' · S'+String(id).padStart(4,'0'):(role==='boss'?'Covenant Commander ':'Covenant Scout ')+String(id).padStart(4,'0');
+  return n>=0?'Spartan '+names[n]+' · S'+String(id).padStart(4,'0'):enemyArt[s]?enemyArt[s].label+' · '+String(id).padStart(4,'0'):(bossRole(role)?'Covenant Commander ':'Covenant Scout ')+String(id).padStart(4,'0');
  }
  function source(dex,anim,role=''){const sc=skin(dex,role),a=sc.startsWith('npc-')?(role==='npc:lost'&&anim==='Walk'?'Walk':'Idle'):['Idle','Walk','Attack','Shoot','Charge','Hurt','Faint'].includes(anim)?anim:'Idle';return 'assets/halo/sprites/'+sc+'/'+a+'.png';}
  function portrait(dex,role='armor'){return 'assets/halo/sprites/'+skin(dex,role)+'/portrait.png';}
- return {skin,label,isStarter,source,portrait};
+ return {skin,label,isStarter,source,portrait,enemyFamily,enemyVisualRole,enemyArt,spec,bossRole,visualScale};
 })();
