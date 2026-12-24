@@ -1,7 +1,7 @@
 {
   "name": "Halo Survivor",
   "short_name": "Halo Survivor",
-  "description": "Free local Pok\u00e9mon survivor fan game",
+  "description": "Unofficial, non-commercial Halo survival fan game. Awaken, deploy, and survive.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
