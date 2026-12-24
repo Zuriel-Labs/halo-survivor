@@ -52,6 +52,7 @@ G.MenuUI = (() => {
   // Tile art that ships a 64 px @2x twin (the Clans tile): the browser picks it on dense screens, drawn pixelated like every .pix icon.
   const TILE_IMG_2X = { clans: 'assets/ui/menu-clans@2x.png' };
   function menuIcon(art, code, size) {
+    if(art&&G.HALO_UI_ART?.[art])return '<img class="pix mi-art" src="'+G.HALO_UI_ART[art]+'" width="'+size+'" height="'+size+'" alt="" draggable="false">';
     const fallback = code ? G.Icons.html(code, size) : '';
     if (!art || !(G.ITEM_ART && G.ITEM_ART.ui.includes('menu-' + art))) return fallback;
     const alt = encodeURIComponent(fallback);
@@ -146,7 +147,8 @@ G.MenuUI = (() => {
     document.querySelectorAll('#scr-menu [data-go]').forEach(b => {
       if (b.dataset.go === 'random') return;     // Wired by randomEntry().
       // The Mega collection's tile wears the universal Mega stone (its own shipped 32 px art) instead of a code icon.
-      const icon = b.dataset.go === 'discord' ? G.ContactUI.discordIcon('menu', 26)
+      const custom=G.HALO_UI_ART?.[b.dataset.go]||G.HALO_UI_ART?.[MENU_ART[b.dataset.go]];
+      const icon = custom ? '<img class="pix mi-art" src="'+custom+'" width="32" height="32" alt="" draggable="false">' : b.dataset.go === 'discord' ? G.ContactUI.discordIcon('menu', 26)
         : TILE_IMG[b.dataset.go] ? `<img class="pix mi-art" src="${TILE_IMG[b.dataset.go]}"${TILE_IMG_2X[b.dataset.go] ? ' srcset="' + TILE_IMG_2X[b.dataset.go] + ' 2x"' : ''} width="32" height="32" alt="" draggable="false">`
         : b.dataset.go === 'mega' ? `<img class="pix mi-art" src="assets/mega/stones/universal-32.png" width="32" height="32" alt="" draggable="false">`
           : menuIcon(MENU_ART[b.dataset.go], ICON[b.dataset.go], 26);
@@ -323,7 +325,7 @@ G.MenuUI = (() => {
     G.SCFusionUI?.menuShown();
     $('menu-partner').style.setProperty('--stage-c', shiny ? '#9ae6ff' : G.U.TYPE_COLOR[mon.types[0]]);
     $('menu-partner').classList.toggle('shiny', shiny);
-    $('menu-partner-name').innerHTML = G.UI.portrait(mon.dex, shiny, 40) + mon.name + (shiny ? ' ' + G.Icons.html('shiny', 24) : '');
+    $('menu-partner-name').innerHTML = G.UI.portrait(mon.dex, shiny, 40) + (G.HaloVisuals?.label(mon.dex)||mon.name) + (shiny ? ' ' + G.Icons.html('shiny', 24) : '');
     $('menu-partner-info').innerHTML = G.UI.typeChips(mon.types) + ' ' + G.UI.stars(mon.rarity);
     if (G.UI_RESTYLE_ENABLED === true) {
       const rarity = document.createElement('span');

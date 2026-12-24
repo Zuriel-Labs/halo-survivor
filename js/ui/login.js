@@ -159,6 +159,7 @@ G.LoginUI = (() => {
     $('btn-google').classList.toggle('hidden', !G.PROTO.accounts || G.DB.mode !== 'cloud');
     $('login-mode').textContent = modeNote();
     cloudRow();
+    G.HaloAccount?.paintLogin();
     if (G.PasswordAccount?.providerPending) void G.PasswordAccount.resumeProvider();
     if (G.PROTO.accounts) setTimeout(() => $('f-user').focus(), 50);
   }

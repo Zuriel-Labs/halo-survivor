@@ -86,14 +86,31 @@ G.Sprites = (() => {
     borrowed.delete(s.key);
     if (sheets.size < MAX_SHEETS) { s.at = Date.now(); s.used = false; sheets.set(s.key, s); }
   }
+  /* Theme artwork only. Original animMeta(), cache IDs, direction rows, frame
+     counts, timing, ground anchors and collision dimensions do not change. */
+  function packAlias(source,m,shiny) {
+    if (!m || source.width%32 || source.height%32) throw Error('Invalid Halo sprite alias');
+    const c=document.createElement('canvas');c.width=m.w*m.n;c.height=m.h*m.r;
+    const ctx=c.getContext('2d');ctx.imageSmoothingEnabled=false;
+    const cols=source.width/32,rows=source.height/32;
+    const k=Math.min(m.w/32,m.h/32,m.ax/15.5,(m.w-m.ax)/16.5,m.ay/30.5,(m.h-m.ay)/1.5);
+    if (!(k>0)) throw Error('Invalid original sprite geometry');
+    const w=Math.max(1,Math.round(32*k)),h=Math.max(1,Math.round(32*k)),dx=Math.round(m.ax-15.5*k),dy=Math.round(m.ay-30.5*k);
+    if(shiny)ctx.filter='hue-rotate(38deg) saturate(1.2)';
+    for(let row=0;row<m.r;row++)for(let f=0;f<m.n;f++){
+      const srcF=Math.min(cols-1,Math.floor(f*cols/m.n)),srcR=Math.min(row,rows-1);
+      ctx.save();ctx.beginPath();ctx.rect(f*m.w,row*m.h,m.w,m.h);ctx.clip();
+      ctx.drawImage(source,srcF*32,srcR*32,32,32,f*m.w+dx,row*m.h+dy,w,h);ctx.restore();
+    }
+    return c;
+  }
   function makeSheet(dex, name, shiny, key, now, used) {
-    const s = { key, dex, name, shiny, ready: false, failed: false, img: new Image(), tries: 0, retryAt: 0,
-      at: now, used, owners: new Set(), src: `assets/pokemon/${dex}/${shiny ? 's/' : ''}${name}.png` };
-    s.img.onload = () => { s.ready = true; s.failed = false; releaseBorrowed(s); };
-    s.img.onerror = () => {
-      s.failed = true; s.retryAt = performance.now() + 1000 * Math.min(8, 2 ** s.tries++);
-      releaseBorrowed(s);
-    };
+    const alias=G.HaloVisuals?.source(dex,name),loader=new Image();
+    const s = { key, dex, name, shiny, ready: false, failed: false, img: loader, loader, tries: 0, retryAt: 0,
+      at: now, used, owners: new Set(), src: alias || `assets/pokemon/${dex}/${shiny ? 's/' : ''}${name}.png` };
+    const fail=()=>{s.failed=true;s.retryAt=performance.now()+1000*Math.min(8,2**s.tries++);releaseBorrowed(s);};
+    loader.onload=()=>{try{if(alias)s.img=packAlias(loader,animMeta(dex,name,shiny),shiny);s.ready=true;s.failed=false;releaseBorrowed(s);}catch{fail();}};
+    loader.onerror=fail;
     return s;
   }
 
@@ -107,7 +124,7 @@ G.Sprites = (() => {
       const m = meta(dex), name = animName(dex, anim, shiny);
       if (!name) return null;
       shiny = shiny && !!m.sh;
-      const key = dex + '/' + name + (shiny ? '/s' : '');
+      const key = dex + '/' + name + (shiny ? '/s' : '') + (G.HaloVisuals?'@'+G.HaloVisuals.skin(dex):'');
       let s = borrowed.get(key);
       if (s && held.has(s)) return retry(s);
       if (held.size >= MAX_SCOPE_SHEETS) return null;
@@ -122,13 +139,13 @@ G.Sprites = (() => {
         borrowed.set(key, s);
       }
       s.owners.add(owner); held.add(s); leaseCount++;
-      if (!s.img.src) s.img.src = s.src;
+      if (!s.loader.src) s.loader.src = s.src;
       return retry(s);
     }
     function retry(s) {
       if (s.failed && performance.now() > s.retryAt &&
           pendingCount() < (critical ? MAX_PENDING : NORMAL_PENDING)) {
-        s.failed = false; s.img.src = s.src + '?r=' + s.tries;
+        s.failed = false; s.loader.src = s.src + '?r=' + s.tries;
       }
       return s;
     }
@@ -156,7 +173,7 @@ G.Sprites = (() => {
     shiny = shiny && !!(m && m.sh);
     const name = animName(dex, anim, shiny);
     if (!name) return null;
-    const k = dex + '/' + name + (shiny ? '/s' : '');
+    const k = dex + '/' + name + (shiny ? '/s' : '') + (G.HaloVisuals?'@'+G.HaloVisuals.skin(dex):'');
     // Legacy callers can read an already scoped resource without taking ownership.
     const active = borrowed.get(k);
     if (active) return active;
@@ -165,7 +182,7 @@ G.Sprites = (() => {
     if (s) {
       if (!preloading) { s.at = now; s.used = true; }
       // Retry interrupted downloads later.
-      if (s.failed && performance.now() > s.retryAt) { s.failed = false; s.img.src = s.src + '?r=' + s.tries; }
+      if (s.failed && performance.now() > s.retryAt) { s.failed = false; s.loader.src = s.src + '?r=' + s.tries; }
       return s;
     }
     const limit = preloading ? PRELOAD_SHEETS : MAX_SHEETS;
@@ -174,7 +191,7 @@ G.Sprites = (() => {
     if (sheets.size >= limit) return null;
     s = makeSheet(dex, name, shiny, k, now, !preloading);
     sheets.set(k, s);
-    s.img.src = s.src;
+    s.loader.src = s.src;
     return s;
   }
 
@@ -182,11 +199,12 @@ G.Sprites = (() => {
   // A missing shiny portrait falls back to the normal one.
   const portraits = new Map();
   function portraitSrc(dex, shiny = false) {
+    if(G.HaloVisuals)return G.HaloVisuals.portrait(dex);
     const m = meta(dex);
     return `assets/pokemon/${dex}/${shiny && m && m.sh ? 's/' : ''}portrait.png`;
   }
   function portrait(dex, shiny = false) {
-    const k = dex + (shiny ? '/s' : '');
+    const k = dex + (shiny ? '/s' : '') + (G.HaloVisuals?'@'+G.HaloVisuals.skin(dex):'');
     let p = portraits.get(k);
     if (p) return p;
     p = { ready: false, failed: false, img: new Image() };

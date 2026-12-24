@@ -48,7 +48,7 @@ G.SettingsUI = (() => {
 
   function open(t) {
     if (t) tab = t;
-    if (tab === 'acc' && !G.PROTO.accounts && !G.Cloud.available) tab = 'sound';
+    if (tab === 'acc' && !G.PROTO.accounts && !G.Cloud.available && !G.HaloAccount) tab = 'sound';
     const screen = $('scr-settings');
     const fromPause = G.UI_V2_ENABLED === true && G.UI.isOpen('scr-pause');
     if (G.UI_V2_ENABLED === true) {
@@ -229,8 +229,8 @@ G.SettingsUI = (() => {
   function render() {
     // The account tab exists for Google sign-in when the server offers it.
     const accTab = document.querySelector('#set-tabs [data-t=acc]');
-    if (accTab) accTab.style.display = G.PROTO.accounts || G.Cloud.available ? '' : 'none';
-    if (tab === 'acc' && !G.PROTO.accounts && !G.Cloud.available) tab = 'sound';
+    if (accTab) accTab.style.display = G.PROTO.accounts || G.Cloud.available || G.HaloAccount ? '' : 'none';
+    if (tab === 'acc' && !G.PROTO.accounts && !G.Cloud.available && !G.HaloAccount) tab = 'sound';
     document.querySelectorAll('#set-tabs .gen-tab').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
     const box = $('set-body');
     const inRun = $('scr-settings').classList.contains('v2-run-settings');
@@ -240,6 +240,7 @@ G.SettingsUI = (() => {
     if (tab === 'sound') {
       box.innerHTML = section(G.L('ui.cc8b737009')) + '<div id="set-sound" class="sound-inline"></div>';
       G.UI.soundControls($('set-sound'));
+      if(G.Audio.audioAvailable===false)box.insertAdjacentHTML('beforeend','<p class="sub">Audio controls are retained; sound assets are pending.</p>');
     } else if (tab === 'gfx') {
       const auto = [G.L('ui.8919b40ef4'), G.L('ui.0c77aeece8'), G.L('ui.ef9168c3d7')][G.Settings.autoLevel];
       const ownOpacity = G.Settings.get('ownAttackOpacity');
@@ -416,6 +417,20 @@ G.SettingsUI = (() => {
   }
 
   function renderAccount(box) {
+    // Native account tab and button classes, independent instance transport.
+    if(G.HaloAccount){
+      const h=G.HaloAccount;
+      box.innerHTML=section(G.L('cloud.accountTitle'),h.signedIn?'Signed in to this Halo instance':'Local progress')
+        +'<p class="sub" id="cloud-status">'+esc(h.statusText)+'</p>'
+        +(h.signedIn?'<div class="row wrap" style="gap:8px"><button class="btn small" id="cloud-sync">'+esc(G.L('cloud.syncNow'))+'</button><button class="btn small" id="cloud-out">'+esc(G.L('cloud.signOut'))+'</button></div>'
+          +section(G.L('cloud.deleteTitle'),'Server-side account deletion is not yet implemented for this instance.')+'<button class="btn small danger" id="cloud-del" disabled>'+esc(G.L('cloud.delete'))+'</button>'
+          :h.available?'<button id="cloud-in" class="gsi-button" type="button">'+document.querySelector('#btn-gsi .gsi-icon').outerHTML+'<span class="gsi-text">'+esc(G.L('cloud.signInGoogle'))+'</span></button>':'<p class="sub">Google sign-in is not configured. Local play is available.</p>')
+        +'<p class="sub"><a href="/privacy.html" target="_blank" rel="noopener">'+esc(G.L('cloud.privacy'))+'</a></p>';
+      if($('cloud-in'))$('cloud-in').onclick=()=>document.getElementById('btn-gsi').click();
+      if($('cloud-sync'))$('cloud-sync').onclick=async()=>{await h.flush();render();};
+      if($('cloud-out'))$('cloud-out').onclick=()=>document.getElementById('btn-logout').click();
+      return;
+    }
     if (!G.PROTO.accounts) { renderCloud(box); return; }
     const st = G.DB.guest ? 'guest' : G.DB.syncState;
     const SYNC = { ok: G.L('ui.fa4a5a98b2'), syncing: G.L('ui.d61b048b31'), pending: G.L('ui.8e6e212d79'),

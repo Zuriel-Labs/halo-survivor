@@ -28,7 +28,7 @@ G.ContactUI = (() => {
     const box = where === 'menu' ? '' : `width:${size}px;height:${size}px;`;           // The menu sizes its icons in CSS.
     return `<span class="discord-ic${framed ? ' framed' : ''}" style="${box}${frame}">${mark}</span>`;
   }
-  const openDiscord = () => openLink(DISCORD_URL);
+  const openDiscord = () => open();
 
   // Outside links: Telegram's own browser inside the Mini App, a new tab elsewhere.
   function openLink(url) {
@@ -45,20 +45,12 @@ G.ContactUI = (() => {
       el.addEventListener('click', e => { if (e.target === el) close(); });
       addEventListener('keydown', e => { if (e.key === 'Escape' && !el.classList.contains('hidden')) { e.stopPropagation(); close(); } }, true);
     }
-    const mail = `<a href="mailto:${MAIL}" class="contact-mail" translate="no">${MAIL}</a>`;
-    // 27.10 (owner): the only official site and channels; the names and addresses are not translated.
-    const official = esc(G.L('contact.official', '\u0000', G.GAME_NAME, '\u0001', '\u0002'))
-      .replace('\u0000', `<span translate="no">${esc(new URL(G.LINKS.site).host)}</span>`)
-      .replace('\u0001', `<a href="${G.LINKS.telegram}" class="contact-tg" target="_blank" rel="noopener" translate="no">@${esc(G.LINKS.telegramBot)}</a>`)
-      .replace('\u0002', `<a href="mailto:${MAIL}" class="contact-official-mail" translate="no">${MAIL}</a>`);
-    el.innerHTML = `<div class="box contact-box pt-frame"><div class="row between"><h2>${esc(G.L('contact.title'))}</h2>
-      <button class="btn small ghost" id="contact-close">${esc(G.L('html.4b0816bbd5'))}</button></div>
-      <p class="contact-text">${esc(G.L('contact.text', '\u0000')).replace('\u0000', mail)}</p>
-      <p class="contact-official">${official}</p>
-      <a href="${DISCORD_URL}" class="btn small ghost contact-discord" target="_blank" rel="noopener" aria-label="${esc(G.L('contact.discordLabel'))}">${esc(G.L('contact.discord'))}</a></div>`;
+    el.innerHTML = `<div class="box contact-box pt-frame"><div class="row between"><h2>About &amp; credits</h2>
+      <button class="btn small ghost" id="contact-close">Close</button></div>
+      <p class="contact-text">Halo Survivor is an unofficial, non-commercial fan project. Halo © Microsoft Corporation; not endorsed by or affiliated with Microsoft.</p>
+      <p class="contact-official">PokéTide by Mnilax. Visible Attribution License. <a href="https://github.com/Mnilax/poketide" target="_blank" rel="noopener">Original repository</a>.</p>
+      <a href="https://github.com/Zuriel-Labs/halo-survivor" class="btn small ghost contact-discord" target="_blank" rel="noopener">Halo Survivor repository</a></div>`;
     el.querySelector('#contact-close').onclick = close;
-    el.querySelector('.contact-discord').onclick = e => { e.preventDefault(); openLink(DISCORD_URL); };
-    el.querySelector('.contact-tg').onclick = e => { e.preventDefault(); openLink(G.LINKS.telegram); };
     el.classList.remove('hidden');
   }
   function close() { if (el) el.classList.add('hidden'); }
@@ -66,13 +58,7 @@ G.ContactUI = (() => {
   /* 1.3.1 (D-346): the official site line. 'login' is the short line on the sign-in screen; 'notice' is the full text with
      the official channels, shown in About and just above the menu credits. The site, names and addresses are not translated. */
   function officialHtml(kind) {
-    const site = `<span translate="no">${esc(new URL(G.LINKS.site).host)}</span>`;
-    if (kind === 'login') return esc(G.L('official.login', '\u0000')).replace('\u0000', site);
-    const channels = esc(G.L('official.channels', '\u0000', '\u0001', '\u0002'))
-      .replace('\u0000', `<a href="${G.LINKS.telegram}" data-official-link target="_blank" rel="noopener" translate="no">@${esc(G.LINKS.telegramBot)}</a>`)
-      .replace('\u0001', `<a href="${DISCORD_URL}" data-official-link target="_blank" rel="noopener" translate="no">Discord</a>`)
-      .replace('\u0002', `<a href="mailto:${MAIL}" translate="no">${MAIL}</a>`);
-    return `<span class="official-notice">${esc(G.L('official.notice', '\u0000', G.GAME_NAME)).replace('\u0000', site)}</span> <span class="official-channels">${channels}</span>`;
+    return kind==='login'?'Unofficial Halo fan game · PokéTide by Mnilax':'<span class="official-notice">PokéTide by Mnilax · Halo Survivor is an unofficial fan game.</span>';
   }
 
   /* The menu copy steps aside wherever it would touch anything painted on the menu screen or the top bar: larger

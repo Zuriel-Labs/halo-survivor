@@ -19,7 +19,7 @@ G.RegionsUI=(()=>{
       const ok=G.Regions.unlocked(r.id,state),selected=state.selected===r.id;
       // The region name with its generation (the gacha tab label; ALL is in generation order), then the existing unlock
       // condition or record.
-      return `<button class="region-card cell${selected?' selected':''}${ok?'':' locked'}" data-region="${r.id}" aria-pressed="${selected}" ${ok?'':'disabled'}><span class="rc-art"><img src="assets/regions/${r.id}.png" width="720" height="400" alt=""></span><span class="rc-name">${G.L('ui.e72111e7be',r.name,i+1)}</span><span>${G.L('regions.desc.'+r.id)}</span><small>${ok?G.L('regions.best',state.best[r.id]):G.Regions.soon(r.id)?G.L('regions.soon'):G.L('regions.locked',G.Regions.ALL[i-1].name,G.REGIONS.unlockLevels[i])}</small></button>`;
+      return `<button class="region-card cell${selected?' selected':''}${ok?'':' locked'}" data-region="${r.id}" aria-pressed="${selected}" ${ok?'':'disabled'}><span class="rc-art"><img src="assets/halo/region-outpost.png" width="720" height="400" alt=""></span><span class="rc-name">${G.L('ui.e72111e7be',r.name,i+1)}</span><span>${G.L('regions.desc.'+r.id)}</span><small>${ok?G.L('regions.best',state.best[r.id]):G.Regions.soon(r.id)?G.L('regions.soon'):G.L('regions.locked',G.Regions.ALL[i-1].name,G.REGIONS.unlockLevels[i])}</small></button>`;
     }).join('');
     grid.querySelectorAll('[data-region]').forEach(b=>{
       const r=G.Regions.BY[b.dataset.region],dex=legendOf(r.id);
@@ -56,7 +56,7 @@ G.RegionsUI=(()=>{
     $('regions-back').onclick=()=>G.MenuUI.open();
     $('regions-play').onclick=async()=>{
       const attempt=++playAttempt,save=G.DB.save,created=save.created,partner=save.partner,region=G.Regions.ensure(save).selected;
-      const button=$('regions-play');button.disabled=true;
+      const button=$('regions-play');if(G.HaloAccount&&!G.HaloAccount.canPlay())return;button.disabled=true;
       try{
         // A limited-banner proof for the partner needs no C8 ledger refresh.
         const needed=G.Server?.me?.c8MegaEnabled===true&&G.Cloud?.signedIn&&!G.DB?.guest&&G.PLAYER_MEGAS?.some(m=>m.dex===partner&&m.key!=='382/f/0001'&&G.MegaForms?.isHidden?.(m.key)!==true)&&!G.Mega?.soloProofView?.()?.owned?.includes(partner);

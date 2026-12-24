@@ -1,3 +1,13 @@
+# Halo Survivor — unofficial, non-commercial fan fork
+
+This candidate starts from pristine PokéTide commit **9148ca1c4bf37b126839cf6bd6e33936bdfe0d55**. The complete original game data, mechanics, native menu geometry, responsive layouts and UI mode choices are retained. This is a lift-and-shift fan reskin, not a reduced-engine replacement. Four generated Spartan armor families and a generated Grunt family are provisional visual aliases, not completed art for the full original roster. See [pristine reskin scope and evidence](docs/HALO-PRISTINE.md) and [independent Google accounts](docs/HALO-ACCOUNTS.md).
+
+Run the existing local web game or the independent account backend with Node 24 (see account documentation). No original live service is used by the fork. Audio controls and trigger interfaces remain, but audio is silent pending authorized assets.
+
+Halo © Microsoft Corporation. Unofficial fan project, not endorsed by or affiliated with Microsoft. Original PokéTide by Mnilax: https://github.com/Mnilax/poketide. The original README follows unchanged.
+
+---
+
 <div align="center">
 
 <img src=".github/readme/hero.png" alt="PokéTide — browser auto-battler" width="100%">

@@ -51,12 +51,12 @@ G.TestUI = (() => {
       b.type = 'button';b.className = 'first-egg' + (open ? ' hatched' : '') + (o.selected === i ? ' selected' : '');
       b.dataset.egg = i;b.dataset.sfx = 'none';b.style.setProperty('--egg-color', G.U.TYPE_COLOR[type]);
       b.setAttribute('aria-pressed', String(o.selected === i));
-      b.setAttribute('aria-label', open ? G.L('first.select', mon.name) : G.L('first.crack', G.U.TYPE_NAME[type], o.cracks[i], G.FIRST_PARTNER.taps));
+      b.setAttribute('aria-label', open ? G.L('first.select', (G.HaloVisuals?.label(dex)||mon.name)) : G.L('first.crack', G.U.TYPE_NAME[type], o.cracks[i], G.FIRST_PARTNER.taps));
       const art = document.createElement('div');art.className = 'first-art';
       if (open) art.appendChild(G.UI.spriteCanvas(dex, 128, 100, { lively: true, fitContent: true }));
-      else art.innerHTML = shell(o.cracks[i]);
+      else {const crate=document.createElement('img');crate.src='assets/halo/ui/capsule.png';crate.alt='';art.append(crate);}
       b.appendChild(art);
-      const title = document.createElement('b');title.textContent = open ? mon.name : G.L('first.egg', G.U.TYPE_NAME[type]);b.appendChild(title);
+      const title = document.createElement('b');title.textContent = open ? (G.HaloVisuals?.label(dex)||mon.name) : G.L('first.egg', G.U.TYPE_NAME[type]);b.appendChild(title);
       const sub = document.createElement('span');sub.className = 'first-egg-sub';sub.textContent = open ? G.L(o.selected === i ? 'first.selected' : 'first.selectHint') : G.L('first.taps', o.cracks[i], G.FIRST_PARTNER.taps);b.appendChild(sub);
       b.onclick = e => {
         if (G.DB.save.partner || saving) return;
@@ -72,7 +72,7 @@ G.TestUI = (() => {
       };
       grid.appendChild(b);
     });
-    $('first-status').textContent = o.selected == null ? G.L('first.choose') : G.L('first.chosen', G.DEX_BY[o.ids[o.selected]].name);
+    $('first-status').textContent = o.selected == null ? G.L('first.choose') : G.L('first.chosen', (G.HaloVisuals?.label(o.ids[o.selected])||G.DEX_BY[o.ids[o.selected]].name));
     $('first-confirm').disabled = o.selected == null;
   }
   return { init, start };

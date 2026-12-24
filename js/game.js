@@ -1774,8 +1774,11 @@ return {
     G.Audio.menuMusic();     // Start audio after the first click, as required by browsers.
     G.Game.init();
     // Restore the previous local or cloud session.
-    G.DB.onCommit(kind => G.Cloud.onCommit(kind));
-    Promise.all([G.DB.ready(), G.Cloud.init().catch(() => {})])
+    if(!G.HaloAccount)G.DB.onCommit(kind => G.Cloud.onCommit(kind));
+    const restore=G.HaloAccount
+      ? G.HaloAccount.init().then(()=>[G.HaloAccount.signedIn||(!G.HaloAccount.forceLogin&&!!G.DB.save?.partner)])
+      : Promise.all([G.DB.ready(),G.Cloud.init().catch(()=>{})]);
+    restore
       .then(([restored]) => {
         // A Mega claim never outlives its page: an unfinished run of a closed tab or a crashed process is dropped before
         // any upload, so ranking, Daily and gifts keep working (js/systems/mega-mode.js, normalize).
@@ -1790,13 +1793,14 @@ return {
       .then(restored => {
         // The loading screen goes first so a cloud save choice can be shown.
         document.getElementById('boot').classList.add('hidden');
-        return G.Cloud.afterReady(restored).catch(() => restored);
+        return G.HaloAccount?restored:G.Cloud.afterReady(restored).catch(() => restored);
       })
       .then(restored => {
       // Schedule audio initialization separately; its roughly 60ms setup must not block loading.
       // 1.45 option B: a reloaded co-op guest goes back into its run without waiting for the tap (see restoreBeforeTap).
       if (restored && G.Coop.restoreBeforeTap?.()) { setTimeout(() => this.restoreBeforeTap(), 0); return; }
       setTimeout(() => this.tapToStart(() => { if (restored) this.afterLogin(); else this.toLogin(); }), 0);
+      window.haloReady=true;
     });
   },
   /* 1.1a: loading bar on the boot screen. Resolves when the sprites are in or after 5 s. */
@@ -1971,7 +1975,7 @@ return {
       G.LobbyUI.open();
     } else return this.goMenu();
   },
-  play() { G.RegionsUI.open(); },
+  play() { if(G.HaloAccount&&!G.HaloAccount.canPlay()){G.UI.toast('Resolve your account save before deploying.');return;} G.RegionsUI.open(); },
   /* Start the group run received from the host. */
   startCoop(cfg) {
     // The new lobby holds the room in the session provider (G.CoopUIRender.session().room); the legacy

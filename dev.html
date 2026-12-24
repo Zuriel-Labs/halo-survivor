@@ -5,8 +5,8 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title></title>
-<meta name="description" content="">
+<title>Halo Survivor</title>
+<meta name="description" content="Unofficial, non-commercial Halo fan game.">
 
 <!-- The phone gate runs before deferred scripts, fonts and game resources. -->
 <style>
@@ -29,13 +29,13 @@ addEventListener('resize', PT_CHECK_ORIENTATION);
 addEventListener('orientationchange', PT_CHECK_ORIENTATION);
 if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', PT_CHECK_ORIENTATION);
 </script>
-<link rel="alternate" hreflang="en" href="https://poketide.com/">
-<link rel="alternate" hreflang="es" href="https://poketide.com/es/">
-<link rel="alternate" hreflang="pt-BR" href="https://poketide.com/pt/">
-<link rel="alternate" hreflang="ru" href="https://poketide.com/ru/">
-<link rel="alternate" hreflang="fr" href="https://poketide.com/fr/">
-<link rel="alternate" hreflang="de" href="https://poketide.com/de/">
-<link rel="alternate" hreflang="x-default" href="https://poketide.com/">
+<link rel="alternate" hreflang="en" href="https://halo-canary.eaglepass.io/">
+<link rel="alternate" hreflang="es" href="https://halo-canary.eaglepass.io/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://halo-canary.eaglepass.io/pt/">
+<link rel="alternate" hreflang="ru" href="https://halo-canary.eaglepass.io/ru/">
+<link rel="alternate" hreflang="fr" href="https://halo-canary.eaglepass.io/fr/">
+<link rel="alternate" hreflang="de" href="https://halo-canary.eaglepass.io/de/">
+<link rel="alternate" hreflang="x-default" href="https://halo-canary.eaglepass.io/">
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
@@ -44,31 +44,31 @@ if (screen.orientation && screen.orientation.addEventListener) screen.orientatio
 <meta property="og:locale:alternate" content="ru_RU">
 <meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:locale:alternate" content="de_DE">
-<meta property="og:site_name" content="PokéTide">
-<meta property="og:title" content="PokéTide">
+<meta property="og:site_name" content="Halo Survivor">
+<meta property="og:title" content="Halo Survivor">
 <meta property="og:description" content="Free browser survivor game. Hold out against the tide.">
-<meta property="og:url" content="https://poketide.com/">
-<meta property="og:image" content="https://poketide.com/assets/icons/og-1200x630.png">
+<meta property="og:url" content="https://halo-canary.eaglepass.io/">
+<meta property="og:image" content="https://halo-canary.eaglepass.io/assets/halo/region-outpost.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="An egg riding a breaking wave under a night sky">
+<meta property="og:image:alt" content="Science-fiction ruins and an orbital ring">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="PokéTide">
+<meta name="twitter:title" content="Halo Survivor">
 <meta name="twitter:description" content="Free browser survivor game. Hold out against the tide.">
-<meta name="twitter:image" content="https://poketide.com/assets/icons/og-1200x630.png">
+<meta name="twitter:image" content="https://halo-canary.eaglepass.io/assets/halo/region-outpost.png">
 <link rel="manifest" href="manifest.webmanifest">
 <!-- Google search icons use multiples of 48 pixels. -->
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png">
-<link rel="icon" type="image/png" sizes="48x48" href="assets/icons/icon-48.png">
-<link rel="icon" type="image/png" sizes="96x96" href="assets/icons/icon-96.png">
-<link rel="icon" type="image/png" sizes="144x144" href="assets/icons/icon-144.png">
-<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<link rel="icon" href="assets/halo/ui/helmet.png" sizes="64x64">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/halo/icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/halo/icons/icon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="assets/halo/icons/icon-96.png">
+<link rel="icon" type="image/png" sizes="144x144" href="assets/halo/icons/icon-144.png">
+<link rel="apple-touch-icon" href="assets/halo/icons/icon-180.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <!-- The browser bar and the home-screen app use the same colour as the manifest and the game background. -->
-<meta name="theme-color" content="#0a1430">
+<meta name="theme-color" content="#172e2e">
 
 
 <link rel="preload" href="assets/fonts/PixelifyPS-400.ttf" as="font" type="font/ttf" crossorigin>
@@ -125,6 +125,7 @@ if (screen.orientation && screen.orientation.addEventListener) screen.orientatio
 <link rel="preload" as="image" href="assets/clan-emblems/emblem-06-crown.png">
 <link rel="stylesheet" href="css/mega-pack2.css">
 <link rel="stylesheet" href="css/ui-v2.css">
+<link rel="stylesheet" href="css/halo-alpha.css?v=pristine-01">
 </head>
 <body>
 
@@ -132,6 +133,10 @@ if (screen.orientation && screen.orientation.addEventListener) screen.orientatio
 <!-- Landscape mobile layout. -->
 <div id="rotate" class="hidden" role="dialog" aria-modal="true" aria-labelledby="rotate-title"><div class="box center"><div id="rotate-ico">↻</div><h2 id="rotate-title"><span data-i18n="html.f6b66f5f81">Rotate your phone</span></h2><p class="sub"><span data-i18n="html.c99840217c">Play in landscape.</span></p><button type="button" class="btn gold hidden" id="rotate-fullscreen" data-i18n="rotate.fullscreen">Play fullscreen</button></div></div>
 <script>PT_CHECK_ORIENTATION();</script>
+<script>/* This instance never uses the upstream live account/game APIs. */
+const haloFetch=window.fetch.bind(window),haloAccountApi=new Set(['/api/config','/api/save','/api/auth/logout']);
+window.fetch=(input,init)=>{let url;try{url=new URL(typeof input==='string'||input instanceof URL?input:input.url,location.href);}catch{return haloFetch(input,init);}
+if(url.origin!==location.origin||(url.pathname.startsWith('/api/')&&!haloAccountApi.has(url.pathname)))return Promise.resolve(new Response('{"ok":false,"error":"instance-service-unavailable"}',{status:503,headers:{'Content-Type':'application/json'}}));return haloFetch(input,init);};</script>
 <script src="js/core/lang-boot.js"></script>
 <script>
 (function () {
@@ -313,6 +318,8 @@ if (screen.orientation && screen.orientation.addEventListener) screen.orientatio
   <!-- 1.15: Mail (mirrors the menu mail entry: shown when signed in, red dot for unread). -->
   <button id="btn-mail" class="btn small ghost hidden" type="button" data-i18n-title="online.mail" data-i18n-aria-label="online.mail"><span class="mail-dot" aria-hidden="true"></span></button>
   <button id="btn-settings" class="btn small ghost" data-i18n-title="attr.9751f876e9"></button>
+  <button id="halo-retry" class="btn small ghost hidden" type="button">Retry save</button>
+  <button id="halo-resolve" class="btn small ghost hidden" type="button">Load cloud copy</button>
   <button id="btn-logout" class="btn small ghost"><span data-i18n="html.e089c6496b"></span></button>
 </div>
 <div id="sound-panel" class="box sound-panel hidden"></div>
@@ -789,25 +796,25 @@ if (screen.orientation && screen.orientation.addEventListener) screen.orientatio
 <script defer src="js/systems/w4-9-presentation.js"></script>
 <script defer src="js/data/lang-en-w4-9-accessibility.js"></script>
 <script defer src="js/core/tg.js"></script>
-<script defer src="js/data/music.js"></script>
+<!-- Audio pending authorized assets: original score is not loaded or played. -->
 <script defer src="js/data/pokedex.js"></script>
 <script defer src="js/data/sprites-meta.js"></script>
 <script defer src="js/data/sprites-forms.js"></script>
 <script defer src="js/data/sprites-sc-forms.js"></script>
 <!-- Core modules. -->
 <script defer src="js/core/firebase-config.js"></script>
-<script defer src="js/core/db.js"></script>
+<script defer src="js/core/db.js?v=pristine-01"></script>
 <script defer src="js/ui/w3-11-password-account.js"></script>
 <script defer src="js/core/cloud.js"></script>
 <script defer src="js/ui/extraction-loader.js"></script>
 <script defer src="js/core/account-link.js"></script>
 <script defer src="js/ui/discord-link-ui.js"></script>
 <script defer src="js/ui/social-follow-ui.js"></script>
-<script defer src="js/core/audio.js"></script>
+<script defer src="js/data/halo-audio.js?v=pristine-01"></script>
 <script defer src="js/core/input.js"></script>
 <script defer src="js/core/gamepad.js"></script>
 <script defer src="js/core/touch.js"></script>
-<script defer src="js/core/sprites.js"></script>
+<script defer src="js/core/sprites.js?v=pristine-01"></script>
 <script defer src="js/core/camera.js"></script>
 <!-- Game data. -->
 <script defer src="js/data/moves.js"></script>
@@ -1103,13 +1110,13 @@ if (screen.orientation && screen.orientation.addEventListener) screen.orientatio
 <script defer src="js/ui/w4-8-pc-bulk-ui.js"></script>
 <script defer src="js/ui/upgrades-ui.js"></script>
 <script defer src="js/ui/research-ui.js"></script>
-<script defer src="js/ui/login.js"></script>
+<script defer src="js/ui/login.js?v=pristine-01"></script>
 <script defer src="js/ui/w3-11-password-ui.js"></script>
-<script defer src="js/ui/test.js"></script>
+<script defer src="js/ui/test.js?v=pristine-01"></script>
 <script defer src="js/ui/w3-5-event-dex.js"></script>
 <script defer src="js/ui/w3-10-researched.js"></script>
 <script defer src="js/ui/mega-dex-ui.js"></script>
-<script defer src="js/ui/menu.js"></script>
+<script defer src="js/ui/menu.js?v=pristine-01"></script>
 <script defer src="js/ui/ui-v2.js"></script>
 <script defer src="js/ui/slots.js"></script>
 <script defer src="js/ui/w4-3-target-ui.js"></script>
@@ -1126,7 +1133,7 @@ if (screen.orientation && screen.orientation.addEventListener) screen.orientatio
 <script defer src="js/data/lang-en-pc-d6.js"></script>
 <script defer src="js/systems/w4-7-pc-details.js"></script>
 <script defer src="js/ui/pc-ui.js"></script>
-<script defer src="js/ui/regions-ui.js"></script>
+<script defer src="js/ui/regions-ui.js?v=pristine-01"></script>
 <script defer src="js/ui/w4-6-damage-report.js"></script>
 <script defer src="js/ui/run-ui.js"></script>
 <script defer src="js/systems/run-history.js"></script>
@@ -1138,7 +1145,7 @@ if (screen.orientation && screen.orientation.addEventListener) screen.orientatio
 <script defer src="js/ui/goals-ui.js"></script>
 <script defer src="js/data/lang-en-bug-report.js"></script>
 <script defer src="js/ui/bug-report-ui.js"></script>
-<script defer src="js/ui/settings-ui.js"></script>
+<script defer src="js/ui/settings-ui.js?v=pristine-01"></script>
 <script defer src="js/ui/gamepad-ui.js"></script>
 <script defer src="js/data/lang-en-w4-1-rank.js"></script>
 <script defer src="js/data/lang-en-board-labels.js"></script>
@@ -1170,7 +1177,7 @@ if (screen.orientation && screen.orientation.addEventListener) screen.orientatio
 <script defer src="js/ui/gengar-cave-ui.js"></script>
 <script defer src="js/ui/news-ui.js"></script>
 <script defer src="js/ui/changelog-ui.js"></script>
-<script defer src="js/ui/contact-ui.js"></script>
+<script defer src="js/ui/contact-ui.js?v=pristine-01"></script>
 <script defer src="js/ui/lang-menu.js"></script>
 <script defer src="js/ui/moves-ui.js"></script>
 <script defer src="js/core/updater.js"></script>
@@ -1205,9 +1212,12 @@ if (screen.orientation && screen.orientation.addEventListener) screen.orientatio
 <script defer src="js/ui/gift-ui.js"></script>
 <!-- Game. -->
 <script defer src="js/systems/c8-mega-claims-client.js"></script>
-<script defer src="js/game.js"></script>
+<script defer src="js/data/halo-visuals.js?v=pristine-01"></script>
+<script defer src="js/data/halo-theme.js?v=pristine-01"></script>
+<script defer src="js/game.js?v=pristine-01"></script>
 <script defer src="js/systems/solo-run-codec.js"></script>
 <script defer src="js/systems/solo-run.js"></script>
+<script defer src="js/halo-account.js?v=pristine-01"></script>
 <script defer src="js/main.js"></script>
 <!-- scripts:end -->
 </body>
