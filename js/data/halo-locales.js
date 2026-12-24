@@ -7853,6 +7853,31 @@
     "menu.wikiSub": "Game guide"
   }
 };
+  // Exact map-object interaction strings also feed the native edge-arrow HUD.
+  // The original object IDs and reward recipes remain untouched.
+  const mapObjectLabels={
+    en:['UNSC Quartermaster','Choose one field requisition.','Field Requisition','Equipment Replicator','No equipment available to replicate yet.'],
+    es:['Intendente UNSC','Elige una requisición de campo.','Suministros de campo','Replicador de equipo','Aún no hay equipo para replicar.'],
+    'pt-BR':['Intendente UNSC','Escolha uma requisição de campo.','Suprimentos de campo','Replicador de equipamento','Nenhum equipamento para replicar ainda.'],
+    fr:['Intendant UNSC','Choisis une réquisition de terrain.','Ravitaillement de terrain','Réplicateur d’équipement','Aucun équipement à répliquer.'],
+    de:['UNSC-Quartiermeister','Wähle eine Feldausrüstung.','Feldnachschub','Ausrüstungsreplikator','Noch keine Ausrüstung zum Replizieren.'],
+    it:['Quartiermastro UNSC','Scegli una requisizione sul campo.','Rifornimenti sul campo','Replicatore di equipaggiamento','Nessun equipaggiamento da replicare.'],
+    tr:['UNSC Levazım Subayı','Bir saha ikmali seç.','Saha ikmali','Ekipman kopyalayıcı','Henüz kopyalanacak ekipman yok.'],
+    vi:['Quân nhu UNSC','Chọn một vật tư chiến trường.','Tiếp tế chiến trường','Thiết bị sao chép','Chưa có trang bị để sao chép.'],
+    ru:['Интендант ККОН','Выберите одно полевое снабжение.','Полевое снабжение','Репликатор снаряжения','Пока нечего реплицировать.'],
+    zh:['UNSC 军需官','选择一项战地补给。','战地补给','装备复制器','暂无可复制的装备。'],
+    'zh-Hant':['UNSC 軍需官','選擇一項戰地補給。','戰地補給','裝備複製器','暫無可複製的裝備。'],
+    ja:['UNSC 補給担当官','補給品を一つ選択。','戦場補給','装備レプリケーター','複製できる装備がありません。']
+  };
+  const mapKeys=['obj.snorlax','obj.snorlaxSub','obj.meowth','obj.ditto','obj.dittoNone'];
+  for(const [language,values] of Object.entries(mapObjectLabels))Object.assign(authored[language]||={},Object.fromEntries(mapKeys.map((key,i)=>[key,values[i]])));
+  const requisitionRewards={
+    en:['Field enhancement','Supply credits'],es:['Mejora de campo','Créditos de suministro'],'pt-BR':['Melhoria de campo','Créditos de suprimento'],
+    fr:['Amélioration de terrain','Crédits de ravitaillement'],de:['Feldverstärkung','Nachschubguthaben'],it:['Potenziamento sul campo','Crediti di rifornimento'],
+    tr:['Saha geliştirmesi','İkmal kredileri'],vi:['Nâng cấp chiến trường','Tín dụng tiếp tế'],ru:['Полевое усиление','Кредиты снабжения'],
+    zh:['战地强化','补给点数'],'zh-Hant':['戰地強化','補給點數'],ja:['戦場強化','補給クレジット']
+  };
+  for(const [language,[buff,credits]] of Object.entries(requisitionRewards))Object.assign(authored[language],{'obj.buffTitle':buff,'obj.goldTitle':credits});
   const register = G.I18n.register.bind(G.I18n);
   for (const [language, values] of Object.entries(authored)) register(language, values);
   G.I18n.register = function(language, values) {

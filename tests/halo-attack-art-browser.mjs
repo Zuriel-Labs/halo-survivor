@@ -61,6 +61,23 @@ try{
  await p.click('#btn-guest');await p.click('#first-begin');const cards=p.locator('.first-egg');for(let i=0;i<6;i++)await cards.first().click();await p.click('#first-confirm');await p.locator('#scr-menu').waitFor({state:'visible'});
  await p.locator('#scr-changelog').waitFor({state:'visible'});assert.match(await p.locator('#cl-body').innerText(),/0\.3\.0-alpha/);await p.click('#cl-close');
  await p.click('[data-go=play]');await p.locator('#scr-regions').waitFor({state:'visible'});await p.click('#regions-play');await p.waitForFunction(()=>G.Game.state==='playing');
+ const hud=await p.evaluate(async()=>{
+   const names=G.Regions.ALL.flatMap(r=>G.Tiles.REGION_LOOKS[r.id].map(i=>({actual:G.Tiles.BIOMES[i].name,expected:r.name})));
+   if(names.some(n=>n.actual!==n.expected))throw Error('Region palette name not synchronized');
+   const pl=G.Game.player;for(const o of G.MapObj.list)o.used=true;
+   const npc=G.MapObj.debugPlace('snorlax',1000,0);
+   const old=CanvasRenderingContext2D.prototype.fillText,drawn=[];
+   CanvasRenderingContext2D.prototype.fillText=function(t,...args){drawn.push(String(t));return old.call(this,t,...args);};
+   await new Promise(r=>setTimeout(r,300));CanvasRenderingContext2D.prototype.fillText=old;
+   const arrow=G.MapObj.arrows(pl).find(x=>x.label===G.L('obj.snorlax'));
+   if(!arrow)throw Error('Native quartermaster arrow missing');
+   window.__haloHudNpc=npc;
+   return {paletteCount:names.length,region:G.World.biomeName(),arrow:arrow.label,drawn:[...new Set(drawn)].filter(x=>/FORERUNNER|KANTO|Quartermaster|Snorlax/i.test(x))};
+ });
+ assert.equal(hud.paletteCount,27);assert.equal(hud.region,'Forerunner Outpost');assert.equal(hud.arrow,'UNSC Quartermaster');
+ assert.ok(hud.drawn.some(t=>t==='FORERUNNER OUTPOST'));assert.ok(hud.drawn.some(t=>t==='UNSC Quartermaster'));assert.ok(!hud.drawn.some(t=>/KANTO|Snorlax/i.test(t)));
+ await p.screenshot({path:resolve(out,'hud-corrected-region-quartermaster.png')});
+ console.log('Native HUD canvas region and NPC label:',hud);
  const evidence=await p.evaluate(()=>{
   const cv=document.createElement('canvas');cv.id='halo-attack-render-test';cv.width=1140;cv.height=680;cv.style.cssText='position:fixed;inset:40px 70px;z-index:2147483647;border:1px solid #68818a';document.body.append(cv);
   const x=cv.getContext('2d'), A=G.HaloAttackArt, V=G.VFX; x.fillStyle='#26373b';x.fillRect(0,0,cv.width,cv.height);
@@ -108,6 +125,11 @@ try{
  assert.equal(cinematics.length,2);await p.locator('#halo-signature-render-test').screenshot({path:resolve(out,'native-signature-gallery.png')});
  await p.evaluate(()=>document.getElementById('halo-signature-render-test').remove());
  console.log('Native independent cinematic renders, unchanged baked clocks, matching hashes and nonempty collision rectangles:',cinematics);
+ // Use the real map-object interaction after the renderer fixtures.
+ await p.evaluate(()=>{const pl=G.Game.player,npc=window.__haloHudNpc;npc.x=pl.x;npc.y=pl.y;G.MapObj.update(0,pl,G.Game.st.time);G.MapObj.pressE();});
+ await p.locator('#scr-pick').waitFor({state:'visible'});const copy=await p.locator('#scr-pick').innerText();assert.match(copy,/UNSC Quartermaster/);assert.match(copy,/Choose one field requisition/);assert.doesNotMatch(copy,/Snorlax|Pokemon|Pokémon/i);assert.match(copy,/Field enhancement/);assert.match(copy,/Supply credits/);await p.waitForTimeout(450);
+ await p.screenshot({path:resolve(out,'hud-quartermaster-choice.png')});
+ console.log('Native Quartermaster choice copy and original reward cards visible');
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.deepEqual(missing,[]);
  console.log('PASS native rendering, catalog and all move mechanics, 18 generated sprite families, no missing assets/errors/external requests.');
  await c.close();

@@ -12,6 +12,11 @@
   // Preserve every original region and unlock gate. Palette/name only.
   const names=['Forerunner Outpost','Installation 04','Reach','Silent Cartographer','New Mombasa','High Charity','Delta Halo','The Ark','Requiem'];
   G.Regions.ALL.forEach((r,i)=>{r.name=names[i];r.floor=['#34454b','#3a4c52','#304147'];r.dirt=['#4e5c5d','#576566','#485657'];});
+  // Tile palettes were copied before the visual theme loaded. Keep their display names
+  // synchronized with the native region names, including dusk/night palette slots.
+  for(const region of G.Regions.ALL)for(const i of G.Tiles.REGION_LOOKS[region.id]||[]){
+    G.Tiles.BIOMES[i].name=region.name;
+  }
   for(const biome of G.Tiles.BIOMES)Object.assign(biome,{
    floor:['#34454b','#3a4c52','#304147'],dirt:['#4e5c5d','#576566','#485657'],
    speck:'#27383c',light:'#627477',flowers:['#7f9ea1','#9bb8b7','#7fa4aa'],
