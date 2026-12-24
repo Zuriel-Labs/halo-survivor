@@ -37,20 +37,26 @@ try{
  if(process.env.SCREENSHOT_DIR)await page.screenshot({path:process.env.SCREENSHOT_DIR+'/opening.png'});
  // Accelerate genuine game time, no skipping time or spawning boss manually.
  // Up to 45 simulation seconds remain unprotected; after that use a test-only
- // player health guard, preserving real auto-fire, kills, choices and scheduler.
+ // player health guard (restores HP and caps incoming hits solely in the fixture), preserving real auto-fire, kills, choices and scheduler.
  await page.evaluate(()=>G.Game.debugSpeed(6));let guard=false,firstChoice=false,bossSeen=null,bossClose=false,summary=null;
  const deadline=Date.now()+190000;
  while(Date.now()<deadline){
   const s=await page.evaluate(()=>({state:G.Game.state,t:G.Game.st.time,hp:G.Game.player.hp,maxHp:G.Game.player.maxHp,boss:G.EnemyMgr.all().find(e=>e.boss&&!e.dead)?.name||null,bosses:G.Game.player.bosses,level:G.Game.player.level,kills:G.Game.player.kills}));
-  if(s.state==='levelup'){firstChoice=true;await page.locator('#cards .card').first().click();continue;}
+  if(s.state==='levelup'){firstChoice=true;
+    // Choose legitimately offered offensive upgrades over an arbitrary first card.
+    const n=await page.evaluate(()=>{const keys=G.RunUI.duelCheckpoint(),p=G.Game.player;
+      const score=k=>k.startsWith('evo:')?100:k.startsWith('up:')?80:/^stat:(dmg|atkSpd|crit)/.test(k)?60:k.startsWith('new:')?40:0;
+      return keys.reduce((best,k,i)=>score(k)>score(keys[best])?i:best,0)});
+    await page.locator('#cards .card').nth(n).click();continue;}
   if(s.state==='choice'){const cards=page.locator('#scr-pick .card:visible,#scr-bond .card:visible,#scr-item .card:visible');if(await cards.count())await cards.first().click();else{const controls=page.locator('#scr-pick button:visible:not([disabled]),#scr-bond button:visible:not([disabled])');if(await controls.count())await controls.first().click();else await page.waitForTimeout(100);}continue;}
   assert.notEqual(s.state,'over','early player died: '+JSON.stringify(s));
-  if(!guard&&s.t>=45){console.log('45s unprotected simulation',JSON.stringify(s));await page.evaluate(()=>{const p=G.Game.player,h=p.hurt;p.hurt=function(...args){this.hp=this.maxHp;return h.apply(this,args)};window.waveGuard=setInterval(()=>{if(G.Game.state==='playing')G.Game.player.hp=G.Game.player.maxHp},16)});guard=true;}
+  if(!guard&&s.t>=45){console.log('45s unprotected simulation',JSON.stringify(s));await page.evaluate(()=>{const p=G.Game.player,h=p.hurt;p.hurt=function(amount,...args){this.hp=this.maxHp;return h.call(this,Math.min(amount,this.maxHp/8),...args)};window.waveGuard=setInterval(()=>{if(G.Game.state==='playing')G.Game.player.hp=G.Game.player.maxHp},16)});guard=true;}
   if(s.boss&&!bossSeen){bossSeen={name:s.boss,t:s.t};if(process.env.SCREENSHOT_DIR)await page.screenshot({path:process.env.SCREENSHOT_DIR+'/first-boss.png'});}
   if(s.boss&&!bossClose&&await page.evaluate(()=>{const p=G.Game.player,e=G.EnemyMgr.all().find(e=>e.boss&&!e.dead);return e&&Math.hypot(e.x-p.x,e.y-p.y)<230&&e.visualReady;})){bossClose=true;if(process.env.SCREENSHOT_DIR)await page.screenshot({path:process.env.SCREENSHOT_DIR+'/boss-close.png'});}
   if(bossSeen&&s.bosses>0){summary=s;break;}
   if(s.t<165){const key=['d','s','a','w'][Math.floor(s.t/12)%4];await page.keyboard.down(key);await page.waitForTimeout(250);await page.keyboard.up(key);}
-  else{const move=await page.evaluate(()=>{const p=G.Game.player,e=G.EnemyMgr.all().find(e=>e.boss&&!e.dead);if(!e||Math.hypot(e.x-p.x,e.y-p.y)<90)return null;return Math.abs(e.x-p.x)>Math.abs(e.y-p.y)?(e.x>p.x?'d':'a'):(e.y>p.y?'s':'w')});if(move){await page.keyboard.down(move);await page.waitForTimeout(180);await page.keyboard.up(move);}else await page.waitForTimeout(150);}
+  else{const move=await page.evaluate(()=>{const p=G.Game.player,e=G.EnemyMgr.all().find(e=>e.boss&&!e.dead);if(!e||Math.hypot(e.x-p.x,e.y-p.y)<90)return null;const candidates=[['d',1,0],['s',0,1],['a',-1,0],['w',0,-1]];
+      const [key]=candidates.filter(([,dx,dy])=>G.World.isFree(p.x+dx*45,p.y+dy*45,p.r)&&G.World.isFree(p.x+dx*20,p.y+dy*20,p.r)).sort((a,b)=>(b[1]*(e.x-p.x)+b[2]*(e.y-p.y))-(a[1]*(e.x-p.x)+a[2]*(e.y-p.y)))[0]||['d'];return key});if(move){await page.keyboard.down(move);await page.waitForTimeout(180);await page.keyboard.up(move);}else await page.waitForTimeout(150);}
  }
  const proof=await page.evaluate(()=>({spawns:waveProof,drop:bossDrops}));
  for(const e of proof.spawns.filter(e=>!e.boss&&e.t<90))assert.equal(e.visual,'enemy:grunt-minor');
