@@ -62,7 +62,7 @@ async function enterNew(p,locale,saveScreens=true){
  if(saveScreens)await inspect(p,'#scr-menu','native-menu-'+locale);
  await p.click('#btn-news');
  await p.locator('#scr-news').waitFor({state:'visible'});
- assert.equal(await p.locator('#news-list [data-news]').count(),8);
+ assert.equal(await p.locator('#news-list [data-news]').count(),9);
  const newsText=await inspect(p,'#scr-news','news-'+locale,{capture:saveScreens,strict:true});
  assert.ok(!rawKey.test(newsText));
  await p.click('#news-close');
