@@ -48,7 +48,7 @@ G.ContactUI = (() => {
     el.innerHTML = `<div class="box contact-box pt-frame"><div class="row between"><h2>About &amp; credits</h2>
       <button class="btn small ghost" id="contact-close">Close</button></div>
       <p class="contact-text">Halo Survivor is an unofficial, non-commercial fan project. Halo © Microsoft Corporation; not endorsed by or affiliated with Microsoft.</p>
-      <p class="contact-official">PokéTide by Mnilax. Visible Attribution License. <a href="https://github.com/Mnilax/poketide" target="_blank" rel="noopener">Original repository</a>.</p>
+      <p class="contact-official">PokéTide by Mnilax (<a href="https://x.com/Mnilax" target="_blank" rel="noopener noreferrer">https://x.com/Mnilax</a>). Original repository: <a href="https://github.com/Mnilax/poketide" target="_blank" rel="noopener noreferrer">https://github.com/Mnilax/poketide</a>. Visible Attribution License.</p>
       <a href="https://github.com/Zuriel-Labs/halo-survivor" class="btn small ghost contact-discord" target="_blank" rel="noopener">Halo Survivor repository</a></div>`;
     el.querySelector('#contact-close').onclick = close;
     el.classList.remove('hidden');
@@ -58,7 +58,8 @@ G.ContactUI = (() => {
   /* 1.3.1 (D-346): the official site line. 'login' is the short line on the sign-in screen; 'notice' is the full text with
      the official channels, shown in About and just above the menu credits. The site, names and addresses are not translated. */
   function officialHtml(kind) {
-    return kind==='login'?'Unofficial Halo fan game · PokéTide by Mnilax':'<span class="official-notice">PokéTide by Mnilax · Halo Survivor is an unofficial fan game.</span>';
+    const disclaimer = esc(G.L('halo.footer.disclaimer'));
+    return kind==='login' ? disclaimer : '<span class="official-notice">' + disclaimer + '</span>';
   }
 
   /* The menu copy steps aside wherever it would touch anything painted on the menu screen or the top bar: larger

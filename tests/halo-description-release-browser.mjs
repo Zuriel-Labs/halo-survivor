@@ -41,7 +41,7 @@ async function enterNew(p,locale,saveScreens=true){
  await login(p);await p.locator('#scr-login').waitFor({state:'visible'});
  if(saveScreens)await inspect(p,'#scr-login','login-'+locale);
  await p.click('#btn-guest');await p.locator('#first-begin').click();
- const cards=p.locator('.first-egg');assert.equal(await cards.count(),6);
+ const cards=p.locator('.first-egg');assert.equal(await cards.count(),7);
  assert.ok((await cards.first().locator('img').getAttribute('src')).includes('cryo/pod-0'));
  if(saveScreens)await inspect(p,'#scr-test','cryo-closed-'+locale,{strict:true});
  const selected=await p.evaluate(()=>{const ids=G.DB.save.firstPartner.ids;let i=ids.findIndex(d=>G.Moves.BY_ID[G.STARTER_BY[d]?.start]?.kind==='projectile');return i<0?0:i;});
@@ -56,13 +56,13 @@ async function enterNew(p,locale,saveScreens=true){
  await p.click('#first-confirm');await p.locator('#scr-menu').waitFor({state:'visible'});await p.waitForTimeout(450);
  await p.locator('#scr-changelog').waitFor({state:'visible',timeout:8000});
  const notes=await inspect(p,'#scr-changelog','patch-notes-'+locale,{capture:saveScreens,strict:true});
- assert.equal(await p.locator('#cl-body .cl-entry').count(),6);
- assert.ok(notes.includes('0.3.2-alpha')&&notes.includes('0.3.1-alpha')&&notes.includes('0.3.0-alpha')&&notes.includes('0.2.1-alpha'));
+ assert.equal(await p.locator('#cl-body .cl-entry').count(),7);
+ assert.ok(notes.includes('0.3.3-alpha')&&notes.includes('0.3.2-alpha')&&notes.includes('0.3.1-alpha')&&notes.includes('0.3.0-alpha')&&notes.includes('0.2.1-alpha'));
  await p.click('#cl-close');await p.waitForTimeout(150);
  if(saveScreens)await inspect(p,'#scr-menu','native-menu-'+locale);
  await p.click('#btn-news');
  await p.locator('#scr-news').waitFor({state:'visible'});
- assert.equal(await p.locator('#news-list [data-news]').count(),6);
+ assert.equal(await p.locator('#news-list [data-news]').count(),7);
  const newsText=await inspect(p,'#scr-news','news-'+locale,{capture:saveScreens,strict:true});
  assert.ok(!rawKey.test(newsText));
  await p.click('#news-close');
@@ -102,11 +102,11 @@ async function migrate(){
 try{
  for(const locale of ['en','es','pt-BR','ru','fr','de','zh','zh-Hant','ja','tr','it','vi']){
   const f=await fixture({width:1280,height:800},locale);
-  await f.c.addInitScript(()=>{ if(!localStorage.getItem('halo.release.fixture')) {localStorage.setItem('halo.changelog.seen','0.3.1-alpha'); localStorage.setItem('halo.release.fixture','1');}});
+  await f.c.addInitScript(()=>{ if(!localStorage.getItem('halo.release.fixture')) {localStorage.setItem('halo.changelog.seen','0.3.2-alpha'); localStorage.setItem('halo.release.fixture','1');}});
   await enterNew(f.page,locale,locale==='en');
-  assert.equal(await f.page.evaluate(()=>G.PUBLIC_VERSION),'0.3.2-alpha');
-  assert.equal(await f.page.evaluate(()=>localStorage.getItem('halo.changelog.seen')),'0.3.2-alpha');
-  assert.deepEqual(await f.page.evaluate(()=>G.HALO_CHANGELOG.map(x=>x.version)),['0.3.2-alpha','0.3.1-alpha','0.3.0-alpha','0.2.1-alpha','0.2.0-alpha','0.1-alpha']);
+  assert.equal(await f.page.evaluate(()=>G.PUBLIC_VERSION),'0.3.3-alpha');
+  assert.equal(await f.page.evaluate(()=>localStorage.getItem('halo.changelog.seen')),'0.3.3-alpha');
+  assert.deepEqual(await f.page.evaluate(()=>G.HALO_CHANGELOG.map(x=>x.version)),['0.3.3-alpha','0.3.2-alpha','0.3.1-alpha','0.3.0-alpha','0.2.1-alpha','0.2.0-alpha','0.1-alpha']);
   await f.page.reload();await f.page.waitForFunction(()=>window.haloReady,{},{timeout:40000});if(await f.page.locator('#tap-start').isVisible())await f.page.click('#tap-start');
   if(await f.page.locator('#btn-guest').isVisible())await f.page.click('#btn-guest');
   await f.page.locator('#scr-menu').waitFor({state:'visible',timeout:15000});await f.page.waitForTimeout(1200);
