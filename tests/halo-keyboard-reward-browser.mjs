@@ -26,6 +26,8 @@ const modes=[['desktop-classic',1280,800,false],['desktop-new',1280,800,true],['
 const key=(p,n)=>p.keyboard.press(String(n));
 const visible=(p,id)=>p.locator(id).waitFor({state:'visible',timeout:15000});
 async function shortcut(p,selector){
+ // Visibility can precede the modal's pointer-enabled state during its transition.
+ await p.waitForFunction(sel=>{const r=G.SelectionKeys.root(),a=G.SelectionKeys.targets(r);return a.some(x=>x.matches(sel));},selector,{timeout:4000});
  const n=await p.evaluate(sel=>{const r=G.SelectionKeys.root(),a=G.SelectionKeys.targets(r);return a.findIndex(x=>x.matches(sel))+1},selector);
  assert.ok(n>=1&&n<=9,'shortcut unavailable '+selector);
  await key(p,n);
