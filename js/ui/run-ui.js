@@ -417,8 +417,8 @@ G.RunUI = (() => {
       const it = G.Items.BY[id];
       const el = document.createElement('div');
       el.className = 'card' + (i === 1 ? ' evo' : '');
-      el.innerHTML = `<div class="ico">${G.Icons.html(id, 36)}</div>
-        <div class="txt"><div class="nm">${verb} ${it.name}</div><div class="ds">${it.desc}</div></div>
+      el.innerHTML = `<div class="ico">${G.ItemIcons.html(id, 36)}</div>
+        <div class="txt"><div class="nm">${verb} ${G.Items.name(id)}</div><div class="ds">${G.Items.desc(id)}</div></div>
         <span class="key">${i + 1}</span>
         `;
       el.setAttribute('aria-keyshortcuts', String(i + 1));

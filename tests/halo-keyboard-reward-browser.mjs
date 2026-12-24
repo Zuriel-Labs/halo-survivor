@@ -133,7 +133,7 @@ async function play(p,name,v2){
  assert.equal(loose.length,3);await key(p,1);assert.equal(await p.locator('#bond-cards .card').count(),2);await key(p,'Escape');assert.equal(await p.locator('#bond-cards .card').count(),3);
  await snap(p,name+'-bond');await key(p,1);await key(p,2);await p.waitForFunction(()=>G.Game.state==='playing');
  assert.ok(await p.evaluate(ids=>G.Game.player.slots.some(g=>g.map(m=>m.id).includes(ids[0])&&g.map(m=>m.id).includes(ids[2])),loose));
- await modal(p,'item');await snap(p,name+'-held-item');await key(p,2);await p.waitForFunction(()=>G.Game.state==='playing');assert.ok(await p.evaluate(()=>!!window.__result));
+ await modal(p,'item');const heldDesc=await p.locator('#item-cards .card .ds').allTextContents();assert.ok(heldDesc.every(t=>t&&t!=='undefined'));await snap(p,name+'-held-item');await key(p,2);await p.waitForFunction(()=>G.Game.state==='playing');assert.ok(await p.evaluate(()=>!!window.__result));
  // Any modal overlay owns digits; a typed digit is not a card pick.
  await modal(p,'cache');await p.evaluate(()=>{let input=document.createElement('input');input.id='fixture-input';document.querySelector('#pick-title').after(input);input.focus();});
  await p.keyboard.type('123456789');assert.equal(await p.locator('#fixture-input').inputValue(),'123456789');assert.equal(await p.evaluate(()=>window.__result),null);
