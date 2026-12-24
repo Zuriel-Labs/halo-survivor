@@ -90,7 +90,7 @@ async function playToBoss(page){
   window.__haloBossDrops=[];const dropXp=G.Pickups.dropXp;
   G.Pickups.dropXp=function(x,y,value,boss,...rest){if(boss)window.__haloBossDrops.push({value});return dropXp.call(this,x,y,value,boss,...rest);};
   window.__haloHealthGuard=setInterval(()=>{if(G.Game.state==='playing'&&G.Game.player)G.Game.player.hp=G.Game.player.maxHp;},16);G.Game.debugSpeed(6);
- });let firstChoice=false,bossSeen=false,bossTime=null,bossName=null,deadline=Date.now()+180000;
+ });let firstChoice=false,bossSeen=false,bossClose=false,bossTime=null,bossName=null,deadline=Date.now()+180000;
  while(Date.now()<deadline){
   const s=await page.evaluate(()=>({state:G.Game.state,t:G.Game.st.time,hp:G.Game.player.hp,boss:G.EnemyMgr.all().find(e=>e.boss&&!e.dead)?.name||null,bosses:G.Game.player.bosses}));
   if(s.state==='levelup'){
@@ -101,6 +101,7 @@ async function playToBoss(page){
   if(s.state==='over')throw Error('Unexpected death before boss test: '+JSON.stringify(s));
   await page.evaluate(()=>{const p=G.Game.player;p.hp=p.maxHp;});
   if(s.boss&&!bossSeen){bossSeen=true;bossTime=s.t;bossName=s.boss;await snap(page,'candidate-first-boss');}
+  if(s.boss&&!bossClose&&await page.evaluate(()=>{const p=G.Game.player,e=G.EnemyMgr.all().find(e=>e.boss&&!e.dead);return !!(e&&p&&Math.hypot(e.x-p.x,e.y-p.y)<240&&e.visualReady); })){bossClose=true;await snap(page,'candidate-first-boss-close');}
   if(bossSeen&&s.bosses>0)break;
   if(s.t<165){
    const key=['d','s','a','w'][Math.floor(s.t/12)%4];await page.keyboard.down(key);await page.waitForTimeout(250);await page.keyboard.up(key);

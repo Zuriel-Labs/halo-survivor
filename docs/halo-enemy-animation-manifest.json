@@ -1,0 +1,5137 @@
+{
+  "status": "Generated native animation sprite sheets; originally approved 36 static turnarounds preserved; motion frames are generated derivatives, not original official assets. Actual browser verification separate.",
+  "cell": [
+    80,
+    80
+  ],
+  "anchor": [
+    40,
+    64
+  ],
+  "directionRows": [
+    "Down",
+    "DownRight",
+    "Right",
+    "UpRight",
+    "Up",
+    "UpLeft",
+    "Left",
+    "DownLeft"
+  ],
+  "units": [
+    {
+      "family": "01 \u00b7 Covenant infantry",
+      "id": "grunt-minor",
+      "label": "Grunt Minor",
+      "approvedHeightTarget": 21,
+      "animations": {
+        "Idle": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "428daf2f62ada5e27c94c47df95f77ef4b661bcfd625c269195b3760354b8978",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        },
+        "Walk": {
+          "frameColumns": 4,
+          "directionRows": 8,
+          "sha256": "5b5af36c2212ee9289c76df910bbf6f0892fb40d7bc1d2379913ca686e605979",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            320,
+            640
+          ]
+        },
+        "Attack": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "f7bd5c5d9350a9d0091a95a602bcbc1793498750e1595aedb3365820b061d6db",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Shoot": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "d2a3077abcefc75248dd33d0019388d130d08b414da142faa915e59c31dfa498",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Charge": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "85aae69524d7f4cc4250ebcc3194c6de1a4a5e5fb53b5bd6027a5451318be592",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Hurt": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "1ee80dfa480a526bbdff5505027a97d22788a4a6669bc1806a8611e03b65dd73",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        },
+        "Faint": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "88360c19fe9f8c940bc76f3e764531c804265a4942ec347369230ad766c0c525",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        }
+      },
+      "actualNativeHeight": 21
+    },
+    {
+      "family": "01 \u00b7 Covenant infantry",
+      "id": "grunt-heavy",
+      "label": "Grunt Heavy",
+      "approvedHeightTarget": 24,
+      "animations": {
+        "Idle": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "18cd5d4e7823d8924ea450c5afa45ffafbed979667bf61d4dad61daae0197ac5",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        },
+        "Walk": {
+          "frameColumns": 4,
+          "directionRows": 8,
+          "sha256": "0df15969c65bcd0e4ba823da2da87297d1cd4ea35e62dfd73c48cb997fd815de",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            320,
+            640
+          ]
+        },
+        "Attack": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "ad6e6b648ba4d57e002a3e8abdd265d3f8eefe9bc7f6333524938b175fd7393c",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Shoot": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "41baa6bc76d6e04736e10602c039befb0cc75d3786412ab8d479dc7ea8b59b0b",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Charge": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "b2b11fd3d0736ee0ae465a19854ddf8e9315de4dda0f86def229111a919bcf97",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Hurt": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "577075b209a32f9288d2a203d9c1ff74aa5a833d043cc700ba0cb80017011dd8",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        },
+        "Faint": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "fb647623ba24bc3b20fb6df608221be829102fb39d8aa0e63e5c1b75f399a543",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        }
+      },
+      "actualNativeHeight": 24
+    },
+    {
+      "family": "01 \u00b7 Covenant infantry",
+      "id": "jackal",
+      "label": "Jackal",
+      "approvedHeightTarget": 28,
+      "animations": {
+        "Idle": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "a23bc5d9cab71c7655a8bfeaeadab4fab7b2d7c52ee15e5dc9ce5587b618bea6",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        },
+        "Walk": {
+          "frameColumns": 4,
+          "directionRows": 8,
+          "sha256": "b272bfb8b7ec233bbbf91ef1664152b7256239c056f203d437cbca07c3cd1ade",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            320,
+            640
+          ]
+        },
+        "Attack": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "c0dc2ac0cc0e38f34418863dd6c8c0c0f7dec6a3c9da13982556a2b4c2ce6044",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Shoot": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "5c1df0d8eb57899732f017f1ac0bc77aaa9c842b52e3ce74ef63e91f8137254c",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Charge": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "76a0099b365248615dc87a20ee4c62aec4881ffdfc8f57b64603d96ba4b45a6e",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Hurt": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "51ef42117e6bf9a4ac60f01ef2855bbd1b86c8d5922bad919a3168e36eadfb91",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        },
+        "Faint": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "dde7152e05beca8e7e4dad4335165c5774b17b8c2001c5f31c96a3c295fbbcb3",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        }
+      },
+      "actualNativeHeight": 28
+    },
+    {
+      "family": "01 \u00b7 Covenant infantry",
+      "id": "skirmisher",
+      "label": "Skirmisher",
+      "approvedHeightTarget": 28,
+      "animations": {
+        "Idle": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "7806a1da1b597380addf07ce36c1bee4e0b0500a42965517fe7c47306a404fb2",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        },
+        "Walk": {
+          "frameColumns": 4,
+          "directionRows": 8,
+          "sha256": "8a5da3dbd87b61d0aa5c9ce0135158dd1ba031696a96f742f294b945691295eb",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            320,
+            640
+          ]
+        },
+        "Attack": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "b440a004caf928b1932bcf2ab15275fce7ee939df1bf4b889548d100b73fcdc2",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Shoot": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "88b7ef8a3636a7e14cbedda5d5daef91cb54c422f01deb0a5a393dd3d1b64183",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Charge": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "6d5d53a90aec17c4bf78b35c4c1f8c3ec9f8b758792800d2044e0843c9df7260",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Hurt": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "6d4519d7820773c900b65d8dbd581b7cbb39e2aa6be62c0850569e7c767f862a",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        },
+        "Faint": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "d04085c111e257b452431708f9a92388503a1ad9ef857a4d13eec19425e0f30c",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        }
+      },
+      "actualNativeHeight": 28
+    },
+    {
+      "family": "02 \u00b7 Covenant Elites",
+      "id": "elite-minor",
+      "label": "Elite Minor",
+      "approvedHeightTarget": 32,
+      "animations": {
+        "Idle": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "f47abc81c62192d84e274b059695b2b7ddef58ba0bcf1cc91fe9ca58c1167a8f",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        },
+        "Walk": {
+          "frameColumns": 4,
+          "directionRows": 8,
+          "sha256": "3151de768ed9cfb8e5c01a0c92d266cdc582c45a04e0536291603b22be07fb67",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            320,
+            640
+          ]
+        },
+        "Attack": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "f8cd4ae35dcc76aa02d43da9c76bed38277299f813b5dcb12eb68c8295224a52",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Shoot": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "fc313d4ac56477702c5a7ce844528dda5a844b8cce602e309863be0c2c26cd26",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Charge": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "3bfa140f984eee69a1ee255d13ed69e158684c6b2d6edb90bcffefffa8ffe807",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Hurt": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "a62a9813fe2449b532bbe88ccc4565c9c20f58984389c0640e4a40bf65738b97",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        },
+        "Faint": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "c1d89d06b0994d6d50580d2fdc09bd914887b1651c0e3e07d7335b008335c0a6",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        }
+      },
+      "actualNativeHeight": 32
+    },
+    {
+      "family": "02 \u00b7 Covenant Elites",
+      "id": "elite-major",
+      "label": "Elite Major",
+      "approvedHeightTarget": 32,
+      "animations": {
+        "Idle": {
+          "frameColumns": 1,
+          "directionRows": 8,
+          "sha256": "46118ae86d106ce0b76882ee59f42347c7e1ad784ab4c6216d6dae66dcce60bd",
+          "distinctPerDirection": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "size": [
+            80,
+            640
+          ]
+        },
+        "Walk": {
+          "frameColumns": 4,
+          "directionRows": 8,
+          "sha256": "e9324b3b9cd71b0d741fb5b67e676f9950ec7d0ab231fbe44ef7a9ee78c52296",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            320,
+            640
+          ]
+        },
+        "Attack": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "7af317ebf9f271b60cc2d22f363da22d6b4f517e8b1fd81197c81d3785ed7f21",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Shoot": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "231caea0988004078dd31bde983de047130e2d877afcf25e7877d20185911565",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Charge": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "a15cfa34829cf6f951831380abaf8784f82ddf2307b61af94ccc63ca47a0f447",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Hurt": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "fca04522e14836c5713df305b9875296d7736777e6176bd3777eeefeb070ff42",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        },
+        "Faint": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "986f85ea05c51ad0e365b5a09a337318a6dd2b6e206950b5e98b0d6519121d76",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        }
+      },
+      "actualNativeHeight": 32
+    },
+    {
+      "family": "02 \u00b7 Covenant Elites",
+      "id": "elite-zealot",
+      "label": "Elite Zealot",
+      "approvedHeightTarget": 34,
+      "animations": {
+        "Idle": {
+          "frameColumns": 1,
+          "directionRows": 8,
+          "sha256": "a0e2a4948fee20cde6edda3bcf6cc943cdf915693e988bfc4058c2711fb6686a",
+          "distinctPerDirection": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "size": [
+            80,
+            640
+          ]
+        },
+        "Walk": {
+          "frameColumns": 4,
+          "directionRows": 8,
+          "sha256": "eb0f1c9e708c440af8ed4caab23e264343dc3a8d417754d94de7b84544255570",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            320,
+            640
+          ]
+        },
+        "Attack": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "2391af20e187816ad67eb1ea90282eeec3c7ff71dfeb1f490a63772d9a796b0c",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Shoot": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "2735b0533c6ad99df87b1c5236ae70d78c1e5a936f7085f2b9c7f0502f6540c5",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Charge": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "3a8f5add87d2e4f70522b461554221bf38c9d73e4947c04ceec9b18f6e61a0d6",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Hurt": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "ce401fe1032ce0cdf7a2f886e1249171001fafc56166580454f3b3df15a57ce3",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        },
+        "Faint": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "74fd996071e22f73578dc933c122cf06e85a593fd513e96921e20a4b0744b1db",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        }
+      },
+      "actualNativeHeight": 34
+    },
+    {
+      "family": "02 \u00b7 Covenant Elites",
+      "id": "elite-ranger",
+      "label": "Elite Ranger",
+      "approvedHeightTarget": 32,
+      "animations": {
+        "Idle": {
+          "frameColumns": 1,
+          "directionRows": 8,
+          "sha256": "6c9d500bb5793d926afc906011ffef4bd8984f748ab585e87512505b4fdeb9d8",
+          "distinctPerDirection": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "size": [
+            80,
+            640
+          ]
+        },
+        "Walk": {
+          "frameColumns": 4,
+          "directionRows": 8,
+          "sha256": "b920c2d1818810bd32a97f87f14c6206fee641113cac8044375c8d8b04d6b26b",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            320,
+            640
+          ]
+        },
+        "Attack": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "8808506a193cfce6704a100f0df7b7d9d378b67ed05da302c924e607b53f14bb",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Shoot": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "a9f0f611ff9cff6446be9fa98147ce9bbbb9014637ea993289d9de33042c96f4",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Charge": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "7f49fe19e1511a75dab201063176cbb009416bf7a77cfedb66f678d930494671",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Hurt": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "4d7fb1a3f91e26747c07cf9ab8faf7a420a018d7c8579ac949f57a77844f3810",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        },
+        "Faint": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "e31cd3a92b9280c5b6f52cb07d2b4716257ceadcefc90224df877d215970c370",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        }
+      },
+      "actualNativeHeight": 32
+    },
+    {
+      "family": "03 \u00b7 Banished heavy units",
+      "id": "brute-minor",
+      "label": "Brute Minor",
+      "approvedHeightTarget": 36,
+      "animations": {
+        "Idle": {
+          "frameColumns": 1,
+          "directionRows": 8,
+          "sha256": "7f31941a064744c9da3afa6ee8ef23476356a3138f927f5e56f5f66cfabe921b",
+          "distinctPerDirection": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "size": [
+            80,
+            640
+          ]
+        },
+        "Walk": {
+          "frameColumns": 4,
+          "directionRows": 8,
+          "sha256": "f95ca98b6b1dff120ac51a2a3a7fbb42d3b47220fdd7e5f6d138f455c3704a10",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            320,
+            640
+          ]
+        },
+        "Attack": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "9fedb6541bda150c696a18288dda1546720487973fe25bc10ec6e8e14210b5e4",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Shoot": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "6c8d65b11927dc04b2c0b663a478f627a3d133544842361001d4527067efe78b",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Charge": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "a085582e92cbd0dd20976a0366d96971f57a00a2e5a35675acc90d761e9e7d30",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Hurt": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "1a36f4e26a82657e89b17a23cee9bbc4470044748c260e334c42297a2f7a6178",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        },
+        "Faint": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "87cf354f3d65a03e85db4443980f901119f1105a9beda140365e6ba29d77547d",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        }
+      },
+      "actualNativeHeight": 36
+    },
+    {
+      "family": "03 \u00b7 Banished heavy units",
+      "id": "brute-chieftain",
+      "label": "Brute Chieftain",
+      "approvedHeightTarget": 39,
+      "animations": {
+        "Idle": {
+          "frameColumns": 1,
+          "directionRows": 8,
+          "sha256": "2a367381a351e2860be581af07caed592b83dd9ee5b2f8a2ada9c216ba148d8d",
+          "distinctPerDirection": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "size": [
+            80,
+            640
+          ]
+        },
+        "Walk": {
+          "frameColumns": 4,
+          "directionRows": 8,
+          "sha256": "125d8cd45917e54ffc1dcc8326144acf3b0d744de5be1e0559b85332786eb700",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            320,
+            640
+          ]
+        },
+        "Attack": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "92268827c4af88ae81a6365ae1d49ee8a56293823a6cdf8f70537c98b8c177bf",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Shoot": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "fc05a07d357657b4eb815f34c5011f1ce09b602d776f2a7ecafbe444e2808305",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Charge": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "eb0ebd28d6b017b556a03bdc97eecabe69959a8c2288114a71ac4f82c5ec4e77",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Hurt": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "f7adabbb401261f371a40116a0fba2ebe477300fb87343b5b987462dab82dd84",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        },
+        "Faint": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "d580780ddac078ae24255daf3e6eceaf058efa65031be4ba466fda490248388c",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        }
+      },
+      "actualNativeHeight": 39
+    },
+    {
+      "family": "03 \u00b7 Banished heavy units",
+      "id": "hunter",
+      "label": "Hunter",
+      "approvedHeightTarget": 45,
+      "animations": {
+        "Idle": {
+          "frameColumns": 1,
+          "directionRows": 8,
+          "sha256": "356cf00ed058439585f66ccb20964a5861f7752a0f08040e057e2fd7ee05c3df",
+          "distinctPerDirection": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "size": [
+            80,
+            640
+          ]
+        },
+        "Walk": {
+          "frameColumns": 4,
+          "directionRows": 8,
+          "sha256": "b2eaedb497a143423aa00a4c38c8adac152d84d318a2a32c02f5cabb26e9ae49",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            320,
+            640
+          ]
+        },
+        "Attack": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "657df9c273645f92576a4386440440aa63fd64ffa5b122e4839368897bde05cf",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Shoot": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "06e8799db054361fb4461041e488e9d9680ed2026e813747717dd58163968eb6",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Charge": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "be03f7a34d7daa753a9f9aac8006441aa1160847226a002faff54f5fb7094b9f",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Hurt": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "1b393ad85e1ce25ed627d7f081e57b100a3ead73708540290aad7b52a743b348",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        },
+        "Faint": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "cfea370571b20a3e4c2d5b0533349722018f88034dfbcc14ca7fa0b21cfb6536",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        }
+      },
+      "actualNativeHeight": 45
+    },
+    {
+      "family": "03 \u00b7 Banished heavy units",
+      "id": "banished-hunter",
+      "label": "Banished Hunter",
+      "approvedHeightTarget": 45,
+      "animations": {
+        "Idle": {
+          "frameColumns": 1,
+          "directionRows": 8,
+          "sha256": "b9f1d1426ae87486c93c2ca3ea752b60b16182c5015aad1b05684ed613daabb5",
+          "distinctPerDirection": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "size": [
+            80,
+            640
+          ]
+        },
+        "Walk": {
+          "frameColumns": 4,
+          "directionRows": 8,
+          "sha256": "0f1a8d19bc3754021d755d8bb7f4554b86deed312fb95ba374f7932569a2c780",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            320,
+            640
+          ]
+        },
+        "Attack": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "593674e883b85043d525f41057a87fb9dfc5f6ba8476113f1d18d21e83745549",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Shoot": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "252a09455ccad2b7c0ddfa8cc9ea57d75e7dcc865aed88ee89e96a68292caa5d",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Charge": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "03ef7ffbebb6cf0c400a55a6cc5c4360742ced0eaf9ad10c56772470a5ff70e8",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Hurt": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "e4c14ae17ae2e23e98ccc170531133ce12033970285b0987cf9817feecf6d26e",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        },
+        "Faint": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "8006b758599edc83c99f926b25ff9e00261452a9e4ce5e611d60965debf3d435",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        }
+      },
+      "actualNativeHeight": 45
+    },
+    {
+      "family": "04 \u00b7 Covenant and Banished specialists",
+      "id": "drone",
+      "label": "Drone",
+      "approvedHeightTarget": 22,
+      "animations": {
+        "Idle": {
+          "frameColumns": 1,
+          "directionRows": 8,
+          "sha256": "8b4888055fd9d992923ffa542f1479c890b9c4f44018bf7b349aa92582ac311e",
+          "distinctPerDirection": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "size": [
+            80,
+            640
+          ]
+        },
+        "Walk": {
+          "frameColumns": 4,
+          "directionRows": 8,
+          "sha256": "4b7e46e6933581c1aa37daca844808278f15f43a2cd030dd671576f9591f1d45",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            320,
+            640
+          ]
+        },
+        "Attack": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "d9f4b4e022035445846d69c742aeb665040f291205dd32ac52ab30ff1dd4790c",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Shoot": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "a38348a70758b1f99354c776a0990347c501afe69ca2a92a8f0877495e8b7dd8",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Charge": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "433265971b60993ca791abf2ae5d2455b7be6b7a48dc75b829558d4a6d31ce7d",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Hurt": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "24a3282cedc8a3523be7d5ab56d10facaa2f981f1f5a549e98433833d8f8d031",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        },
+        "Faint": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "d56a5b4551a76f81604a417700fa9c16d180ffa579d731ea59cb52a22c823f72",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        }
+      },
+      "actualNativeHeight": 22
+    },
+    {
+      "family": "04 \u00b7 Covenant and Banished specialists",
+      "id": "engineer",
+      "label": "Engineer",
+      "approvedHeightTarget": 28,
+      "animations": {
+        "Idle": {
+          "frameColumns": 1,
+          "directionRows": 8,
+          "sha256": "2ab045143684c93d84a18d5d0e8caf95fc2584672449fa00804a3c49c52ff354",
+          "distinctPerDirection": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "size": [
+            80,
+            640
+          ]
+        },
+        "Walk": {
+          "frameColumns": 4,
+          "directionRows": 8,
+          "sha256": "95bd88271607e7feddd19777145ce76433f47efde7fdd92a81e23e918d772f3a",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            320,
+            640
+          ]
+        },
+        "Attack": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "a84f46f4d5e48de78859752f67a15490664d4c5d049911c0f21bbae3dce3376a",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Shoot": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "ff2a46dd6d646e1b34f07c4af18853f7ad071ddfd6c2e8865207254dfa1b5fcc",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Charge": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "fcdf78571f7c2f39cfd9e40b9ab62002d4ebdd408e8e7a579049269e3d7d87bc",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Hurt": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "a597896e45a0afaa37258710857df674530f831f4a687ad897176bef311c17d0",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        },
+        "Faint": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "fe1e4f78a32fa773ca8a959292432c5c97a28c09694beac5e7cfe4360609253c",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        }
+      },
+      "actualNativeHeight": 28
+    },
+    {
+      "family": "04 \u00b7 Covenant and Banished specialists",
+      "id": "grunt-mule",
+      "label": "Grunt Mule",
+      "approvedHeightTarget": 26,
+      "animations": {
+        "Idle": {
+          "frameColumns": 1,
+          "directionRows": 8,
+          "sha256": "04d8f2a4f611c6adebcc27b319a2a901e802810b6a368647ba9b05d5a41962ed",
+          "distinctPerDirection": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "size": [
+            80,
+            640
+          ]
+        },
+        "Walk": {
+          "frameColumns": 4,
+          "directionRows": 8,
+          "sha256": "9aeb91f77408e4064f516e8ad280e120b26d2361f335d39ab3ec98fc0cc0515c",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            320,
+            640
+          ]
+        },
+        "Attack": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "513db8b45527f49e2ceb7808e6f16e47880a6b675fcc972304a86ce258f78765",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Shoot": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "3c8e5484a02e9099b4eedab231bbb432c7926b4e97f6bf17b6f74c1deddbc437",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Charge": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "72417142bd48d57713d888b79e6b56a0c92312cfdf85fd75fe85a9b72b31457c",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Hurt": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "1eb975d9bd04452590529a93b145aef3ae41619af0166a7047b991731df30a06",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        },
+        "Faint": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "93383daddb044337db8b0e09233b2a7982ff37d8897a05fa6f2f3f8420cb04b1",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        }
+      },
+      "actualNativeHeight": 26
+    },
+    {
+      "family": "04 \u00b7 Covenant and Banished specialists",
+      "id": "brute-jump-pack",
+      "label": "Brute Jump Pack",
+      "approvedHeightTarget": 37,
+      "animations": {
+        "Idle": {
+          "frameColumns": 1,
+          "directionRows": 8,
+          "sha256": "bb075b9be463e1b5931016e96c557510cb63b2964778b946da9c7c8f0d849003",
+          "distinctPerDirection": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "size": [
+            80,
+            640
+          ]
+        },
+        "Walk": {
+          "frameColumns": 4,
+          "directionRows": 8,
+          "sha256": "1f81475f6440507a7d42f6622f794cdb4b9ca4555abd35633f76c3214d9cc557",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            320,
+            640
+          ]
+        },
+        "Attack": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "fde46e14bb355f54447a25f0ba2b7cd7babcd1c4ac5b2a2bf3a5b1d9ea671f89",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Shoot": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "afd92d6d88486401dfcfc227e1cb1cbae730a7b21994831c3a51e149c66570f4",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Charge": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "1ad440000b428e58e8555d07c68214180e9c9942fc79742849ea4e6a4159da4f",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Hurt": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "e1edb1935a3877ecb7c355bae2af821a0e94fa2ba089ab377f5b028bc9b11ccd",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        },
+        "Faint": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "993835ff8f0c4af9f113de54080a7589ed58a708ac09b506b22afa23b1b5d1a3",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        }
+      },
+      "actualNativeHeight": 37
+    },
+    {
+      "family": "05 \u00b7 Flood infection and combat forms",
+      "id": "infection-form",
+      "label": "Infection Form",
+      "approvedHeightTarget": 14,
+      "animations": {
+        "Idle": {
+          "frameColumns": 1,
+          "directionRows": 8,
+          "sha256": "c77c7e0aef3dd274bc5397777d28b6c623e13b3f414b8843790f772ae8fc134b",
+          "distinctPerDirection": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "size": [
+            80,
+            640
+          ]
+        },
+        "Walk": {
+          "frameColumns": 4,
+          "directionRows": 8,
+          "sha256": "0bb6dade0cc088c6109d9e84e1d47dd4ea6d3ddf74214c67d2d6185aaf0ae942",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            320,
+            640
+          ]
+        },
+        "Attack": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "f996cb91c19a59e1e7590ee889173bda4e5ef319138f07115a77b2e70d0a55e6",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Shoot": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "3f3c52d51fded09357a61b0efbc92ff5b35d705e13f4f108a3f183e6d4e68821",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Charge": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "92ae15237a8cddcd57808cb93a7952c8f34bdd390cccbd382862a7cdd92ded15",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Hurt": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "b827d277fcda0b84ef82d84d7de2030ebc730cd0a2537f244cb92fb788ab6c92",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        },
+        "Faint": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "da1bd5879de2ecd8db8d08b9cd905055726f213d0421a710ba2c64e3a951e90f",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        }
+      },
+      "actualNativeHeight": 13
+    },
+    {
+      "family": "05 \u00b7 Flood infection and combat forms",
+      "id": "carrier-form",
+      "label": "Carrier Form",
+      "approvedHeightTarget": 26,
+      "animations": {
+        "Idle": {
+          "frameColumns": 1,
+          "directionRows": 8,
+          "sha256": "bd87ae189fd0853d00e3e46f474d60f4a88fd1ec80b3e9049b7d2cff35f517fa",
+          "distinctPerDirection": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "size": [
+            80,
+            640
+          ]
+        },
+        "Walk": {
+          "frameColumns": 4,
+          "directionRows": 8,
+          "sha256": "d319261876fa11c8707d0228bc625a7713e74e835d08ed815669b4d4b89d1e90",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            320,
+            640
+          ]
+        },
+        "Attack": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "db05238e6074e81b64bb3458dd06944aac78a3b41908141f35bebf5a48cdb53e",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Shoot": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "546e04ee241ee3459debf658f943bfe7d315a7e9b250c288fa9eb250a0d9517e",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Charge": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "7e345e2a9d6783274c564a96b2640e7c3fc41ad182373a3191b214dfa61cf74b",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Hurt": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "09a564e79b58c06d22f55fb3a3757e1df455416a3407b4d4f6691f222213753e",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        },
+        "Faint": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "3d67ee4dfabd7e82aee83641c6f6a8a0a96d597f86acee84edafb2706405b54e",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        }
+      },
+      "actualNativeHeight": 26
+    },
+    {
+      "family": "05 \u00b7 Flood infection and combat forms",
+      "id": "human-combat-form",
+      "label": "Human Combat Form",
+      "approvedHeightTarget": 30,
+      "animations": {
+        "Idle": {
+          "frameColumns": 1,
+          "directionRows": 8,
+          "sha256": "4a8fdca1ca37e775fa10e6e2a1b38a3add5fbd4e6ad55e6ebee6a28e14d64399",
+          "distinctPerDirection": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "size": [
+            80,
+            640
+          ]
+        },
+        "Walk": {
+          "frameColumns": 4,
+          "directionRows": 8,
+          "sha256": "3e09a1ae22726da86c709f491de404044e2c6ea2c29f3a1fa5980492507262b7",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            320,
+            640
+          ]
+        },
+        "Attack": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "809087c45e25c76cf588bedca3b27559a0ef50de7e4112332cdc87b1a4ced3db",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Shoot": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "74098b5705822e6557d76277969af2077527f3a7d5fe13ac0459f3200b4b08e1",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Charge": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "a9595a3d7aad4dee9b675d070a674a868b0c6eba27892e5c2d8d3ce73f606f14",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Hurt": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "0d59665b79a011e1d2f514f8f3fb78e3cb4ccb518fb974080a8b4da039e06e24",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        },
+        "Faint": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "58763a2ef644f54e9a4cc601fff1824e528c043d3b55ddeb0bc6a80452ea302a",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        }
+      },
+      "actualNativeHeight": 30
+    },
+    {
+      "family": "05 \u00b7 Flood infection and combat forms",
+      "id": "elite-combat-form",
+      "label": "Elite Combat Form",
+      "approvedHeightTarget": 33,
+      "animations": {
+        "Idle": {
+          "frameColumns": 1,
+          "directionRows": 8,
+          "sha256": "f4d2bf13b3cd2b1ce4dd399d82c756ede7e296fb50005a2bbf4ef0b2aab07ebb",
+          "distinctPerDirection": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "size": [
+            80,
+            640
+          ]
+        },
+        "Walk": {
+          "frameColumns": 4,
+          "directionRows": 8,
+          "sha256": "deee4bef00af690d9dd49eecee591d72698e9a62ab55e5df505d70802ddf58cb",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            320,
+            640
+          ]
+        },
+        "Attack": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "e753e0b70a7a0acd79692b7305cb04c9f44d6e021c170671a76d4e06a982c276",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Shoot": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "e4b1d9713a2cd5f5e5c0c233b7fdd8b8a6de7eacd83eab9a5299b66a8cfce792",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Charge": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "e22a8d7496e75376dee115a4406edbca33e7998457cd7e922398cc3dd8180d44",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Hurt": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "c10b2fb02946ccfba6ed3bb2f481f5ba80c9e8c139c742a2d87f5100cb49a3e5",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        },
+        "Faint": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "0c7c21d874e09a5dea7f2bf2555b276ec8cb496db3951159cee2b504e27834f9",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        }
+      },
+      "actualNativeHeight": 33
+    },
+    {
+      "family": "06 \u00b7 Flood pure forms and Brute combat form",
+      "id": "brute-combat-form",
+      "label": "Brute Combat Form",
+      "approvedHeightTarget": 38,
+      "animations": {
+        "Idle": {
+          "frameColumns": 1,
+          "directionRows": 8,
+          "sha256": "eb245eb2ed34b23bb688ab4fed47279a9cf2ad346fb37c9a7127e5156d1f83ab",
+          "distinctPerDirection": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "size": [
+            80,
+            640
+          ]
+        },
+        "Walk": {
+          "frameColumns": 4,
+          "directionRows": 8,
+          "sha256": "73a7f397111dddcc65401b98734336c1c2cd7b2c65d037b8e418b7c3f8503c91",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            320,
+            640
+          ]
+        },
+        "Attack": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "5c991ec09773cdf64ab80bb0b415240cdc5b0d6bed7e7d76b1ad0dc52ee6527b",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Shoot": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "8214ebf7e75b457835364af1920013ec57bad4ea462a2aa7249116540022ed46",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Charge": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "637578f1c04858254129d5166d0656b5d85c381853d5a8782826e6150033cc47",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Hurt": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "3df37e226242b9f5bc066f3da2817a7b89314569df9483663d661369a85d7fde",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        },
+        "Faint": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "c69b6d3f7897c8f72ed7696c8541e14588bc8046f8549cb587a166c460d7c933",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        }
+      },
+      "actualNativeHeight": 38
+    },
+    {
+      "family": "06 \u00b7 Flood pure forms and Brute combat form",
+      "id": "stalker-form",
+      "label": "Stalker Form",
+      "approvedHeightTarget": 23,
+      "animations": {
+        "Idle": {
+          "frameColumns": 1,
+          "directionRows": 8,
+          "sha256": "c62565bd67768f02ee1605d979c27ec07fc88204e0d1387fb6d05c93a4ece4b2",
+          "distinctPerDirection": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "size": [
+            80,
+            640
+          ]
+        },
+        "Walk": {
+          "frameColumns": 4,
+          "directionRows": 8,
+          "sha256": "72616d432ea5f3b32caa25f0c359e9ea79a90aadf01f247a060e20a5160bd09c",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            320,
+            640
+          ]
+        },
+        "Attack": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "fdd8c1454025bf733bf86143765e1e9bac81b805294452204465a9b1b412d554",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Shoot": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "fe80e0ba51e635f188f06a53413571004edc5c46b580434c5db7a142a1ccde5f",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Charge": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "a77c96e58aa83bc0404ca8c04bde97341cdf7d3bf0873612c2ea5c6cf7fe1f34",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Hurt": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "f5b40f44396fa646bfc26fc3441b04f4690197cbad9bb342a5d2bbddb780b53d",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        },
+        "Faint": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "e95eb8606c79bfc588142acd16f6f2d73d74767399977cd878814cf3abdcb75c",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        }
+      },
+      "actualNativeHeight": 23
+    },
+    {
+      "family": "06 \u00b7 Flood pure forms and Brute combat form",
+      "id": "ranged-form",
+      "label": "Ranged Form",
+      "approvedHeightTarget": 34,
+      "animations": {
+        "Idle": {
+          "frameColumns": 1,
+          "directionRows": 8,
+          "sha256": "e8bd069902f883ebe9db377f756fd81bcd9678f6b0c65149eecf28837db60c01",
+          "distinctPerDirection": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "size": [
+            80,
+            640
+          ]
+        },
+        "Walk": {
+          "frameColumns": 4,
+          "directionRows": 8,
+          "sha256": "17066aac08905a23443091d6ed2933e81c7dfaeb7d3f1f94b5bebba04647ddd8",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            320,
+            640
+          ]
+        },
+        "Attack": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "d4e43595806cc45439b216a2b4b18d8240e28989fb5890bbe3e77b0663a25120",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Shoot": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "7195b5117bc4783d46fd1b5746332bf4eedea832c2acd1e8df5f3906f3d668d4",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Charge": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "852cb5fe6808df8a868ef1657f18fc8094afe6599185681567e32c6c18c828e7",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Hurt": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "b612f300ce203200024a3000eadce27bff999936c114361b30fbf3d4c3379768",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        },
+        "Faint": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "e94b18deb9974fc843fc4ef60d0c6da8bd7e94f61f2ce5f434260dc91b49c273",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        }
+      },
+      "actualNativeHeight": 34
+    },
+    {
+      "family": "06 \u00b7 Flood pure forms and Brute combat form",
+      "id": "tank-form",
+      "label": "Tank Form",
+      "approvedHeightTarget": 44,
+      "animations": {
+        "Idle": {
+          "frameColumns": 1,
+          "directionRows": 8,
+          "sha256": "24511c8a34b1311e7d00a8446148a3c8865d48d54e5442edf91cd63042b2692c",
+          "distinctPerDirection": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "size": [
+            80,
+            640
+          ]
+        },
+        "Walk": {
+          "frameColumns": 4,
+          "directionRows": 8,
+          "sha256": "4d07766119d2544532f40c3bc8b8f9709a7d3fe2591ee1268b7d1f18cb33c753",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            320,
+            640
+          ]
+        },
+        "Attack": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "237c9882850040bb2896092398115abfb0c8707079d163d7736f4f9107364700",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Shoot": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "c14a35725a5211d3998559f34975800ae3ada773d5bd659620217d83ad0f0f47",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Charge": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "3f97817ee8e9dea6e18270f3940fdcc4b39b24adcbd59e24a2ea8e55c51e1662",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Hurt": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "33471a1f8b180a5547fe62cb32ffa833ff9812b5bd136bf03a6d461d27f2c764",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        },
+        "Faint": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "e6aa22b239e9f689b1edcfbbe86e2097baf5bb4ccaf4f492348be6bf5de87fac",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        }
+      },
+      "actualNativeHeight": 44
+    },
+    {
+      "family": "07 \u00b7 Forerunner drones and Crawlers",
+      "id": "aggressor-sentinel",
+      "label": "Aggressor Sentinel",
+      "approvedHeightTarget": 20,
+      "animations": {
+        "Idle": {
+          "frameColumns": 1,
+          "directionRows": 8,
+          "sha256": "cf7d0df9447dac77beff48f20fcba18769dad9664159f987385e37a2d79cb342",
+          "distinctPerDirection": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "size": [
+            80,
+            640
+          ]
+        },
+        "Walk": {
+          "frameColumns": 4,
+          "directionRows": 8,
+          "sha256": "2ff24756042fe561841463270d537aec3ebcdef8c46b4a19ace2f90c0a76a16d",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            320,
+            640
+          ]
+        },
+        "Attack": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "1e25ed35600b739b40035efd41bbf88b5b8bcea0dde6f8622b8a1e02116c37b5",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Shoot": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "e8ed43138644cef50d894dda59707823756e4f347598fc57e9c3e7fe5fb092c0",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Charge": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "3256047d1d8235ab3438213b572b58b1fe6db3afc8777384ee7028187cb95ca4",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Hurt": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "3742442977e5c4f4ce0e7e3c6f044c332e254109d3d7c41055543c2af1155c0e",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        },
+        "Faint": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "1da321abcd48bba776f754c38b88dcc5a6e10c29bbb415908920802dbee4ebd4",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        }
+      },
+      "actualNativeHeight": 20
+    },
+    {
+      "family": "07 \u00b7 Forerunner drones and Crawlers",
+      "id": "enforcer-sentinel",
+      "label": "Enforcer Sentinel",
+      "approvedHeightTarget": 35,
+      "animations": {
+        "Idle": {
+          "frameColumns": 1,
+          "directionRows": 8,
+          "sha256": "21928cdb2dce56d2e10335e8da7f088f32f5b46bbe2001427824bfebab15789a",
+          "distinctPerDirection": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "size": [
+            80,
+            640
+          ]
+        },
+        "Walk": {
+          "frameColumns": 4,
+          "directionRows": 8,
+          "sha256": "acdf07d5bbc75f0370f9828a365bcdcb89fbf1218e0d8ab26322ae6b274a52d5",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            320,
+            640
+          ]
+        },
+        "Attack": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "d9d94fccd07444d7ff51e21c9b3742d298c60073342c4072fbde282d455be6e4",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Shoot": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "fe8f4613898ea667c22025600f4b2edce95a35f1bf7e6be3142e6de98555c1fa",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Charge": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "b45c4c1af5eeed58678de7864b339e76c96c9a5ac301431d684fcae64706d039",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Hurt": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "c8cef423304006ff653bef3a4957c054ca920e0f4abb61aaa5f9c522ce61a7a1",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        },
+        "Faint": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "4398b65c436d74b782563baf648dceef9e9809455dcfc625e169f75fabd7ef6c",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        }
+      },
+      "actualNativeHeight": 35
+    },
+    {
+      "family": "07 \u00b7 Forerunner drones and Crawlers",
+      "id": "promethean-crawler",
+      "label": "Promethean Crawler",
+      "approvedHeightTarget": 22,
+      "animations": {
+        "Idle": {
+          "frameColumns": 1,
+          "directionRows": 8,
+          "sha256": "90c55024e53a6c3353d187c1690f8a6156a7d361bbf1684d90fc189c896b0838",
+          "distinctPerDirection": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "size": [
+            80,
+            640
+          ]
+        },
+        "Walk": {
+          "frameColumns": 4,
+          "directionRows": 8,
+          "sha256": "3b9df20d75c181445bca8a8f4e10fd4aebdc4c9d48afaf17db62d5ceed7bb22d",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            320,
+            640
+          ]
+        },
+        "Attack": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "b5c982895bbeeba097dde46964982c191440f29a19e03fbb287b58f1db543521",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Shoot": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "c5187d3697fcdb43bcc27339cbcade42a95e65f1341f2ca200b1b0eea5f66a3c",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Charge": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "6f559dc7c4e924bbc6e14ad1aa79955cbd9db0c6ff24ccd16b24561ddaa71efe",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Hurt": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "18796f6a868139e296a1f29c76a9d4e0a74dc30f166bd03eae39203abc9f0e75",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        },
+        "Faint": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "7bcbfe7b90c566e74d401953cc6469ec569cad2e342c5f252a8b44700da99413",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        }
+      },
+      "actualNativeHeight": 22
+    },
+    {
+      "family": "07 \u00b7 Forerunner drones and Crawlers",
+      "id": "promethean-watcher",
+      "label": "Promethean Watcher",
+      "approvedHeightTarget": 20,
+      "animations": {
+        "Idle": {
+          "frameColumns": 1,
+          "directionRows": 8,
+          "sha256": "a4238df772b193ae52dde389d7b4fbe71612554a9756bea01070a76dd4f49355",
+          "distinctPerDirection": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "size": [
+            80,
+            640
+          ]
+        },
+        "Walk": {
+          "frameColumns": 4,
+          "directionRows": 8,
+          "sha256": "f813df20c26b74a0a380951014889f96df30b731dc6d476381f88afe469118f2",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            320,
+            640
+          ]
+        },
+        "Attack": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "c7590baee9156d8de841c5f4443992e8828a234b4e58056b487783de252b2b35",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Shoot": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "7d95d4d6933f9c2ea9257d036f3eac86b5229ace8bc3136445e6f91656a4a361",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Charge": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "4b475ebc870706b6969baa98f04139a9845d23d79889eb7c33fbf7161b1ffd3e",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Hurt": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "74e1a0236838c49477610436c5393dda32996795a1daeff5ec61875cf84d15b8",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        },
+        "Faint": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "4ea27277cfef6a3b565e68a0a5e050d93b6d646232e1ec370c3b24582a93e6e2",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        }
+      },
+      "actualNativeHeight": 20
+    },
+    {
+      "family": "08 \u00b7 Promethean combat units",
+      "id": "promethean-soldier",
+      "label": "Promethean Soldier",
+      "approvedHeightTarget": 32,
+      "animations": {
+        "Idle": {
+          "frameColumns": 1,
+          "directionRows": 8,
+          "sha256": "eb318ae65936af6c7bcd090ae6abf6eb4c4540656607a97d047b602abc7021f2",
+          "distinctPerDirection": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "size": [
+            80,
+            640
+          ]
+        },
+        "Walk": {
+          "frameColumns": 4,
+          "directionRows": 8,
+          "sha256": "229ac08f662a5ef68cbc7baeaf6ce31552896ed086201eca61d00cbf14a8bab3",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            320,
+            640
+          ]
+        },
+        "Attack": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "d266560d0e1eda552a8092a298aa22b870e2be7de07cba620431f8dbd744a4fc",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Shoot": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "cac604742092cf60ebb07ae79ac3bc761e378f3551c1a62343c962e810388c0d",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Charge": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "00e599c9e5e6b4a5fee0039874649947f222f4142d47042da2fc53cd55c9a271",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Hurt": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "08859406c5c8c58e3100c0336cd9c0340be15750c9165f163aed328f2bd5595c",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        },
+        "Faint": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "4ae5d6b6e7b1afaf61504296c2f968cbc5a55a80ffe18e0e44613cdc9c62061b",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        }
+      },
+      "actualNativeHeight": 32
+    },
+    {
+      "family": "08 \u00b7 Promethean combat units",
+      "id": "promethean-knight",
+      "label": "Promethean Knight",
+      "approvedHeightTarget": 39,
+      "animations": {
+        "Idle": {
+          "frameColumns": 1,
+          "directionRows": 8,
+          "sha256": "61189062ba732adc29f99418bb6285a4e65d64c0eb75ba69538800b40ea1cea4",
+          "distinctPerDirection": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "size": [
+            80,
+            640
+          ]
+        },
+        "Walk": {
+          "frameColumns": 4,
+          "directionRows": 8,
+          "sha256": "9ff5266ac5315696d91f25228038902a104cff802529142d7bc239cc59dac4eb",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            320,
+            640
+          ]
+        },
+        "Attack": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "04d5df585ada9e3ad613b29073a738552c7bc058c7be24e8a4e5a67ea41a1f65",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Shoot": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "2f727dc6ab9459dbdda9a79718e986c3fe5b0a0d83be6a9d3c2fce44cd03e817",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Charge": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "5e2d52c6269e10b670f809c59636f624579c53295ba31b0ec0ddc3983cd34263",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Hurt": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "bdd9d71298d06d4bc2e3141e2a4af4f6d8a87ac8356714ac72e54416649c13d3",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        },
+        "Faint": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "0cc548bd976747444452a6ddc3752c173832ba8a912fdf51cb7f54621b9cfcfc",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        }
+      },
+      "actualNativeHeight": 39
+    },
+    {
+      "family": "08 \u00b7 Promethean combat units",
+      "id": "knight-commander",
+      "label": "Knight Commander",
+      "approvedHeightTarget": 41,
+      "animations": {
+        "Idle": {
+          "frameColumns": 1,
+          "directionRows": 8,
+          "sha256": "d5cc8ae326f992bc89c6e705b6efa01580cbec8a2ff0d9fa29d279d0a4e508e1",
+          "distinctPerDirection": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "size": [
+            80,
+            640
+          ]
+        },
+        "Walk": {
+          "frameColumns": 4,
+          "directionRows": 8,
+          "sha256": "a5db9d2fdd1209ebf52dce8bfde0d9a873e308412eb0fae7d26910c1ccef7e68",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            320,
+            640
+          ]
+        },
+        "Attack": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "d64c28ae9b287c401508ca670c3adace226dbdb97a4df236a30389380642cff4",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Shoot": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "d6fe5a8e233ed57fbd45514002f2966aaafff42ff7e057ad5fa483dacd576a58",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Charge": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "ed1672ce326b726380efecee245d433d6df9d1006a58c2d7d6c8e800040a9f2e",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Hurt": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "0da06a6f7a53b7decb444faaa6733e81b2437341a1b4bf6603bf12ef5e1cd579",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        },
+        "Faint": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "bddac4b06065f810b34c3ec32ad58deb0facee77aea4277eeedd7471af174650",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        }
+      },
+      "actualNativeHeight": 41
+    },
+    {
+      "family": "08 \u00b7 Promethean combat units",
+      "id": "crawler-alpha",
+      "label": "Crawler Alpha",
+      "approvedHeightTarget": 25,
+      "animations": {
+        "Idle": {
+          "frameColumns": 1,
+          "directionRows": 8,
+          "sha256": "7eb7a751cae47821520d119f6ea3bd0b7a410e061149a7099cfab6ef05630f19",
+          "distinctPerDirection": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "size": [
+            80,
+            640
+          ]
+        },
+        "Walk": {
+          "frameColumns": 4,
+          "directionRows": 8,
+          "sha256": "aa83691bea64f71a5afaa5104f14186ac78c807d5d76a9d42388297da1e56942",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            320,
+            640
+          ]
+        },
+        "Attack": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "ff819fc1b284b4844f159c802eb7e1d6d6b8b44f43919ce472719e21d7babc2d",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Shoot": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "660ff5dd8c7fa5bda4bf6d5068252702876fa1ca71b2145fd73f22df386132be",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Charge": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "7eeb89dac63aff11c37c9b7e3f67d371cca31d8df9a24d6c7b047b39a95b9693",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Hurt": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "e195660d8b304e2a75f7c972896faaa8426bd7890741c36eb9a9ed80875c8012",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        },
+        "Faint": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "65e1eb3b148e13435622732286dbe604ac389c0e5cc2cc18e6b6c0b773824edc",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        }
+      },
+      "actualNativeHeight": 25
+    },
+    {
+      "family": "09 \u00b7 Special enemies and bosses",
+      "id": "flood-juggernaut",
+      "label": "Flood Juggernaut",
+      "approvedHeightTarget": 48,
+      "animations": {
+        "Idle": {
+          "frameColumns": 1,
+          "directionRows": 8,
+          "sha256": "6c4eecb6f261da5d6e1261c1633197886521acd9d95ba3dd5a71bcc401fd8786",
+          "distinctPerDirection": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "size": [
+            80,
+            640
+          ]
+        },
+        "Walk": {
+          "frameColumns": 4,
+          "directionRows": 8,
+          "sha256": "c1363d00e0c8c0f4c6031fa6ae569995e3c9c2f104bccf9fd0fb90593a9d746f",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            320,
+            640
+          ]
+        },
+        "Attack": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "fe44834445eb96f6e9f9c718825866f15e03d134b2f01bab3911a0f3f66cddad",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Shoot": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "d94f0ff2641d9294608ccd341a3abf81058d1ecb805cde16d9e70c7bc4598db5",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Charge": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "aa6c5e66a38921ce1f02c02d6054e3dd91bfdd645b6111c8c016f424766e67f4",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Hurt": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "1408971b4b8f51e9a9c93a15aafd3570bc4002cc091bde63615605cd660ff292",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        },
+        "Faint": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "0f7bbbe0a8daa38ffe83c258591f9e7231840beaf70d28e26b30a72f83290aaa",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        }
+      },
+      "actualNativeHeight": 48
+    },
+    {
+      "family": "09 \u00b7 Special enemies and bosses",
+      "id": "skirmisher-major",
+      "label": "Skirmisher Major",
+      "approvedHeightTarget": 29,
+      "animations": {
+        "Idle": {
+          "frameColumns": 1,
+          "directionRows": 8,
+          "sha256": "ede53ec1c6081966e898f5209c6426db737a7a2b59c3bda23b89391f75f40697",
+          "distinctPerDirection": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "size": [
+            80,
+            640
+          ]
+        },
+        "Walk": {
+          "frameColumns": 4,
+          "directionRows": 8,
+          "sha256": "6b89660a03b75d0456626f9b7d661d7c04a9a108111803d9b826abea3d8df75d",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            320,
+            640
+          ]
+        },
+        "Attack": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "f3c1023f79bb49c9155f90a2bf9509bcd8220d88758facf0cb4e6ec1eb64edd2",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Shoot": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "3d6f85a0317bae2f779b22e82bace22db6f465f39ba6dc9ef23cad8b0d0a0540",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Charge": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "bd8a085fb843778ef02279eaf1f77187ea8d5719f2c941ffc2851f99b35b894f",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Hurt": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "16cd582541d01cca616be607941c4bc766679e7c273c0ef8c2bd66cae4c64143",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        },
+        "Faint": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "30c49bae6031e48d34eb50625812f7fb0501d390a357de3d98cd00bd92698735",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        }
+      },
+      "actualNativeHeight": 29
+    },
+    {
+      "family": "09 \u00b7 Special enemies and bosses",
+      "id": "monitor",
+      "label": "Monitor",
+      "approvedHeightTarget": 15,
+      "animations": {
+        "Idle": {
+          "frameColumns": 1,
+          "directionRows": 8,
+          "sha256": "b620c1c1fd7eb5d992ad6e81c96fd0fe9408af3affe117165e3ca40cd0fd3ab2",
+          "distinctPerDirection": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "size": [
+            80,
+            640
+          ]
+        },
+        "Walk": {
+          "frameColumns": 4,
+          "directionRows": 8,
+          "sha256": "9182d215995927a61b91877c805b8ed29516fb6771021bbad1ed2b913c41f284",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            320,
+            640
+          ]
+        },
+        "Attack": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "58df013ecb1762e77348509541b229d79cd8fccb19f1fdaa9f913c3a9093c98f",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Shoot": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "e14c964096fe1f2d4657ab1b1ce98693e80b71c73017bfc26f7308cb55b7e4ae",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Charge": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "09601fb475b893a46eb845b94c9846f4025b11c57a067e4cd8a771ff483c66d7",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Hurt": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "5741d7eb78840e40a35e3b5f00461f51d4c632abad9086f1bc6d7666b3db0240",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        },
+        "Faint": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "03aabed976c4c808e874bfb029b969ad152d08e7a4f9d2bca1dd35fe21c03e12",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        }
+      },
+      "actualNativeHeight": 15
+    },
+    {
+      "family": "09 \u00b7 Special enemies and bosses",
+      "id": "harbinger",
+      "label": "Harbinger",
+      "approvedHeightTarget": 40,
+      "animations": {
+        "Idle": {
+          "frameColumns": 1,
+          "directionRows": 8,
+          "sha256": "e1cdd35ceb1a9afe84907e1efce2d7f4b14f76dd8cb07ec7fa085bda939087b1",
+          "distinctPerDirection": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "size": [
+            80,
+            640
+          ]
+        },
+        "Walk": {
+          "frameColumns": 4,
+          "directionRows": 8,
+          "sha256": "2204fc4fe5b04aa20582d1d75ead0936c94099fec034ea093bbbf5489e865023",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            320,
+            640
+          ]
+        },
+        "Attack": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "f2b826fc619aad011c4a0cf6c735224cf727a1b697de1aea706a50271ba9b2b5",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Shoot": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "657839be5ff370b6df1b8abb9aa1472e6abe94f9e018608200bf13f847cc92ac",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Charge": {
+          "frameColumns": 3,
+          "directionRows": 8,
+          "sha256": "ef519976c5dae8735cb99142ef9426ab54a9c688490d0ae047ab634d443399a4",
+          "distinctPerDirection": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "size": [
+            240,
+            640
+          ]
+        },
+        "Hurt": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "720069f461add94f778c2aad2b02447774f8828c23ff506c3200f309794e881f",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        },
+        "Faint": {
+          "frameColumns": 2,
+          "directionRows": 8,
+          "sha256": "92050d4d097a9fda1faaac16703fba8c4c7c2b765bab91674f6fc781a57d8bf1",
+          "distinctPerDirection": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "size": [
+            160,
+            640
+          ]
+        }
+      },
+      "actualNativeHeight": 40
+    }
+  ],
+  "verifiedNativeCells": 5224,
+  "exactApprovedCardinalFrames": 144
+}

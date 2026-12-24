@@ -6,7 +6,7 @@ G.HaloVisuals=(()=>{
  const names=['Mark V (CE)','Mark VI (H2)','Mark VI (H3)','Mark VI (H4)'];
  const prior={'mkv':'mark-v','mkvi':'mark-vi','mkvi-h3':'mark-vi-h3','mkvi-h4':'mark-vi-h4'};
  const baseId=dex=>parseInt(String(dex),10);
- const enemyArt = Object.freeze({"aggressor-sentinel":{"height":20,"label":"Aggressor Sentinel"},"brute-combat-form":{"height":38,"label":"Brute Combat Form"},"carrier-form":{"height":26,"label":"Carrier Form"},"crawler-alpha":{"height":25,"label":"Crawler Alpha"},"elite-combat-form":{"height":33,"label":"Elite Combat Form"},"elite-minor":{"height":32,"label":"Elite Minor"},"enforcer-sentinel":{"height":35,"label":"Enforcer Sentinel"},"grunt-heavy":{"height":24,"label":"Grunt Heavy"},"grunt-minor":{"height":21,"label":"Grunt Minor"},"human-combat-form":{"height":30,"label":"Human Combat Form"},"infection-form":{"height":13,"label":"Infection Form"},"jackal":{"height":28,"label":"Jackal"},"knight-commander":{"height":41,"label":"Knight Commander"},"promethean-crawler":{"height":22,"label":"Promethean Crawler"},"promethean-knight":{"height":39,"label":"Promethean Knight"},"promethean-soldier":{"height":32,"label":"Promethean Soldier"},"promethean-watcher":{"height":20,"label":"Promethean Watcher"},"ranged-form":{"height":34,"label":"Ranged Form"},"skirmisher":{"height":28,"label":"Skirmisher"},"stalker-form":{"height":23,"label":"Stalker Form"}});
+ const enemyArt = Object.freeze({"aggressor-sentinel":{"height":20,"label":"Aggressor Sentinel"},"banished-hunter":{"height":45,"label":"Banished Hunter"},"brute-chieftain":{"height":39,"label":"Brute Chieftain"},"brute-combat-form":{"height":38,"label":"Brute Combat Form"},"brute-jump-pack":{"height":37,"label":"Brute Jump Pack"},"brute-minor":{"height":36,"label":"Brute Minor"},"carrier-form":{"height":26,"label":"Carrier Form"},"crawler-alpha":{"height":25,"label":"Crawler Alpha"},"drone":{"height":22,"label":"Drone"},"elite-combat-form":{"height":33,"label":"Elite Combat Form"},"elite-major":{"height":32,"label":"Elite Major"},"elite-minor":{"height":32,"label":"Elite Minor"},"elite-ranger":{"height":32,"label":"Elite Ranger"},"elite-zealot":{"height":34,"label":"Elite Zealot"},"enforcer-sentinel":{"height":35,"label":"Enforcer Sentinel"},"engineer":{"height":28,"label":"Engineer"},"flood-juggernaut":{"height":48,"label":"Flood Juggernaut"},"grunt-heavy":{"height":24,"label":"Grunt Heavy"},"grunt-minor":{"height":21,"label":"Grunt Minor"},"grunt-mule":{"height":26,"label":"Grunt Mule"},"harbinger":{"height":40,"label":"Harbinger"},"human-combat-form":{"height":30,"label":"Human Combat Form"},"hunter":{"height":45,"label":"Hunter"},"infection-form":{"height":13,"label":"Infection Form"},"jackal":{"height":28,"label":"Jackal"},"knight-commander":{"height":41,"label":"Knight Commander"},"monitor":{"height":15,"label":"Monitor"},"promethean-crawler":{"height":22,"label":"Promethean Crawler"},"promethean-knight":{"height":39,"label":"Promethean Knight"},"promethean-soldier":{"height":32,"label":"Promethean Soldier"},"promethean-watcher":{"height":20,"label":"Promethean Watcher"},"ranged-form":{"height":34,"label":"Ranged Form"},"skirmisher":{"height":28,"label":"Skirmisher"},"skirmisher-major":{"height":29,"label":"Skirmisher Major"},"stalker-form":{"height":23,"label":"Stalker Form"},"tank-form":{"height":44,"label":"Tank Form"}});
  const available=key=>!!enemyArt[key];
  const bossRole=role=>role==='boss'||String(role).startsWith('boss:');
  const enemyRole=role=>role==='enemy'||bossRole(role)||String(role).startsWith('enemy:');
@@ -17,16 +17,21 @@ G.HaloVisuals=(()=>{
   const mixed=(id*2654435761)>>>0;
   const cov={chase:mon.bst<340?['grunt-minor','grunt-heavy']:['elite-minor','elite-major','brute-minor','grunt-heavy'],charger:['elite-major','brute-minor','grunt-heavy'],runner:['skirmisher','skirmisher-major'],ranged:['jackal','grunt-heavy','elite-ranger'],fan:['jackal','elite-ranger'],beamer:['elite-zealot','grunt-heavy'],zoner:['elite-zealot','jackal'],jumper:['brute-jump-pack','skirmisher'],tank:['hunter','banished-hunter'],healer:['engineer'],shielder:['jackal','engineer'],summoner:['grunt-mule','elite-major'],bomber:['grunt-heavy']};
   const flood={chase:['infection-form','human-combat-form','elite-combat-form','brute-combat-form'],runner:['stalker-form'],charger:['stalker-form','brute-combat-form'],jumper:['stalker-form'],ranged:['ranged-form'],fan:['ranged-form'],beamer:['ranged-form'],zoner:['ranged-form'],tank:['tank-form'],bomber:['carrier-form'],summoner:['carrier-form'],healer:['promethean-watcher','engineer'],shielder:['promethean-watcher','engineer']};
-  const forerunner={chase:['promethean-crawler','crawler-alpha','promethean-soldier'],runner:['crawler-alpha'],charger:['promethean-knight'],jumper:['promethean-knight'],ranged:['promethean-soldier','aggressor-sentinel'],fan:['promethean-soldier','aggressor-sentinel'],beamer:['enforcer-sentinel','promethean-soldier'],zoner:['promethean-soldier'],tank:['promethean-knight'],healer:['promethean-watcher'],shielder:['promethean-watcher'],summoner:['promethean-watcher'],bomber:['crawler-alpha']};
+  const forerunner={chase:['promethean-crawler','crawler-alpha','promethean-soldier'],runner:['crawler-alpha'],charger:['promethean-knight'],jumper:['promethean-knight'],ranged:['promethean-soldier'],fan:['promethean-soldier'],beamer:['promethean-knight','promethean-soldier'],zoner:['promethean-soldier'],tank:['promethean-knight'],healer:['promethean-watcher'],shielder:['promethean-watcher'],summoner:['promethean-watcher'],bomber:['crawler-alpha']};
   let faction=gen>=8?'forerunner':gen===6||gen===7?'flood':'covenant';
-  if(hover&&!boss) return choose(faction==='forerunner'?['aggressor-sentinel','enforcer-sentinel','promethean-watcher']:['drone','engineer','elite-ranger'],['scout']);
+  if(hover&&!boss){
+   const support=['healer','shielder','summoner'].includes(role),heavy=['ranged','beamer','fan','zoner'].includes(role);
+   return choose(faction==='forerunner'?(support?['promethean-watcher']:heavy?['enforcer-sentinel','aggressor-sentinel']:['aggressor-sentinel','promethean-watcher']):
+      (support?['engineer']:heavy?['elite-ranger','drone']:['drone','elite-ranger']),['scout']);
+  }
   const table=faction==='forerunner'?forerunner:faction==='flood'?flood:cov;
   let candidates=table[role]||table.chase;
   if(boss){
-   if(id===150)candidates=['harbinger','elite-zealot','brute-chieftain'];
+   if(id===493)candidates=['monitor'];
+   else if(id===150||(mon.leg&&gen>=8&&id%3===0))candidates=['harbinger','elite-zealot','brute-chieftain'];
    else if(faction==='flood')candidates=role==='ranged'?['ranged-form']:['flood-juggernaut','tank-form'];
    else if(faction==='forerunner')candidates=role==='ranged'?['enforcer-sentinel']:['knight-commander','promethean-knight'];
-   else candidates=role==='ranged'?['elite-zealot','elite-ranger']:['brute-chieftain','hunter','elite-zealot'];
+   else candidates=role==='ranged'?['elite-ranger','hunter','banished-hunter']:['brute-chieftain','hunter','elite-zealot'];
   }
   const fallback=role==='ranged'||role==='fan'||role==='shielder'||role==='beamer'||role==='zoner'?['jackal','grunt-heavy']:role==='runner'||role==='jumper'?['skirmisher']:boss?['grunt-heavy','jackal']:['grunt-minor','grunt-heavy','skirmisher'];
   return choose(candidates,fallback);
@@ -39,7 +44,13 @@ G.HaloVisuals=(()=>{
  function skin(dex,role=''){
   const support={meowth:'odst',snorlax:'quartermaster',ditto:'arbiter',hypno:'intel-officer',lost:'odst'};
   if(typeof role==='string'&&role.startsWith('npc:')&&support[role.slice(4)])return 'npc-'+support[role.slice(4)];
-  if(enemyRole(role)){const chosen=String(role).split(':')[1];return chosen==='scout'||chosen&&available(chosen)?chosen:enemyFamily(dex,'chase',bossRole(role));}
+  if(enemyRole(role)){
+   const chosen=String(role).split(':')[1];
+   if(chosen==='scout'||chosen&&available(chosen))return chosen;
+   const id=baseId(dex),mon=G.DEX_BY?.[id],ordinary=G.Enemies?.resumeDef?.(id,0)?.behavior||'chase',boss=bossRole(role);
+   const nativeRole=boss?(ordinary==='ranged'?'ranged':((mon?.spd-78)/0.42>90?'charger':'chase')):ordinary;
+   return enemyFamily(dex,nativeRole,boss);
+  }
   const id=baseId(dex),save=G.DB?.save;
   const issuing=typeof role==='string'&&role.startsWith('player:');
   const issuer=issuing?baseId(role.slice(7)):id;

@@ -8,3 +8,7 @@ The 16 generated UI icons substitute artwork in the native menu tile slots. The 
 
 ### Cryogenic activation
 The five-door-state cryogenic chamber artwork was generated for this unofficial alpha using the image generation tool on 2026-12-23. `cryo/generated-cryo-atlas.png` is the generated source strip; `cryo/pod-{0..4}.png` are aligned, transparent 80×128 frames derived from it. The existing generated armor preview is layered inside the open chamber. This is original fan art, not extracted Halo artwork.
+
+### Reviewed native enemy animation families (36)
+
+The later generated enemy roster expands the provisional scout presentation to 36 approved original fan-art families. The seven directional animation sheets per family use native 80×80 cells and a common (40,64) anchor; all 144 originally accepted cardinal idle frames remain pixel-identical. New diagonal and action key poses were generated against the approved visual references, normalized to native art size, and reviewed for orientation, alpha/crop and asymmetric gear continuity. Genuine distinct pose sequences are packed without changing native species timing or collision geometry. Five families have true two-frame Idle sets; 31 retain stable single-frame Idle art. See docs/halo-enemy-animation-pilot.md and the adjacent native hash manifest. Full source IDs and original gameplay mechanics remain unchanged; the 36 families are presentation aliases, not 966 individually authored enemy sprites.

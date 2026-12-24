@@ -7,6 +7,7 @@ G.Judgment = (() => {
   const BOSS_MAX_MULT = 64;           // Final health and damage include global difficulty within this multiplier.
   const TOUCH = 0.4;                  // Fraction of health lost on contact with Arceus.
   const ARCEUS = 493, SCALE = 1.5;
+  const monitorVisualRole=()=>G.HaloVisuals?.enemyArt?.monitor?'enemy:monitor':'';
   // Cinematic timeline in seconds.
   const T_TITLE = 1.3, T_FLASH = 4.7, T_PORT = 5.1, T_DESC = 5.7, T_LAND = 7.9, T_BACK = 9.1, T_END = 10.1;
   const GOLD = '#ffd25e';
@@ -84,7 +85,7 @@ G.Judgment = (() => {
     canSkip = !!(s && s.stats && s.stats.judged > 0) && authority();
     G.Sprites.preload([ARCEUS, ...new Set(c.q.slice(0, 12))], 12000);
     closeCinematicVisuals();
-    cineAnim = new G.Sprites.Animator(ARCEUS, 1, false, G.Sprites.createScope({ critical: true }));
+    cineAnim = new G.Sprites.Animator(ARCEUS, 1, false, G.Sprites.createScope({ critical: true }),monitorVisualRole());
     cineReadiness = G.Sprites.createScope({ critical: true });
     G.Touch.reset();
     G.Audio.music(null);
@@ -127,7 +128,7 @@ G.Judgment = (() => {
     ps.forEach((p, i) => { p.x = center.x + (i - (ps.length - 1) / 2) * 34; p.y = center.y + ts * 3; });
     G.Camera.x = pl.x; G.Camera.y = pl.y;
     if (A) A.anim.dispose();
-    const anim = new G.Sprites.Animator(ARCEUS, SCALE, false, G.Sprites.createScope({ critical: true }));
+    const anim = new G.Sprites.Animator(ARCEUS, SCALE, false, G.Sprites.createScope({ critical: true }),monitorVisualRole());
     A = { x: center.x, y: center.y - ts * 5, lift: 900, anim, r: G.Sprites.bodyRadius(ARCEUS, SCALE) * 0.9,
           bodyH: G.Sprites.bodyHeight(ARCEUS, SCALE), cd: 2.2, cast: null, touchCd: 0, spin: 0,
           net: null, glow: 0 };
@@ -518,10 +519,10 @@ G.Judgment = (() => {
       ctx.restore();
       // Light silhouette of Arceus behind the wheel.
       wheel(ctx, cx, cy - R * 0.05, R, t * 0.35, a * 0.9);
-      const idle = cineReadiness ? cineReadiness.sheet(ARCEUS, 'Idle') : null;
+      const idle = cineReadiness ? cineReadiness.sheet(ARCEUS, 'Idle',false,monitorVisualRole()) : null;
       if (cineAnim && idle && idle.ready) {
         // Scale the light silhouette in half-steps to retain whole art pixels.
-        const body = (G.Sprites.animMeta(ARCEUS, 'Idle').ay || 47) * G.Sprites.PX;
+        const body = (G.HaloVisuals?.spec?.(ARCEUS,monitorVisualRole())?.height || G.Sprites.animMeta(ARCEUS, 'Idle').ay || 47) * G.Sprites.PX;
         cineAnim.scale = Math.max(1, Math.round(R * 1.7 / body * 2) / 2);
         const rise = (1 - G.U.clamp((t - T_TITLE + 0.3) / 0.8, 0, 1)) * R * 0.3;
         ctx.save();
