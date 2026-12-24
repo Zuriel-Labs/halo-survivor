@@ -12,13 +12,13 @@ flamethrower|Projects a short cone of flame that burns hostiles.
 fire-spin|Plasma charges orbit your armor, providing constant defense.
 heat-wave|Releases a burst of plasma in every direction.
 water-gun|Fires a piercing round, reliable at any range.
-bubble|Fires a spread of needle rounds that slow targets on contact.
+bubble|Fires a spread of needles that slow targets on first impact; embedded needles burst after 0.44 s. Damage splits 40% on impact and 60% in the delayed burst.
 hydro-pump|Fires a slow but devastating concussion beam.
 aqua-ring|Deals no damage: builds health regeneration.
 vine-whip|Sweeps an energy blade in a wide, long-range arc.
-razor-leaf|Fires two returning rounds that strike in both directions.
+razor-leaf|Fires two returning hardlight discs that strike in both directions.
 leaf-storm|A wide orbit of drone projectiles strikes nearby hostiles.
-giga-drain|A restraint field damages targets close to your armor.
+giga-drain|A containment field damages hostiles close to your armor. It does not heal.
 thunder-shock|A fast arc bolt pierces several hostiles.
 discharge|Maintains an EMP damage field around your armor.
 thunderbolt|An arc discharge jumps from hostile to hostile.
@@ -26,7 +26,7 @@ confusion|Fires a homing signal pulse.
 psybeam|Projects a broad, heavy-hitting hardlight beam.
 psychic|A radial gravity pulse seeks hostiles.
 sludge|Launches corrosive material that poisons on impact.
-mud-shot|Releases a spread of concussion projectiles that slow hostiles.
+mud-shot|Throws sticky plasma grenades that attach to enemies, walls or props. Each detonates after 0.68 s, spreading the shot’s original damage across targets within the blast; the slow effect is retained.
 gust|Orbiting repulsor charges escort your armor.
 wing-attack|A wide aerial sweep knocks hostiles back.
 body-slam|A slow, short-range, powerful armored strike.
@@ -132,19 +132,39 @@ night-slash|Each covert blade sweep strikes any hostile within reach.`.split('\n
     'atlas.kind.meteor':'Bombardment','life.kind.meteor':'Bombardment',
     'atlas.count.meteor':'Payloads',
     'atlas.kind.zone':'Acceleration lane','life.kind.zone':'Acceleration lane',
-    'moves12.critDesc':'+3% crit chance. Unlocks Disarm Strike · Mk II.',
+    'moves12.critDesc':'+3% crit chance. Unlocks Skewer · Refit.',
     'moves12.artError':"Couldn't load weapon art. Reload the page to try again."
   };
+  const factionNames={U:'UNSC',C:'Covenant',B:'Banished',F:'Forerunner'};
+  function factionCopy(id,text) {
+    const tag=G.HaloDynamic.arsenalFaction[id];
+    if(!tag)return text;
+    return factionNames[tag[0]]+(tag.endsWith('*')?' · Survivor adaptation':'')+' · '+text;
+  }
+  // Register the actual original name keys as well as data-object aliases.
+  const moveSourceKeys={"tackle":"text.60d14b464e","quick-attack":"text.efdb66cbf0","swords-dance":"text.58a4761cc2","agility":"text.0be37caa8f","harden":"text.ef1acb37ad","ember":"text.7bd9c902f5","flamethrower":"text.aa3b3a36cb","fire-spin":"text.953158c565","heat-wave":"text.82809b7f53","water-gun":"text.2f9ea2a5c1","bubble":"text.b41bd1cade","hydro-pump":"text.cfe3545166","aqua-ring":"text.fa91de8199","vine-whip":"text.3642ce530e","razor-leaf":"text.f735a99aa6","leaf-storm":"text.8256113705","giga-drain":"text.c278c4a985","thunder-shock":"text.dae8900a8a","discharge":"text.dd41f7be1f","thunderbolt":"text.08a2ec75f5","confusion":"text.fae92925aa","psybeam":"text.96c017936b","psychic":"text.3c23e2670b","sludge":"text.84377c167d","mud-shot":"text.2da600af78","gust":"text.bea627f8ee","wing-attack":"text.735938c6c2","body-slam":"text.0b3d0e5457","hyper-voice":"text.6269cac8f6","poison-sting":"text.0dd6a0d501","toxic":"text.32b2bbfa1f","bulldoze":"text.792f9da555","bug-bite":"text.c15457f8af","string-shot":"text.c9828d045d","bug-buzz":"text.c386014fcc","rock-throw":"text.4c0aa47fb0","rock-slide":"text.6047ac1d65","ice-beam":"text.580dad2aeb","powder-snow":"text.96f4d6c2ea","karate-chop":"text.fb76824482","aura-sphere":"text.f9c491d915","lick":"text.d4688a974b","shadow-ball":"text.6e4ee04995","dragon-rage":"text.d930050b14","dragon-dance":"text.2be685f10f","fairy-wind":"text.3a456714c6","dazzling-gleam":"text.ce55ce697e","metal-claw":"text.7ef679f67c","flash-cannon":"text.ec47e7a7fe","bite":"text.fc8e368056","dark-pulse":"text.4c2db42950","night-shade":"text.d5fc267347","bonemerang":"text.80e5c0c752","psycho-cut":"text.e25fb7bcd9","spikes":"text.26521fa728","toxic-spikes":"text.fbe545312e","hail":"text.7501dc8896","meteor-mash":"text.f69e5a7e08","will-o-wisp":"text.187415dbc6","substitute":"text.6a295f060b","aerial-ace":"text.116ef2d829","flame-wheel":"text.f06b2eee78","bubble-beam":"text.06bbe5dd0b","hex":"text.06e8f4c078"};
+  const evolutionSourceKeys={"tackle":"text.c3449cff70","quick-attack":"text.bc190d4c04","body-slam":"text.48c87babd2","hyper-voice":"text.35112bfd50","ember":"text.734c86c149","flamethrower":"text.97d928ef68","fire-spin":"text.e38be3dae7","heat-wave":"text.17e35e24e6","water-gun":"text.621b472fb6","bubble":"text.3895894ce1","hydro-pump":"text.86a36c7b25","vine-whip":"text.e5f029ae7d","razor-leaf":"text.c5a7c2b6f2","leaf-storm":"text.44dbc9c05a","giga-drain":"text.7b4f5bbdb5","thunder-shock":"text.b483d05993","discharge":"text.6a90eb2f17","thunderbolt":"text.78b4702df6","confusion":"text.47b0c8ac70","psybeam":"text.8b68a5d710","psychic":"text.9d7596c486","sludge":"text.a86693f74a","poison-sting":"text.74a831aa3c","toxic":"text.f581dd367e","mud-shot":"text.8615b2cf06","bulldoze":"text.99a1e913eb","gust":"text.b9a12907bd","wing-attack":"text.33e8eeabaa","bug-bite":"text.2030adcb65","string-shot":"text.aa3c39e0f8","bug-buzz":"text.725282931a","rock-throw":"text.9cea923469","rock-slide":"text.a7532dce5c","ice-beam":"text.54be23c9b8","powder-snow":"text.3c9fdb3211","karate-chop":"text.c5c6cd93fd","aura-sphere":"text.c78d33ebea","lick":"text.56e5abb86a","shadow-ball":"text.22ebd75463","dragon-rage":"text.d894ebd991","fairy-wind":"text.0a1f34049b","dazzling-gleam":"text.22e1d6e45a","metal-claw":"text.bdbc021f58","flash-cannon":"text.a2947a3e9f","bite":"text.7f3cd5466b","dark-pulse":"text.d592d5e734","night-shade":"text.a4e9caee94","bonemerang":"text.af2e069c81","psycho-cut":"text.64db6d7eeb","spikes":"text.b8ba7e825c","toxic-spikes":"text.fed3c7f043","hail":"text.b265075a59","meteor-mash":"text.cc0a54bac5","will-o-wisp":"text.12bcb59b74","substitute":"text.93951b96eb","aerial-ace":"text.7bd0e57d85","flame-wheel":"text.091c31edd0","bubble-beam":"text.a97b8bb610","hex":"text.80eeb71262"};
+  for(const [id,key] of Object.entries(moveSourceKeys))strings[key]=G.HaloDynamic.moves[id];
+  for(const [id,key] of Object.entries(evolutionSourceKeys))strings[key]=G.HaloDynamic.refitName(id);
+  for(const id of Object.keys(G.HaloDynamic.moves)) {
+    if(!moveSourceKeys[id] && !native[id]) {
+      strings['moves38.'+id+'.name']=G.HaloDynamic.moves[id];
+      strings['moves38.'+id+'.desc']=factionCopy(id,descriptions[id]);
+      strings['moves38.'+id+'.evo']=G.HaloDynamic.refitName(id);
+    }
+  }
+  const directDescriptionKeys={"ember":"text.609e566cd0","flamethrower":"text.94f1083be7","fire-spin":"text.320802a767","heat-wave":"text.86228dcfd7","water-gun":"text.7a6f708190","bubble":"text.493d5b7a65","hydro-pump":"text.34cd4dec77","vine-whip":"text.0a8f5255b0","razor-leaf":"text.63cef0215d","leaf-storm":"text.9be3043aeb","giga-drain":"text.c1bc41c42c","psybeam":"text.32fd563ac8","psychic":"text.d238c64dfd","sludge":"text.84ffa247e8","mud-shot":"text.0987ec0827","gust":"text.3c9457fab1","wing-attack":"text.2e00ad056c","body-slam":"text.45f0d50d29","poison-sting":"text.63f2c24a61","bug-bite":"text.63a78996c5","string-shot":"text.0630fb7c95","bug-buzz":"text.9ec3842730","rock-throw":"text.e3db7178b0","rock-slide":"text.2798d94196","lick":"text.b924535e7f","shadow-ball":"text.07a9d0f21f","dragon-rage":"text.abec2beceb","dragon-dance":"text.beac34c050","fairy-wind":"text.f1541151d2","metal-claw":"text.af324a2155","flash-cannon":"text.1b4c91331d","bite":"text.420be5bfb3","dark-pulse":"text.92b1cc4f25","night-shade":"text.cededb6488","bonemerang":"text.f462bf4f81","psycho-cut":"text.40af5f0d71","hail":"text.e6d00a4a9c","meteor-mash":"text.2b46b4cf1d","bubble-beam":"text.c3ccbd6dc7","hex":"text.5495fa274c","tackle":"text.d892eb316e","quick-attack":"text.3b4192e413","swords-dance":"text.f42a3e55f7","agility":"text.d674be8216","harden":"text.55f9715971","aqua-ring":"text.3be1327fb3","thunder-shock":"text.35e25ef671","discharge":"text.9ca34e3822","thunderbolt":"text.2fbf828307","confusion":"text.c3921abfe4","hyper-voice":"text.4e5d0016d0","toxic":"text.9e99b07bd2","bulldoze":"text.0006f78f8f","ice-beam":"text.34f784b778","powder-snow":"text.c669aaab04","karate-chop":"text.c087e38b4d","aura-sphere":"text.677a327a3c","dazzling-gleam":"text.51e0a1683e","spikes":"text.72dab39711","toxic-spikes":"text.0b63a7fd62","will-o-wisp":"text.7562c168aa","substitute":"text.08c8a68630","aerial-ace":"text.67c9c43781","flame-wheel":"text.15ace1d5fa"};
+  for(const [id,key] of Object.entries(directDescriptionKeys))strings[key]=factionCopy(id,descriptions[id]);
   for(const [id, pair] of Object.entries(native)) {
     const def=G.Moves.BY_ID[id];
     if(!def)continue;
-    strings[def.descKey]=pair[0];strings[def.evoKey]=pair[1];
+    strings[def.descKey]=factionCopy(id,pair[0]);strings[def.evoKey]=pair[1];
     if(G.Moves.EVO[id])strings['moves12.'+id+'.evolutionName']=G.Moves.EVO[id][0];
     strings['moves12.'+id+'.name']=G.HaloDynamic.moves[id];
   }
   // Keep named fields/placeholder values live for all selectable languages.
   const locales=['en','es','pt-BR','ru','fr','de','it','ja','tr','vi','zh','zh-Hant'];
-  for(const [id, text] of Object.entries(descriptions))strings['halo.weapon.'+id+'.desc']=text;
+  for(const [id, text] of Object.entries(descriptions))strings['halo.weapon.'+id+'.desc']=factionCopy(id,text);
   for(const lang of locales)G.HaloLocales.extend(lang,strings);
   for(const id of Object.keys(descriptions)){
     if(G.Moves.BY_ID[id])G.Moves.BY_ID[id].desc=G.L('halo.weapon.'+id+'.desc');
