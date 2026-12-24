@@ -1054,7 +1054,7 @@ G.Game = (() => {
       if (G.U.dist2(who.x, who.y, pl.x, pl.y) < 500 * 500) G.Camera.kick(0.8);
       // 1.15a: the bomb hits the base 100 % view, whatever the view zoom.
       const R = G.Camera.baseOuterRadius();
-      G.FX.ring(who.x, who.y, 20, R, '#ff7b3d', 0.5, 6);
+      G.FX.explosion(who.x,who.y,20,R,0.5,6,14,170);
       for (const e of G.EnemyMgr.all()) {
         if (mine ? !G.Camera.baseSees(e.x, e.y, 0) : G.U.dist2(e.x, e.y, who.x, who.y) > R * R) continue;
         e.hurt(60 + pl.level * 14, '#ff7b3d', e.x - who.x, e.y - who.y, 160);

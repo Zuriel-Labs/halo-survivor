@@ -6,7 +6,7 @@ G.HaloAttackArt = (() => {
   const FAMILIES={
     tracer:[19,5,1,0,['#593c08','#a86c18','#e8aa38','#ffdb77','#fff8dd']],
     plasma:[17,8,1,0,['#0b4432','#197552','#40d986','#86ffd2','#f0fff8']],
-    needler:[18,6,1,0,['#5d0b43','#9b206c','#e849ad','#ff94d9','#fff1fa']],
+    needler:[18,3,1,0,['#5d0b43','#9b206c','#e849ad','#ff94d9','#fff1fa']],
     shock:[18,8,1,0,['#123864','#246fc0','#50bcff','#9ce8ff','#f7ffff']],
     grenade:[12,13,0,1,['#2c3228','#5b6743','#a1a76a','#e3b45a','#fff1b4']],
     'plasma-grenade':[13,13,0,1,['#101b42','#17477c','#25a0dd','#66e7ff','#eaffff']],
@@ -113,7 +113,7 @@ G.HaloAttackArt = (() => {
     const v=base.forMove(m),n=family(m),key=prefixes+n;
     // Keep all flags from the native selector (bolt, pulse, rise, inward, etc.).
     // Melee's accent choice remains native, only its paint/texture changes.
-    return {...v,pal:PALETTE+n,proj:key,trail:({tracer:'spark',plasma:'spark',needler:'spark',cryo:'spark',rocket:'ember',toxin:'wisp',shock:'spark',hardlight:'wisp'}[n]||v.trail),
+    return {...v,pal:PALETTE+n,proj:key,trail:({tracer:'spark',plasma:'spark',needler:'needle-spark',cryo:'spark',rocket:'ember',toxin:'wisp',shock:'spark',hardlight:'wisp'}[n]||v.trail),
       ...(v.aura?{aura:prefixes+n}:{}),...(v.buff?{buff:prefixes+'shield'}:{}),
       ...(v.beam?{beam:v.beam==='lightning'?'lightning':key}:{}),haloFamily:n};
   };
@@ -147,7 +147,7 @@ G.HaloAttackArt = (() => {
     if(o.back&&!d.back)return true;
     if(!G.FXSheets.get(name))return false;
     const progress=Math.max(0,Math.min(1,frame/Math.max(1,d.n-1))),s=o.scale||PX;
-    const k=(name.startsWith('s3-hit')?.36:name==='crit'||name==='strong'?.5:.56)*Math.min(d.w,d.h)*s/FAMILIES[n][0];
+    const k=(name.startsWith('s3-hit')?.36:name==='crit'||name==='strong'?.26:.56)*Math.min(d.w,d.h)*s/FAMILIES[n][0];
     const size=k*(.64+.36*Math.min(1,progress*5));
     const ax=x+(d.w/2-d.ox)*s,ay=y+(d.h/2-d.oy)*s;
     return paint(ctx,n,ax,ay,{scale:size/PX,alpha:(o.alpha??1)*Math.min(1,(1-progress)*3),frame:frame});

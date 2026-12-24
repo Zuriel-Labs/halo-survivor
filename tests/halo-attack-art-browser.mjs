@@ -28,7 +28,9 @@ const audit=p=>p.evaluate(async()=>{
  return { moves:G.Moves.ALL.map(clean),typeMatrix:G.U.TYPE_MATRIX||G.U.TYPES, flags:G.PROTO, dex:G.DEX.map(({name,...v})=>v),base:G.SPRITE_META,
   biteRects: Array.from({length:120},(_,i)=>Recipe310.biteRects({chain:[{x:60,y:8,tb:.12}],bodyH:30,jawS:3},0,i/60)),
   kind:[...new Set(G.Moves.ALL.map(m=>m.kind))].sort(),
-  engine:await hash([G.Combat.tick,G.Combat.castManual,G.Combat.updateFields,G.Projectiles.spawn,G.Enemy.prototype.shoot,G.Enemy.prototype.special,G.Moves12Combat.cast,G.Moves12Combat.update].map(f=>String(f).replace('            f.visualAim = a; // visual only: point the placed turret toward the actual shot\n',''))),
+  engine:await hash([G.Combat.tick,G.Combat.castManual,G.Combat.updateFields,G.Projectiles.spawn,G.Enemy.prototype.shoot,G.Enemy.prototype.special,G.Moves12Combat.cast,G.Moves12Combat.update].map(f=>String(f).replace('            f.visualAim = a; // visual only: point the placed turret toward the actual shot\n','')
+    .replace("          if (['grenade','rocket'].includes(f.vis?.haloFamily)) G.FX.explosion(f.x,f.y,4,f.r,0.3,4,10,150);\n          else { G.FX.ring(f.x, f.y, 4, f.r, f.col, 0.3, 4); G.FX.burst(f.x, f.y - 6, f.col, 10, 150); }","          G.FX.ring(f.x, f.y, 4, f.r, f.col, 0.3, 4);\n          G.FX.burst(f.x, f.y - 6, f.col, 10, 150);")
+    .replace("          if (['grenade','rocket'].includes(f.vis?.haloFamily)) G.FX.explosion(f.x,f.y,4,f.r,0.35,4,12,170);\n          else { G.FX.ring(f.x, f.y, 4, f.r, f.col, 0.35, 4); G.FX.burst(f.x, f.y - 6, f.col, 12, 170); }","          G.FX.ring(f.x, f.y, 4, f.r, f.col, 0.35, 4);\n          G.FX.burst(f.x, f.y - 6, f.col, 12, 170);"))),
   levels: G.Moves.ALL.map(m=>{let x=G.Moves.instance(m.id);const out=[clean(x)];for(let i=0;i<4;i++){G.Moves.levelUp(x);out.push(clean(x));}G.Moves.evolve(x);out.push(clean(x));return out;})};
 });
 try{

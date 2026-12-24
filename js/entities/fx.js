@@ -74,6 +74,7 @@ G.FX = (() => {
     switch (kind) {
       case 'ember':   px(x + j(), y + j(), P[G.U.fxRandom() < 0.5 ? 3 : 2], { vx: Math.cos(back) * 30, vy: -40, life: 0.35 }); break;
       case 'drip':    px(x + j(), y + j(), P[3], { vx: Math.cos(back) * 20, vy: 10, grav: 260, life: 0.35 }); break;
+      case 'needle-spark': px(x + j() * .35, y + j() * .35, P[3], { vx: -vx * .045, vy: -vy * .045, life: .11 }); break;
       case 'spark':   px(x + j() * 2, y + j() * 2, G.U.fxRandom() < 0.5 ? P[4] : P[3], { vx: G.U.fxRand(-60, 60), vy: G.U.fxRand(-60, 60), life: 0.16 }); break;
       case 'bubbles': px(x + j(), y + j(), P[3], { vy: -35, life: 0.45, size: G.U.fxRandom() < 0.3 ? 2 : 1 }); break;
       case 'dirt':    px(x + j(), y + j(), P[G.U.fxRandom() < 0.5 ? 2 : 1], { vx: Math.cos(back) * 25, vy: -20, grav: 300, life: 0.35 }); break;
@@ -96,8 +97,17 @@ G.FX = (() => {
   }
 
   /* Shockwave ring made of pixel dots. */
-  function ring(x, y, r0, r1, color, life = 0.3, width = 3) {
-    rings.push({ own, ally, x, y, r0, r1, color, life, t: 0, width });
+  function ring(x, y, r0, r1, color, life = 0.3, width = 3, thermal = false) {
+    rings.push({ own, ally, x, y, r0, r1, color, life, t: 0, width, thermal });
+  }
+
+  /* Ballistic blast: compact generated hot core, red/orange debris and a thin reach cue.
+     Radius, duration and damage remain under the original caller's control. */
+  function explosion(x,y,r0,r1,life=.35,width=4,n=10,power=150) {
+    ring(x,y,r0,r1,'#df6337',life,width,true);
+    sp('halo-attack-explosion','halo_attack_explosion',x,y-6,{life:.2,scale:Math.max(.65,Math.min(1,r1/40))});
+    burst(x,y-6,'#ff8738',Math.max(2,n-3),power);
+    burst(x,y-6,'#c84325',3,power*.7);
   }
 
   /* Melee strike. fx contains pal and melee; see G.VFX.forMove. */
@@ -265,15 +275,15 @@ G.FX = (() => {
     const k = r.t / r.life;
     const rad = G.U.lerp(r.r0, r.r1, k);
     const n = Math.max(10, Math.ceil(rad * 6.2832 / (PX * 2)));
-    const size = r.width >= 4 ? PX * 2 : PX;
-    ctx.globalAlpha = step(1 - k) * effectAlpha(r);
+    const size = r.thermal ? PX : r.width >= 4 ? PX * 2 : PX;
+    ctx.globalAlpha = (r.thermal ? (1-k)*.6 : step(1-k)) * effectAlpha(r);
     ctx.fillStyle = r.color;
     for (let i = 0; i < n; i++) {
       const a = i / n * 6.2832;
       ctx.fillRect(snap(r.x + Math.cos(a) * rad), snap(r.y + Math.sin(a) * rad * 0.9), size, size);
     }
     ctx.globalAlpha = 1;
-    if(r.own) G.HaloAttackArt?.ring(ctx,r,step(1-k)*effectAlpha(r),rad);
+    if(r.own && !r.thermal) G.HaloAttackArt?.ring(ctx,r,step(1-k)*effectAlpha(r),rad);
   }
 
   // Jagged path from (x0, y0) to (x1, y1) in art-pixel steps; the seed fixes the shape for a few frames.
@@ -418,6 +428,6 @@ G.FX = (() => {
     }
   }
 
-  return { owned, withAlly, clear, px, burst, spark, sp, twinkle, trail, dmgText, ring, slash, beam, sheet, bolt, pulse,
+  return { owned, withAlly, clear, px, burst, spark, sp, twinkle, trail, dmgText, ring, explosion, slash, beam, sheet, bolt, pulse,
            update, draw, drawUnder, get count() { return parts.length + sprites.length + texts.length; } };
 })();

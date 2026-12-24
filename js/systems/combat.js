@@ -678,16 +678,16 @@ G.Combat = (() => {
         const armed = f.t >= f.arm;
         const trig = armed && G.EnemyMgr.queryCircle(f.x, f.y, 14).length > 0;
         if (trig || f.t >= f.life) {
-          G.FX.ring(f.x, f.y, 4, f.r, f.col, 0.3, 4);
-          G.FX.burst(f.x, f.y - 6, f.col, 10, 150);
+          if (['grenade','rocket'].includes(f.vis?.haloFamily)) G.FX.explosion(f.x,f.y,4,f.r,0.3,4,10,150);
+          else { G.FX.ring(f.x, f.y, 4, f.r, f.col, 0.3, 4); G.FX.burst(f.x, f.y - 6, f.col, 10, 150); }
           if (G.Camera.sees(f.x, f.y, 40)) G.Audio.sfx('break');
           blast(f, f.r, trig ? 1 : 0.5);
           fields.splice(i, 1);
         }
       } else if (f.kind === 'meteor') {
         if (f.t >= f.fall) {
-          G.FX.ring(f.x, f.y, 4, f.r, f.col, 0.35, 4);
-          G.FX.burst(f.x, f.y - 6, f.col, 12, 170);
+          if (['grenade','rocket'].includes(f.vis?.haloFamily)) G.FX.explosion(f.x,f.y,4,f.r,0.35,4,12,170);
+          else { G.FX.ring(f.x, f.y, 4, f.r, f.col, 0.35, 4); G.FX.burst(f.x, f.y - 6, f.col, 12, 170); }
           if (G.Camera.sees(f.x, f.y, 40)) { G.Audio.sfx('break'); G.Camera.kick(0.12); }
           blast(f, f.r);
           fields.splice(i, 1);
