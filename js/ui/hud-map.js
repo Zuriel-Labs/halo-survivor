@@ -3,7 +3,7 @@
  * with a localized compass (N/E/S/W). Objects are drawn with the painted assets/objects icons, cached once per size;
  * kinds without art keep their glyph. Enemies are left out on purpose (1.4), except bosses, mega bosses, the wild shiny
  * and the gold thief. Important targets outside the radius stick to the minimap edge.
- * Tap the minimap or press M for the full map, which pauses a solo run and opens only during a run. Settings > Interface
+ * Tap the minimap or press F or M for the full map, which pauses a solo run and opens only during a run. Settings > Interface
  * turns the minimap off; reduced effects stop the blink. Called once from hud.js.
  * Tracking: a click or tap on an object on the full map tracks it, up to 3 targets; the same click stops it. Tracked
  * targets get a pulsing ring on both maps, a bouncing marker over them while on screen and, off screen, an edge badge with
@@ -435,12 +435,12 @@ G.HudMap = (() => {
     rect = { x, y, size };
     drawTracked(ctx, w, h, pl);
     paint(ctx, x, y, size, RADIUS, pl, pl, { round: true, glyph: size / 96, compass: size / 96 });
-    // The M key hint on desktop; on touch screens a small "open" badge (the whole circle is the button).
+    // The nearby F key hint on desktop (M remains supported); on touch screens a small "open" badge (the whole circle is the button).
     ctx.save();
     if (!touch) {
       ctx.font = `700 9px ${FONT}`; ctx.textAlign = 'right';
       ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(20,16,40,.85)'; ctx.fillStyle = '#b9cbf0';
-      ctx.strokeText('M', x + size - 2, y + size - 2); ctx.fillText('M', x + size - 2, y + size - 2);
+      ctx.strokeText('F', x + size - 2, y + size - 2); ctx.fillText('F', x + size - 2, y + size - 2);
     } else {
       const bx = x + size - 9, by = y + size - 9;
       ctx.fillStyle = '#141028'; ctx.beginPath(); ctx.arc(bx, by, 8, 0, 6.2832); ctx.fill();

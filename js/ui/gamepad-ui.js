@@ -69,13 +69,16 @@ G.GamepadUI = (() => {
   // Focus.
 
   function focusables(r) {
+    // Mission choices focus actual cards/actions, not the nested read-only
+    // tooltip button. Card focus still shows details and right-stick scroll.
+    if(G.SelectionKeys?.missionOptions(r))return G.SelectionKeys.targets(r,true);
     const areas = [r];
     const top = document.getElementById('topbar');
     // The top bar belongs to full screens such as the main menu, not to dimmed dialogs drawn over it.
     if (r !== helpEl && r.classList.contains('scr') && !r.classList.contains('dim') && top && visible(top)) areas.push(top);
     const out = [];
     for (const a of areas) {
-      for (const el of a.querySelectorAll(FOCUSABLE)) if (!el.disabled && el.getAttribute('aria-disabled') !== 'true' && visible(el)) out.push(el);
+      for (const el of a.querySelectorAll(FOCUSABLE)) if (!el.disabled && el.getAttribute('aria-disabled') !== 'true' && !el.classList.contains('off') && !el.closest('.cards.done') && visible(el)) out.push(el);
       // Clickable elements styled as such but without a semantic role.
       const all = a.querySelectorAll('div, span, li, img, canvas, label');
       for (let i = 0; i < all.length && i < 3000; i++) {
@@ -115,7 +118,7 @@ G.GamepadUI = (() => {
     if (cur && list.includes(cur) && cur.isConnected) return { el: cur, list };
     const a = document.activeElement;
     if (a && list.includes(a)) return { el: a, list };
-    const pick = list.find(el => el.matches('[autofocus], .gold, .on')) || list[0] || null;
+    const pick = (G.SelectionKeys?.missionOptions(r)?list.find(el=>el.classList.contains('card')):null) || list.find(el => el.matches('[autofocus], .gold, .on')) || list[0] || null;
     return { el: pick, list };
   }
   /* Nearest element in a direction by edge gap; elements that overlap on the cross axis win, so wide buttons
@@ -223,6 +226,11 @@ G.GamepadUI = (() => {
       return true;
     }
     if (action === 'back') {
+      if(G.SelectionKeys?.missionOptions(r)){
+        const target=G.SelectionKeys.backTarget(r);
+        if(target)target.click();
+        return true; // Only explicit non-destructive Back/Later/Skip may dismiss a mission choice.
+      }
       if (G.UI_V2_ENABLED === true && r === G.UIV2?.topbarSheet()) {
         G.UIV2.closeTopbarSheet(true);
         return true;

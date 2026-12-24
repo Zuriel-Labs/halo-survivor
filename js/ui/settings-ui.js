@@ -56,12 +56,12 @@ G.SettingsUI = (() => {
       $('scr-pause').inert = fromPause;
     }
     screen.classList.remove('hidden');
-    render();
+    render();G.SelectionKeys?.schedule();
     if (fromPause) $('set-close').focus({ preventScroll: true });
   }
   function close() {
     const screen = $('scr-settings');
-    screen.classList.add('hidden');
+    screen.classList.add('hidden');G.SelectionKeys?.schedule();
     if (G.UI_V2_ENABLED === true && screen.classList.contains('v2-run-settings')) {
       screen.classList.remove('v2-run-settings');
       $('scr-pause').inert = false;

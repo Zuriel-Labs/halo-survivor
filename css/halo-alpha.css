@@ -96,11 +96,6 @@ html.ui-v2 .btn.gold{--v2-button:#e7c46b}
 #pick-foot,.lvl-tools{flex-wrap:wrap}
 .halo-choice-kbd{margin-inline-start:6px;flex:none;white-space:nowrap;vertical-align:middle}
 body.touch .halo-choice-kbd{display:none!important}
-#first-grid .halo-choice-kbd{position:absolute;top:5px;right:5px;margin:0;font-size:11px}
-#first-grid .first-egg{position:relative}
-#region-grid .region-card,#regions-grid .region-card,#scr-menu .menu-item{position:relative}
-:is(#regions-grid .region-card,#scr-menu .menu-item) > .halo-choice-kbd{position:absolute;top:4px;right:4px;margin:0;font-size:11px;z-index:1}
-#dex-grid .halo-choice-kbd{position:absolute;top:4px;right:4px;margin:0;font-size:10px}
 @media(max-width:520px){:is(#scr-levelup,#scr-pick,#scr-item,#scr-bond) > .box{padding:10px 12px}
   :is(#cards,#pick-cards,#item-cards,#bond-cards) .card{gap:7px}
   .ui-v2 :is(#cards,#pick-cards,#item-cards,#bond-cards){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,calc(170px / var(--ui-scale,1))),1fr))}

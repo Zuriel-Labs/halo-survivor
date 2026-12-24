@@ -38,29 +38,42 @@ async function assertLayout(p,id,name){
  await p.waitForTimeout(280);const d=await dimensions(p,id);assert.ok(d.w<=Math.min(d.vw-4,805)&&d.x>=-1&&d.y>=-1,name+' '+JSON.stringify(d));
  assert.equal(d.overflow,false,name+' panel scrolls horizontally');assert.ok(d.txt.every(Boolean),name+' text overflows');return d;
 }
+async function noMenuNumbers(p,id){
+ const root=p.locator(id);await root.waitFor({state:'visible'});await p.waitForTimeout(100);
+ assert.equal(await root.locator('.halo-choice-kbd,[data-halo-choice-key]').count(),0,id+' new badges');
+ assert.equal(await p.evaluate(()=>G.SelectionKeys.targets(G.SelectionKeys.root()).length),0,id+' new shortcuts');
+ for(let i=1;i<=9;i++)await key(p,i);
+ assert.ok(await root.isVisible(),id+' digits navigated away');
+}
 async function boot(p,v2){
  await p.goto(origin);await p.waitForFunction(()=>window.haloReady,{},{timeout:40000});
- if(await p.locator('#tap-start').isVisible())await key(p,1);
- await visible(p,'#scr-login');
- await shortcut(p,'#btn-guest');await visible(p,'#first-begin');
- await shortcut(p,'#first-begin');await visible(p,'#first-grid');
- for(let i=0;i<3;i++)await key(p,1);
+ if(await p.locator('#tap-start').isVisible()){await noMenuNumbers(p,'#tap-start');await p.click('#tap-start');}
+ await visible(p,'#scr-login');await noMenuNumbers(p,'#scr-login');
+ await p.click('#btn-guest');await visible(p,'#first-begin');
+ await p.click('#first-begin');await visible(p,'#first-grid');await noMenuNumbers(p,'#scr-test');
+ for(let i=0;i<3;i++)await p.locator('.first-egg').first().click();
  assert.equal(await p.locator('.first-egg.selected').count(),1);
- await shortcut(p,'#first-confirm');await visible(p,'#scr-menu');
+ await p.click('#first-confirm');await visible(p,'#scr-menu');
  if(await p.locator('#scr-changelog').isVisible())await key(p,'Escape');
  await p.waitForTimeout(200);
- if(await p.locator('#scr-changelog').isVisible())await shortcut(p,'#cl-close');
- await shortcut(p,'[data-go=play]');
+ if(await p.locator('#scr-changelog').isVisible())await p.click('#cl-close');
+ await noMenuNumbers(p,'#scr-menu');
+ if(process.env.MENU_CAPTURE)await snap(p,process.env.MENU_CAPTURE+'-command-deck');
+ await p.locator('[data-go=play]').first().click();
  if(v2 && await p.locator('.v2-play-dialog').isVisible()){
-   await key(p,1);await visible(p,'#scr-dex');
-   // Native owned partner view: focus and confirm the existing choice.
+   await noMenuNumbers(p,'.v2-play-dialog');
+   await p.locator('.v2-play-option').first().click();await visible(p,'#scr-dex');
+   await noMenuNumbers(p,'#scr-dex');
    await p.locator('#dex-pick,.v2-confirm-partner').first().waitFor({state:'visible'});
-   await p.locator('#dex-pick,.v2-confirm-partner').first().focus();await p.keyboard.press('Enter');
+   await p.locator('#dex-pick,.v2-confirm-partner').first().click();
  }
- await visible(p,'#scr-regions');await key(p,1);
- await p.locator('#regions-play').focus();await p.keyboard.press('Enter');
+ await visible(p,'#scr-regions');await noMenuNumbers(p,'#scr-regions');
+ await p.locator('#regions-play').click();
  await p.waitForFunction(()=>G.Game.state==='playing',{},{timeout:20000});
  await p.evaluate(()=>{window.__guard=setInterval(()=>{if(G.Game.player&&!G.Game.player.dead)G.Game.player.hp=G.Game.player.maxHp},25);G.Game.player.coins=1000;});
+ // F is the nearby map alias, M remains intact; the close key is symmetric.
+ await key(p,'f');await visible(p,'#scr-map');await key(p,'f');await p.waitForFunction(()=>!G.HudMap.open);
+ await key(p,'m');await visible(p,'#scr-map');await key(p,'Escape');await p.waitForFunction(()=>!G.HudMap.open);
 }
 async function modal(p,kind){
  await p.evaluate(kind=>{
@@ -141,6 +154,12 @@ async function play(p,name,v2){
  await p.evaluate(()=>{const d=document.createElement('div');d.id='fixture-dialog';d.setAttribute('role','dialog');d.style.cssText='position:fixed;inset:0;z-index:999;background:transparent';document.body.append(d);});
  await key(p,1);assert.equal(await p.evaluate(()=>window.__result),null);
  await p.locator('#fixture-dialog').evaluate(el=>el.remove());await key(p,1);await p.waitForFunction(()=>G.Game.state==='playing');
+ // Numbered pause moves/settings and native results remain mission shortcuts.
+ await key(p,'Escape');await visible(p,'#scr-pause');await shortcut(p,'#btn-pause-settings');await visible(p,'#scr-settings');
+ await shortcut(p,'#set-tabs [data-t=ctl]');assert.match(await p.locator('#set-body').innerText(),/1–9/);assert.match(await p.locator('#set-body').innerText(),/F or M/);
+ await key(p,'Escape');await visible(p,'#scr-pause');await shortcut(p,'#btn-resume');await p.waitForFunction(()=>G.Game.state==='playing');
+ await p.evaluate(()=>{clearInterval(window.__guard);G.Game.quit()});await visible(p,'#scr-over');assert.ok(await p.locator('#scr-over .halo-choice-kbd').count()>=2);
+ await shortcut(p,'#btn-over-menu');await visible(p,'#scr-menu');await noMenuNumbers(p,'#scr-menu');
  console.log('PASS',name,'keyboard onboarding/gameplay, LevelUp/full stats/no hover, bounded width, reroll/ban/skip, nine-slot cache, merchant/advisor/replicator/quartermaster/refit/bond/item, text/overlay isolation and focus');
 }
 async function interactKey(){
@@ -188,8 +207,24 @@ async function longCards(locale,v2){
   console.log('PASS long text and all four reward types',locale,v2,cards.map(x=>x.type));
  }finally{await c.close();}
 }
-try{
- if(process.env.E_ONLY){await interactKey();}else if(process.env.LONG_ONLY){await longCards('de',false);await longCards('ru',true);}else
+async function localeControls(){
+ for(const locale of ['en','es','pt-BR','fr','de','it','tr','vi','ru','zh','zh-Hant','ja']){
+  const {c,page:p}=await fixture({width:1000,height:700},locale,false);
+  try{
+   await p.goto(origin);await p.waitForFunction(()=>window.haloReady,{},{timeout:40000});
+   assert.equal(await p.evaluate(()=>G.I18n.lang),locale);
+   const labels=await p.evaluate(()=>['ui.06b76b6c82','html.06b76b6c82','ui.6408e43ce3','life.map.hint','life.map.ctl','gamepad.help.move'].map(k=>G.L(k)));
+   assert.match(labels[0],/1–9/);assert.match(labels[1],/F\/M/);assert.match(labels[2],/1–9/);
+   assert.match(labels[3],/F\/M/);assert.match(labels[4],/F\/M/);assert.match(labels[5],/Start/);
+   assert.match(labels[5],/A/);assert.match(labels[5],/B/);
+   console.log('PASS mission-only controls copy',locale);
+  }finally{await c.close();}
+ }
+}
+if(!process.env.IMPORT_FIXTURE)try{
+ if(process.env.LOCALES_ONLY){await localeControls();}else if(process.env.E_ONLY){await interactKey();}else if(process.env.LONG_ONLY){await longCards('de',false);await longCards('ru',true);}else
  for(const [name,w,h,v2] of modes.filter(m=>!process.env.CASE||m[0]===process.env.CASE)){const {c,page}=await fixture({width:w,height:h},'en',v2);try{await play(page,name,v2);}finally{await c.close();}}
  assert.deepEqual(errors,[]);
 }finally{await browser.close();}
+
+export {browser,fixture,boot,visible,snap,modal,key,errors,out,shortcut};

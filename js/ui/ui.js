@@ -576,7 +576,7 @@ G.CardTip = (() => {
   return { attach, hide };
 })();
 
-/* Number shortcuts belong to the topmost screen only. Use the same native
+/* Number shortcuts belong to active mission choices only. Use the same native
  * controller screen owner and actual click handlers, never a hidden menu or
  * gameplay cast action. Explicitly allow selection/navigation controls;
  * do not number account, purchase, delete, quit or moderation actions. */
@@ -589,28 +589,30 @@ G.SelectionKeys=(()=>{
     !el.classList.contains('off') && !el.closest('.cards.done');
   const editable=el=>!!el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName||'') || !!el.closest?.('[contenteditable="true"]'));
   const root=()=>G.GamepadUI?.root?.()||null;
+  const activeRun=()=>!!G.Game?.player&&G.Game.state!=='ui';
   const selectors={
     'scr-levelup':'#cards > .card, #lvl-reroll, #lvl-skip, #lvl-ban, #lvl-auto',
     'scr-pick':'#pick-cards > .card, #pick-foot > button',
     'scr-bond':'#bond-cards > .card, #bond-back, #bond-skip',
     'scr-item':'#item-cards > .card',
-    'scr-test':'#first-begin, #first-grid > .first-egg, #first-confirm',
-    'scr-login':'#btn-guest',
-    'scr-regions':'#regions-grid .region-card',
-    'scr-menu':'button[data-go], button[data-shortcut]',
-    'scr-dex':'#dex-grid > .cell',
-    'scr-upgrades':'#lab-tabs > button',
-    'scr-gacha':'#gacha-gens > .gen-tab',
-    'scr-goals':'#goals-tabs [data-tab]',
-    'scr-settings':'#set-tabs [data-t]',
-    'scr-news':'#news-list [data-news]',
-    'scr-changelog':'#cl-close',
+    'scr-settings':'#set-tabs [data-t], #settings-close, #set-close',
     'scr-moves':'#moves-close',
     'scr-pause':'#btn-resume, #btn-pause-moves, #btn-pause-settings',
     'scr-over':'#btn-again, #btn-over-menu',
     'scr-rift-intro':'#rift-intro-enter',
-    'pull-fx':'#pull-close'
+    'scr-map':'#map-close'
   };
+  const missionDecisions=new Set(['scr-levelup','scr-pick','scr-bond','scr-item','scr-rift-intro']);
+  function missionOptions(r){
+    return activeRun()&&r&&(missionDecisions.has(r.id)||r.matches?.('.endless-break'));
+  }
+  function backTarget(r){
+    if(!missionOptions(r))return null;
+    if(r.id==='scr-pick')return [...r.querySelectorAll('#pick-foot > button[data-halo-action-key="Escape"]')].find(enabled)||null;
+    if(r.id==='scr-bond')return [...r.querySelectorAll('#bond-back, #bond-skip')].find(enabled)||null;
+    if(r.id==='scr-levelup'&&$('lvl-ban')?.classList.contains('on')&&enabled($('lvl-ban')))return $('lvl-ban');
+    return null; // A mandatory reward/rift entry must never be dismissed by Back.
+  }
   const confirm={
     'scr-test':'#first-confirm','scr-regions':'#regions-play',
     'scr-dex':'#dex-pick, .v2-confirm-partner'
@@ -622,16 +624,14 @@ G.SelectionKeys=(()=>{
   };
   // Numbered card slots keep their visual index even when unaffordable;
   // footer controls use the next available number, not a shifting card index.
-  function targets(r){
-    if(!r)return [];
-    if(r.id==='tap-start')return [r];
+  function targets(r,allOptions=false){
+    if(!activeRun()||!r)return [];
     let q=selectors[r.id];
-    if(r.matches?.('.v2-play-dialog'))q='.v2-play-option';
-    if(r.matches?.('.rc-box'))q='.rc-list .rc-card';
-    if(r.matches?.('.endless-break'))q='[data-act=continue]';
+    if(r.matches?.('.endless-break'))q=allOptions?'[data-act=continue],[data-act=quit]':'[data-act=continue]';
     if(!q)return [];
     // Do not bind links to outside destinations; ordinary menu tiles stay navigable.
-    const all=[...r.querySelectorAll(q)].filter(el=>visible(el)&&!el.matches('[data-go=wiki],[data-go=discord]'));
+    const all=[...r.querySelectorAll(q)].filter(visible);
+    if(allOptions)return all.filter(enabled);
     if(r.id==='scr-pick'&&all.length>9){
       const cards=all.filter(el=>el.classList.contains('card')),foot=all.filter(el=>!cards.includes(el));
       // Long branch lists keep all nine card positions. If one digit remains,
@@ -667,7 +667,7 @@ G.SelectionKeys=(()=>{
         el.setAttribute('aria-keyshortcuts',number);el.dataset.haloShortcutOwned='1';
       }
       // Native reward cards already display their own numeric badge.
-      if(el.id==='tap-start'||el.querySelector(':scope > .key'))continue;
+      if(el.querySelector(':scope > .key'))continue;
       let badge=el.querySelector(':scope > .halo-choice-kbd');
       if(!badge){badge=document.createElement('kbd');badge.className='halo-choice-kbd';badge.setAttribute('aria-hidden','true');el.append(badge);}
       if(badge.textContent!==number)badge.textContent=number;
@@ -690,6 +690,7 @@ G.SelectionKeys=(()=>{
     const r=root();if(!r)return;
     if(code==='Tab'&&tabWithin(r,e))return;
     if(e.shiftKey||editable(e.target))return;
+    if(!activeRun()&&m)return; // Never attach new numeric commands to Command Deck or other non-mission menus.
     if(G.Game?.megaEvolutionPaused||G.Judgment?.cinematic){if(m){held.add(code);consume(e);}return;}
     if(m){
       // Even an unmapped modal digit cannot toggle a gameplay weapon.
@@ -721,5 +722,5 @@ G.SelectionKeys=(()=>{
   },true);
   addEventListener('keyup',e=>held.delete(e.code||e.key),true);
   addEventListener('blur',()=>held.clear());
-  return {schedule,refresh,root,targets};
+  return {schedule,refresh,root,targets,activeRun,missionOptions,backTarget};
 })();

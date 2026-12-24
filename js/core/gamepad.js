@@ -261,7 +261,8 @@ G.Gamepad = (() => {
     } else resetSince = 0;
 
     // Movement: D-pad wins over the stick; menus never move the player.
-    const dx = (held[DPAD.right] ? 1 : 0) - (held[DPAD.left] ? 1 : 0), dy = (held[DPAD.down] ? 1 : 0) - (held[DPAD.up] ? 1 : 0);
+    const dpadDown=key=>held[key]&&!latched.has(key);
+    const dx = (dpadDown(DPAD.right) ? 1 : 0) - (dpadDown(DPAD.left) ? 1 : 0), dy = (dpadDown(DPAD.down) ? 1 : 0) - (dpadDown(DPAD.up) ? 1 : 0);
     const st = stick(s.x, s.y);
     const menu = ctx === 'ui' || ctx === 'overlay';
     if (menu) axisV = [0, 0];
@@ -299,7 +300,10 @@ G.Gamepad = (() => {
     if (!keep) stickDir = Math.max(ax, ay) > NAV_ON ? (ax > ay ? (x < 0 ? 'navLeft' : 'navRight') : (y < 0 ? 'navUp' : 'navDown')) : '';
     const pad = held[DPAD.up] && !latched.has(DPAD.up) ? 'navUp' : held[DPAD.down] && !latched.has(DPAD.down) ? 'navDown'
       : held[DPAD.left] && !latched.has(DPAD.left) ? 'navLeft' : held[DPAD.right] && !latched.has(DPAD.right) ? 'navRight' : '';
-    const dir = pad || stickDir;
+    // During missions the left stick is for movement only; D-pad owns
+    // decision navigation without inherited stick motion picking a focus.
+    // Keep the native stick alternative in non-mission menus.
+    const dir = pad || (G.SelectionKeys?.activeRun?.()?'':stickDir);
     if (!dir) { nav = { dir: '', next: 0 }; return; }
     if (dir !== nav.dir) { nav = { dir, next: now + REPEAT_DELAY }; route(dir, { repeat: false, ctx: lastCtx }); return; }
     if (now >= nav.next) { nav.next = now + REPEAT_RATE; route(dir, { repeat: true, ctx: lastCtx }); }

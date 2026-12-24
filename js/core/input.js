@@ -16,7 +16,7 @@ G.Input = (() => {
   };
   // Keyboard side of the semantic actions. Existing per-screen key handlers stay where they are.
   const KEY_ACTIONS = {
-    dash: ['space'], interact: ['keye'], pause: ['escape', 'keyp'], map: ['keym'],
+    dash: ['space'], interact: ['keye'], pause: ['escape', 'keyp'], map: ['keym','keyf'],
     confirm: ['enter', 'numpadenter'], back: ['escape'],
     toggle1: ['digit1', 'numpad1'], toggle2: ['digit2', 'numpad2'], toggle3: ['digit3', 'numpad3'], toggle4: ['digit4', 'numpad4'],
     tabPrev: [], tabNext: [], spectatePrev: ['comma'], spectateNext: ['period']
@@ -33,6 +33,7 @@ G.Input = (() => {
     // T134: with the interface choice the old look needs it too, or the switch cannot be reached from the keyboard.
     const ui=G.SelectionKeys?.root?.();
     if (editable(e.target)) return;
+    if(ui && G.Game?.state==='levelup' && ui.id!=='scr-levelup' && ['keyr','keys','keyb'].includes(c))return;
     if (ui && (c==='tab'||c.startsWith('arrow')||
       (['space','enter','numpadenter'].includes(c)&&e.target?.closest?.('button,a[href],[role=button],[tabindex="0"]')))) return;
     if (c === 'tab' && (G.UI_V2_ENABLED === true || G.UI_V2_CHOICE === true) && G.Game?.state === 'ui') return;
@@ -103,7 +104,7 @@ G.Input = (() => {
     },
     held(c) { return !G.Game?.megaEvolutionPaused && down.has(c); },
     /* True only during the frame when the key was first pressed (or its gamepad action was triggered). */
-    tap(c) { return !G.Game?.megaEvolutionPaused && (pressed.has(c) || (CODE_ACTIONS[c] || []).some(a => gpPressed.has(a))); },
+    tap(c) { return !G.Game?.megaEvolutionPaused && (pressed.has(c) || (c==='keym'&&pressed.has('keyf')) || (CODE_ACTIONS[c] || []).some(a => gpPressed.has(a))); },
     /* A press that arrived after the current choice step was rendered. */
     tapSince(c, since) { return !G.Game?.megaEvolutionPaused && pressed.has(c) && (pressedAt.get(c) || 0) > since; },
     pressGen() { return pressGen; },
