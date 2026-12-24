@@ -9,7 +9,7 @@ const mime={'.html':'text/html','.css':'text/css','.js':'text/javascript','.json
 if(out)await mkdir(out,{recursive:true});
 const modes=[['desktop-classic',1600,1000,false,'en'],['desktop-v2',1280,800,true,'en'],['mobile-classic',390,844,false,'en'],['mobile-v2',390,844,true,'en'],['landscape-v2',844,390,true,'en'],['ru-mobile',390,844,true,'ru'],['de-landscape',844,390,true,'de'],['ja-mobile',390,844,true,'ja']];
 try{for(const [mode,w,h,v2,lang] of modes.filter(m=>!process.env.CASE||m[0]===process.env.CASE)){
- const c=await browser.newContext({viewport:{width:w,height:h},hasTouch:mode.includes('mobile')||mode.includes('landscape'),serviceWorkers:'block'});
+ const c=await browser.newContext({viewport:{width:w,height:h},hasTouch:mode.includes('landscape'),serviceWorkers:'block'});
  await c.addInitScript(({lang,v2})=>{if(window===window.top){localStorage.setItem('ps.lang',lang);if(v2)localStorage.setItem('pt.uiV2','1');}},{lang,v2});
  const missing=[],errors=[],external=[];await c.route('**/*',async r=>{const u=new URL(r.request().url());if(u.origin!==origin){external.push(u.origin);return r.abort();}
  if(u.pathname==='/api/config'||u.pathname==='/api/save')return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({googleLogin:false,signedIn:false,save:null,rev:0})});
