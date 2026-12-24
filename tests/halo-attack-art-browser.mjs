@@ -25,7 +25,7 @@ const audit=p=>p.evaluate(async()=>{
  const hash=async v=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(v)))),b=>b.toString(16).padStart(2,'0')).join('');
  const clean=m=>{const c=JSON.parse(JSON.stringify(m));for(const k of ['name','desc','baseName'])delete c[k];return c;};
  return { moves:G.Moves.ALL.map(clean),typeMatrix:G.U.TYPE_MATRIX||G.U.TYPES, flags:G.PROTO, dex:G.DEX.map(({name,...v})=>v),base:G.SPRITE_META,
-  biteRects: Array.from({length:120},(_,i)=>Recipe310.biteRects({chain:[{x:60,y:8}],bodyH:30,jawS:3},0,i/60)),
+  biteRects: Array.from({length:120},(_,i)=>Recipe310.biteRects({chain:[{x:60,y:8,tb:.12}],bodyH:30,jawS:3},0,i/60)),
   kind:[...new Set(G.Moves.ALL.map(m=>m.kind))].sort(),
   engine:await hash([G.Combat.tick,G.Combat.castManual,G.Combat.updateFields,G.Projectiles.spawn,G.Enemy.prototype.shoot,G.Enemy.prototype.special,G.Moves12Combat.cast,G.Moves12Combat.update].map(f=>String(f))),
   levels: G.Moves.ALL.map(m=>{let x=G.Moves.instance(m.id);const out=[clean(x)];for(let i=0;i<4;i++){G.Moves.levelUp(x);out.push(clean(x));}G.Moves.evolve(x);out.push(clean(x));return out;})};
@@ -33,7 +33,7 @@ const audit=p=>p.evaluate(async()=>{
 try{
  const base=await setup(true);const before=await audit(base.p);await base.c.close();
  const {c,p}=await setup();const after=await audit(p);assert.deepEqual(after,before);
- assert.equal(after.moves.length,114);console.log('Unchanged combat functions and every move-level record matched; kinds:',after.kind.join(', '));
+ assert.equal(after.moves.length,114);assert.ok(after.biteRects.some(r=>r.length>0),'nonempty original bite mask must be exercised');console.log('Unchanged combat functions and every move-level record matched; kinds:',after.kind.join(', '));
  assert.equal(await p.evaluate(()=>G.HaloAttackArt.ready),true);
  const mapping=await p.evaluate(()=>{
   const A=G.HaloAttackArt, rows=G.Moves.ALL.map(m=>({id:m.id,name:m.name,kind:m.kind,family:A.family(m),projectile:G.VFX.forMove(m).proj}));
@@ -68,6 +68,36 @@ try{
  });
  assert.equal(evidence.n,16);await p.locator('#halo-attack-render-test').screenshot({path:resolve(out,'native-attack-gallery.png')});
  await p.evaluate(()=>document.getElementById('halo-attack-render-test').remove());
+ // Decode actual authored packs, compare their entire frame schedule to the
+ // unchanged source metadata and render native procedural scene methods.
+ const cinematics=await p.evaluate(async()=>{
+   const cv=document.createElement('canvas');cv.id='halo-signature-render-test';cv.width=1140;cv.height=630;cv.style.cssText='position:fixed;inset:40px 70px;z-index:2147483647';document.body.append(cv);const g=cv.getContext('2d');g.fillStyle='#25343b';g.fillRect(0,0,cv.width,cv.height);g.font='bold 18px sans-serif';g.fillStyle='#ddfafa';g.fillText('HALO  /  independent cinematic art, native clocks',18,26);
+   function slot(i,label){const x=12+i%3*376,y=40+Math.floor(i/3)*290;g.fillStyle='#344952';g.fillRect(x,y,366,277);g.font='14px sans-serif';g.fillStyle='#e0f7fd';g.fillText(label,x+10,y+20);return{x:x+183,y:y+149};}
+   const packs=[];
+   for(const [i,id,f] of [[0,'248-v46',30],[1,'319-v1',36]]){
+     const pos=slot(i,'Overcharge '+id.split('-')[0]+' • reskinned authored frame');
+     const a='assets/halo/attacks/signatures/signature-'+id+'-frames',b='assets/mega-signatures/signature-'+id+'-frames';
+     const [newIndex,oldIndex,bytes]=await Promise.all([fetch(a+'.json').then(r=>r.json()),fetch(b+'.json').then(r=>r.json()),fetch(a+'.bin').then(r=>r.arrayBuffer())]);
+     const schedule=x=>Object.fromEntries(Object.entries(x).filter(([k])=>!['frames','binBytes','binSha256'].includes(k)));
+     if(JSON.stringify(schedule(newIndex))!==JSON.stringify(schedule(oldIndex))||newIndex.frames.length!==oldIndex.frames.length)throw Error('Cinematic timebase changed '+id);
+     if(bytes.byteLength!==newIndex.binBytes)throw Error('Cinematic pack incomplete');
+     const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
+     if(hash!==newIndex.binSha256)throw Error('Cinematic bytes do not match index');
+     const [off,len]=newIndex.frames[f],im=await createImageBitmap(new Blob([bytes.slice(off,off+len)],{type:'image/png'}));
+     g.imageSmoothingEnabled=false;g.drawImage(im,pos.x-im.width/2,pos.y-im.height/2);im.close();packs.push({id,frames:newIndex.frames.length,fps:newIndex.fps,hash});
+   }
+   for(const [i,label,recipe,t,cfg] of [
+    [2,'Twin hardlight impact',Recipe303,.54,{centers:[[-65,10],[65,-10]],bodyH:30}],
+    [3,'Resonance rings',Recipe334,.64,{N:5,R:80,bodyH:30,pr:12}],
+    [4,'Phase containment',Recipe354,.57,{R:50,bodyH:30,claws:[{p0:[-48,10],p1:[-40,10],ox:0,i:0},{p0:[48,10],p1:[40,10],ox:0,i:1}]}],
+    [5,'Purging arc chain',Recipe310,.32,{chain:[{x:55,y:0,tb:.23}],bodyH:30,jawS:3,off:['charge','rider','dash']}]]){
+      const pos=slot(i,label);g.save();g.translate(pos.x,pos.y);g.imageSmoothingEnabled=false;recipe.drawFrame(g,t,cfg);g.restore();
+   }
+   return packs;
+ });
+ assert.equal(cinematics.length,2);await p.locator('#halo-signature-render-test').screenshot({path:resolve(out,'native-signature-gallery.png')});
+ await p.evaluate(()=>document.getElementById('halo-signature-render-test').remove());
+ console.log('Native independent cinematic renders, unchanged baked clocks, matching hashes and nonempty collision rectangles:',cinematics);
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.deepEqual(missing,[]);
  console.log('PASS native rendering, catalog and all move mechanics, 18 generated sprite families, no missing assets/errors/external requests.');
  await c.close();

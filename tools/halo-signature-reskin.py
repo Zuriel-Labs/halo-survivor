@@ -52,7 +52,12 @@ def replace248(im,i):
     # ring and particles; paint the heavy impact instead of creature jaws.
     if y1-y0<25:y0=max(0,y0-10);y1=min(im.height,y1+12)
     alpha=min(1,max(.08,float(a[y0:y1,x0:x1,3].max())/255))
-    im.paste((0,0,0,0),(x0,y0,x1,y1))
+    # Preserve original gold warning ring pixels within the tracked bounds.
+    # Jaw body, tooth whites, and mouth reds are not warm sand/gold.
+    crop=a[y0:y1,x0:x1].copy();rgb=crop[:,:,:3].astype('int16')
+    keep=(rgb[:,:,0]>=rgb[:,:,1]+6)&(rgb[:,:,1]>=rgb[:,:,2]+6)
+    crop[~keep]=0
+    im.paste(Image.fromarray(crop,'RGBA'),(x0,y0))
     # Closing frames compress two energy arcs; contact uses the impact burst.
     n='hammer' if i>=24 else 'hardlight'
     stamp(im,image(n),(x0,y0,x1,y1),alpha)
