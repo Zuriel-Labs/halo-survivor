@@ -63,7 +63,7 @@ G.DASH = { dist: 96, time: 0.16, iframes: 0.25, cd: 3.0, dmg: 25, dmgPerLvl: 0.0
 /* 1.45 (owner 18.11, explicit numbers): Mega mode only. Enemy HP and damage start at x2 and rise linearly to x3 over
    rampSeconds of run time, then stay at x3. Ordinary runs are unaffected (js/systems/mega-mode.js enemyFactor). */
 G.MEGA_MODE_DIFFICULTY = Object.freeze({ start: 2, end: 3, rampSeconds: 1500 });
-G.DIFFICULTY = { tierFrom: [0,100,220,330,380,500], damage: 0.6, damageUntil: 300, damageFull: 600, density: 0.8, densityUntil: 120 };
+G.DIFFICULTY = { tierFrom: [0,240,540,840,1140,1440], damage: 0.6, damageUntil: 300, damageFull: 600, density: 0.8, densityUntil: 120 };
 Object.assign(G.DIFFICULTY, { enemyHp: 1.10, enemyDmg: 1.05 });   // rc-1.1b: every enemy, mini-boss, boss and rift legendary +10% HP, +5% damage.
 // ASSUMPTION: owner accepted the full ticket set on 2026-10-25; pending owner playtest.
 // Owner 2026-10-27: every run ticket rate x1.6 (from enemy 1/800, boss/Mega 1 + .10/.30, legend 3 + .50, thief .10, altar and
@@ -73,7 +73,7 @@ G.TICKETS = { enemy: 1 / 500, bossT1: 1.6, bossT10: 0.16, megaT1: 1.6, megaT10: 
 G.XP_CURVE = { from: 20, k: 0.015, pow: 2 };   // rc-1.1b: XP per level unchanged up to 20, then x(1 + k * (level - from)^pow).
 G.SHINY = { rate: 1 / 4096, perRun: 2 };   // 1.2.1 provisional wild shiny chance and cap; not the gacha rate.
 G.CROWD = { cap: 12, hp: 0.5, xp: 0.33, interval: 1 };
-G.SPAWN_TUNING = { hpStart:1.4, hpEarly:2, hpEarlyUntil:300, hpFull:5, hpFullAt:900, eliteAfter:480, hordeHp:0.65 };
+G.SPAWN_TUNING = { hpStart:1.4, hpEarly:2, hpEarlyUntil:600, hpFull:5, hpFullAt:1800, eliteAfter:1050, hordeHp:0.65 };
 G.ENEMY_HEAL = { fraction:0.04, radius:130, maxTargets:4, receiveCooldown:3.5 };
 // 1.1a (owner): rift legendaries get tougher by their order in a run: 1st x1.05, 2nd-4th x1.11, 5th and later x1.00.
 G.RIFT_TUNING = { bossHp:0.65, bossHpByRift:[1.05, 1.11, 1.11, 1.11] };

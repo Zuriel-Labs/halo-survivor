@@ -299,6 +299,7 @@ G.Endless = (() => {
     confirmQuit: () => typeof confirm !== 'function' || confirm(G.L('endless.quitConfirm')),
     get active() { return !!run; }, get wave() { return run ? run.wave : 0; }, get cleared() { return run ? run.cleared : 0; },
     get phase() { return run ? run.phase : null; }, get run() { return run; },
+    get curveTime() { return run ? curveT(run.wave,run.waveT) : null; },
     // Exposed for tests: pure helpers with no side effects.
     _test: { curveT, hpMul, bossWave, bossOf, tick: () => run && run.tick && run.tick() }
   };

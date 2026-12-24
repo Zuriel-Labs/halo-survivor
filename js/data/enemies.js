@@ -26,8 +26,8 @@ G.Enemies = (() => {
 
   const H = (d, s) => G.U.hash(d, 7, s);
 
-  // At most this many enemies of each support role may be alive at once; extra spawns become plain chasers.
-  const ROLE_CAP = { healer: 3, shielder: 3, summoner: 3 };
+  // At most this many enemies of each support role may be alive at once.
+  const ROLE_CAP = { healer: 1, shielder: 3, summoner: 3 };
 
   // Fixed roles for selected species.
   const HEAL = new Set([35, 36, 113, 173, 183, 184, 242, 301, 440, 531, 594, 700, 764, 858]);
@@ -168,7 +168,150 @@ G.Enemies = (() => {
       const r = plain.sort((a, b) => b.spd - a.spd)[0];
       if (r) { r.behavior = 'runner'; r.spd = Math.round(r.spd * 1.6); r.hp = Math.round(r.hp * 0.7); }
     }
+    fillWaveCast();
+    spaceFamilyStarts();
     return { cast, bosses };
+  }
+
+
+  // Ordinary surface combat culminates at 30:00. One visual enemy family enters
+  // per slot, with its distinct native role gated separately (not reassigned).
+  // Bosses, NPCs, thieves, scripted events/arenas have independent encounter rules.
+  const FIELD_S = 1800;
+  const FAMILY = Object.freeze({
+    'grunt-minor':[0,7], 'grunt-heavy':[90,3.1], 'elite-minor':[180,2.5],
+    jackal:[270,1.1], 'elite-major':[330,0.7], 'brute-minor':[390,1.6],
+    drone:[450,0.65], skirmisher:[510,0.75], 'elite-ranger':[570,0.45],
+    'brute-jump-pack':[630,0.4], hunter:[690,0.48], 'skirmisher-major':[735,0.23],
+    'infection-form':[780,1.8], 'human-combat-form':[825,1.35], 'elite-combat-form':[870,0.65],
+    'stalker-form':[915,0.45], 'carrier-form':[960,0.5], 'brute-combat-form':[1005,0.48],
+    'ranged-form':[1050,0.48], 'tank-form':[1095,0.35], 'banished-hunter':[1140,0.22],
+    engineer:[1200,0.55], 'promethean-watcher':[1260,0.4], 'promethean-crawler':[1305,1.5],
+    'crawler-alpha':[1350,0.55], 'aggressor-sentinel':[1395,0.5], 'promethean-soldier':[1440,0.95],
+    'promethean-knight':[1485,0.32], 'enforcer-sentinel':[1530,0.2], 'elite-zealot':[1575,0.25],
+    'grunt-mule':[1620,0.4]
+  });
+  const ROLE = Object.freeze({
+    chase:[0,1], charger:[180,0.7], ranged:[270,0.4], runner:[510,0.38],
+    fan:[570,0.38], jumper:[630,0.4], tank:[690,0.6], bomber:[960,0.5],
+    beamer:[1050,0.27], zoner:[1080,0.35], healer:[1200,0.28],
+    shielder:[1260,0.55], summoner:[1440,0.4]
+  });
+  const familyOf = d => G.HaloVisuals?.enemyFamily(d.dex,d.behavior,false) || 'grunt-minor';
+  let familyStarts=new Map();
+  function nominalStage(d) {
+    const family = FAMILY[familyOf(d)] || [FIELD_S,0.1], role = ROLE[d.behavior] || [FIELD_S,0.1];
+    // Summoners must not pull an as-yet-unintroduced visual family into the field.
+    const child = d.behavior === 'summoner' ? FAMILY[familyOf({dex:d.minion || d.dex,behavior:'chase'})]?.[0] || 0 : 0;
+    return Math.max(family[0],role[0],child);
+  }
+  const stage = d => Math.max(nominalStage(d),familyStarts.get(familyOf(d))||0);
+  // A later BST tier can otherwise make several already-due families
+  // available on the same tick. Resolve the actual first appearance slots
+  // from the cast, with at least 20s between new ordinary visual classes.
+  // This derives from the saved native cast; no new checkpoint fields.
+  function spaceFamilyStarts(){
+    const first=new Map();familyStarts=new Map();
+    for(const tr of cast||[])for(const d of tr.list){
+      const f=familyOf(d),at=Math.max(tr.from,nominalStage(d));
+      first.set(f,Math.min(at,first.get(f)??Infinity));
+    }
+    let last=-20;
+    for(const [f,at] of [...first].sort((a,b)=>a[1]-b[1]||(FAMILY[a[0]]?.[0]||0)-(FAMILY[b[0]]?.[0]||0))){
+      last=Math.max(at,last+20);
+      familyStarts.set(f,last);
+    }
+  }
+  const eligible = (d,t) => t >= stage(d);
+  const fieldTime = t => Math.min(FIELD_S,Math.max(0,t || 0));
+  const fieldProgress = t => fieldTime(t)/FIELD_S;
+  const fieldCurve = t => fieldTime(t)*0.6;
+  const roleWeight = d => ROLE[d.behavior]?.[1] || 0.1;
+  function pickWeighted(rows, weight) {
+    let total=rows.reduce((n,d)=>n+weight(d),0);
+    if (!(total>0)) return null;
+    let r=Math.random()*total;
+    for (const d of rows) { r-=weight(d); if(r<0)return d; }
+    return rows[rows.length-1];
+  }
+
+  // Keep original random per-tier cast and its regional composition, but make
+  // each scheduled family/role available when an appropriate native template
+  // exists. Supplement only missing/too-late groups using unchanged candidates
+  // from their actual BST tier; never change a species' role for this scheduler.
+  // Any runner still comes from the original per-tier runner promotion.
+  function fillWaveCast() {
+    const candidatesByTier=TIERS.map((tier,ti)=>candidates(tier).map(p=>({ti,d:defFor(p,tier,ti)})));
+    const existing=()=>cast.flatMap((tr,ti)=>tr.list.map(d=>({ti,d})));
+    const from=r=>Math.max(TIERS[r.ti].from,nominalStage(r.d));
+    function ensure(matches, at) {
+      if(existing().some(r=>matches(r.d)&&from(r)<=at))return;
+      const choices=candidatesByTier.flat().filter(r=>matches(r.d));
+      if(!choices.length)return;
+      const first=Math.min(...choices.map(from));
+      if(existing().some(r=>matches(r.d)&&from(r)<=Math.max(at,first)))return;
+      const early=choices.filter(r=>from(r)<=Math.max(at,first));
+      const own=early.filter(r=>G.DEX_BY[r.d.dex].gen===runGen);
+      const chosen=G.U.pick(own.length ? own : early);
+      if(chosen && !cast[chosen.ti].list.some(d=>d.dex===chosen.d.dex&&d.behavior===chosen.d.behavior))cast[chosen.ti].list.push(chosen.d);
+    }
+    // Do not fill the entire global roster for every region. Retain the
+    // small randomized cast, while guaranteeing the deliberately simple
+    // opening and a native role where the rolled cast would omit it.
+    for(const family of ['grunt-minor','grunt-heavy','elite-minor','jackal'])
+      ensure(d=>familyOf(d)===family,FAMILY[family][0]);
+    for(const [role,[at]] of Object.entries(ROLE))ensure(d=>d.behavior===role,at);
+    // Two starter variants where possible keep regional randomization from
+    // turning into a single-species wave even in an all-Grunt opening.
+    const earlyGrunts=candidatesByTier[0].map(r=>r.d).filter(d=>familyOf(d)==='grunt-minor'&&d.behavior==='chase');
+    if(runGen)for(const same of [true,false]){
+      const within=d=>(G.DEX_BY[d.dex].gen===runGen)===same;
+      if(!cast[0].list.some(d=>earlyGrunts.some(s=>s.dex===d.dex)&&within(d))){
+        const pool=earlyGrunts.filter(within);
+        if(pool.length)cast[0].list.push(G.U.pick(pool));
+      }
+    }
+  }
+  function starterFallback() {
+    return candidates(TIERS[0]).map(p=>defFor(p,TIERS[0],0)).find(d=>familyOf(d)==='grunt-minor'&&d.behavior==='chase') || null;
+  }
+  // Family weight does not increase simply because a tier rolled multiple
+  // species of the same class. Slow infantry remains common; fast/long-range
+  // and elite/support classes remain rare even after their introduction.
+  function wavePick(rows,t,allow=()=>true) {
+    const active=rows.filter(row=>eligible(row.d,t)&&allow(row.d));
+    function group(list) {
+      const groups=new Map();
+      for(const row of list){
+        const family=familyOf(row.d);
+        if(!groups.has(family))groups.set(family,[]);
+        groups.get(family).push(row);
+      }
+      return [...groups];
+    }
+    function familyWeight([f,defs]){
+      const [at,w]=FAMILY[f]||[FIELD_S,0.1];
+      const maturation=at===0?1:0.35+0.65*G.U.clamp((t-at)/120,0,1);
+      // Average role weight, not number of aliases/variants in the class.
+      return w*maturation*defs.reduce((sum,r)=>sum+roleWeight(r.d),0)/defs.length;
+    }
+    let groups=group(active);
+    if(runGen){
+      const own=group(active.filter(r=>G.DEX_BY[r.d.dex].gen===runGen));
+      const other=group(active.filter(r=>G.DEX_BY[r.d.dex].gen!==runGen));
+      // Keep the native 70% regional preference once suitable forces are
+      // established. Smoothly grow into it when a region's first class is
+      // introduced; a lone newly unlocked sniper/support unit cannot become
+      // 70% of an early wave just because it is the only local candidate.
+      if(own.length&&other.length){
+        const mass=own.reduce((sum,g)=>sum+familyWeight(g),0);
+        const chance=G.REGIONS.ownGenerationChance*Math.min(1,mass/4);
+        groups=Math.random()<chance?own:other;
+      }
+    }
+    const picked=pickWeighted(groups,familyWeight);
+    if(!picked)return null;
+    return pickWeighted(picked[1],r=>roleWeight(r.d)*r.w)?.d || null;
   }
 
   // There is no extra-time mode after minute60:
@@ -180,8 +323,8 @@ G.Enemies = (() => {
   }
 
   function scale(t) {
-    const k = earlyK(t);
-    return { hp: (1 + t / 95) * k, dmg: (1 + t / 420) * k, spd: 1 + Math.min(0.35, t / 1400) };
+    const k = earlyK(t), curve = G.EventMode?.active ? t : fieldCurve(t);
+    return { hp: (1 + curve / 95) * k, dmg: (1 + curve / 420) * k, spd: 1 + Math.min(0.35, curve / 1400) };
   }
 
   /* G.EARLY_HP: health of an ordinary enemy appearing at run second t, against full strength (no G.EARLY_EASE): k until
@@ -204,49 +347,39 @@ G.Enemies = (() => {
   const NO_HORDE = new Set(['bomber', 'healer', 'shielder', 'summoner']);
   /* Types with enough eligible current-tier species for a typed horde. */
   function hordeTypes(t) {
-    const all = candidates(TIERS[tierAt(t)]).filter(p => !NO_HORDE.has(behaviorOf(p)));
+    const ti=tierAt(t),tier=TIERS[ti];
+    const all = candidates(tier).filter(p => !NO_HORDE.has(behaviorOf(p))&&eligible(defFor(p,tier,ti),t));
     return Object.keys(G.U.TYPE_COLOR).filter(ty => all.filter(p => p.types.includes(ty)).length >= 3);
   }
   /* Up to four species of one type using current-tier stats. */
   function hordeDefs(type, t) {
     const ti = tierAt(t);
-    const pool = candidates(TIERS[ti]).filter(p => p.types.includes(type) && !NO_HORDE.has(behaviorOf(p)));
+    const pool = candidates(TIERS[ti]).filter(p => p.types.includes(type) && !NO_HORDE.has(behaviorOf(p))&&eligible(defFor(p,TIERS[ti],ti),t));
     return regionalCast(G.U.pickN(pool, 4),pool).map(p => defFor(p, TIERS[ti], ti));
   }
 
-  /* Enemy pool available at simulation time t. */
-  function bagAt(t) {
-    // A typed horde temporarily replaces ordinary appearances with its own type pool.
+  /* Active field pool: prior families/tier definitions remain eligible.
+     A typed horde uses its own already-eligible pool for its event duration. */
+  function waveRows(t) {
     const horde = G.Events && G.Events.bag();
-    if (horde) return horde;
+    if (horde) return horde.map(d=>({d,w:1}));
     if (!cast) rollRun();
-    const bag = [];
-    for (const tier of cast) {
-      if (t < tier.from) continue;
-      const w = t - tier.from > 260 ? 3 : 10;       // Reduce the contribution of older tiers.
-      for (const e of tier.list) for (let i = 0; i < w; i++) bag.push(e);
-    }
-    return bag.length ? bag : cast[0].list;
+    return cast.flatMap(tier=>t<tier.from?[]:tier.list.filter(d=>eligible(d,t))
+      .map(d=>({d,w:0.3+0.7*Math.max(0,1-(t-tier.from)/540)})));
   }
-
-  function pickAt(t) {
-    if(!runGen)return G.U.pick(bagAt(t));
-    if(!cast)rollRun();
-    const horde=G.Events&&G.Events.bag();
-    if(horde)return pickRegional(horde);
-    const active=cast.filter(tr=>t>=tr.from);
-    if(!active.length)return pickRegional(cast[0].list);
-    const weight=tr=>tr.list.length*(t-tr.from>260?3:10);
-    let r=Math.random()*active.reduce((n,tr)=>n+weight(tr),0);
-    for(const tr of active){r-=weight(tr);if(r<0)return pickRegional(tr.list);}
-    return pickRegional(active[active.length-1].list);
+  function bagAt(t) {
+    const rows=waveRows(t);
+    return rows.length?rows.map(r=>r.d):[starterFallback()].filter(Boolean);
+  }
+  function pickAt(t,allow=G.Spawner?.canSpawnRole) {
+    return wavePick(waveRows(t),t,allow) || starterFallback();
   }
 
   /* Cast dex IDs appearing soon, used for sprite preloading. */
   function upcomingDex(t, ahead = 60) {
     if (!cast) rollRun();
     const out = [];
-    for (const tier of cast) if (tier.from <= t + ahead) for (const e of tier.list) out.push(e.dex);
+    for (const tier of cast) if (tier.from <= t + ahead) for (const e of tier.list) if(eligible(e,t+ahead)) out.push(e.dex);
     for (const b of bosses) if (b.at <= t + ahead) out.push(b.dex);
     return out;
   }
@@ -255,8 +388,8 @@ G.Enemies = (() => {
   function resumeDef(dex, t) { const p = G.DEX_BY[dex]; if (!p || !G.SPRITE_META[dex]) return null; const ti = tierAt(t); return defFor(p, TIERS[ti], ti); }
 
   return { captureSolo() { return {cast,bosses,runGen}; },
-    restoreSolo(s) { ({cast,bosses,runGen}=s); },  resumeDef, duelCheckpoint(s) { if (s) ({ cast, bosses, runGen } = s); return { cast, bosses, runGen }; },
-    ROLE_CAP, TIERS, BOSS_SLOTS, rollRun, earlyK, earlyHp, earlyHpScaled, scale, bossScale, bagAt, pickAt, pickCrowd:()=>{if(!cast)rollRun();return pickRegional(cast[0].list);}, upcomingDex, candidates, hordeTypes, hordeDefs,
+    restoreSolo(s) { ({cast,bosses,runGen}=s); spaceFamilyStarts(); },  resumeDef, duelCheckpoint(s) { if (s) { ({ cast, bosses, runGen } = s); spaceFamilyStarts(); } return { cast, bosses, runGen }; },
+    ROLE_CAP, TIERS, BOSS_SLOTS, FIELD_S, FAMILY, ROLE, stage, eligible, fieldProgress, rollRun, earlyK, earlyHp, earlyHpScaled, scale, bossScale, bagAt, pickAt, pickCrowd:()=>{if(!cast)rollRun();return pickRegional(cast[0].list.filter(d=>d.behavior==='chase'&&familyOf(d)==='grunt-minor')) || starterFallback();}, upcomingDex, candidates, hordeTypes, hordeDefs,
     get BOSSES() { if (!bosses) rollRun(); return bosses; },
     get cast() { if (!cast) rollRun(); return cast; }
   };

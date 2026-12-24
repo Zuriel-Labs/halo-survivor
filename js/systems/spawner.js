@@ -6,7 +6,7 @@ G.Spawner = (() => {
   const CAP = 64, ELITE_FROM = 0.85;
   // Existing density tuning uses fewer but stronger creatures
   // to keep the scene readable while retaining health, damage and XP pressure.
-  const DENSITY = 0.24, DMG_K = 2.4, XP_K = 5.6;
+  const DMG_K = 2.4, XP_K = 5.6;
   // Give early builds time to grow before restoring full late-run durability.
   // 1.1b: difficulty altars add their health step (G.MapObj.hardK) on top.
   const megaK = t => G.MegaMode?.enemyFactor?.(G.Game?.player, t) ?? 1;   // 1.45b: Mega-mode x2..x3, 1 otherwise
@@ -20,12 +20,12 @@ G.Spawner = (() => {
   let shinyRun = 0;
   let crowdT = 0;
   let heldBoss = null;   // HOTFIX-rift: a boss claim answered while play was paused, spawned once play resumes.
-  let acc = 0, bossIdx = 0, surgeT = 32, announce = null, announceT = 0, preloadT = 0;
+  let acc = 0, bossIdx = 0, surgeT = 120, announce = null, announceT = 0, preloadT = 0;
   let forceShiny = 0;           // Test hook: force the next N shiny appearances.
 
   function reset(regionId = null) {
     crowdT = 0;
-    heldBoss = null; acc = 0; bossIdx = 0; surgeT = 32; announce = null; announceT = 0; preloadT = 0;
+    heldBoss = null; acc = 0; bossIdx = 0; surgeT = 120; announce = null; announceT = 0; preloadT = 0;
     shinyRun = 0;
     G.Enemies.rollRun(regionId);
     G.Sprites.preload(G.Enemies.upcomingDex(0, 80));
@@ -33,20 +33,24 @@ G.Spawner = (() => {
 
   /* Enemy spawn rate at the current simulation time. */
   function rate(t) {
-    return (1.6 + t * 0.028 + Math.pow(t / 60, 1.6) * 0.5) * DENSITY * (t < G.DIFFICULTY.densityUntil ? G.DIFFICULTY.density : 1)
+    // Ramp continuously to the field finale, not exponentially in the first minutes.
+    return G.U.lerp(0.43,3.6,G.Enemies.fieldProgress(t))
       * (G.MapObj ? G.MapObj.hardK.enemies : 1);                    // 1.1b difficulty altars.
   }
 
-  function damageFactor(t) {
+  function damageFactor(t, ordinaryField = false) {
     const c=G.DIFFICULTY;
     if (!Number.isFinite(t)) t = 0;   // 1.45b: never NaN on bad input
-    return (c.damage+(1-c.damage)*G.U.clamp((t-c.damageUntil)/(c.damageFull-c.damageUntil),0,1))*megaK(t);
+    const progress=ordinaryField ? G.Enemies.fieldProgress(t) : G.U.clamp((t-c.damageUntil)/(c.damageFull-c.damageUntil),0,1);
+    // Lighten early rank-and-file contact/shot damage without reducing their XP or altering boss/arena attacks.
+    const start=ordinaryField?0.50:c.damage;
+    return (start+(1-start)*progress)*megaK(t);
   }
 
   function spawnCrowd(pl,t) {
     const picked=G.Enemies.pickCrowd();
     if(!picked)return;
-    const def=capRole(picked);
+    const def=picked;
     const pt=freePoint(pl,Math.random()*Math.PI*2,isFlyer(def),G.Sprites.bodyRadius(def.dex));
     if (!pt) return;
     const e=new G.Enemy(def,...pt,scaled(G.Enemies.scale(t),hpK(t)));
@@ -105,17 +109,17 @@ G.Spawner = (() => {
 
   function isFlyer(def) { return G.Sprites.hovers(def.dex); }
 
-  /* Support roles are capped while alive (G.Enemies.ROLE_CAP); a spawn over the cap becomes an ordinary chaser. */
-  function capRole(def) {
+  /* Support roles are capped while alive; select another eligible enemy instead of changing this enemy's visual/behavior class. */
+  function canSpawnRole(def) {
     const cap = G.Enemies.ROLE_CAP[def.behavior];
-    if (!cap) return def;
+    if (!cap) return true;
     let n = 0;
     for (const e of G.EnemyMgr.all()) if (!e.dead && !e.boss && e.behavior === def.behavior) n++;
-    if (n < cap) return def;
-    const d = Object.assign({}, def, { behavior: 'chase' });
-    delete d.shotDmg; delete d.shotCd; delete d.range; delete d.minion;
-    return d;
+    return n < cap;
   }
+  // Public compatibility helper; callers can ask if a definition is eligible
+  // without turning an Engineer into an unplanned infantry visual class.
+  function capRole(def) { return canSpawnRole(def) ? def : null; }
 
   function rollShiny(dex) {
     if (!G.Sprites.hasShiny(dex)) return false;
@@ -126,9 +130,9 @@ G.Spawner = (() => {
   }
 
   function spawnOne(pl, t, angle) {
-    const picked = G.Enemies.pickAt(t);
+    const picked = G.Enemies.pickAt(t,canSpawnRole);
     if(!picked)return null;
-    const def = capRole(picked);
+    const def = picked;
     const pt = freePoint(pl, angle == null ? Math.random() * 6.2832 : angle, isFlyer(def), G.Sprites.bodyRadius(def.dex));
     if (!pt) return null;
     const shiny = rollShiny(def.dex);
@@ -205,7 +209,7 @@ G.Spawner = (() => {
     // Extra weak tier-0 population: separate from the ordinary cap.
     crowdT -= dt;
     if (crowdT<=0) {
-      crowdT=G.CROWD.interval;
+      crowdT=G.U.lerp(2.5,G.CROWD.interval,G.Enemies.fieldProgress(t))*(bossFight?2:1);
       const all=G.EnemyMgr.all().filter(e=>!e.dead),cam=G.Camera;
       const visible=all.filter(e=>!e.crowd && cam.baseSees(e.x,e.y,0)).length;
       if (visible<CAP && all.filter(e=>e.crowd).length<G.CROWD.cap) spawnCrowd(anchor(),t);
@@ -222,10 +226,10 @@ G.Spawner = (() => {
     // Surge.
     if (!bossFight) surgeT -= dt;
     if (surgeT <= 0) {
-      surgeT = G.U.rand(38, 56);
+      surgeT = G.U.rand(88, 112);
       const base = Math.random() * 6.2832;
       const target = anchor();
-      const n = Math.min(CAP - G.EnemyMgr.count, Math.round((14 + Math.floor(t / 22)) * G.Coop.scaleRate(players.length) * 0.4));
+      const n = Math.min(CAP - G.EnemyMgr.count, Math.round(G.U.lerp(3,12,G.Enemies.fieldProgress(t)) * G.Coop.scaleRate(players.length)));
       for (let i = 0; i < n; i++) spawnOne(target, t, base + G.U.rand(-0.55, 0.55));
       say(G.L('text.c155448810'), 2.2);
       G.Audio.sfx('surge');
@@ -268,7 +272,7 @@ G.Spawner = (() => {
       heldBoss:heldBoss?{at:heldBoss.b.at,issued:heldBoss.issued||null,t:heldBoss.t}:null}; },
     restoreSolo(s) { ({shinyRun,crowdT,acc,bossIdx,surgeT,announce,announceT,preloadT}=s);
       const h=s.heldBoss,b=h&&G.Enemies.BOSSES[bossIdx];
-      heldBoss=b&&b.at===h.at?{b,restored:true,issued:h.issued,t:h.t}:null; },  duelCheckpoint(s) { if (s) ({ shinyRun, crowdT, acc, bossIdx, surgeT, announce, announceT, preloadT } = s); return { shinyRun, crowdT, acc, bossIdx, surgeT, announce, announceT, preloadT }; },  damageFactor, reset, update, ahead, burst, tickBanner, banner, say, rate, capRole, SHINY_RATE, CAP, edgeFx,
+      heldBoss=b&&b.at===h.at?{b,restored:true,issued:h.issued,t:h.t}:null; },  duelCheckpoint(s) { if (s) ({ shinyRun, crowdT, acc, bossIdx, surgeT, announce, announceT, preloadT } = s); return { shinyRun, crowdT, acc, bossIdx, surgeT, announce, announceT, preloadT }; },  damageFactor, reset, update, ahead, burst, tickBanner, banner, say, rate, capRole, canSpawnRole, SHINY_RATE, CAP, edgeFx,
            /* T036 Endless (js/systems/endless.js): one ordinary appearance at curve time t for a solo player; null when no point fits. */
            spawnEnemy(pl, t) { players = [pl]; return spawnOne(pl, t); },
            /* Test hook (1.15a): edge spawn effects drawn so far. */
@@ -277,7 +281,7 @@ G.Spawner = (() => {
            debugSkipTo(t) {
              if (!Number.isFinite(t) || t < 0) return;
              while (G.Enemies.BOSSES[bossIdx] && G.Enemies.BOSSES[bossIdx].at <= t) bossIdx++;
-             acc = 0; surgeT = 32; crowdT = G.CROWD.interval; preloadT = 0;
+             acc = 0; surgeT = 120; crowdT = G.CROWD.interval; preloadT = 0;
            },
            debugForceShiny(n = 1) { forceShiny = n; },
            /* Test hook (1.1a): spawn the i-th scheduled boss now; returns the enemy. */

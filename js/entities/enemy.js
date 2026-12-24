@@ -336,7 +336,10 @@
       const packFromX=this.x,packFromY=this.y;
       try {
       this.healLockT=Math.max(0,this.healLockT-dt);
-      const factor=G.Spawner.damageFactor(G.Game.st.time);
+      const endlessClock=G.Endless?.curveTime;
+      const field=!this.boss&&!this.judge&&!this.legend&&!G.EventMode?.active&&!G.Rift?.inArena&&!G.Judgment?.active&&this.behavior!=='thief';
+      const curveClock=field&&endlessClock!=null?endlessClock:G.Game.st.time;
+      const factor=G.Spawner.damageFactor(curveClock,field);
       this.dmg *= factor/(this.protoDamageFactor || 1);
       this.protoDamageFactor=factor;
       // Off-screen enemies still move and think but need not animate.
