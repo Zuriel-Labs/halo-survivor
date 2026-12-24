@@ -1,5 +1,5 @@
 /* Installable app service worker. Game code uses network-first with cached fallback. Sprites, icons and fonts are cached on demand. External services and /api/ requests bypass this cache. */
-const CODE = 'halo-0.3.4-code-v1', ART = 'halo-0.3.4-art-v1';
+const CODE = 'halo-0.3.5-code-v1', ART = 'halo-0.3.5-art-v1';
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CODE).then(c => c.addAll(['./', './index.html', './css/style.css', './manifest.webmanifest'])).catch(() => {}));
