@@ -38,7 +38,7 @@ try{
  await p.reload({waitUntil:"domcontentloaded",timeout:60000});await p.waitForFunction(()=>G.PUBLIC_VERSION==='0.3.0-alpha',{},{timeout:60000});
  await p.waitForFunction(async()=>!(await caches.keys()).includes('halo-0.2.1-code-v1'),{},{timeout:30000});
  const after=await p.evaluate(async()=>{await navigator.serviceWorker.ready;return {save:JSON.parse(localStorage.getItem('ps.save.halo-pristine-local')),caches:await caches.keys(),version:G.PUBLIC_VERSION,loaded:await G.HaloAttackArt.ready};});
- assert.equal(after.save.partner,before.save.partner);assert.equal(after.save.created,before.save.created);assert.equal(after.save.stats.runs,7);assert.equal(after.loaded,true);assert.ok(after.caches.includes('halo-0.3.0-code-v2'));assert.ok(!after.caches.includes('halo-0.2.1-code-v1'));
+ assert.equal(after.save.partner,before.save.partner);assert.equal(after.save.created,before.save.created);assert.equal(after.save.stats.runs,7);assert.equal(after.loaded,true);assert.ok(after.caches.includes('halo-0.3.0-code-v3'));assert.ok(!after.caches.includes('halo-0.2.1-code-v1'));
  assert.deepEqual(errors,[]);console.log('PASS real service worker upgrade 0.2.1→0.3.0 with existing profile and save stats preserved:',after.version,after.caches);
  await c.close();
 }finally{await b.close();await new Promise(done=>s.close(done));}

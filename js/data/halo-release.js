@@ -75,13 +75,28 @@
   ja:['作戦：武器射撃','オリジナルの曳光弾、プラズマ弾、ニードラー結晶、爆発、ブレード、エネルギー効果で共通攻撃を刷新。','敵弾、命中、共通特殊技、追加武器に新しい画像を使用し、危険の予告は維持。','ニードラー弾は標的を追尾し、命中時にダメージを与えた後で爆発。プラズマグレネードは付着して爆発します。他の数値とセーブは変更していません。']
  };
  for(const [locale,values] of Object.entries(attackRows))G.HaloLocales.extend(locale,Object.fromEntries(attackKeys.map((k,i)=>[k,values[i]])));
+ const supportRelease={
+  en:'New individual arsenal icons, friendly UNSC/ODST/Arbiter encounters, tactical intelligence and credit art, and region-specific world props. Contact boundaries match the native world collision.',
+  es:'Nuevos iconos de arsenal, aliados UNSC/ODST/Inquisidor, inteligencia y créditos tácticos, y objetos del mundo por región. Los límites coinciden con la colisión nativa.',
+  'pt-BR':'Novos ícones do arsenal, aliados UNSC/ODST/Árbitro, inteligência e créditos, e objetos regionais. Os limites correspondem à colisão nativa.',
+  fr:'Nouvelles icônes d’arsenal, alliés UNSC/ODST/Arbiter, renseignement et crédits, et objets régionaux. Les limites correspondent aux collisions natives.',
+  de:'Neue Waffenicons, UNSC/ODST/Gebieter-Verbündete, Aufklärung und Guthaben sowie regionale Weltobjekte. Kontaktgrenzen entsprechen den nativen Kollisionen.',
+  it:'Nuove icone arsenale, alleati UNSC/ODST/Arbiter, intelligence e crediti, oggetti regionali. I confini corrispondono alle collisioni native.',
+  tr:'Yeni silah simgeleri, UNSC/ODST/Arbiter müttefikleri, istihbarat ve kredi görselleri, bölgesel dünya nesneleri. Temas sınırları asli çarpışmayla eşleşir.',
+  vi:'Biểu tượng vũ khí mới, đồng minh UNSC/ODST/Arbiter, tình báo và tín dụng, vật thể theo khu vực. Ranh giới tiếp xúc khớp va chạm gốc.',
+  ru:'Новые иконки оружия, союзники ККОН/ODST/Арбитр, тактические данные и кредиты, региональные объекты. Границы соответствуют исходным коллизиям.',
+  zh:'全新独立武器图标、UNSC/ODST/神风烈士盟友、战术情报与点数图像、区域道具。接触边界与原生碰撞匹配。',
+  'zh-Hant':'全新獨立武器圖標、UNSC/ODST/神風烈士盟友、戰術情報與點數圖像、區域道具。接觸邊界與原生碰撞匹配。',
+  ja:'武器専用アイコン、UNSC/ODST/アービターの味方、戦術情報とクレジット、地域別のオブジェクトを刷新。接触境界は元の当たり判定に一致。'
+ };
+ for(const [locale,copy] of Object.entries(supportRelease))G.HaloLocales.extend(locale,{'halo.release.030.support':copy});
  G.PUBLIC_VERSION='0.3.0-alpha';
- const changelog=[{version:G.PUBLIC_VERSION,date:'2026-12-23',new:['halo.release.030.art'],chg:['halo.release.030.cues'],fix:['halo.release.030.same']},
+ const changelog=[{version:G.PUBLIC_VERSION,date:'2026-12-23',new:['halo.release.030.art','halo.release.030.support'],chg:['halo.release.030.cues'],fix:['halo.release.030.same']},
   {version:'0.2.1-alpha',date:'2026-12-23',chg:['halo.release.021.change'],fix:['halo.release.021.fix','halo.release.021.same']},
   {version:'0.2.0-alpha',date:'2026-12-23',new:['halo.release.new'],chg:['halo.release.change'],fix:['halo.release.fix','halo.release.pending']},
   {version:'0.1-alpha',date:'2026-12-23',new:['halo.release.priorNew'],chg:['halo.release.priorChange'],fix:['halo.release.priorFix']}];
  G.HALO_CHANGELOG=changelog;
- const articles=[{id:'halo-0.3.0-alpha',tag:'new',date:'2026-12-23',title:'halo.release.030.title',items:['halo.release.030.art','halo.release.030.cues','halo.release.030.same']},
+ const articles=[{id:'halo-0.3.0-alpha',tag:'new',date:'2026-12-23',title:'halo.release.030.title',items:['halo.release.030.art','halo.release.030.support','halo.release.030.cues','halo.release.030.same']},
   {id:'halo-0.2.1-alpha',tag:'patch',date:'2026-12-23',title:'halo.release.021.title',items:['halo.release.021.fix','halo.release.021.change','halo.release.021.same']},
   {id:'halo-0.2.0-alpha',tag:'new',date:'2026-12-23',title:'halo.release.title',items:['halo.release.new','halo.release.change','halo.release.fix','halo.release.pending']},
   {id:'halo-0.1-alpha',tag:'patch',date:'2026-12-23',title:'halo.release.priorTitle',items:['halo.release.priorNew','halo.release.priorChange','halo.release.priorFix']}];
