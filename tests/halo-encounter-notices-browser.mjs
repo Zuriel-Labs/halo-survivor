@@ -36,8 +36,14 @@ try{for(const [mode,w,h,v2,lang] of modes.filter(m=>!process.env.CASE||m[0]===pr
      return orig.call(this,text,x,y,...rest)
    };
    // Spawn the native rescue through its scheduler hook, relocate only visual fixture to an off-screen position.
+   G.Spawner.say('',0,true);
    for(let i=0;i<8&&!G.Events.lostRef;i++)G.Events.debugStart('lost');
    const l=G.Events.lostRef,p=G.Game.player;l.x=p.x+2200;l.y=p.y-1000;l.tx=p.x-2200;l.ty=p.y+500;l.grant=false;
+ });
+ await p.waitForTimeout(350);
+ assert.ok(await p.evaluate(()=>G.Spawner.banner()?.text.includes(G.L('halo.support.lostName'))));
+ if(out)await p.screenshot({path:resolve(out,'encounter-native-'+mode+'.png')});
+ await p.evaluate(()=>{
    G.Spawner.say('',0,true);
    G.Spawner.say('TRANSMISSION '+('ALPHA BRAVO CHARLIE DELTA ECHO FOXTROT GOLF HOTEL INDIA JULIET KILO LIMA '),4,true);
    G.Spawner.say('SECOND TRANSMISSION',4,true);
@@ -66,6 +72,8 @@ try{for(const [mode,w,h,v2,lang] of modes.filter(m=>!process.env.CASE||m[0]===pr
  // New event identity must not inherit a previous map tracking ticket.
  const retired=await p.evaluate(()=>{for(let i=0;i<8&&!G.Events.lostRef;i++)G.Events.debugStart('lost');const l=G.Events.lostRef;if(!l)return false;G.HudMap.toggle({kind:'lost',ref:l});l.t=121;G.Events.update(.001,[G.Game.player],G.Game.st.time);return !G.HudMap.tracked.some(t=>t.kind==='lost');});
  assert.ok(retired);
+ const completed=await p.evaluate(()=>{for(let i=0;i<8&&!G.Events.lostRef;i++)G.Events.debugStart('lost');const l=G.Events.lostRef,pl=G.Game.player;if(!l)return false;l.grant=false;l.x=pl.x;l.y=pl.y;l.tx=pl.x;l.ty=pl.y;G.Events.update(.001,[pl],G.Game.st.time);G.Events.update(.001,[pl],G.Game.st.time);return !G.Events.lostAt&&!G.HudMap.targets().some(t=>t.kind==='lost');});
+ assert.ok(completed);
  const persistent=await p.evaluate(()=>{G.Spawner.say('RECONNECTING',999,true);const a=G.Spawner.banner()?.text;G.Spawner.say('',0,true);return[a,G.Spawner.banner()]});assert.deepEqual(persistent,['RECONNECTING',null]);
  assert.deepEqual(errors,[]);assert.deepEqual(missing,[]);assert.deepEqual(external,[]);
  console.log('PASS',mode,lang,JSON.stringify(result),JSON.stringify(followed));await c.close();
