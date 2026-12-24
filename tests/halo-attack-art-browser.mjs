@@ -3,6 +3,7 @@ import {mkdir,readFile} from 'node:fs/promises';
 import {resolve,extname} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 const {chromium}=createRequire(import.meta.url)('playwright');
 const ref='a5070baf89429a46b630efa872e2f1cabccb42bc',root=process.cwd(),origin='https://halo-attack-test.invalid',out=process.env.SCREENSHOT_DIR||'../halo-attack-evidence';
 await mkdir(out,{recursive:true});
@@ -23,7 +24,7 @@ async function setup(baseline=false){
 }
 const audit=p=>p.evaluate(async()=>{
  const hash=async v=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(v)))),b=>b.toString(16).padStart(2,'0')).join('');
- const clean=m=>{const c=JSON.parse(JSON.stringify(m));for(const k of ['name','desc','baseName'])delete c[k];return c;};
+ const clean=m=>JSON.parse(JSON.stringify(m,(k,v)=>['name','desc','baseName','evoName','needName'].includes(k)||(k==='t'&&typeof v==='string')?undefined:v));
  return { moves:G.Moves.ALL.map(clean),typeMatrix:G.U.TYPE_MATRIX||G.U.TYPES, flags:G.PROTO, dex:G.DEX.map(({name,...v})=>v),base:G.SPRITE_META,
   biteRects: Array.from({length:120},(_,i)=>Recipe310.biteRects({chain:[{x:60,y:8,tb:.12}],bodyH:30,jawS:3},0,i/60)),
   kind:[...new Set(G.Moves.ALL.map(m=>m.kind))].sort(),
@@ -32,13 +33,22 @@ const audit=p=>p.evaluate(async()=>{
 });
 try{
  const base=await setup(true);const before=await audit(base.p);await base.c.close();
- const {c,p}=await setup();const after=await audit(p);assert.deepEqual(after,before);
+ const {c,p}=await setup();const after=await audit(p);
+ for(const key of Object.keys(before)){const digest=v=>createHash('sha256').update(JSON.stringify(v)??'undefined').digest('hex');assert.equal(digest(after[key]),digest(before[key]),'Non-presentation field differs: '+key);}
  assert.equal(after.moves.length,114);assert.ok(after.biteRects.some(r=>r.length>0),'nonempty original bite mask must be exercised');console.log('Unchanged combat functions and every move-level record matched; kinds:',after.kind.join(', '));
  assert.equal(await p.evaluate(()=>G.HaloAttackArt.ready),true);
  const mapping=await p.evaluate(()=>{
   const A=G.HaloAttackArt, rows=G.Moves.ALL.map(m=>({id:m.id,name:m.name,kind:m.kind,family:A.family(m),projectile:G.VFX.forMove(m).proj}));
   return {loaded:A.loaded(),families:A.families,rows,hostile:Object.entries(G.U.TYPE_COLOR).map(([type])=>({type,v:G.VFX.forType(type)})),pack:Object.keys(A.pack),signatures:Object.keys(A.signatureTypes)};
  });
+ const arsenal=await p.evaluate(()=>({count:Object.keys(G.HaloDynamic.arsenalFaction).length,
+   needler:[G.Moves.BY_ID.bubble.name,G.Moves.BY_ID.bubble.desc],
+   grenade:[G.Moves.BY_ID['mud-shot'].name,G.Moves.BY_ID['mud-shot'].desc],
+   sword:G.Moves.BY_ID['vine-whip'].name,
+   unique:new Set(G.Moves.ALL.map(m=>m.name)).size}));
+ assert.equal(arsenal.count,114);assert.equal(arsenal.unique,114);assert.equal(arsenal.needler[0],'Needler');
+ assert.match(arsenal.needler[1],/0\.44 s.*40%.*60%/);assert.equal(arsenal.grenade[0],'Plasma Grenade');assert.match(arsenal.grenade[1],/0\.68 s/);
+ assert.equal(arsenal.sword,'Plasma Sword');
  assert.equal(mapping.loaded.length,18);assert.equal(mapping.pack.length,14);assert.equal(mapping.rows.length,114);
  for(const m of mapping.rows)assert.ok(mapping.loaded.includes(m.family)&&m.projectile==='halo-attack-'+m.family);
  for(const t of mapping.hostile)assert.ok(mapping.loaded.includes(t.v.haloFamily));
