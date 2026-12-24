@@ -41,7 +41,7 @@ async function enterNew(p,locale,saveScreens=true){
  await login(p);await p.locator('#scr-login').waitFor({state:'visible'});
  if(saveScreens)await inspect(p,'#scr-login','login-'+locale);
  await p.click('#btn-guest');await p.locator('#first-begin').click();
- const cards=p.locator('.first-egg');assert.equal(await cards.count(),7);
+ const cards=p.locator('.first-egg');assert.equal(await cards.count(),6);
  assert.ok((await cards.first().locator('img').getAttribute('src')).includes('cryo/pod-0'));
  if(saveScreens)await inspect(p,'#scr-test','cryo-closed-'+locale,{strict:true});
  const selected=await p.evaluate(()=>{const ids=G.DB.save.firstPartner.ids;let i=ids.findIndex(d=>G.Moves.BY_ID[G.STARTER_BY[d]?.start]?.kind==='projectile');return i<0?0:i;});
