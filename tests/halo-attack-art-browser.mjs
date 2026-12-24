@@ -37,13 +37,11 @@ try{
  // Approved 0.3 balance adjustment is a single explicit data field on the sticky grenade.
  // Compare all other data and levels exactly; the mechanic suite checks the actual damage.
  let factors=0;
- for (const group of [after.moves,...after.levels]) for (const move of group) {
-   if (Object.hasOwn(move,"haloSplashPierceFactor")) {
-     assert.equal(move.id,"mud-shot");
-     assert.equal(move.haloSplashPierceFactor,0.4);
-     delete move.haloSplashPierceFactor; factors++;
-   }
- }
+ const stripApproved=(value,owner)=>{if(!value||typeof value!=="object")return;const id=value.id||owner;
+   if(Object.hasOwn(value,"haloSplashPierceFactor")){assert.equal(id,"mud-shot");assert.equal(value.haloSplashPierceFactor,0.4);delete value.haloSplashPierceFactor;factors++;}
+   for(const child of Object.values(value))stripApproved(child,id);
+ };
+ stripApproved(after.moves,null);stripApproved(after.levels,null);
  assert.ok(factors>=1,"approved grenade balance factor missing");
 
  for(const key of Object.keys(before)){const digest=v=>createHash('sha256').update(JSON.stringify(v)??'undefined').digest('hex');assert.equal(digest(after[key]),digest(before[key]),'Non-presentation field differs: '+key);}

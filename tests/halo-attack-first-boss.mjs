@@ -89,6 +89,7 @@ async function playToBoss(page){
  await page.evaluate(()=>{
   window.__haloBossDrops=[];const dropXp=G.Pickups.dropXp;
   G.Pickups.dropXp=function(x,y,value,boss,...rest){if(boss)window.__haloBossDrops.push({value});return dropXp.call(this,x,y,value,boss,...rest);};
+  const player=G.Game.player, nativeHurt=player.hurt; player.hurt=function(...args){this.hp=this.maxHp;return nativeHurt.apply(this,args);};
   window.__haloHealthGuard=setInterval(()=>{if(G.Game.state==='playing'&&G.Game.player)G.Game.player.hp=G.Game.player.maxHp;},16);G.Game.debugSpeed(6);
  });let firstChoice=false,bossSeen=false,bossClose=false,bossTime=null,bossName=null,deadline=Date.now()+180000;
  while(Date.now()<deadline){
