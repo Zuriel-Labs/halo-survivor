@@ -35,7 +35,7 @@ try{
  await boot();if(await p.locator('#btn-guest').isVisible())await p.click('#btn-guest');
  await p.waitForFunction(()=>G.PUBLIC_VERSION==='0.3.2-alpha',{},{timeout:60000});await p.locator('#scr-menu').waitFor({state:'visible'});
  await p.waitForFunction(()=>navigator.serviceWorker.controller?.state==='activated',{},{timeout:30000});
- await p.locator('#scr-changelog').waitFor({state:'visible'});assert.match(await p.locator('#cl-body').innerText(),/0\.3\.1-alpha/);await p.click('#cl-close');
+ await p.locator('#scr-changelog').waitFor({state:'visible'});assert.match(await p.locator('#cl-body').innerText(),/0\.3\.2-alpha/);await p.click('#cl-close');
  await p.reload({waitUntil:"domcontentloaded",timeout:60000});await p.waitForFunction(()=>G.PUBLIC_VERSION==='0.3.2-alpha',{},{timeout:60000});
  await p.waitForFunction(async()=>!(await caches.keys()).includes('halo-0.3.1-code-v1'),{},{timeout:30000});
  await p.locator('#scr-menu').waitFor({state:'visible'});assert.equal(await p.locator('#scr-changelog').isVisible(),false);
