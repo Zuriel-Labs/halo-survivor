@@ -9,7 +9,8 @@ function setup(seed,baseline=false){
  for(const f of files)vm.runInContext(baseline?execFileSync('git',['show',BASE+':'+f],{encoding:'utf8',maxBuffer:20e6}):fs.readFileSync(f,'utf8'),c,{filename:f});
  const G=c.G, enemies=[];
  G.Sprites={hovers:d=>!!G.SPRITE_META[d]?.hv,preload(){},bodyRadius:()=>14,hasShiny:()=>false};G.Events={bag:()=>null};G.Rift={inArena:false};G.Judgment={active:false,dps:()=>0};G.Game={st:{time:0},c8Claim:null,state:'playing'};G.C8MegaClaims={participating:()=>false};G.Camera={baseOuterRadius:()=>230,baseSees:()=>false,sees:()=>false,kick(){}};G.World={isFree:()=>true};G.Coop={scaleHp:()=>1,scaleRate:()=>1};G.Audio={sfx(){}};G.FX={ring(){}};G.EnemyMgr={all:()=>enemies,get count(){return enemies.length;},bossAlive:()=>enemies.some(e=>e.boss),add(e){enemies.push(e);}};
- G.Enemy=class {constructor(d,x,y,sc,boss=false){Object.assign(this,d,{def:d,x,y,boss,dead:false,maxHp:d.hp*sc.hp*G.DIFFICULTY.enemyHp,hp:d.hp*sc.hp*G.DIFFICULTY.enemyHp,dmg:d.dmg*sc.dmg*G.DIFFICULTY.enemyDmg});}makeGolden(){}makeShiny(){}};
+ // No solid props in this fixed-lifetime density proxy; terrain radius does not change eligibility.
+ G.Enemy=class {static terrainRadius(){return 14;}constructor(d,x,y,sc,boss=false){Object.assign(this,d,{def:d,x,y,boss,dead:false,maxHp:d.hp*sc.hp*G.DIFFICULTY.enemyHp,hp:d.hp*sc.hp*G.DIFFICULTY.enemyHp,dmg:d.dmg*sc.dmg*G.DIFFICULTY.enemyDmg});}makeGolden(){}makeShiny(){}};
  return {G,enemies};
 }
 const regions=['kanto','johto','hoenn','sinnoh','unova','kalos','alola','galar','paldea'],seeds=[173,931,1049,7861],times=[0,89,90,179,180,240,270,300,450,600,900,1199,1200,1350,1500,1620,1800];
