@@ -42,7 +42,7 @@ try{
  assert.equal(mapping.loaded.length,18);assert.equal(mapping.pack.length,14);assert.equal(mapping.rows.length,114);
  for(const m of mapping.rows)assert.ok(mapping.loaded.includes(m.family)&&m.projectile==='halo-attack-'+m.family);
  for(const t of mapping.hostile)assert.ok(mapping.loaded.includes(t.v.haloFamily));
- for(const [id,f] of [['water-gun','tracer'],['ember','plasma'],['bubble','needler'],['vine-whip','sword'],['hyper-beam','laser'],['rock-throw','rocket'],['spikes','beacon'],['ice-beam','cryo'],['mud-shot','plasma-grenade']]){
+ for(const [id,f] of [['water-gun','tracer'],['ember','plasma'],['bubble','needler'],['vine-whip','sword'],['hyper-beam','laser'],['rock-throw','rocket'],['spikes','grenade'],['ice-beam','cryo'],['mud-shot','plasma-grenade'],['razor-leaf','hardlight'],['seed-bomb','rocket'],['air-slash','rocket'],['flash-cannon','tracer']]){
    assert.equal(mapping.rows.find(m=>m.id===id).family,f,id);
  }
  console.log('Art routing:',mapping.rows.length,'moves;',mapping.hostile.length,'hostile palettes;',mapping.pack.length,'pack sprites;',mapping.signatures.length,'signature aliases');
@@ -55,7 +55,7 @@ try{
   const cv=document.createElement('canvas');cv.id='halo-attack-render-test';cv.width=1140;cv.height=680;cv.style.cssText='position:fixed;inset:40px 70px;z-index:2147483647;border:1px solid #68818a';document.body.append(cv);
   const x=cv.getContext('2d'), A=G.HaloAttackArt, V=G.VFX; x.fillStyle='#26373b';x.fillRect(0,0,cv.width,cv.height);
   x.font='bold 20px sans-serif';x.fillStyle='#d2ffff';x.fillText('HALO  /  native attack renderer at game scale',24,34);
-  const rows=G.Moves.ALL.filter(m=>['water-gun','ember','bubble','thunder-shock','rock-throw','ice-shard','sludge','energy-ball','vine-whip','body-slam','spikes','hyper-beam','discharge','aqua-ring','seed-bomb','substitute'].includes(m.id));
+  const rows=G.Moves.ALL.filter(m=>['water-gun','ember','bubble','thunder-shock','rock-throw','ice-shard','sludge','energy-ball','vine-whip','body-slam','spikes','hyper-beam','discharge','mud-shot','seed-bomb','substitute'].includes(m.id));
   G.Projectiles.clear();
   for(let i=0;i<rows.length;i++){
     const m=rows[i],xx=30+i%4*282,yy=60+(i>>2)*140,v=V.forMove(m);x.fillStyle='#33484d';x.fillRect(xx,yy,264,124);x.fillStyle='#bde8ed';x.font='15px sans-serif';x.fillText(m.name,xx+10,yy+22);

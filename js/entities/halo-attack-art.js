@@ -26,7 +26,7 @@ G.HaloAttackArt = (() => {
   const prefixes='halo-attack-', PALETTE='halo_attack_';
   const images={},ready=Promise.all(Object.keys(FAMILIES).map(name=>new Promise(resolve=>{
     const img=images[name]=new Image();img.onload=()=>resolve(name);img.onerror=()=>resolve(null);
-    img.src='assets/halo/attacks/'+name+'.png?v=attack-02';
+    img.src='assets/halo/attacks/'+name+'.png?v=attack-03';
   }))).then(results=>results.every(Boolean));
   const loaded=name=>images[name]?.complete&&images[name].naturalWidth>0;
   const TYPES={normal:'tracer',fire:'plasma',water:'tracer',grass:'tracer',electric:'shock',psychic:'hardlight',poison:'toxin',ground:'grenade',flying:'rocket',bug:'needler',rock:'rocket',ice:'cryo',fighting:'hammer',ghost:'hardlight',dragon:'plasma',fairy:'shield',steel:'tracer',dark:'hardlight',aura:'hardlight'};
@@ -51,8 +51,26 @@ G.HaloAttackArt = (() => {
   group('beacon','will-o-wisp substitute string-shot spikes toxic-spikes attack-order');
   group('cryo','ice-shard freeze-dry powder-snow');
   group('hardlight','gyro-ball scale-shot lick');
+  // Match the reviewed UNSC/Covenant/Banished/Forerunner arsenal presentation.
+  // Gameplay kinds and stable move IDs remain authoritative.
+  group('tracer','water-gun bubble-beam flash-cannon knock-off');
+  group('plasma','ember confusion hydro-pump shadow-ball dragon-breath mirror-shot will-o-wisp');
+  group('needler','bubble shadow-sneak');
+  group('shock','thunder-shock thunderbolt thunder-wave electro-ball electroweb');
+  group('rocket','rock-throw rock-slide seed-bomb air-slash sucker-punch meteor-mash');
+  group('grenade','rock-tomb spikes rollout');
+  group('plasma-grenade','mud-shot');
+  group('laser','hyper-beam psybeam solar-beam dragon-rage');
+  group('hardlight','razor-leaf energy-ball power-gem signal-beam gyro-ball bonemerang psycho-cut');
+  group('hammer','tackle quick-attack aerial-ace body-slam rapid-spin flame-charge wing-attack dynamic-punch whirlwind rolling-kick outrage play-rough metal-claw bite');
+  group('sword','vine-whip karate-chop dragon-claw night-slash u-turn');
+  group('toxin','sludge poison-sting toxic-spikes toxic acid-spray venoshock');
+  group('beacon','leaf-storm gust ancient-power substitute attack-order');
+  group('cryo','ice-shard ice-beam powder-snow freeze-dry hail avalanche');
+  group('emp','discharge hyper-voice psychic extrasensory magnitude sand-tomb whirlpool vacuum-wave ominous-wind dark-pulse night-shade disarming-voice');
+  group('shield','swords-dance agility harden aqua-ring dragon-dance fairy-wind dazzling-gleam draining-kiss metal-burst');
   const OLD={fire:'plasma',drop:'tracer',bubble:'needler',leaf:'tracer',bolt:'shock',shard:'cryo',rock:'grenade',blob:'toxin',needle:'needler',star:'hardlight',streak:'tracer',wind:'emp',web:'beacon',ring:'emp',crescent:'sword',note:'emp',impact:'explosion',claw:'sword',jaws:'hammer',arrow:'shield',ball:'hardlight',shadow:'hardlight',heart:'shield',pulseMote:'hardlight'};
-  const PACK={'fx-venoshock-burst.png':'toxin','fx-metal-burst-shards.png':'tracer','fx-avalanche-block.png':'cryo','fx-phantom-force-rift.png':'hardlight','fx-tailwind-gust.png':'emp','fx-electroweb-node.png':'beacon','fx-electroweb-thread.png':'shock','fx-knock-off-claw.png':'sword','fx-attack-order-bug.png':'beacon','fx-rollout-boulder.png':'grenade','fx-circle-throw-trail.png':'tracer','fx-circle-throw-dust.png':'explosion','fx-charm-heart.png':'shield','fx-scale-shot-scale.png':'cryo'};
+  const PACK={'fx-venoshock-burst.png':'toxin','fx-metal-burst-shards.png':'tracer','fx-avalanche-block.png':'cryo','fx-phantom-force-rift.png':'hardlight','fx-tailwind-gust.png':'emp','fx-electroweb-node.png':'beacon','fx-electroweb-thread.png':'shock','fx-knock-off-claw.png':'tracer','fx-attack-order-bug.png':'beacon','fx-rollout-boulder.png':'grenade','fx-circle-throw-trail.png':'tracer','fx-circle-throw-dust.png':'explosion','fx-charm-heart.png':'shield','fx-scale-shot-scale.png':'cryo'};
   for(const [name,[w,h,dir,spin,pal]] of Object.entries(FAMILIES)){
     V.PAL[PALETTE+name]=pal; V.SHAPES[prefixes+name]={w,h,dir:!!dir,spin:!!spin,gen(){}};
   }
@@ -104,7 +122,7 @@ G.HaloAttackArt = (() => {
   V.spins=function(shape){const n=nameOf(shape)||PACK[shape];return n?!!FAMILIES[n][3]:base.spins(shape);};
   V.frames=function(shape){const n=nameOf(shape);return n?4:base.frames(shape);};
   function beam(ctx,b,alpha,fade){
-    const n=palName(b.pal)||'laser',im=canvas(n==='shock'?'shock':n==='cryo'?'cryo':n==='plasma'?'plasma':n==='hardlight'?'hardlight':'laser');
+    const n=palName(b.pal)||'laser',im=canvas(n==='shock'?'shock':n==='cryo'?'cryo':n==='plasma'?'plasma':n==='hardlight'?'hardlight':n==='tracer'?'tracer':'laser');
     if(!im)return false;
     ctx.save();ctx.imageSmoothingEnabled=false;ctx.globalAlpha*=alpha;ctx.translate(Math.round(b.x),Math.round(b.y));ctx.rotate(Math.round(b.angle/(Math.PI/16))*Math.PI/16);
     // Preserve the cast length and width. Stretch the generated beam core
