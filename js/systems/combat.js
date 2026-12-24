@@ -950,7 +950,10 @@ G.Combat = (() => {
     const r=42,m={...G.Moves.BY_ID[p.mid],...p,type:p.mtype,id:p.mid};
     const es=G.EnemyMgr.queryCircle(p.x,p.y,r).filter(e=>!e.dead&&!G.Moves12Combat?.control(e)&&G.U.dist2(e.x,e.y,p.x,p.y)<=(r+e.r)**2);
     const prop=f.prop?.destructible&&!f.prop.dead?f.prop:null;
-    const num=es.length+(prop?1:0),budget=p.dmg*(1+Math.max(0,p.pierce|0));
+    // Native piercing upgraded later hits; the sticky AOE conversion shares each added
+    // contact's budget with a diminishing multiplier rather than duplicating full line damage.
+    const splashPierce=G.Moves.BY_ID[p.mid]?.haloSplashPierceFactor ?? 1;
+    const num=es.length+(prop?1:0),budget=p.dmg*(1+Math.max(0,p.pierce|0)*splashPierce);
     if(!num)return;
     const share=Math.min(p.dmg,budget/num);
     for(const e of es)hit(owner,e,share,color,e.x-p.x,e.y-p.y,p.knock,m);

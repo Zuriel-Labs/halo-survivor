@@ -6,7 +6,7 @@ function fixture(base=false){
  const log=[],fx=[],props=[],enemies=[];let wall=null;
  const noop=()=>{},distance=(a,b,c,d)=>(a-c)**2+(b-d)**2;
  const pl={x:-500,y:-500,hitR:10,r:10,dead:false,critChance:0,critMul:1.75,dmgDealt:0,S:{},onDealt:noop,heal:noop};
- const G={LIFT:18,U:{dist2:distance,norm:(x,y)=>{const d=Math.hypot(x,y)||1;return[x/d,y/d]},damp:(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt)),fxRandom:()=>1,TYPE_COLOR:{ground:'#555',water:'#aaf',normal:'#aaa'}},Game:{player:pl},FX:{sp:(...a)=>fx.push(a),ring:noop,burst:noop,withAlly:(_,f)=>f(),spark:noop},Types:{mult:()=>1,label:()=>null},Weather:{mult:()=>1},RunItems:{superK:()=>1},Moves:{BY_ID:{'bubble':{id:'bubble',type:'water'},'mud-shot':{id:'mud-shot',type:'ground'},'water-gun':{id:'water-gun',type:'water'}}},Camera:{baseSees:()=>true,sees:()=>true},EnemyMgr:{all:()=>enemies,queryCircle:(x,y,r)=>enemies.filter(e=>!e.dead&&distance(x,y,e.x,e.y)<=(r+e.r)**2)},World:{projectileBlock:(x,y,r)=>wall?.(x,y,r)||null,propsInCircle:(x,y,r)=>props.filter(p=>distance(x,y,p.x,p.y)<=(r+p.r)**2),damageProp:(p,d)=>{p.hp-=d;log.push(['prop',p.id,d]);}},RunStats:{damage:(id,d)=>log.push(['stat',id,d])}};
+ const G={LIFT:18,U:{dist2:distance,norm:(x,y)=>{const d=Math.hypot(x,y)||1;return[x/d,y/d]},damp:(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt)),fxRandom:()=>1,TYPE_COLOR:{ground:'#555',water:'#aaf',normal:'#aaa'}},Game:{player:pl},FX:{sp:(...a)=>fx.push(a),ring:noop,burst:noop,withAlly:(_,f)=>f(),spark:noop},Types:{mult:()=>1,label:()=>null},Weather:{mult:()=>1},RunItems:{superK:()=>1},Moves:{BY_ID:{'bubble':{id:'bubble',type:'water'},'mud-shot':{id:'mud-shot',type:'ground',haloSplashPierceFactor:0.4},'water-gun':{id:'water-gun',type:'water'}}},Camera:{baseSees:()=>true,sees:()=>true},EnemyMgr:{all:()=>enemies,queryCircle:(x,y,r)=>enemies.filter(e=>!e.dead&&distance(x,y,e.x,e.y)<=(r+e.r)**2)},World:{projectileBlock:(x,y,r)=>wall?.(x,y,r)||null,propsInCircle:(x,y,r)=>props.filter(p=>distance(x,y,p.x,p.y)<=(r+p.r)**2),damageProp:(p,d)=>{p.hp-=d;log.push(['prop',p.id,d]);}},RunStats:{damage:(id,d)=>log.push(['stat',id,d])}};
  const ctx=vm.createContext({G,console});
  for(const f of ['js/entities/projectile.js','js/systems/combat.js']){
    const code=base?globalThis.baseline[f]:fs.readFileSync(f,'utf8');vm.runInContext(code,ctx);
@@ -54,4 +54,13 @@ test('Plasma grenade sweeps walls, sticks to destructible prop, drops when enemy
 });
 test('Non-opted-in ballistic projectile unchanged',()=>{
  const f=fixture(),e=f.enemy(30,0);f.shoot('water-gun');f.step(.2);assert.equal(e.hp,990);f.step(.6);assert.equal(e.hp,990);
+});
+
+test('Upgraded sticky grenade keeps the direct hit cap, with diminishing pierce splash budget',()=>{
+ const direct=fixture(),a=direct.enemy(30,0);direct.shoot('mud-shot',{pierce:2});
+ direct.step(.2);assert.equal(a.hp,1000);direct.step(.6);assert.equal(a.hp,1000);direct.step(.1);assert.equal(a.hp,990);
+ const f=fixture(),targets=[f.enemy(30,0),f.enemy(45,0),f.enemy(45,12)];
+ f.shoot('mud-shot',{pierce:2});f.step(.2);assert.ok(f.G.Projectiles.all()[0].haloFuse);
+ f.step(.69);assert.deepEqual(targets.map(t=>+(1000-t.hp).toFixed(3)),[6,6,6]);
+ f.step(1);assert.deepEqual(targets.map(t=>+(1000-t.hp).toFixed(3)),[6,6,6]);
 });

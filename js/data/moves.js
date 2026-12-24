@@ -201,7 +201,8 @@
 
     { id: 'mud-shot', name: G.L('text.2da600af78'), type: 'ground', kind: 'nova',
       desc: G.L('text.0987ec0827'),
-      cd: 1.10, dmg: 11, speed: 200, count: 7, pierce: 0, life: 1.0, size: 9, slow: 0.4 },
+      cd: 1.10, dmg: 11, speed: 200, count: 7, pierce: 0, life: 1.0, size: 9, slow: 0.4,
+      haloSplashPierceFactor: 0.4 },
 
     { id: 'gust', name: G.L('text.bea627f8ee'), type: 'flying', kind: 'orbit',
       desc: G.L('text.3c9457fab1'),
