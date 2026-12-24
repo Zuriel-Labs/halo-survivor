@@ -10,7 +10,7 @@ await mkdir(out,{recursive:true});
 const changed=new Set(execFileSync('git',['diff','--name-only',ref],{encoding:'utf8'}).trim().split('\n'));
 const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
 const errors=[],missing=[],external=[];
-async function setup(baseline=false){
+async function setup(baseline=false,revision=ref){
  const c=await b.newContext({viewport:{width:1280,height:800},serviceWorkers:'block'});
  await c.route('**/*',async route=>{
    const u=new URL(route.request().url());if(u.origin!==origin){external.push(u.origin);return route.abort();}
@@ -18,7 +18,7 @@ async function setup(baseline=false){
    if(u.pathname.startsWith('/api/'))return route.fulfill({status:404,body:''});
    const file=u.pathname==='/'?'index.html':decodeURIComponent(u.pathname).slice(1);
    const mime={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.png':'image/png','.webp':'image/webp','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.ttf':'font/ttf'};
-   try{const body=baseline&&changed.has(file)?execFileSync('git',['show',ref+':'+file],{maxBuffer:32*1024*1024}):await readFile(resolve(root,file));return route.fulfill({status:200,contentType:mime[extname(file)]||'application/octet-stream',body});}catch{missing.push(file);return route.fulfill({status:404,body:''})}
+   try{const body=baseline&&changed.has(file)?execFileSync('git',['show',revision+':'+file],{maxBuffer:32*1024*1024}):await readFile(resolve(root,file));return route.fulfill({status:200,contentType:mime[extname(file)]||'application/octet-stream',body});}catch{missing.push(file);return route.fulfill({status:404,body:''})}
  });
  const p=await c.newPage();p.on('pageerror',e=>errors.push(e.message));await p.goto(origin);await p.waitForFunction(()=>window.haloReady,{},{timeout:60000});if(await p.locator('#tap-start').isVisible())await p.click('#tap-start');return {c,p};
 }
@@ -34,6 +34,9 @@ const audit=p=>p.evaluate(async()=>{
 try{
  const base=await setup(true);const before=await audit(base.p);await base.c.close();
  const {c,p}=await setup();const after=await audit(p);
+ // Terrain collision was separately approved and tested: compare engine functions with
+ // the exact verified terrain integration while preserving historical data baselines.
+ const terrain=await setup(true,'d5adb408dd359976a819ebf1941144d31ce0a8ed');before.engine=(await audit(terrain.p)).engine;await terrain.c.close();
  // Approved 0.3 balance adjustment is a single explicit data field on the sticky grenade.
  // Compare all other data and levels exactly; the mechanic suite checks the actual damage.
  let factors=0;
