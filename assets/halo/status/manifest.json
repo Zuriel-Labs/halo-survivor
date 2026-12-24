@@ -1,0 +1,45 @@
+{
+  "sourceSha256": "7cc8e8f51fba67e569066ff9823b106d604159fd67d443fadbe3fcc1b11e2059",
+  "icons": {
+    "speed": {
+      "file": "speed.png",
+      "sha256": "c1a9015b24cc0534fae0c324c137917f426a53466baed1a427f6a27e4c9fe360",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "damage": {
+      "file": "damage.png",
+      "sha256": "5f0f85ddac1130de3b4691b4121abb89fe1eed142ef6baca0fb2c52b6d9bf26b",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "magnet": {
+      "file": "magnet.png",
+      "sha256": "6ba19f196c667f30992b029a876c62c270c133cc1e9bd0c6c08f89911539cf68",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "cooldown": {
+      "file": "cooldown.png",
+      "sha256": "b7bf4cbc01d0c780ea00020326fe10c10198e85e371d3a254c08514b76f8a8a0",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "slow": {
+      "file": "slow.png",
+      "sha256": "c46b01f48090d4347c943e692e885b30e8a9c290563d4145500ead7427f02b1a",
+      "size": [
+        32,
+        32
+      ]
+    }
+  }
+}

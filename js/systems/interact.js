@@ -67,7 +67,8 @@ G.Interact = (() => {
     G.FX.ring(p.x, p.y - 20, 8, 90, pw.color, 0.6, 5);
     G.FX.burst(pl.x, pl.y - pl.bodyH * 0.5, pw.color, 24, 200);
     G.Audio.sfx('legend');
-    G.Spawner.say(G.L('text.b2fe418e21') + pw.name + '! ' + pw.desc + G.L('text.d078417d2d') + POWER_TIME + G.L('text.06d1d860e2'), 3, true);
+    // The authored active-effect icon and countdown in the HUD now give immediate feedback.
+    // This repeatable activation needs no duplicate full-screen text announcement.
   }
 
   /* Trigger a trap on each client. Only the authority damages enemies; the local player is affected when inside the area. */

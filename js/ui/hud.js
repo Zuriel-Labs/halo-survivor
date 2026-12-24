@@ -266,6 +266,7 @@ G.HUD = (() => {
   function scaleLayout(k) {
     const m = o => { if (o) for (const key of Object.keys(o)) if (typeof o[key] === 'number') o[key] = Math.round(o[key] * k); };
     m(lay.panel); m(lay.row); m(lay.top); m(lay.clock);
+    for (const effect of lay.effects || []) m(effect.rect);
     lay.clockX = Math.round(lay.clockX * k); lay.clockRight = Math.round(lay.clockRight * k);
     lay.scale = k;
   }
@@ -274,6 +275,7 @@ G.HUD = (() => {
     lay.scale = 1;
     lay.mode = null;
     lay.status = null;
+    lay.effects = [];
     lay.clock = null;
     ctx.save();
     ctx.textBaseline = 'alphabetic';
@@ -312,10 +314,10 @@ G.HUD = (() => {
     // in the unified band, the items row ends left of it instead of running under the plaque.
     const priceLeft = G.HudEco.price(ctx, w / k, pl, F);
     G.HudEco.items(ctx, w / k, pl, F, lay.clock && lay.clock.own ? Math.min(priceLeft, lay.clock.x) : priceLeft);
-    drawBuffs(ctx, pl);
+    drawBuffs(ctx, pl, w / k);
     ctx.restore();
     if (safe) {
-      for (const rect of [lay.panel, lay.row, lay.clock, lay.top]) rect.y += safe.top / k;
+      for (const rect of [lay.panel, lay.row, lay.clock, lay.top,...lay.effects.map(e=>e.rect)]) rect.y += safe.top / k;
     }
     if (k !== 1) scaleLayout(k);
     drawModeMarker(ctx, pl);
@@ -458,23 +460,93 @@ G.HUD = (() => {
     lay.mode = { x: 10, y, w, h: 14, text: txt };
   }
 
-  /* Buffs and the altar power share the line under the panel with held items. */  function drawBuffs(ctx, pl) {
-    const COL = { atk: '#ff6b4d', spd: '#7fe0ff', def: '#b0b8c8', regen: '#5fe08a' };
-    const LBL = { atk: G.L('ui.1fa86c7dc3'), spd: G.L('ui.0bbe74b41d'), def: G.L('ui.6dae29c06c'), regen: G.L('ui.e8314c7985') };
-    const y = lay.row.y + 3;
-    const chip = (txt, col) => {
-      ctx.font = F(800, 9);
-      const tw = Math.ceil(ctx.measureText(txt).width) + 12;
-      plaque(ctx, lay.row.x, y, tw, 13, 'rgba(27,42,107,.85)');
-      ctx.fillStyle = col; ctx.textAlign = 'left';
-      ctx.fillText(txt, lay.row.x + 6, y + 10);
-      lay.row.x += tw + 7;
-    };
-    for (const k in pl.buffs) {
-      const b = pl.buffs[k];
-      if (b.n > 0) chip(LBL[k] + ' ×' + b.n, COL[k]);
+  /* Active timed effects: static authored silhouettes with live remaining time.
+     These are presentation only; do not create another simulation clock. Reuse
+     the approved shield and medical dispenser artwork for matching effects. */
+  const effectFiles={
+    damage:'assets/halo/status/damage.png',speed:'assets/halo/status/speed.png',
+    defense:'assets/halo/ui/shield.png',regen:'assets/halo/arsenal/icons/aqua-ring.png',
+    magnet:'assets/halo/status/magnet.png',cooldown:'assets/halo/status/cooldown.png',
+    slow:'assets/halo/status/slow.png'
+  };
+  const effectImages={};
+  for(const [id,path] of Object.entries(effectFiles)){const img=new Image();img.src=path+'?v=status-035';effectImages[id]=img;}
+  // Menu and item names remain untouched. The accessible HUD text uses the
+  // actual effect, rather than a weapon ID or the original display abbreviation.
+  const effectWords={
+    en:['Active effects','Damage boost','Movement speed boost','Defense boost','Health regeneration','Pickup magnet','Faster weapon cooldown','Movement slowed','Seconds remaining','Stacks'],
+    es:['Efectos activos','Aumento de daño','Aumento de velocidad','Aumento de defensa','Regeneración de salud','Imán de recogida','Recarga de armas más rápida','Movimiento ralentizado','Segundos restantes','Acumulaciones'],
+    fr:['Effets actifs','Dégâts augmentés','Vitesse de déplacement augmentée','Défense augmentée','Régénération de santé','Aimant de collecte','Recharge des armes accélérée','Déplacement ralenti','Secondes restantes','Cumuls'],
+    de:['Aktive Effekte','Schadensbonus','Bewegungstempo erhöht','Verteidigungsbonus','Gesundheitsregeneration','Sammelmagnet','Schnellere Waffenabklingzeit','Bewegung verlangsamt','Verbleibende Sekunden','Stapel'],
+    it:['Effetti attivi','Bonus danni','Velocità di movimento aumentata','Bonus difesa','Rigenerazione salute','Magnete raccolta','Ricarica armi accelerata','Movimento rallentato','Secondi rimanenti','Accumuli'],
+    'pt-BR':['Efeitos ativos','Bônus de dano','Bônus de velocidade','Bônus de defesa','Regeneração de saúde','Ímã de coleta','Recarga de armas mais rápida','Movimento reduzido','Segundos restantes','Acúmulos'],
+    ru:['Активные эффекты','Бонус урона','Ускорение движения','Бонус защиты','Восстановление здоровья','Магнит добычи','Ускорение перезарядки','Замедление движения','Осталось секунд','Уровни эффекта'],
+    tr:['Etkin etkiler','Hasar artışı','Hareket hızı artışı','Savunma artışı','Sağlık yenilenmesi','Toplama mıknatısı','Daha hızlı silah bekleme süresi','Hareket yavaşladı','Kalan saniye','Yığınlar'],
+    vi:['Hiệu ứng đang hoạt động','Tăng sát thương','Tăng tốc di chuyển','Tăng phòng thủ','Hồi phục sức khỏe','Nam châm thu thập','Vũ khí hồi chiêu nhanh hơn','Di chuyển chậm','Số giây còn lại','Cộng dồn'],
+    ja:['有効な効果','ダメージ上昇','移動速度上昇','防御力上昇','体力回復','回収マグネット','武器クールダウン短縮','移動速度低下','残り秒数','スタック数'],
+    zh:['当前效果','伤害提升','移动速度提升','防御提升','生命恢复','拾取磁铁','武器冷却加快','移动减速','剩余秒数','叠加层数'],
+    'zh-Hant':['目前效果','傷害提升','移動速度提升','防禦提升','生命恢復','拾取磁鐵','武器冷卻加快','移動減速','剩餘秒數','疊加層數']
+  };
+  const effectOrder=['damage','speed','defense','regen','magnet','cooldown','slow'];
+  const statIcons={atk:'damage',spd:'speed',def:'defense',regen:'regen'};
+  const powerIcons={dmg:'damage',spd:'speed',mag:'magnet',cd:'cooldown'};
+  const effectFallback={damage:'+',speed:'»',defense:'◇',regen:'✚',magnet:'∪',cooldown:'⏱',slow:'↓'};
+  let accessibleSignature='',accessibleEffects=null,accessibilityHideTimer=null;
+  function describeEffects(entries){
+    if(typeof document==='undefined')return;
+    const words=effectWords[G.I18n.lang]||effectWords.en;
+    const labels=entries.map(e=>words[1+effectOrder.indexOf(e.id)]+', '+words[8]+': '+Math.ceil(e.t)+(e.stacks>1?', '+words[9]+': '+e.stacks:''));
+    const signature=[words[0],...labels].join('|');
+    if(labels.length && !accessibilityHideTimer)accessibilityHideTimer=setInterval(()=>{
+      if(G.Game?.state==='ui'||!G.Game?.player){if(accessibleEffects)accessibleEffects.hidden=true;accessibleSignature='';clearInterval(accessibilityHideTimer);accessibilityHideTimer=null;}
+    },1000);
+    if(!labels.length&&accessibilityHideTimer){clearInterval(accessibilityHideTimer);accessibilityHideTimer=null;}
+    if(signature===accessibleSignature)return;
+    accessibleSignature=signature;
+    if(!accessibleEffects){
+      accessibleEffects=document.createElement('section');accessibleEffects.id='halo-active-effects';
+      accessibleEffects.setAttribute('role','group');accessibleEffects.setAttribute('aria-live','off');
+      accessibleEffects.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;pointer-events:none';
+      document.body.appendChild(accessibleEffects);
     }
-    if (pl.power) chip(G.I18n.upper(pl.power.def.name) + ' ' + Math.ceil(pl.power.t) + 's', pl.power.def.color);
+    accessibleEffects.hidden=!labels.length;
+    accessibleEffects.setAttribute('aria-label',words[0]);
+    accessibleEffects.replaceChildren(...labels.map(label=>{const el=document.createElement('div');el.textContent=label;return el;}));
+  }
+  function drawBuffs(ctx, pl, width) {
+    const entries=[];
+    for(const [stat,id] of Object.entries(statIcons)){
+      const b=pl.buffs?.[stat];
+      if(b?.n>0&&b.t>0)entries.push({id,t:b.t,stacks:b.n,source:stat});
+    }
+    if(pl.power?.t>0&&powerIcons[pl.power.def.id])entries.push({id:powerIcons[pl.power.def.id],t:pl.power.t,source:'power'});
+    if(pl.slowT>0)entries.push({id:'slow',t:pl.slowT,source:'slow'});
+    describeEffects(entries);
+    if(!entries.length)return;
+    // Dedicated strip beneath equipment avoids the clock, price, and minimap.
+    // Wrapping stays in the left HUD region with no text badges spilling across.
+    const left=lay.panel.x, right=Math.max(left+54,Math.min(width*.48,width-8)),h=24,gap=4;
+    let x=left,y=lay.row.y+lay.row.h+4;
+    ctx.save();ctx.imageSmoothingEnabled=false;ctx.textAlign='left';
+    for(const e of entries){
+      const timer=Math.ceil(e.t)+'s';
+      ctx.font=F(800,11);
+      const w=Math.max(44,Math.ceil(ctx.measureText(timer).width)+29);
+      if(x>left&&x+w>right){x=left;y+=h+gap;}
+      plaque(ctx,x,y,w,h,e.id==='slow'?'rgba(62,32,80,.94)':'rgba(10,26,39,.94)');
+      const img=effectImages[e.id];
+      if(img?.complete&&img.naturalWidth)ctx.drawImage(img,x+1,y+1,22,22);
+      else{ctx.font=F(800,18);ctx.fillStyle='#eaf6ff';ctx.fillText(effectFallback[e.id],x+4,y+19);}
+      ctx.font=F(800,11);ctx.fillStyle='#f0f7fa';ctx.fillText(timer,x+25,y+15);
+      if(e.stacks>1){
+        ctx.font=F(800,9);ctx.textAlign='right';ctx.lineWidth=3;ctx.strokeStyle='#09111c';ctx.strokeText('×'+e.stacks,x+23,y+23);
+        ctx.fillStyle='#fff';ctx.fillText('×'+e.stacks,x+23,y+23);ctx.textAlign='left';
+      }
+      lay.effects.push({...e,rect:{x,y,w,h}});
+      x+=w+gap;
+    }
+    lay.row.h=y+h-lay.row.y;
+    ctx.restore();
   }
 
   // 12 px wave mark drawn in 2 px blocks.
@@ -551,6 +623,8 @@ G.HUD = (() => {
     let x = Math.round((w - bw) / 2) + Math.round(P / 2) + 6, y = lay.top.y + 18, barW = bw - P;
     // Narrow screens: the bar keeps clear of the minimap, left-aligned beside it, or below it when too little room is left.
     const map = G.HudMap && G.HudMap.rect;
+    if(lay.effects?.some(({rect:r})=>r.x<x+barW&&r.x+r.w>x-P-10&&r.y<y+22&&r.y+r.h>y-26))
+      y=Math.max(y,lay.row.y+lay.row.h+29);
     if (map && y - 26 < map.y + map.size && y + 14 > map.y && x + barW > map.x - 8) {
       const left = 12, room = map.x - 8 - left - P - 10;
       if (room >= 180) { x = left + P + 10; barW = room; } else y = Math.round((G.KoMegaUI?.rect?.anchor === 'minimap' ? G.KoMegaUI.rect.bottom + 4 : map.y + map.size) + 30);

@@ -1,0 +1,1 @@
+Original generated status-icon art for Halo Survivor, December 2026. Five discrete images normalized from an original generated transparent atlas, nearest pixel sampling at 32×32. Only approved existing shield and med dispenser art is reused; no external or extracted soundtrack/visual assets.
