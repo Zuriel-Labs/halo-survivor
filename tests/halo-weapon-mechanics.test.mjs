@@ -7,6 +7,14 @@ function fixture(base=false){
  const noop=()=>{},distance=(a,b,c,d)=>(a-c)**2+(b-d)**2;
  const pl={x:-500,y:-500,hitR:10,r:10,dead:false,critChance:0,critMul:1.75,dmgDealt:0,S:{},onDealt:noop,heal:noop};
  const G={LIFT:18,U:{dist2:distance,norm:(x,y)=>{const d=Math.hypot(x,y)||1;return[x/d,y/d]},damp:(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt)),fxRandom:()=>1,TYPE_COLOR:{ground:'#555',water:'#aaf',normal:'#aaa'}},Game:{player:pl},FX:{sp:(...a)=>fx.push(a),ring:noop,burst:noop,withAlly:(_,f)=>f(),spark:noop},Types:{mult:()=>1,label:()=>null},Weather:{mult:()=>1},RunItems:{superK:()=>1},Moves:{BY_ID:{'bubble':{id:'bubble',type:'water'},'mud-shot':{id:'mud-shot',type:'ground',haloSplashPierceFactor:0.4},'water-gun':{id:'water-gun',type:'water'}}},Camera:{baseSees:()=>true,sees:()=>true},EnemyMgr:{all:()=>enemies,queryCircle:(x,y,r)=>enemies.filter(e=>!e.dead&&distance(x,y,e.x,e.y)<=(r+e.r)**2)},World:{projectileBlock:(x,y,r)=>wall?.(x,y,r)||null,propsInCircle:(x,y,r)=>props.filter(p=>distance(x,y,p.x,p.y)<=(r+p.r)**2),damageProp:(p,d)=>{p.hp-=d;log.push(['prop',p.id,d]);}},RunStats:{damage:(id,d)=>log.push(['stat',id,d])}};
+ // Mock the new swept-cover contract; exact procedural geometry is verified independently by halo-terrain-browser.
+ G.World.traceSolid=(ax,ay,bx,by,r=0,ignore=null)=>{
+   const n=Math.max(1,Math.ceil(Math.hypot(bx-ax,by-ay)/.25));
+   for(let i=0;i<=n;i++){const t=i/n,x=ax+(bx-ax)*t,y=ay+(by-ay)*t,block=wall?.(x,y,r);
+     if(block&&block!==ignore)return {t,x,y,block};}
+   return null;
+ };
+ G.World.clearShot=(ax,ay,bx,by,ignore=null)=>!G.World.traceSolid(ax,ay,bx,by,0,ignore);
  const ctx=vm.createContext({G,console});
  for(const f of ['js/entities/projectile.js','js/systems/combat.js']){
    const code=base?globalThis.baseline[f]:fs.readFileSync(f,'utf8');vm.runInContext(code,ctx);
@@ -46,7 +54,7 @@ test('Plasma grenade adheres to moving enemy, delays, divides existing damage bu
 });
 test('Plasma grenade sweeps walls, sticks to destructible prop, drops when enemy dies, arms on flight expiry',()=>{
  const f=fixture(),e=f.enemy(50,10);f.wall((x)=>x>=25&&x<=30?'wall':null);const p=f.shoot('mud-shot',{vx:200});f.step(.2);
- assert.ok(p.haloFuse);assert.ok(p.x>=25&&p.x<=30);f.step(.69);assert.equal(e.hp,990);
+ assert.ok(p.haloFuse);assert.ok(p.x>=25&&p.x<=30);f.step(.69);assert.equal(e.hp,1000); // solid wall shields the far side
  const g=fixture(),prop={id:9,x:20,y:0,r:10,hp:100,destructible:true};g.props.push(prop);g.wall((x)=>x>=15&&x<=30?prop:null);
  g.shoot('mud-shot');g.step(.2);assert.equal(prop.hp,100);g.step(.69);assert.equal(prop.hp,90);
  const h=fixture(),d=h.enemy(30,0),k=h.enemy(55,0);const q=h.shoot('mud-shot');h.step(.2);d.dead=true;const x=q.x;h.step(.2);assert.equal(q.x,x);h.step(.5);assert.equal(k.hp,990);

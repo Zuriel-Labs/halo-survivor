@@ -314,8 +314,8 @@ G.World = (() => {
   /* Destructible props, including grass, intersecting a circle. */
   function propsInCircle(x, y, r) {
     const out = [];
-    const c0x = Math.floor((x - r) / CW), c1x = Math.floor((x + r) / CW);
-    const c0y = Math.floor((y - r) / CW), c1y = Math.floor((y + r) / CW);
+    const c0x = Math.floor((x - r - 14) / CW), c1x = Math.floor((x + r + 14) / CW);
+    const c0y = Math.floor((y - r - 14) / CW), c1y = Math.floor((y + r + 14) / CW);
     for (let cy = c0y; cy <= c1y; cy++) for (let cx = c0x; cx <= c1x; cx++) {
       const c = chunkData(cx, cy);
       for (const p of c.props) {
@@ -352,7 +352,7 @@ G.World = (() => {
 
   /* Push a circle out of walls and solid props with sliding. Return whether a collision occurred. */
   function collide(e) {
-    const r = e.r;
+    const r = e.terrainR??e.r;
     let hit = false;
     for (let pass = 0; pass < 2; pass++) {
       const t0x = tileOf(e.x - r), t1x = tileOf(e.x + r), t0y = tileOf(e.y - r), t1y = tileOf(e.y + r);
@@ -393,15 +393,60 @@ G.World = (() => {
     return hit;
   }
 
-  /* Projectile collision: wall, solid prop or null. */
-  function projectileBlock(x, y, r) {
-    const tx = tileOf(x), ty = tileOf(y);
-    if (terrainAt(tx, ty) === WALL) return 'wall';
-    for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) {
-      const p = propAtTile(tx + a, ty + b);
-      if (p && p.solid && G.U.dist2(x, y, p.x, p.y) < (r + p.r) ** 2) return p;
+  /* Earliest swept circle contact with wall tiles or solid prop footprints.
+     A wall is a box with rounded radius-expanded corners, and a prop is a circle.
+     The query also handles large projectiles and props protruding below their tile. */
+  function traceSolid(ax, ay, bx, by, r = 0, ignore = null) {
+    const dx=bx-ax,dy=by-ay,dd=dx*dx+dy*dy;
+    let best=null;
+    const take=(t,block)=>{
+      if(t>=0&&t<=1&&(!best||t<best.t))best={t,x:ax+dx*t,y:ay+dy*t,block};
+    };
+    function circle(cx,cy,rad,block) {
+      const ox=ax-cx,oy=ay-cy,c=ox*ox+oy*oy-rad*rad,b=ox*dx+oy*dy;
+      if(c < -1e-7 || (c<=1e-7&&b<0)){take(0,block);return;}
+      if(!dd||b>=0)return;
+      const disc=b*b-dd*c;
+      if(disc>=0)take((-b-Math.sqrt(disc))/dd,block);
     }
-    return null;
+    function box(x0,y0,x1,y1,block) {
+      let lo=0,hi=1;
+      for(const [v,d,min,max] of [[ax,dx,x0,x1],[ay,dy,y0,y1]]){
+        if(Math.abs(d)<1e-10){if(v<min||v>max)return;continue;}
+        const a=(min-v)/d,b=(max-v)/d;lo=Math.max(lo,Math.min(a,b));hi=Math.min(hi,Math.max(a,b));
+        if(lo>hi)return;
+      }
+      // Contact at the start while moving away is not a new obstruction.
+      if(lo<1e-9&&hi<=1e-9&&dd)return;
+      take(lo,block);
+    }
+    const x0=tileOf(Math.min(ax,bx)-r),x1=tileOf(Math.max(ax,bx)+r);
+    const y0=tileOf(Math.min(ay,by)-r),y1=tileOf(Math.max(ay,by)+r);
+    for(let ty=tileOf(Math.min(ay,by)-r-PROP_SOUTH_OVERHANG);ty<=y1;ty++)for(let tx=x0;tx<=x1;tx++){
+      if(ty>=y0&&terrainAt(tx,ty)===WALL){
+        const x=tx*TS,y=ty*TS;
+        box(x-r,y,x+TS+r,y+TS,'wall');
+        if(r){box(x,y-r,x+TS,y+TS+r,'wall');for(const X of [x,x+TS])for(const Y of [y,y+TS])circle(X,Y,r,'wall');}
+      }
+      const p=propAtTile(tx,ty);
+      if(p&&p!==ignore&&p.solid)circle(p.x,p.y,r+p.r,p);
+    }
+    return best;
+  }
+  function projectileBlock(x,y,r) { return traceSolid(x,y,x,y,r)?.block||null; }
+  function clearShot(ax,ay,bx,by,ignore=null) { return !traceSolid(ax,ay,bx,by,0,ignore); }
+
+  /* Short, collision-resolved movement steps preserve existing slide behavior,
+     but never allow a large displacement to cross a solid body. */
+  function moveCircle(e,dx,dy) {
+    let hit=false;
+    const steps=Math.max(1,Math.ceil(Math.hypot(dx,dy)/Math.max(1,Math.min(6,(e.terrainR??e.r)/2))));
+    for(let i=0;i<steps;i++){
+      const x=e.x,y=e.y;e.x+=dx/steps;e.y+=dy/steps;
+      const touched=collide(e);hit=touched||hit;
+      if(touched&&collide({x:e.x,y:e.y,r:Math.max(0,(e.terrainR??e.r)-0.01)})){e.x=x;e.y=y;}
+    }
+    return hit;
   }
 
   // Damage to props.
@@ -786,7 +831,7 @@ G.World = (() => {
       return { seed, biome, region, arena, regionEpoch, nextPropId, props, broken };
     },
     extractionPlacementTile, prepareExtractionPlacement, TS, CW, reset, setBiome, setRegionTime, biomeName, liquidKind, liquidEffect, walkable,
-    kindAt, isWall, isLiquid, isFree, collide, projectileBlock, propsInCircle, nearestBreakable,
+    kindAt, isWall, isLiquid, isFree, collide, moveCircle, traceSolid, clearShot, projectileBlock, propsInCircle, nearestBreakable,
     damageProp, breakAt, specialsNear, update,
     breakProp(p) { if (!broken.has(p.tx + ',' + p.ty)) destroyProp(p); },
     /* Rift arena in tile coordinates: { tx, ty, r }, or null. */

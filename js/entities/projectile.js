@@ -39,8 +39,9 @@ G.Projectiles = (() => {
         // Orbit around the owning player.
         const o = p.owner || player;
         p.oa += p.ospeed * dt;
-        p.x = o.x + Math.cos(p.oa) * p.orad;
-        p.y = o.y + Math.sin(p.oa) * p.orad * 0.7;
+        const x=o.x+Math.cos(p.oa)*p.orad,y=o.y+Math.sin(p.oa)*p.orad*.7;
+        const block=G.World.traceSolid(o.x,o.y,x,y,p.r);
+        p.x=block?block.x:x;p.y=block?block.y:y;
         continue;
       }
 

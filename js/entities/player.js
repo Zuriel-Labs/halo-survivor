@@ -661,9 +661,7 @@ G.Player = class Player {
     let distance=0;
     if (this.dashLeft > 0) distance=this.dashStep(dt);
     else {
-      this.x += this.svx * dt;
-      this.y += this.svy * dt;
-      G.World.collide(this);
+      G.World.moveCircle(this,this.svx*dt,this.svy*dt);
       distance=Math.hypot(this.x-oldX,this.y-oldY);
     }
     G.Eggs.walk(distance);

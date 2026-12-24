@@ -227,11 +227,11 @@ G.Combat = (() => {
     if (ghost) return;
 
     for (const e of G.EnemyMgr.queryCircle(pl.x, pl.y, m.radius)) {
-      if (!inArc(pl.x, pl.y, e.x, e.y, pl.aim, half)) continue;
+      if (!inArc(pl.x, pl.y, e.x, e.y, pl.aim, half)||!G.World.clearShot(pl.x,pl.y,e.x,e.y)) continue;
       hit(pl, e, m.dmg * pl.atk, col, e.x - pl.x, e.y - pl.y, m.knock || 0, m);
     }
     for (const p of G.World.propsInCircle(pl.x, pl.y, m.radius)) {
-      if (inArc(pl.x, pl.y, p.x, p.y, pl.aim, half)) G.World.damageProp(p, m.dmg * pl.atk, col);
+      if (inArc(pl.x, pl.y, p.x, p.y, pl.aim, half)&&G.World.clearShot(pl.x,pl.y,p.x,p.y,p)) G.World.damageProp(p, m.dmg * pl.atk, col);
     }
   }
 
@@ -240,11 +240,9 @@ G.Combat = (() => {
     const w = m.width;
     const ca = Math.cos(pl.aim), sa = Math.sin(pl.aim);
 
-    // Stop the beam at the first wall.
-    let len = m.radius;
-    for (let d = 8; d < m.radius; d += 8) {
-      if (G.World.isWall(pl.x + ca * d, pl.y + sa * d)) { len = d; break; }
-    }
+    // Solid cover clips both the displayed beam and its damage.
+    const obstruction=G.World.traceSolid(pl.x,pl.y,pl.x+ca*m.radius,pl.y+sa*m.radius,w/2);
+    const len=obstruction?m.radius*obstruction.t:m.radius;
     G.FX.beam(pl.x, pl.y - G.LIFT, pl.aim, len, w, col, G.VFX.forMove(m));
     if (ghost) return;
     G.Camera.kick(0.08);
@@ -257,10 +255,10 @@ G.Combat = (() => {
       return Math.abs(-px * sa + py * ca) <= w / 2 + r;
     };
     for (const e of G.EnemyMgr.queryCircle(mx, my, len / 2 + w)) {
-      if (onBeam(e.x, e.y, e.r)) hit(pl, e, m.dmg * pl.atk, col, ca, sa, 0, m);
+      if (onBeam(e.x, e.y, e.r)&&G.World.clearShot(pl.x,pl.y,e.x,e.y)) hit(pl, e, m.dmg * pl.atk, col, ca, sa, 0, m);
     }
     for (const p of G.World.propsInCircle(mx, my, len / 2 + w)) {
-      if (onBeam(p.x, p.y, p.r)) G.World.damageProp(p, m.dmg * pl.atk, col);
+      if (onBeam(p.x, p.y, p.r)&&G.World.clearShot(pl.x,pl.y,p.x,p.y,p)) G.World.damageProp(p, m.dmg * pl.atk, col);
     }
   }
 
@@ -283,10 +281,11 @@ G.Combat = (() => {
     if (ghost) return;
     let healed = 0;
     for (const e of G.EnemyMgr.queryCircle(pl.x, pl.y, m.radius)) {
+      if(!G.World.clearShot(pl.x,pl.y,e.x,e.y))continue;
       hit(pl, e, m.dmg * pl.atk, col, e.x - pl.x, e.y - pl.y, 0, m);
       if (m.drain) healed += m.drain;
     }
-    for (const p of G.World.propsInCircle(pl.x, pl.y, m.radius)) G.World.damageProp(p, m.dmg * pl.atk, col);
+    for (const p of G.World.propsInCircle(pl.x, pl.y, m.radius)) if(G.World.clearShot(pl.x,pl.y,p.x,p.y,p))G.World.damageProp(p, m.dmg * pl.atk, col);
     if (healed > 0) pl.heal(Math.min(healed, 6));
   }
 
@@ -328,6 +327,9 @@ G.Combat = (() => {
     let fx = pl.x, fy = pl.y - G.LIFT, k = 1;
     const done = new Set();
     const n = Math.max(1, m.count | 0);
+    if(cur&&!G.World.clearShot(pl.x,pl.y,cur.x,cur.y)){
+      cur=G.EnemyMgr.queryCircle(pl.x,pl.y,reach(m)).filter(e=>!e.dead&&G.World.clearShot(pl.x,pl.y,e.x,e.y)).sort((a,b)=>G.U.dist2(pl.x,pl.y,a.x,a.y)-G.U.dist2(pl.x,pl.y,b.x,b.y))[0];
+    }
     for (let i = 0; i < n && cur; i++) {
       done.add(cur.id);
       const tx = cur.x, ty = cur.y - cur.bodyH * 0.5;
@@ -341,7 +343,7 @@ G.Combat = (() => {
       fx = tx; fy = ty;
       let best = null, bd = m.radius * m.radius;
       for (const e of G.EnemyMgr.queryCircle(cur.x, cur.y, m.radius)) {
-        if (done.has(e.id)) continue;
+        if (done.has(e.id)||!G.World.clearShot(cur.x,cur.y,e.x,e.y)) continue;
         const d = G.U.dist2(cur.x, cur.y, e.x, e.y);
         if (d < bd) { bd = d; best = e; }
       }
@@ -382,7 +384,10 @@ G.Combat = (() => {
   function turret(pl, m) {
     const col = G.U.TYPE_COLOR[m.type], vis = G.VFX.forMove(m);
     const a = pl.aim + Math.PI + G.U.rand(-0.6, 0.6);
-    fields.push({ kind: 'turret', owner: pl, ghost, m, col, vis, x: pl.x + Math.cos(a) * 26, y: pl.y + Math.sin(a) * 20,
+    const tx=pl.x+Math.cos(a)*26,ty=pl.y+Math.sin(a)*20;
+    const stop=G.World.traceSolid(pl.x,pl.y,tx,ty,12);
+    const x=stop?stop.x:tx,y=stop?stop.y:ty;
+    fields.push({ kind: 'turret', owner: pl, ghost, m, col, vis, x, y,
                   t: 0, life: m.dur || 6, shotT: 0.3, dmg: m.dmg * pl.atk, visualAim: pl.aim });
     const mine = fields.filter(f => f.kind === 'turret' && f.owner === pl && !f.gone);
     for (const f of mine.slice(0, Math.max(0, mine.length - Math.max(1, m.count | 0)))) f.gone = true;
@@ -396,7 +401,7 @@ G.Combat = (() => {
     const sx = pl.x, sy = pl.y;
     let len = 0;
     for (let d = 8; d <= m.radius; d += 8) {
-      if (!G.World.isFree(sx + ca * d, sy + sa * d, pl.r * 0.8, true)) break;
+      if (!G.World.isFree(sx + ca * d, sy + sa * d, pl.r * 0.8, true)||G.World.traceSolid(sx,sy,sx+ca*d,sy+sa*d,pl.r*.8)) break;
       len = d;
     }
     // Repeat impact artwork along the dash path.
@@ -409,10 +414,10 @@ G.Combat = (() => {
     const w = m.width || 34;
     const mx = sx + ca * len / 2, my = sy + sa * len / 2;
     for (const e of G.EnemyMgr.queryCircle(mx, my, len / 2 + w)) {
-      if (segDist2(sx, sy, pl.x, pl.y, e.x, e.y) <= (w / 2 + e.r) ** 2) hit(pl, e, m.dmg * pl.atk, col, ca, sa, m.knock || 0, m);
+      if (segDist2(sx, sy, pl.x, pl.y, e.x, e.y) <= (w / 2 + e.r) ** 2&&G.World.clearShot(sx,sy,e.x,e.y)) hit(pl, e, m.dmg * pl.atk, col, ca, sa, m.knock || 0, m);
     }
     for (const p of G.World.propsInCircle(mx, my, len / 2 + w)) {
-      if (segDist2(sx, sy, pl.x, pl.y, p.x, p.y) <= (w / 2 + p.r) ** 2) G.World.damageProp(p, m.dmg * pl.atk, col);
+      if (segDist2(sx, sy, pl.x, pl.y, p.x, p.y) <= (w / 2 + p.r) ** 2&&G.World.clearShot(sx,sy,p.x,p.y,p)) G.World.damageProp(p, m.dmg * pl.atk, col);
     }
     G.Camera.kick(0.12);
   }
@@ -511,13 +516,14 @@ G.Combat = (() => {
 
   function strikeArea(field, radius, damage, push, stun = false) {
     for (const enemy of G.EnemyMgr.queryCircle(field.x, field.y, radius)) {
+      if(!G.World.clearShot(field.x,field.y,enemy.x,enemy.y))continue;
       hit(field.owner, enemy, damage, field.col, enemy.x - field.x, enemy.y - field.y, push, field.m);
       if (stun && !enemy.dead) {
         const duration = field.m.stun || 1;
         enemy.applyStun(enemy.boss || enemy.judge ? duration * 0.35 : duration);
       }
     }
-    for (const prop of G.World.propsInCircle(field.x, field.y, radius)) G.World.damageProp(prop, damage, field.col);
+    for (const prop of G.World.propsInCircle(field.x, field.y, radius)) if(G.World.clearShot(field.x,field.y,prop.x,prop.y,prop))G.World.damageProp(prop, damage, field.col);
   }
 
   function redirectShot(shot, origin) {
@@ -525,7 +531,7 @@ G.Combat = (() => {
     let nearest;
     let limit = 48400;
     for (const enemy of G.EnemyMgr.queryCircle(origin.x, origin.y, 220)) {
-      if (!enemy.dead && !shot.hits.has(enemy.id)) {
+      if (!enemy.dead && !shot.hits.has(enemy.id)&&G.World.clearShot(origin.x,origin.y,enemy.x,enemy.y)) {
         const distance = G.U.dist2(origin.x, origin.y, enemy.x, enemy.y);
         if (distance < limit) {
           limit = distance;
@@ -610,14 +616,12 @@ G.Combat = (() => {
       const { x, y, r, vis } = field;
       if (!field.ghost) {
         for (const enemy of G.EnemyMgr.queryCircle(x, y, r * 1.4)) {
-          if (enemy.dead || enemy.remote) continue;
+          if (enemy.dead || enemy.remote||!G.World.clearShot(x,y,enemy.x,enemy.y)) continue;
           const ox = enemy.x, oy = enemy.y;
           const dx = x - ox, dy = y - oy, distance = Math.hypot(dx, dy);
           if (distance < 4) continue;
           const step = Math.min(distance, field.pull * dt * (enemy.boss || enemy.judge ? 0.25 : 1));
-          enemy.x += dx / distance * step;
-          enemy.y += dy / distance * step;
-          G.World.collide(enemy);
+          G.World.moveCircle(enemy,dx/distance*step,dy/distance*step);
           G.Moves12Bridge?.constrain(enemy, ox, oy);
         }
       }
@@ -643,8 +647,8 @@ G.Combat = (() => {
   function blast(f, r, k = 1) {
     if (f.ghost) return;
     const pl = f.owner, m = f.m;
-    for (const e of G.EnemyMgr.queryCircle(f.x, f.y, r)) hit(pl, e, f.dmg * k, f.col, e.x - f.x, e.y - f.y, m.knock || 0, m);
-    for (const p of G.World.propsInCircle(f.x, f.y, r)) G.World.damageProp(p, f.dmg * k, f.col);
+    for (const e of G.EnemyMgr.queryCircle(f.x, f.y, r)) if(G.World.clearShot(f.x,f.y,e.x,e.y))hit(pl, e, f.dmg * k, f.col, e.x - f.x, e.y - f.y, m.knock || 0, m);
+    for (const p of G.World.propsInCircle(f.x, f.y, r)) if(G.World.clearShot(f.x,f.y,p.x,p.y,p))G.World.damageProp(p, f.dmg * k, f.col);
   }
 
   function updateFields(dt) {
@@ -955,7 +959,7 @@ G.Combat = (() => {
       return;
     }
     const r=42,m={...G.Moves.BY_ID[p.mid],...p,type:p.mtype,id:p.mid};
-    const es=G.EnemyMgr.queryCircle(p.x,p.y,r).filter(e=>!e.dead&&!G.Moves12Combat?.control(e)&&G.U.dist2(e.x,e.y,p.x,p.y)<=(r+e.r)**2);
+    const es=G.EnemyMgr.queryCircle(p.x,p.y,r).filter(e=>!e.dead&&!G.Moves12Combat?.control(e)&&G.U.dist2(e.x,e.y,p.x,p.y)<=(r+e.r)**2&&G.World.clearShot(p.x,p.y,e.x,e.y));
     const prop=f.prop?.destructible&&!f.prop.dead?f.prop:null;
     // Native piercing upgraded later hits; the sticky AOE conversion shares each added
     // contact's budget with a diminishing multiplier rather than duplicating full line damage.
@@ -969,13 +973,15 @@ G.Combat = (() => {
 
   // Sweep the grenades along the original path and stick at the first obstruction.
   function haloStick(p) {
-    const sx=p.px??p.x,sy=p.py??p.y,dx=p.x-sx,dy=p.y-sy,steps=Math.max(1,Math.ceil(Math.hypot(dx,dy)/4));
+    const sx=p.px??p.x,sy=p.py??p.y,dx=p.x-sx,dy=p.y-sy;
+    const obstruction=G.World.traceSolid(sx,sy,p.x,p.y,p.r);
+    const end=obstruction?obstruction.t:1,steps=Math.max(1,Math.ceil(Math.hypot(dx,dy)*end/4));
     for(let i=0;i<=steps;i++){
-      const x=sx+dx*i/steps,y=sy+dy*i/steps,block=G.World.projectileBlock(x,y,p.r);
-      if(block){p.x=x;p.y=y;G.Projectiles.attach(p,null,block==='wall'?null:block,.68);return true;}
-      const e=G.EnemyMgr.queryCircle(x,y,p.r).find(e=>!e.dead&&!G.Moves12Combat?.control(e)&&G.U.dist2(e.x,e.y,x,y)<=(p.r+e.r)**2);
+      const x=sx+dx*end*i/steps,y=sy+dy*end*i/steps;
+      const e=G.EnemyMgr.queryCircle(x,y,p.r).find(e=>!e.dead&&!G.Moves12Combat?.control(e)&&G.U.dist2(e.x,e.y,x,y)<=(p.r+e.r)**2&&G.World.clearShot(x,y,e.x,e.y));
       if(e){p.x=x;p.y=y;G.Projectiles.attach(p,e,null,.68);return true;}
     }
+    if(obstruction){p.x=obstruction.x;p.y=obstruction.y;G.Projectiles.attach(p,null,obstruction.block==='wall'?null:obstruction.block,.68);return true;}
     return false;
   }
 
@@ -991,17 +997,17 @@ G.Combat = (() => {
       }
       if(p.friendly&&p.mid==='mud-shot'&&!p.orb){haloStick(p);continue;}
 
+      const sx=p.orb||p.px==null?p.x:p.px,sy=p.orb||p.py==null?p.y:p.py;
+      const solid=p.orb?null:G.World.traceSolid(sx,sy,p.x,p.y,p.r);
+      if(solid){p.x=solid.x;p.y=solid.y;}
       // Walls and solid props provide cover from enemy shots.
       if (!p.friendly) {
-        if (G.World.projectileBlock(p.x, p.y, p.r)) {
-          G.FX.burst(p.x, p.y - G.LIFT, p.color, 5, 70);
-          projectiles.splice(i, 1);
-          continue;
-        }
-        if (G.U.dist2(p.x, p.y, pl.x, pl.y) < (p.r + pl.hitR) * (p.r + pl.hitR)) {
+        if (segDist2(sx,sy,p.x,p.y,pl.x,pl.y)<(p.r+pl.hitR)**2&&G.World.clearShot(sx,sy,pl.x,pl.y)) {
           pl.hurt(p.dmg, p.mtype);
           G.FX.burst(p.x, p.y - G.LIFT, p.color, 7, 110);
           projectiles.splice(i, 1);
+        }else if(solid){
+          G.FX.burst(p.x,p.y-G.LIFT,p.color,5,70);projectiles.splice(i,1);
         }
         continue;
       }
@@ -1009,18 +1015,15 @@ G.Combat = (() => {
       // Player projectiles.
       // Teammate orbs are visual only.
       if (p.orb && p.ghost) continue;
-      if (!p.orb) {
-        const block = G.World.projectileBlock(p.x, p.y, p.r);
-        if (block === 'wall' || (block && !block.destructible)) {
-          G.FX.burst(p.x, p.y - G.LIFT, p.color, 5, 80);
-          projectiles.splice(i, 1);
-          continue;
-        }
-      }
+      if(p.orb&&!G.World.clearShot((p.owner||pl).x,(p.owner||pl).y,p.x,p.y))continue;
 
       // Breakable rocks, chests and grass.
       let consumed = false;
-      for (const prop of G.World.propsInCircle(p.x, p.y, p.r)) {
+      const props=G.World.propsInCircle(p.x,p.y,p.r);
+      for (const prop of props) {
+        // Resolve a swept solid contact after any enemies encountered before it.
+        if(solid&&prop===solid.block)continue;
+        if(!G.World.clearShot(sx,sy,prop.x,prop.y,prop))continue;
         if (p.orb) {
           const k = 'p' + prop.id, last = p.hitLog.get(k) || -99;
           if (now - last < p.rehit) continue;
@@ -1047,11 +1050,10 @@ G.Combat = (() => {
       // not just the endpoint. Fast projectiles otherwise skip enemies
       // touching the player and can appear to pass through them
       // without dealing any damage.
-      const sx = p.orb || p.px == null ? p.x : p.px, sy = p.orb || p.py == null ? p.y : p.py;
       const half = Math.hypot(p.x - sx, p.y - sy) / 2;
       for (const e of G.EnemyMgr.queryCircle((sx + p.x) / 2, (sy + p.y) / 2, half + p.r)) {
         if (G.Moves12Combat?.control(e)?.kind === 'charm') continue;
-        if (segDist2(sx, sy, p.x, p.y, e.x, e.y) > (p.r + e.r) * (p.r + e.r)) continue;
+        if (segDist2(sx, sy, p.x, p.y, e.x, e.y) > (p.r + e.r) * (p.r + e.r)||!G.World.clearShot(p.orb?(p.owner||pl).x:sx,p.orb?(p.owner||pl).y:sy,e.x,e.y)) continue;
         if (p.orb) {
           const last = p.hitLog.get(e.id) || -99;
           const solo = G.MegaPassives?.FLAG === true && p.owner === pl ? G.MegaPassives.modifiers?.(pl)?.cdMul ?? 1 : 1;
@@ -1113,6 +1115,15 @@ G.Combat = (() => {
           }
         }
       }
+      if(solid&&projectiles.includes(p)&&p.x===solid.x&&p.y===solid.y){
+        const prop=solid.block;
+        let stop=true;
+        if(prop!=='wall'&&prop.destructible){
+          if(!p.phits.has(prop.id)){p.phits.add(prop.id);if(!p.ghost)G.World.damageProp(prop,p.dmg,p.color);}
+          if(p.pierce>0){p.pierce--;stop=prop.hp>0;}
+        }
+        if(stop){G.FX.burst(p.x,p.y-G.LIFT,p.color,5,80);G.Projectiles.remove(p);}
+      }
     }
 
     // Enemy-to-player contact.
@@ -1121,7 +1132,7 @@ G.Combat = (() => {
       if (G.Moves12Combat?.control(e)) continue;
       if (G.MegaPassives?.FLAG === true && G.MegaPassives.enemyControl?.(e)?.feared) continue;
       if (G.U.dist2(e.x, e.y, pl.x, pl.y) > (e.r + pl.hitR) * (e.r + pl.hitR)) continue;
-      if (e.touchCd > 0 || e.behavior === 'thief' || e.stunT > 0) continue;
+      if (e.touchCd > 0 || e.behavior === 'thief' || e.stunT > 0||!G.World.clearShot(e.x,e.y,pl.x,pl.y)) continue;
       e.touchCd = 0.55;
       e.strike(pl);
       pl.hurt((e.attackDamage ?? e.dmg) * pl.S.contactLess, e.atkType);

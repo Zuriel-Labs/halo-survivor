@@ -1,4 +1,4 @@
-/* Wild enemy entities and their manager. Coordinates track feet. Idle/Walk, Charge, Attack, Shoot, Hurt and Faint animations match behavior. Hovering, ghost and boss entities bypass terrain; other enemies collide with walls/props and react to liquids. A per-frame spatial grid supports separation and projectile collisions. */
+/* Wild enemy entities and their manager. Coordinates track feet. Idle/Walk, Charge, Attack, Shoot, Hurt and Faint animations match behavior. All enemies respect solid terrain; hovering and bosses retain their liquid resistance. A per-frame spatial grid supports separation and projectile collisions. */
 (() => {
   let nextId = 1;
   /* Yellow tickets for a G.TICKETS count: its whole part, and one more with the fraction as chance. */
@@ -10,6 +10,14 @@
     // Use half-step scales so art pixels align with whole screen pixels
     // at common camera zooms instead of distorting the image.
     return G.U.clamp(Math.round(110 / h * 2) / 2, 1, 2);
+  }
+
+  // Native Idle sheet alpha bounds in the bottom quarter, all eight directions.
+  // Ground footprint follows the authored feet without changing combat hit radius.
+  const footHalf={"aggressor-sentinel":13,"banished-hunter":21,"brute-chieftain":22,"brute-combat-form":18,"brute-jump-pack":16,"brute-minor":17,"carrier-form":12,"crawler-alpha":16,"drone":11,"elite-combat-form":13,"elite-major":11,"elite-minor":10,"elite-ranger":10,"elite-zealot":12,"enforcer-sentinel":23,"engineer":9,"flood-juggernaut":26,"grunt-heavy":12,"grunt-minor":8,"grunt-mule":11,"harbinger":10,"human-combat-form":13,"hunter":23,"infection-form":6,"jackal":10,"knight-commander":16,"monitor":7,"promethean-crawler":16,"promethean-knight":17,"promethean-soldier":8,"promethean-watcher":11,"ranged-form":15,"skirmisher":8,"skirmisher-major":10,"stalker-form":16,"tank-form":24};
+  function terrainFoot(def,boss=false,scale=boss?bossScale(def.dex):1,role=G.HaloVisuals?.enemyVisualRole(def.dex,def.behavior,boss)) {
+    const art=G.HaloVisuals?.skin(def.dex,role);
+    return Math.max(G.Sprites.bodyRadius(def.dex,scale),(footHalf[art]||0)*G.Sprites.PX*(G.HaloVisuals?.visualScale(def.dex,role,scale)||scale));
   }
 
   class Enemy {
@@ -29,6 +37,7 @@
       this.visualProbeRecords = new Set();
       this.createVisuals(def.dex, this.scale, false);
       this.r = G.Sprites.bodyRadius(def.dex, this.scale);
+      this.terrainR = terrainFoot(def,boss,this.scale,this.visualRole);
       this.bodyH = G.Sprites.bodyHeight(def.dex, this.scale);
 
       const D = G.DIFFICULTY;
@@ -45,8 +54,7 @@
       const types = (G.DEX_BY[def.dex] && G.DEX_BY[def.dex].types) || [];
       this.types = types.length ? types : ['normal'];
       this.atkType = this.types[0];         // Contact attack type for the type chart.
-      // Only artwork marked as hovering crosses rocks and water; a walking Flying type
-      // still collides. Large bosses also bypass terrain.
+      // Hovering and boss status retain liquid immunity and rendering; solids block every body.
       this.flying = boss || G.Sprites.hovers(def.dex);
 
       this.flash = 0;
@@ -396,8 +404,7 @@
       let [dx, dy] = G.U.norm(pl.x - this.x, pl.y - this.y);
       const dist = G.U.dist(this.x, this.y, pl.x, pl.y);
       if (G.MegaPassives?.FLAG === true && G.MegaPassives.enemyControl?.(this)?.feared) {
-        this.x -= dx * spd * dt; this.y -= dy * spd * dt;
-        G.World.collide(this);
+        G.World.moveCircle(this,-dx*spd*dt,-dy*spd*dt);
         this.anim.dir = G.Sprites.dirFromAngle(Math.atan2(-dy, -dx));
         this.anim.loop('Walk');
         return;
@@ -409,9 +416,9 @@
         const k = near ? 1 : 0.35;
         const vx0 = Math.cos(a) * spd * k, vy0 = Math.sin(a) * spd * k;
         const ox = this.x, oy = this.y;
-        this.x += (vx0 + this.kx) * dt; this.y += (vy0 + this.ky) * dt;
+        const blocked=G.World.moveCircle(this,(vx0+this.kx)*dt,(vy0+this.ky)*dt);
         this.kx *= Math.pow(0.0015, dt); this.ky *= Math.pow(0.0015, dt);
-        if (G.World.collide(this) && Math.hypot(this.x - ox, this.y - oy) < spd * k * dt * 0.3) this.zig += 1.4;
+        if (blocked && Math.hypot(this.x - ox, this.y - oy) < spd * k * dt * 0.3) this.zig += 1.4;
         if (G.U.fxRandom() < dt * 6 && G.Camera.sees(this.x, this.y, 0)) G.FX.twinkle(this.x + G.U.fxRand(-this.r, this.r), this.y - G.U.fxRand(4, this.bodyH));
         this.anim.dir = G.Sprites.dirFromAngle(a);
         this.anim.loop('Walk', 1.4);
@@ -452,7 +459,7 @@
       }
 
       // Grounded enemies follow a route around obstacles.
-      if (!this.flying && this.phase !== 'dash' && this.sideT <= 0) {
+      if (this.phase !== 'dash' && this.sideT <= 0) {
         const pd = G.Path.dirFor(this, pl);
         if (pd && !(this.keepsDistance() && dist < (this.def.range || 200) * 0.82)) { dx = pd[0]; dy = pd[1]; }
       }
@@ -498,11 +505,10 @@
 
       // Integrate movement.
       const ox = this.x, oy = this.y;
-      this.x += this.kx * dt; this.y += this.ky * dt;
+      const blocked=G.World.moveCircle(this,(this.kx+vx)*dt,(this.ky+vy)*dt);
       this.kx *= Math.pow(0.0015, dt); this.ky *= Math.pow(0.0015, dt);
-      this.x += vx * dt; this.y += vy * dt;
 
-      if (!this.flying && G.World.collide(this)) {
+      if (blocked) {
         // Detect movement substantially smaller than the intended displacement.
         const want = Math.hypot(vx, vy) * dt;
         const got = Math.hypot(this.x - ox, this.y - oy);
@@ -787,13 +793,12 @@
       j.t += dt;
       if (j.t < 0) { this.anim.loop('Idle'); return; }
       const k = Math.min(1, j.t / j.dur);
-      this.x = j.sx + (j.tx - j.sx) * k;
-      this.y = j.sy + (j.ty - j.sy) * k;
+      G.World.moveCircle(this,j.sx+(j.tx-j.sx)*k-this.x,j.sy+(j.ty-j.sy)*k-this.y);
       this.jumpLift = Math.sin(k * Math.PI) * 46;
       this.anim.dir = G.Sprites.dirFromAngle(Math.atan2(j.ty - j.sy, j.tx - j.sx));
       if (k >= 1) {
         this.jump = null; this.jumpLift = 0;
-        if (!this.flying) G.World.collide(this);
+        G.World.collide(this);
         this.anim.play('Attack', { speed: 1.4 });
       }
     }
@@ -893,6 +898,7 @@
 
   // Enemy manager.
 
+  Enemy.terrainRadius=terrainFoot;
   G.Enemy = Enemy;
 
   G.EnemyMgr = (() => {
@@ -1038,9 +1044,7 @@
         }
         if (n) {
           const fromX=e.x,fromY=e.y;
-          e.x += px * 42 * dt;
-          e.y += py * 42 * dt;
-          if (!e.flying) G.World.collide(e);
+          G.World.moveCircle(e,px*42*dt,py*42*dt);
           G.Moves12Bridge?.constrain(e,fromX,fromY);
         }
       }

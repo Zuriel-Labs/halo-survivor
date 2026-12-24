@@ -51,7 +51,7 @@ G.Spawner = (() => {
     const picked=G.Enemies.pickCrowd();
     if(!picked)return;
     const def=picked;
-    const pt=freePoint(pl,Math.random()*Math.PI*2,isFlyer(def),G.Sprites.bodyRadius(def.dex));
+    const pt=freePoint(pl,Math.random()*Math.PI*2,isFlyer(def),G.Enemy.terrainRadius(def));
     if (!pt) return;
     const e=new G.Enemy(def,...pt,scaled(G.Enemies.scale(t),hpK(t)));
     e.crowd=true;e.maxHp*=G.CROWD.hp;e.hp=e.maxHp;
@@ -94,7 +94,7 @@ G.Spawner = (() => {
       const a = angle + (i === 0 ? 0 : G.U.rand(-0.9, 0.9));
       const [x, y] = ringPoint(pl, a);
       if (players.length > 1 && seenByAnyone(x, y)) continue;
-      if (flying || G.World.isFree(x, y, radius)) return [x, y];
+      if (G.World.isFree(x, y, radius, flying)) return [x, y];
     }
     return null;
   }
@@ -133,7 +133,7 @@ G.Spawner = (() => {
     const picked = G.Enemies.pickAt(t,canSpawnRole);
     if(!picked)return null;
     const def = picked;
-    const pt = freePoint(pl, angle == null ? Math.random() * 6.2832 : angle, isFlyer(def), G.Sprites.bodyRadius(def.dex));
+    const pt = freePoint(pl, angle == null ? Math.random() * 6.2832 : angle, isFlyer(def), G.Enemy.terrainRadius(def));
     if (!pt) return null;
     const shiny = rollShiny(def.dex);
     const e = new G.Enemy(def, pt[0], pt[1], scaled(G.Enemies.scale(t), G.Coop.scaleHp(players.length) * hpK(t)));
@@ -153,11 +153,16 @@ G.Spawner = (() => {
 
   /* @param issued A C8 descriptor, null (no claim: native Mega pick), or false (claim refused: plain boss, never Mega). */
   function spawnBoss(pl, t, b, issued = null) {
-    const [x, y] = ringPoint(pl, Math.random() * 6.2832);
+    const angle=Math.random()*6.2832;
+    const [x, y] = ringPoint(pl, angle);
     // 1.1: from 12:00 some bosses are Mega forms (systems/mega.js); same slot stats, other species.
     const mega = issued ? (issued.descriptor.mega ? G.MEGAS.find(m => m.key === issued.descriptor.key) : null) : issued === false ? null : G.Mega && G.Mega.pick(b.at);      // By the slot time, so catching up after a time jump stays correct.
     if (mega) b = Object.assign({}, b, { dex: mega.dex, name: G.DEX_BY[mega.dex].name });
     const e = new G.Enemy(b, x, y, scaled(G.Enemies.bossScale(t), G.Coop.scaleHp(players.length) * (players.length > 1 ? 1.4 : 1) * (G.MapObj ? G.MapObj.hardK.hp : 1)), true);
+    if(!G.World.isFree(e.x,e.y,e.terrainR??e.r,true)){
+      const point=freePoint(pl,angle,true,e.terrainR??e.r);
+      if(point){[e.x,e.y]=point;}else G.World.collide(e);
+    }
     if (issued) { if (!G.C8MegaClaims.arm(G.Game.c8Claim, e, issued)) return null; }
     else if (mega) G.Mega.arm(e, mega);
     // 1.1a: HP floor from the player's damage, so a strong build no longer deletes the boss in a second.
@@ -247,7 +252,7 @@ G.Spawner = (() => {
     if (!players.length) players = [pl];
     const sp = Math.hypot(pl._vx || 0, pl._vy || 0);
     const a0 = sp > 20 ? Math.atan2(pl._vy, pl._vx) : Math.random() * 6.2832;
-    const pt = freePoint(pl, a0 + G.U.rand(-0.9, 0.9), e.flying, e.r);
+    const pt = freePoint(pl, a0 + G.U.rand(-0.9, 0.9), e.flying, e.terrainR??e.r);
     if (!pt) return false;
     e.x = pt[0]; e.y = pt[1]; e.kx = e.ky = 0;
     e.phase = 'walk'; e.pt = 0; e.jump = null; e.jumpLift = 0;

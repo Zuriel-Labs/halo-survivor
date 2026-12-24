@@ -14,7 +14,9 @@ const nowCombat=await readFile('js/systems/combat.js','utf8');
 // Before/after source parity is exact except the field's display-only state and drawAirFields renderer.
 const normalize=s=>s.replace(', visualAim: pl.aim','').replace('            f.visualAim = a; // visual only: point the placed turret toward the actual shot\n','')
   .replace(/  function drawAirFields\(ctx\) \{[\s\S]*?\n  \}\n\n  function clearFields/, '  function drawAirFields(ctx) {renderer}\n\n  function clearFields');
-assert.equal(normalize(nowCombat),normalize(baseCombat),'Native mechanic code differs');
+const placement=s=>normalize(s).match(/  function turret\(pl, m\) \{[\s\S]*?\n  \}/)[0];
+const normalizedPlacement=s=>placement(s).replace(/    const tx=pl.x\+Math.cos\(a\)\*26,ty=pl.y\+Math.sin\(a\)\*20;\n    const stop=G.World.traceSolid\(pl.x,pl.y,tx,ty,12\);\n    const x=stop\?stop.x:tx,y=stop\?stop.y:ty;\n/,'').replace('vis, x, y,','vis, x: pl.x + Math.cos(a) * 26, y: pl.y + Math.sin(a) * 20,');
+assert.equal(normalizedPlacement(nowCombat),normalizedPlacement(baseCombat),'Clear-space turret placement mechanics differ');
 const manifest=JSON.parse(await readFile('assets/halo/turrets/manifest.json','utf8'));
 for(const row of Object.values(manifest.variants)) for(const part of [row.base,row.head]){
  const buf=await readFile('assets/halo/turrets/'+part.file);assert.equal(createHash('sha256').update(buf).digest('hex'),part.sha256);

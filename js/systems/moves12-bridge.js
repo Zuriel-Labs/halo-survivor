@@ -4,7 +4,7 @@ G.Moves12Bridge = (() => {
   function withHit(meta, fn) { const old=scope;scope=meta;try{return fn();}finally{scope=old;} }
   function enemyHurt(enemy, effective) { G.Moves12Combat.onEnemyDamage(enemy,effective,scope||{}); }
   function canStand(entity,x,y) {
-    return Number.isFinite(x)&&Number.isFinite(y)&&G.World.isFree(x,y,entity.r||8);
+    return Number.isFinite(x)&&Number.isFinite(y)&&G.World.isFree(x,y,entity.terrainR??entity.r??8);
   }
   function constrain(enemy,x,y) {
     if(enemy.dead||enemy.remote)return;
@@ -14,11 +14,12 @@ G.Moves12Bridge = (() => {
   function context(owner) {
     let c=contexts.get(owner);if(c)return c;
     c={
-      query:(x,y,r)=>(dirty?G.EnemyMgr.all().filter(e=>!e.dead&&(e.x-x)**2+(e.y-y)**2<=(r+e.r)**2):G.EnemyMgr.queryCircle(x,y,r)).filter(e=>!e.remote),
+      query:(x,y,r)=>(dirty?G.EnemyMgr.all().filter(e=>!e.dead&&(e.x-x)**2+(e.y-y)**2<=(r+e.r)**2):G.EnemyMgr.queryCircle(x,y,r)).filter(e=>!e.remote&&G.World.clearShot(x,y,e.x,e.y)),
+      trace:(ax,ay,bx,by,r=0)=>G.World.traceSolid(ax,ay,bx,by,r),
       damage:(player,enemy,amount,move,meta)=>G.Combat.packHit(player,enemy,amount,move,meta),
       canStand,
       move(entity,x,y,{phase}={}) {
-        if(!canStand(entity,x,y))return false;
+        if(!canStand(entity,x,y)||(phase!=='blink'&&G.World.traceSolid(entity.x,entity.y,x,y,entity.terrainR??entity.r??8)))return false;
         if(entity!==owner){const next=G.Moves12Combat.enemyMovement(entity,entity.x,entity.y,x,y);if(next.blocked)return false;x=next.x;y=next.y;}
         entity.x=x;entity.y=y;G.World.collide(entity);if(entity!==owner)dirty=true;return true;
       },

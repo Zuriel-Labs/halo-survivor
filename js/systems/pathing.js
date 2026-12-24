@@ -81,15 +81,15 @@ G.Path = (() => {
       while(local.points.length&&Math.hypot(e.x-local.points[0][0],e.y-local.points[0][1])<0.01)local.points.shift();
       // Shared waypoints need not be occupied exactly when another body pushes
       // this enemy aside; advance only if the next segment is already clear.
-      while(local.points.length>1&&Math.hypot(e.x-local.points[0][0],e.y-local.points[0][1])<2&&clearLine(f,e.x,e.y,local.points[1][0],local.points[1][1],e.r))local.points.shift();
+      while(local.points.length>1&&Math.hypot(e.x-local.points[0][0],e.y-local.points[0][1])<2&&clearLine(f,e.x,e.y,local.points[1][0],local.points[1][1],(e.terrainR??e.r)))local.points.shift();
       // Separation can push the body away from the route's original segment.
-      if(local.points.length&&clearLine(f,e.x,e.y,local.points[0][0],local.points[0][1],e.r))return directionTo(e,local.points[0][0],local.points[0][1]);
+      if(local.points.length&&clearLine(f,e.x,e.y,local.points[0][0],local.points[0][1],(e.terrainR??e.r)))return directionTo(e,local.points[0][0],local.points[0][1]);
     }
     e.pathLocal = null;
     // Prefer a clear direct segment for more natural movement.
     // Throttle each enemy's expensive direct-visibility check to0.2seconds.
     const now = (G.SimClock?.nowMs()??performance.now());
-    if (!e.losAt || now - e.losAt > 200) { e.losAt = now; e.los = clearLine(f, e.x, e.y, pl.x, pl.y, e.r); }
+    if (!e.losAt || now - e.losAt > 200) { e.losAt = now; e.los = clearLine(f, e.x, e.y, pl.x, pl.y, (e.terrainR??e.r)); }
     if (e.los) return null;
     // Choose the neighboring field cell with fewer steps, without cutting corners.
     let bx = tx, by = ty, best = here;
@@ -100,7 +100,7 @@ G.Path = (() => {
       if (v >= best) continue;
       if (k >= 4 && (!f.open[ty * N + x] || !f.open[y * N + tx])) continue;
       const gx = (f.ox + x + 0.5) * TS, gy = (f.oy + y + 0.5) * TS;
-      if (!clearLine(f, e.x, e.y, gx, gy, e.r)) continue;
+      if (!clearLine(f, e.x, e.y, gx, gy, (e.terrainR??e.r))) continue;
       best = v; bx = x; by = y;
     }
     if (bx === tx && by === ty) {
@@ -127,7 +127,7 @@ G.Path = (() => {
     if(search&&!validSearch(search,e,pl,f))search=e.pathSearch=null;
     if(!search){
       if(e.pathRetryAt>(G.SimClock?.nowMs()??performance.now()))return [];
-      const origin={x:e.x,y:e.y,r:e.r};
+      const origin={x:e.x,y:e.y,r:e.terrainR??e.r};
       function* explore(){
         let points=yield*localRoute(f,origin,here,1,64);if(points.length)return points;
         points=yield*localRoute(f,origin,here,G.World.TS/2,32);if(points.length)return points;
@@ -140,7 +140,7 @@ G.Path = (() => {
     e.pathSearch=null;
     if(!search.result.length){e.pathRetryAt=(G.SimClock?.nowMs()??performance.now())+350;return [];}
     // The enemy can move while searching. Join only a currently clear segment.
-    for(let i=search.result.length-1;i>=0;i--)if(clearLine(f,e.x,e.y,search.result[i][0],search.result[i][1],e.r))return search.result.slice(i);
+    for(let i=search.result.length-1;i>=0;i--)if(clearLine(f,e.x,e.y,search.result[i][0],search.result[i][1],(e.terrainR??e.r)))return search.result.slice(i);
     return [];
   }
 
@@ -159,7 +159,7 @@ G.Path = (() => {
     let head=0,tail=0;
     const point=i=>[(ox+i%S)*step,(oy+Math.floor(i/S))*step];
     const seeds=[];for(let y=R-1;y<=R+1;y++)for(let x=R-1;x<=R+1;x++){
-      const i=y*S+x,[px,py]=point(i);if(Math.hypot(px-e.x,py-e.y)>=0.01&&clearLine(f,e.x,e.y,px,py,e.r))seeds.push(i);
+      const i=y*S+x,[px,py]=point(i);if(Math.hypot(px-e.x,py-e.y)>=0.01&&clearLine(f,e.x,e.y,px,py,(e.terrainR??e.r)))seeds.push(i);
     }
     seeds.sort((a,b)=>{const[ax,ay]=point(a),[bx,by]=point(b);return Math.hypot(ax-e.x,ay-e.y)-Math.hypot(bx-e.x,by-e.y);});
     for(const i of seeds){parents[i]=-1;queue[tail++]=i;}
@@ -171,7 +171,7 @@ G.Path = (() => {
         const compact=[];for(const p of route){while(compact.length>=2){const a=compact[compact.length-2],b=compact[compact.length-1];if(Math.abs((b[0]-a[0])*(p[1]-b[1])-(b[1]-a[1])*(p[0]-b[0]))>1e-6)break;compact.pop();}compact.push(p);}return compact;
       }
       const x=i%S,y=Math.floor(i/S);
-      for(const[dx,dy]of D8){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=S||ny>=S)continue;const next=ny*S+nx;if(parents[next]!==-2)continue;const[qx,qy]=point(next);if(!clearLine(f,px,py,qx,qy,e.r))continue;parents[next]=i;queue[tail++]=next;}
+      for(const[dx,dy]of D8){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=S||ny>=S)continue;const next=ny*S+nx;if(parents[next]!==-2)continue;const[qx,qy]=point(next);if(!clearLine(f,px,py,qx,qy,(e.terrainR??e.r)))continue;parents[next]=i;queue[tail++]=next;}
     }
     return [];
   }

@@ -5,6 +5,10 @@ G.Hazards = (() => {
   /** h: { kind, x, y, r | angle, len, w, delay, dmg, type, color, pct?, pure?, vis? } */
   function add(h, fromNet = false) {
     const o = Object.assign({ t: 0, hit: false, end: 0.3 }, h);
+    if(o.kind!=='zone'){
+      const block=G.World.traceSolid(o.x,o.y,o.x+Math.cos(o.angle)*o.len,o.y+Math.sin(o.angle)*o.len,o.w/2);
+      if(block)o.len*=block.t;
+    }
     list.push(o);
     if (!fromNet && G.Coop.isHost) {
       G.Coop.broadcast(['hz', { kind: o.kind, x: Math.round(o.x), y: Math.round(o.y), r: o.r, angle: o.angle, len: o.len, w: o.w,
@@ -32,7 +36,7 @@ G.Hazards = (() => {
       if (!h.hit && h.t >= h.delay) {
         h.hit = true;
         detonate(h);
-        if (pl && !pl.dead && inside(h, pl.x, pl.y, pl.hitR)) {
+        if (pl && !pl.dead && inside(h, pl.x, pl.y, pl.hitR)&&G.World.clearShot(h.x,h.y,pl.x,pl.y)) {
           pl.invuln = 0;
           pl.hurt(h.pct ? Math.max(h.dmg, pl.maxHp * h.pct) : h.dmg, h.type, !!h.pure);
         }
