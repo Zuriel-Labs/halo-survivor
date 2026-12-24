@@ -65,9 +65,9 @@ try{for(const [mode,w,h,v2,lang] of modes.filter(m=>!process.env.CASE||m[0]===pr
  await p.evaluate(()=>G.Spawner.tickBanner(5));assert.equal(await p.evaluate(()=>G.Spawner.banner()?.text),'SECOND TRANSMISSION');
  const followed=await p.evaluate(()=>{
    const l=G.Events.lostRef,p=G.Game.player;l.x=p.x;l.y=p.y;G.Events.update(.001,[p],G.Game.st.time);
-   return {state:l.state,goal:[l.tx,l.ty],target:[G.Events.lostAt.x,G.Events.lostAt.y],map:G.HudMap.targets().filter(t=>t.kind==='lost').map(t=>[t.x,t.y])};
+   return {state:l.state,goal:[l.tx,l.ty],target:[G.Events.lostAt.x,G.Events.lostAt.y],map:G.HudMap.targets().filter(t=>t.kind==='lost').map(t=>[t.x,t.y]),label:G.HudMap.nameOf('lost'),expected:G.L('events.marker')};
  });
- assert.equal(followed.state,'follow');assert.deepEqual(followed.goal,followed.target);assert.deepEqual(followed.map,[followed.goal]);
+ assert.equal(followed.state,'follow');assert.deepEqual(followed.goal,followed.target);assert.deepEqual(followed.map,[followed.goal]);assert.equal(followed.label,followed.expected);
  if(out)await p.screenshot({path:resolve(out,'encounter-extraction-'+mode+'.png')});
  const expired=await p.evaluate(()=>{const l=G.Events.lostRef;l.t=120.1;G.Events.update(.001,[G.Game.player],G.Game.st.time);return [G.Events.lostAt,G.HudMap.targets().some(t=>t.kind==='lost')];});
  assert.deepEqual(expired,[null,false]);

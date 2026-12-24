@@ -73,7 +73,7 @@ G.HudMap = (() => {
     if (!args.length && v !== null) textCache.set(key, v);
     return v;
   }
-  const nameOf = kind => tx((NEW_KINDS.has(kind) ? 'minimap.k.' : 'life.map.k.') + kind) || kind;
+  const nameOf = kind => kind === 'lost' && G.Events?.lostRef?.state === 'follow' ? G.L('events.marker') : (tx((NEW_KINDS.has(kind) ? 'minimap.k.' : 'life.map.k.') + kind) || kind);
 
   // Targets.
 
