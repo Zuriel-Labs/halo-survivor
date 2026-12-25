@@ -412,6 +412,7 @@ G.Player = class Player {
     const before = this.hp;
     this.hp = Math.min(this.maxHp, this.hp + amount);
     if (this === G.Game?.player) G.RunStats?.heal(source, this.hp - before);
+    if (this.hp > before) G.FX.healing(this);
     const got = Math.round(this.hp - before);
     if (got >= 1) G.FX.dmgText(this.x, this.y - this.bodyH - 6, '+' + got, '#5fe08a');
   }
@@ -635,6 +636,7 @@ G.Player = class Player {
       const share = source ? Math.min(1, this.bellPassive / queued) : 0;
       const before = this.hp;
       this.hp = Math.min(this.maxHp, this.hp + amount);
+      if (this.hp > before) G.FX.healing(this);
       this.bellHeal -= amount;
       if (share) this.bellPassive = this.bellHeal > 0 ? Math.max(0, this.bellPassive - amount * share) : 0;
       if (this === G.Game?.player) {
@@ -646,7 +648,7 @@ G.Player = class Player {
     if (G.MegaPassives?.FLAG === true) G.CoopPassives?.update(this, dt);
     G.RunItems.tick(this, dt);
     if (this.power && (this.power.t -= dt) <= 0) { this.power.def.off(this); this.power = null; }
-    if (this.regen > 0) { const before = this.hp; this.hp = Math.min(this.maxHp, this.hp + this.regen * dt); if (this === G.Game?.player) G.RunStats?.regen(this, this.hp - before); }
+    if (this.regen > 0) { const before = this.hp; this.hp = Math.min(this.maxHp, this.hp + this.regen * dt); if (this.hp > before) G.FX.healing(this); if (this === G.Game?.player) G.RunStats?.regen(this, this.hp - before); }
 
     // Movement with collision handling.
     // A cooperative pause menu stops only the local player's movement.

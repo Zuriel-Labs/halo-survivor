@@ -49,7 +49,9 @@ G.Interact = (() => {
     if (pl === G.Game?.player) G.RunStats?.heal('other', pl.hp - before);
     healAcc += pl.hp - before;
     p.charge = Math.max(0, p.charge - dt * 0.09);
-    if (Math.random() < dt * 14) G.FX.px(pl.x + G.U.rand(-pl.r, pl.r), pl.y - G.U.rand(0, pl.bodyH), '#7dffb0', { vy: -50, life: 0.5 });
+    // Preserve the original spring's gameplay RNG draw count; the selected healing art uses no random input.
+    if (Math.random() < dt * 14) { G.U.rand(-pl.r, pl.r); G.U.rand(0, pl.bodyH); }
+    if (pl.hp > before) G.FX.healing(pl);
     healShown -= dt;
     if (healShown <= 0 && healAcc >= 1) {
       healShown = 0.6;

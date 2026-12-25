@@ -1042,7 +1042,7 @@ G.Game = (() => {
     }
     if (p.kind === 'heal') {
       if (mine) pl.heal(pl.maxHp * 0.3);
-      G.FX.ring(who.x, who.y, 6, 60, '#5fe08a', 0.4, 3);
+      else G.FX.healing(who);
       return;
     }
     if (p.kind === 'magnet') {
@@ -1434,8 +1434,9 @@ G.Game = (() => {
     if (!G.Settings.get('hideAttacks')) G.Combat.drawAirFields(ctx);
     // Minimum live-contact cues stay visible even when friendly attack effects are hidden.
     G.MegaGameplay?.drawContactCues?.(ctx);
-    G.FX.draw(ctx);
+    G.FX.draw(ctx,false);
     pl.draw?.(ctx);
+    G.FX.drawHealing(ctx); // approved healing crosses remain legible over the armor
     G.Judgment.drawAir(ctx);
     ctx.restore();
 

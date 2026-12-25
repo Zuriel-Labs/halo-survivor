@@ -3333,7 +3333,7 @@ const moSeen = new Set();              // host: guest|ref already spawned; a rep
       case 'mega-committed':
         if (megaConsumer && Number.isSafeInteger(ev[1]) && ev[1]>=0) void refreshMegaState();
         break;
-      case 'heal': if (!local.dead) { local.heal(local.maxHp * ev[1]); G.FX.ring(local.x, local.y, 6, 60, '#5fe08a', 0.4, 3); } break;
+      case 'heal': if (!local.dead) local.heal(local.maxHp * ev[1]); break;
       case 'lu': if (!ev[2] || ev[2] > seenSeq) receiveRound(ev[2] || seenSeq + 1, ev[1]); break;
       case 'lw': api.waiting(ev[1], selfNames()); break;
       case 'lr': resumeCard(); break;
@@ -3396,7 +3396,7 @@ const moSeen = new Set();              // host: guest|ref already spawned; a rep
         if (rewardFact(ev) && !rewardNew(ev)) break;
         G.Events.onNet(ev); break;
       case 'hz': G.Hazards.add(ev[1], true); break;
-      case 'fxr': reviveFx(ev[1], ev[2], ev[3], ev[4]); break;
+      case 'fxr': if (ev[3]===0&&ev[4]==='#5fe08a') G.FX.healingAt(ev[1],ev[2]); else reviveFx(ev[1], ev[2], ev[3], ev[4]); break;
     }
   }
 

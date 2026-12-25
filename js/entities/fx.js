@@ -8,7 +8,8 @@ G.FX = (() => {
   const q = () => G.Settings.fx;
   // Baked sheet effects (fx-sheets.js): at most this many at once per quality, and per sheet name when listed.
   const CAP_SHEETS = [8, 18, 32], CAP_SHEET = { crit: [0, 4, 8], strong: [0, 3, 6], popxp: [2, 4, 6], popcoin: [2, 4, 6], zap: [2, 6, 10], darkburst: [1, 2, 3] };
-  let parts = [], sprites = [], texts = [], rings = [], slashes = [], beams = [], sheets = [], bolts = [], pulses = [];
+  let parts = [], sprites = [], texts = [], rings = [], slashes = [], beams = [], sheets = [], bolts = [], pulses = [], heals = [];
+  let healClock = 0, lastHeal = new WeakMap();
   // Effects created while the local player's attacks run are marked so "Hide my attacks" can skip them.
   // Damage numbers are never marked.
   let own = false, ally = false;
@@ -21,7 +22,7 @@ G.FX = (() => {
     : G.Settings.attackAlpha(effect.own);
   function owned(v) { own = !!v; }
 
-  function clear() { parts = []; sprites = []; texts = []; rings = []; slashes = []; beams = []; sheets = []; bolts = []; pulses = []; G.MegaPack2Moves?.clear(); }
+  function clear() { parts = []; sprites = []; texts = []; rings = []; slashes = []; beams = []; sheets = []; bolts = []; pulses = []; heals = []; healClock = 0; lastHeal = new WeakMap(); G.MegaPack2Moves?.clear(); }
 
   const snap = v => Math.round(v / PX) * PX;
 
@@ -63,6 +64,37 @@ G.FX = (() => {
   function twinkle(x, y) {
     if (sprites.length >= CAP_SPRITES[q()]) return;
     sprites.push({ own, ally, twinkle: true, x, y, vx: 0, vy: -8, t: 0, life: G.U.fxRand(0.45, 0.7) });
+  }
+
+  // Approved Balanced overlap: the five offset, staggered, mixed-opacity
+  // restorative crosses rise independently; not a combat ring or plasma spark.
+  // No gameplay state is stored here; continuous regen is presentation-throttled.
+  const HEAL_POSES = [[-24,-2,0,1,6],[19,-9,.025,.76,5],[-13,-20,.095,.91,5],[25,-1,.16,.59,4],[2,-17,.23,.97,5]];
+  function healingAt(x,y) {
+    if (!G.Camera.sees(x,y,60)) return;
+    for (const [dx,dy,delay,alpha,size] of HEAL_POSES) {
+      if (heals.length >= CAP_SPRITES[q()]) break;
+      heals.push({x:x+dx,y:y+dy,t:-delay,life:.46,alpha,size});
+    }
+  }
+  function healing(entity) {
+    // One complete 0.69 s stream per entity, even for per-frame regeneration.
+    if (!entity || entity.dead || healClock-(lastHeal.get(entity) ?? -Infinity)<.7) return;
+    lastHeal.set(entity,healClock);
+    healingAt(entity.x,entity.y-(entity.bodyH||G.LIFT*2)*.55);
+  }
+  function drawHeal(ctx,h) {
+    if(h.t<0)return;
+    const u=h.t/h.life, x=Math.round(h.x),y=Math.round(h.y-58*h.t),s=h.size*PX,p=PX*1.5;
+    ctx.save();ctx.globalAlpha*=h.alpha*Math.pow(1-u,1.45);
+    ctx.fillStyle='#123c29';
+    ctx.fillRect(x-p*1.5,y-s/2-p,p*3,s+p*2);
+    ctx.fillRect(x-s/2-p,y-p*1.5,s+p*2,p*3);
+    ctx.fillStyle='#48ff78';
+    ctx.fillRect(x-p/2,y-s/2,p,s);
+    ctx.fillRect(x-s/2,y-p/2,s,p);
+    ctx.fillStyle='#c9ffd3';ctx.fillRect(x-p/2,y-p/2,p,p);
+    ctx.restore();
   }
 
   /* Material-specific projectile trail particles. */
@@ -165,6 +197,7 @@ G.FX = (() => {
   // Effect update.
 
   function update(dt) {
+    healClock += dt;
     G.MegaPack2Moves?.update(dt);
     for (let i = parts.length - 1; i >= 0; i--) {
       const p = parts[i];
@@ -195,7 +228,7 @@ G.FX = (() => {
       if (s.t >= s.life || (s.follow && s.follow.dead)) { sheets.splice(i, 1); continue; }
       if (s.follow) { s.x = s.follow.x; s.y = s.follow.y; }
     }
-    for (const arr of [rings, slashes, beams, bolts, pulses]) {
+    for (const arr of [rings, slashes, beams, bolts, pulses, heals]) {
       for (let i = arr.length - 1; i >= 0; i--) {
         arr[i].t += dt;
         if (arr[i].t >= arr[i].life) arr.splice(i, 1);
@@ -367,7 +400,9 @@ G.FX = (() => {
     for (const s of sheets) if (!(hide && s.own)) drawSheet(ctx, s, true);
   }
 
-  function draw(ctx) {
+  function drawHealing(ctx) { for (const h of heals) drawHeal(ctx,h); }
+
+  function draw(ctx, includeHealing=true) {
     G.MegaPack2Moves?.draw(ctx);
     const hide = G.Settings.get('hideAttacks');
     for (const b of beams) if (!(hide && b.own)) drawBeam(ctx, b);
@@ -397,6 +432,8 @@ G.FX = (() => {
       });
     }
     if (G.FXSheets) for (const s of sheets) if (!(hide && s.own)) drawSheet(ctx, s, false);
+
+    if (includeHealing) drawHealing(ctx);
 
     // Damage numbers: 2 px outline; critical hits are yellow, 20% larger and carry a spark.
     // At most 8 hit numbers show at once, the largest first; text notices always show.
@@ -428,6 +465,6 @@ G.FX = (() => {
     }
   }
 
-  return { owned, withAlly, clear, px, burst, spark, sp, twinkle, trail, dmgText, ring, explosion, slash, beam, sheet, bolt, pulse,
-           update, draw, drawUnder, get count() { return parts.length + sprites.length + texts.length; } };
+  return { owned, withAlly, clear, px, burst, spark, sp, twinkle, healing, healingAt, trail, dmgText, ring, explosion, slash, beam, sheet, bolt, pulse,
+           update, draw, drawUnder, drawHealing, get count() { return parts.length + sprites.length + texts.length + heals.length; } };
 })();

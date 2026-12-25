@@ -737,12 +737,11 @@
       for (const e of targets) {
         e.hp = Math.min(e.maxHp, e.hp + e.maxHp * c.fraction);
         e.healLockT=c.receiveCooldown;
-        G.FX.burst(e.x, e.y - e.bodyH * 0.6, '#7dffb0', 5, 60);
+        G.FX.healing(e);
+        if (G.Coop.isHost) G.Coop.broadcast(['fxr', Math.round(e.x), Math.round(e.y-e.bodyH*.55), 0, '#5fe08a']);
         n++;
       }
       this.anim.play('Charge');
-      G.FX.ring(this.x, this.y, 8, c.radius, '#5fe08a', 0.5, 3);
-      if (G.Coop.isHost) G.Coop.broadcast(['fxr', Math.round(this.x), Math.round(this.y), c.radius, '#5fe08a']);
       if (n && G.Camera.sees(this.x, this.y, 0)) G.Audio.sfx('heal');
     }
 
