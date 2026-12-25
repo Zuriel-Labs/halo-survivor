@@ -154,7 +154,7 @@ G.CoopUI = (() => {
       const code = cleanCode(room?.code);
       const shownVersion = listVersion;
       const canInvite = !!room && room.host === s.local?.uid && !playing && !busy && !!shownVersion;
-      root.replaceChildren(); root.dataset.phase = ended ? 'ended' : s.phase || 'lobby';
+      root.replaceChildren(); root.dataset.privateOnly=String(!!s.privateOnly); root.dataset.phase = ended ? 'ended' : s.phase || 'lobby';
       root.setAttribute('aria-busy', String(busy || viewBusy || s.view?.pending === true));
       const head = element('header', 'pt-coop-header');
       const titles = element('div'); titles.append(element('h2', '', L('title')), element('p', 'pt-coop-sub', L('subtitle')));

@@ -180,3 +180,5 @@ body > .pt-coop-entry small { display: block; color: #cbdbf6; font-weight: 400; 
 
 /* Halo keeps the original co-op tile but no PvP entry. */
 #scr-menu .mg-unavail-row { grid-template-columns: minmax(0,1fr); }
+
+.pt-coop[data-private-only="true"] .pt-coop-grid { grid-template-columns: minmax(0,1fr); }
