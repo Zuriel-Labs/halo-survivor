@@ -187,3 +187,59 @@ html:not(.ui-v2) #scr-menu .mg-play-row>.menu-item.mg-random {
 .ui-v2 #scr-menu .mg-play:has(#pt-coop-entry:not([hidden])) .menu-item.play:not([hidden]) {
   grid-column:1 !important;
 }
+
+/* Native requisition reveal: high-resolution terminal, readable cards and
+   stable ten-result grid. The game still commits exactly the same rewards
+   before the reveal begins; these rules only affect the presentation. */
+#pull-fx { background:radial-gradient(ellipse at 50% 34%,#243e3b 0%,#10242e 46%,#07131c 100%); gap:10px; }
+#pull-fx #slot { width:min(600px,calc(100vw - 22px),max(360px,132vh));height:auto;
+  image-rendering:auto;filter:drop-shadow(0 6px 18px rgba(0,0,0,.45));flex-shrink:0; }
+#pull-fx .pull-results { align-items:stretch; }
+#pull-fx .pcard { background:linear-gradient(170deg,#20343d,#0f202b);border-width:2px;
+  box-shadow:0 2px 7px #061017,0 0 9px color-mix(in srgb,var(--rc,#9ab6ac) 45%,transparent);
+  text-shadow:none;min-width:0; }
+#pull-fx .pcard.r5,#pull-fx .pcard.shiny { box-shadow:0 0 12px var(--rc); }
+#pull-fx .pcard b { color:#f1f5e7;line-height:1.15;white-space:normal;overflow-wrap:anywhere;overflow:visible;text-overflow:clip; }
+#pull-fx .pcard .tag { line-height:1.2;color:#d5e1d5;overflow-wrap:anywhere; }
+#pull-fx .pcard .new { color:#f9dc89; }
+#pull-fx .pull-results.row10 { width:min(1160px,100%);gap:7px; }
+#pull-fx .pull-results.row10 .pcard b {font-size:clamp(11px,1.15vw,14px);}
+#pull-fx .pull-results.row10 .pcard .tag {font-size:clamp(10px,1vw,12px);}
+#pull-fx .pull-results.row10 .pcard canvas {width:100%;max-width:104px;height:auto;image-rendering:pixelated;}
+#pull-fx .pull-results.row10 .pcard.wait {min-height:92px;}
+#pull-fx #pull-close { margin-top:2px; }
+@media(max-width:759px){
+  #pull-fx #slot{width:min(400px,calc(100vw - 20px));}
+  #pull-fx .pull-results.row10{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;}
+  #pull-fx .pull-results.row10 .pcard{padding:5px 2px;}
+}
+@media(max-width:440px){
+  #pull-fx .pull-results.row10 .pcard b{font-size:10px;}
+  #pull-fx .pull-results.row10 .pcard .tag{font-size:10px;}
+}
+#pull-fx .pcard .req-rarity{display:block;font-size:11px;line-height:1.15;color:var(--rc,#d8e5d7);font-weight:700;overflow-wrap:anywhere;}
+#pull-fx .pcard .req-result-art{width:100%;height:92px;position:relative;display:grid;place-items:center;}
+#pull-fx .pcard .req-result-art canvas{width:100%;height:100%;max-width:none;image-rendering:pixelated;}
+#pull-fx .pull-results.row1 .pcard{width:min(180px,95vw);}
+#pull-fx .pull-results.row1 .req-result-art{height:116px;}
+@media(max-height:520px){#pull-fx .pull-results.row10 .req-result-art{height:64px;}#pull-fx .pull-results.row10 .req-rarity{font-size:10px;}}
+@media(max-width:759px){#pull-fx .pull-results.row10 .req-result-art{height:72px;}}
+#pull-fx .pcard .req-result-art{overflow:hidden;}
+#pull-fx .pcard .req-result-glyph{display:block;width:24px;height:24px;object-fit:contain;margin:0 auto 2px;image-rendering:auto;}
+/* Native rarity celebration keeps its timing and confetti, but the tint
+   no longer washes out the newly legible symbols. */
+#pull-fx .pull-flash{animation-name:req-terminal-flash;}
+@keyframes req-terminal-flash{from{opacity:.34}to{opacity:0}}
+@media(max-height:520px) and (min-width:760px){
+  #pull-fx{padding:24px 8px 6px;gap:6px;}
+  #pull-fx #slot{width:min(600px,calc(100vw - 22px),max(340px,104vh));}
+  #pull-fx .pull-rarity{top:2px;font-size:16px;}
+  #pull-fx .pull-results.row10 .req-result-art{height:58px;}
+  #pull-fx .pull-results.row10 .req-result-glyph{width:19px;height:19px;}
+  #pull-fx .pull-results.row10 .pcard{padding:4px 2px;}
+  /* Achievements remain visible, but use the free side of the terminal. */
+  body:has(#pull-fx:not(.hidden) #pull-skip:not(.hidden)) .ach-pop:not(.in-run){
+    top:8px;bottom:auto;left:auto;right:8px;transform:none;max-width:min(182px,24vw);
+    padding:5px 8px;font-size:11px;
+  }
+}

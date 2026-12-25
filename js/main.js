@@ -77,6 +77,6 @@
 
   // Register the installable PWA only over HTTP(S), not local file URLs.
   if (!FOREIGN && 'serviceWorker' in navigator && location.protocol.startsWith('http')) {
-    addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=halo-0.3.10-alpha-1').catch(e => console.warn('[PWA]', e.message)));
+    addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=halo-0.3.11-alpha-1').catch(e => console.warn('[PWA]', e.message)));
   }
 })();

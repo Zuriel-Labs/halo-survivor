@@ -9058,3 +9058,7 @@
   };
   G.HaloLocales = Object.freeze({extend, has: key => Object.hasOwn(authored[G.I18n.lang] || {}, key) || Object.hasOwn(authored.en, key), text: (key, ...args) => G.L(key, ...args)});
 })();
+
+// Native requisition terminal labels; no reward rules or stable IDs change.
+for(const [locale,v] of Object.entries({"en":["UNSC REQUISITION","ISSUED EQUIPMENT"],"es":["REQUISICIÓN UNSC","EQUIPO ENTREGADO"],"pt-BR":["REQUISIÇÃO UNSC","EQUIPAMENTO ENTREGUE"],"fr":["RÉQUISITION UNSC","ÉQUIPEMENT DISTRIBUÉ"],"de":["UNSC-ANFORDERUNG","AUSGEGEBENE AUSRÜSTUNG"],"it":["REQUISIZIONE UNSC","EQUIPAGGIAMENTO CONSEGNATO"],"tr":["UNSC İKMALİ","TESLİM EDİLEN EKİPMAN"],"vi":["TRƯNG DỤNG UNSC","TRANG BỊ ĐÃ CẤP"],"ru":["СНАБЖЕНИЕ UNSC","ВЫДАННОЕ СНАРЯЖЕНИЕ"],"zh":["UNSC 征调","已配发装备"],"zh-Hant":["UNSC 徵調","已配發裝備"],"ja":["UNSC 補給端末","支給装備"]}))G.HaloLocales.extend(locale,{'halo.requisition.terminal':v[0],'halo.requisition.issued':v[1], 'ui.8f031d19a7':v[0]});
+for(const [locale,v] of Object.entries({"en":["SYSTEM READY","ISSUING {0}/{1}"],"es":["SISTEMA LISTO","ENTREGA {0}/{1}"],"pt-BR":["SISTEMA PRONTO","ENTREGA {0}/{1}"],"fr":["SYSTÈME PRÊT","DISTRIBUTION {0}/{1}"],"de":["SYSTEM BEREIT","AUSGABE {0}/{1}"],"it":["SISTEMA PRONTO","CONSEGNA {0}/{1}"],"tr":["SİSTEM HAZIR","TESLİM {0}/{1}"],"vi":["HỆ THỐNG SẴN SÀNG","ĐANG CẤP {0}/{1}"],"ru":["СИСТЕМА ГОТОВА","ВЫДАЧА {0}/{1}"],"zh":["系统就绪","发放 {0}/{1}"],"zh-Hant":["系統就緒","發放 {0}/{1}"],"ja":["システム準備完了","支給中 {0}/{1}"]}))G.HaloLocales.extend(locale,{'halo.requisition.ready':v[0],'halo.requisition.issue':v[1]});

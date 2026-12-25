@@ -279,7 +279,7 @@ G.GachaUI = (() => {
     retireForeignReveal();
     const owner = reveal;
     if (!owner || $('pull-fx').classList.contains('hidden')) return false;
-    G.Slots.stop();
+    G.Slots.complete();
     while (owner.index < owner.results.length) { const i = owner.index++; showCard(owner.results[i], i); }
     finish(owner);
     $('pull-close').focus({ preventScroll: true });
@@ -322,7 +322,13 @@ G.GachaUI = (() => {
     c.className = 'pcard r' + r.rarity + (r.shiny ? ' shiny' : '');
     c.style.setProperty('--rc', r.shiny ? '#9ae6ff' : G.Gacha.RARITY_COLOR[r.rarity]);
     c.innerHTML = `<div class="stars">${G.UI.stars(r.rarity, 24)}</div>`;
-    c.appendChild(G.UI.spriteCanvas(r.dex, 132, 120, { lively: r.rarity >= 4 || r.shiny, scale: 2, shiny: r.shiny }));
+    if(!out.classList.contains('grid100')){
+      const name=document.createElement('span');name.className='req-rarity';name.textContent=r.shiny?G.L('scToggle.shiny'):G.Gacha.RARITY_NAME[r.rarity];
+      const rarityBadge=c.querySelector('.stars'),glyph=document.createElement('img');glyph.src=G.Slots.symbolAsset(r);glyph.alt='';glyph.width=24;glyph.height=24;glyph.className='req-result-glyph';rarityBadge.replaceChildren(glyph,name);
+      const stage=document.createElement('div');stage.className='req-result-art';
+      stage.appendChild(G.UI.spriteCanvas(r.dex,132,120,{lively:r.rarity>=4||r.shiny,shiny:r.shiny,fitContent:true,fitAliasInk:true,targetHeight:96,steady:true}));
+      c.appendChild(stage);
+    }else c.appendChild(G.UI.spriteCanvas(r.dex, 132, 120, { lively: r.rarity >= 4 || r.shiny, scale: 2, shiny: r.shiny }));
     const tag = r.isNew
       ? `<span class="new">${r.shiny ? G.L('ui.f6ed229a25') : G.L('ui.50f725b00f')}</span>`
       : r.recycled ? G.L('copies.recycledHtml', r.refund) : G.L('copies.copy', r.copies);
@@ -351,9 +357,12 @@ G.GachaUI = (() => {
     cv.width = d.w; cv.height = d.h;
     cv.style.cssText = 'position:absolute;image-rendering:pixelated';
     box.appendChild(cv);
-    card.style.position = 'relative';
-    for (const n of card.children) if (n !== box) { if (getComputedStyle(n).position === 'static') n.style.position = 'relative'; n.style.zIndex = '1'; }
-    card.insertBefore(box, card.firstChild);
+    const stage=sprite.closest('.req-result-art'),host=stage||card;
+    host.style.position = 'relative';
+    for (const n of host.children) if (n !== box) { if (getComputedStyle(n).position === 'static') n.style.position = 'relative'; n.style.zIndex = '1'; }
+    // The fitted portrait has its own clipped stage, so the native rare
+    // beam never washes out the readable rarity/name/copy labels.
+    host.insertBefore(box, host.firstChild);
     const ctx = cv.getContext('2d'), start = performance.now();
     let placed = false;
     const tick = now => {
