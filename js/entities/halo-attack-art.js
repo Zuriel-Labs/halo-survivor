@@ -17,6 +17,7 @@ G.HaloAttackArt = (() => {
     laser:[19,5,1,0,['#5d1208','#ab2c16','#f05e26','#ffad83','#fff7e5']],
     cryo:[18,9,1,0,['#123e60','#2d87a8','#62d5f4','#bdffff','#f5ffff']],
     toxin:[18,8,1,0,['#234410','#557b27','#a5e745','#d2ff81','#faffdc']],
+    'hardlight-blade':[16,16,0,1,['#2d2222','#6c3921','#d17c22','#ffc46c','#fff1d1']],
     hardlight:[15,15,0,0,['#2e175e','#5a3699','#9776f3','#d1b5ff','#fff5ff']],
     emp:[16,16,0,0,['#105464','#24899e','#52d7df','#b6fcff','#f5ffff']],
     explosion:[17,16,0,0,['#672210','#a33d13','#fb832c','#ffcd65','#fff8cf']],
@@ -26,7 +27,8 @@ G.HaloAttackArt = (() => {
   const prefixes='halo-attack-', PALETTE='halo_attack_';
   const images={},ready=Promise.all(Object.keys(FAMILIES).map(name=>new Promise(resolve=>{
     const img=images[name]=new Image();img.onload=()=>resolve(name);img.onerror=()=>resolve(null);
-    img.src='assets/halo/attacks/'+name+'.png?v=attack-03';
+    // Reuse the exact arsenal selection art, not the generic hardlight orb.
+    img.src=name==='hardlight-blade'?'assets/halo/arsenal/icons/psycho-cut.png':'assets/halo/attacks/'+name+'.png?v=attack-03';
   }))).then(results=>results.every(Boolean));
   const loaded=name=>images[name]?.complete&&images[name].naturalWidth>0;
   const TYPES={normal:'tracer',fire:'plasma',water:'tracer',grass:'tracer',electric:'shock',psychic:'hardlight',poison:'toxin',ground:'grenade',flying:'rocket',bug:'needler',rock:'rocket',ice:'cryo',fighting:'hammer',ghost:'hardlight',dragon:'plasma',fairy:'shield',steel:'tracer',dark:'hardlight',aura:'hardlight'};
@@ -61,7 +63,8 @@ G.HaloAttackArt = (() => {
   group('grenade','rock-tomb spikes rollout');
   group('plasma-grenade','mud-shot');
   group('laser','hyper-beam psybeam solar-beam dragon-rage');
-  group('hardlight','razor-leaf energy-ball power-gem signal-beam gyro-ball bonemerang psycho-cut');
+  group('hardlight','razor-leaf energy-ball power-gem signal-beam gyro-ball bonemerang');
+  group('hardlight-blade','psycho-cut');
   group('hammer','tackle quick-attack aerial-ace body-slam rapid-spin flame-charge wing-attack dynamic-punch whirlwind rolling-kick outrage play-rough metal-claw bite');
   group('sword','vine-whip karate-chop dragon-claw night-slash u-turn');
   group('toxin','sludge poison-sting toxic-spikes toxic acid-spray venoshock');
@@ -87,7 +90,7 @@ G.HaloAttackArt = (() => {
     ctx.save();ctx.imageSmoothingEnabled=false;
     if(o.alpha!=null)ctx.globalAlpha*=Math.max(0,Math.min(1,o.alpha));
     ctx.translate(Math.round(x),Math.round(y));
-    if(angle)ctx.rotate(Math.round(angle/(Math.PI/8))*Math.PI/8);
+    if(angle)ctx.rotate(name==='hardlight-blade'?angle:Math.round(angle/(Math.PI/8))*Math.PI/8);
     // Subtle pulse on generated energy art, without new gameplay frames or changing hit geometry.
     const f=(o.frame||0)%4, pulse=['plasma','hardlight','emp','shield','shock','cryo'].includes(name)?(f===1?1.08:f===3?.95:1):1;
     ctx.drawImage(im,-w*k*pulse/2,-h*k*pulse/2,w*k*pulse,h*k*pulse);ctx.restore();return true;
@@ -97,7 +100,7 @@ G.HaloAttackArt = (() => {
     if(!paint(ctx,name,x,y,o)){
       // The original boot-time effect is the only fallback. Explicit new names
       // have a matching legacy shape so network failures never yield blank cues.
-      const fallback={tracer:'streak',plasma:'fire',needler:'needle',shock:'bolt',grenade:'rock',rocket:'streak',sword:'crescent',hammer:'impact',laser:'streak',cryo:'shard',toxin:'blob',hardlight:'ball',emp:'ring',explosion:'impact',shield:'ring',beacon:'ball'};
+      const fallback={tracer:'streak',plasma:'fire',needler:'needle',shock:'bolt',grenade:'rock',rocket:'streak',sword:'crescent',hammer:'impact',laser:'streak',cryo:'shard',toxin:'blob',hardlight:'ball','hardlight-blade':'crescent',emp:'ring',explosion:'impact',shield:'ring',beacon:'ball'};
       base.draw(ctx,nameOf(shape)?fallback[name]:shape,palName(pal)?'normal':pal,x,y,o);
     }
   }
@@ -113,7 +116,7 @@ G.HaloAttackArt = (() => {
     const v=base.forMove(m),n=family(m),key=prefixes+n;
     // Keep all flags from the native selector (bolt, pulse, rise, inward, etc.).
     // Melee's accent choice remains native, only its paint/texture changes.
-    return {...v,pal:PALETTE+n,proj:key,trail:({tracer:'spark',plasma:'spark',needler:'needle-spark',cryo:'spark',rocket:'ember',toxin:'wisp',shock:'spark',hardlight:'wisp'}[n]||v.trail),
+    return {...v,pal:PALETTE+n,proj:key,trail:({tracer:'spark',plasma:'spark',needler:'needle-spark',cryo:'spark',rocket:'ember',toxin:'wisp',shock:'spark',hardlight:'wisp','hardlight-blade':'wisp'}[n]||v.trail),
       ...(v.aura?{aura:prefixes+n}:{}),...(v.buff?{buff:prefixes+'shield'}:{}),
       ...(v.beam?{beam:v.beam==='lightning'?'lightning':key}:{}),haloFamily:n};
   };

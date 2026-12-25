@@ -64,10 +64,10 @@ try{
  assert.equal(arsenal.count,114);assert.equal(arsenal.unique,114);assert.equal(arsenal.needler[0],'Needler');
  assert.match(arsenal.needler[1],/0\.44 s.*40%.*60%/);assert.equal(arsenal.grenade[0],'Plasma Grenade');assert.match(arsenal.grenade[1],/0\.68 s/);
  assert.equal(arsenal.sword,'Plasma Sword');
- assert.equal(mapping.loaded.length,18);assert.equal(mapping.pack.length,14);assert.equal(mapping.rows.length,114);
+ assert.equal(mapping.loaded.length,19);assert.equal(mapping.pack.length,14);assert.equal(mapping.rows.length,114);
  for(const m of mapping.rows)assert.ok(mapping.loaded.includes(m.family)&&m.projectile==='halo-attack-'+m.family);
  for(const t of mapping.hostile)assert.ok(mapping.loaded.includes(t.v.haloFamily));
- for(const [id,f] of [['water-gun','tracer'],['ember','plasma'],['bubble','needler'],['vine-whip','sword'],['hyper-beam','laser'],['rock-throw','rocket'],['spikes','grenade'],['ice-beam','cryo'],['mud-shot','plasma-grenade'],['razor-leaf','hardlight'],['seed-bomb','rocket'],['air-slash','rocket'],['flash-cannon','tracer']]){
+ for(const [id,f] of [['water-gun','tracer'],['ember','plasma'],['bubble','needler'],['vine-whip','sword'],['hyper-beam','laser'],['rock-throw','rocket'],['spikes','grenade'],['ice-beam','cryo'],['mud-shot','plasma-grenade'],['razor-leaf','hardlight'],['psycho-cut','hardlight-blade'],['seed-bomb','rocket'],['air-slash','rocket'],['flash-cannon','tracer']]){
    assert.equal(mapping.rows.find(m=>m.id===id).family,f,id);
  }
  console.log('Art routing:',mapping.rows.length,'moves;',mapping.hostile.length,'hostile palettes;',mapping.pack.length,'pack sprites;',mapping.signatures.length,'signature aliases');
