@@ -1,4 +1,4 @@
-/* Room networking uses a star topology: the host talks to each guest over a WebRTC data channel and forwards shared events. Signaling (SDP and ICE) goes through the room service in signal.js; there is no database relay for gameplay. Each link is kept alive with a small ping, watched for silence, and repaired in place: first an ICE restart on the same connection, then a fresh connection, all inside a grace window during which the game keeps the player's slot. Peer modes: connecting, direct, unstable (silent for a moment), reconnecting (repair in progress), failed (grace expired) and closed (left). API includes open, close, send, toHost, broadcast, peer callbacks and connection-mode queries. */
+/* Room networking uses a star topology: the host talks to each guest over a WebRTC data channel and forwards shared events. Signaling (SDP and ICE) goes through the room service in signal.js; the opt-in Halo room socket adapts the same two data channels without changing the native protocol. Each link is kept alive with a small ping, watched for silence, and repaired in place: first an ICE restart on the same connection, then a fresh connection, all inside a grace window during which the game keeps the player's slot. Peer modes: connecting, direct, unstable (silent for a moment), reconnecting (repair in progress), failed (grace expired) and closed (left). API includes open, close, send, toHost, broadcast, peer callbacks and connection-mode queries. */
 G.Net = (() => {
   const STUN = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] },
                 { urls: 'stun:stun.cloudflare.com:3478' }];
@@ -26,6 +26,7 @@ G.Net = (() => {
   const HIGH_WATER = 64 * 1024;
 
   const cfg = () => G.COOP_CONFIG || {};
+  const relaySocket = () => cfg().relaySocket === true;
   const iceServers = () => cfg().ice && !(cfg().iceExpiresAt <= Date.now()) ? cfg().ice : STUN;
   const DIRECT_FIRST_MS = 9000, PAIR_TTL_MS = 30 * 60 * 1000, PAIR_CACHE_MAX = 128;
   // Tab-local hints contain no credentials and expire after a network can have changed.
@@ -137,6 +138,7 @@ G.Net = (() => {
   }
 
   function reject(u, p, code) {
+    retireVirtual(p);
     protocolErrors.set(u, code); p.ready = false;
     setMode(u, p, 'failed');
     const pc = p.pc; p.pc = null; p.dc = null; p.du = null;
@@ -283,6 +285,7 @@ G.Net = (() => {
   /* Retire a peer record with a reason the game can turn into honest words: 'lost' for a line that went
      silent, 'stalled' for a live line whose host stopped applying state. */
   function failPeer(u, p, reason) {
+    retireVirtual(p);
     p.ready = false; p.failReason = reason;
     const old = p.pc; p.pc = null; p.dc = null; p.du = null;
     try { if (old) old.close(); } catch (e) { /* Already closed. */ }
@@ -303,7 +306,8 @@ G.Net = (() => {
     protocolErrors.clear(); runKey = admission ? admission.expected : null; build = null; buildPromise = null;
     G.Signal.on(onSignalEvent);
     if (!isHost) { peers.set(hostId, newRecord()); if (admission) admission.peer = peers.get(hostId); }
-    G.Signal.connect({ room: id, uid, name: me.name, dex: me.dex, shiny: me.shiny, host });
+    try { G.Signal.connect({ room: id, uid, name: me.name, dex: me.dex, shiny: me.shiny, host }); }
+    catch (e) { if (!admission) close(); throw e; }
     watchT = setInterval(watch, 500);
   }
 
@@ -325,19 +329,47 @@ G.Net = (() => {
       uid = a.uid; hostUid = a.host; isHost = uid === hostUid;
       // A pre-hello guest record can be this client once authenticated identity arrives.
       drop(uid, true);
+      if (relaySocket()) {
+        // A reconnected authenticated socket needs fresh virtual generations.
+        // Retain the native peer record, run identity and grace/recovery clock.
+        if (isHost) {
+          for (const [u,p] of peers) if (p.mode!=='closed' && p.mode!=='failed') rebuild(u,p);
+        } else if (!peers.has(hostUid)) peers.set(hostUid,newRecord());
+        else if (peers.get(hostUid)?.mode!=='connecting') repair(hostUid,peers.get(hostUid),true);
+      }
     }
     else if (ev === 'sig') onSignal(a, b);
+    else if (ev === 'relay' && relaySocket()) {
+      const p=peers.get(a);if(!p || !currentPeer(a,p) || (!isHost && a!==hostUid))return;
+      const ch=b.channel==='ctl'?p.dc:b.channel==='state'?p.du:null;
+      if(ch?.readyState==='open')ch.onmessage?.({data:b.data});
+    }
     else if (ev === 'members') syncMembers(a.map(m => m.uid));
     else if (ev === 'closed') for (const u of [...peers.keys()]) drop(u);
     // The signaling socket is back after a loss: a guest asks for a restart at once instead of waiting.
-    else if (ev === 'state' && a === 'open' && !isHost) { const p = peers.get(hostUid); if (p && p.mode !== 'direct' && p.mode !== 'connecting') repair(hostUid, p, true); }
+    else if (ev === 'state' && relaySocket() && a !== 'open') {
+      for (const [u,p] of peers) {
+        if (p.mode==='closed'||p.mode==='failed') continue;
+        p.ready=false;retireVirtual(p);
+        if(!p.lostAt)p.lostAt=Date.now();
+        setMode(u,p,'reconnecting');
+      }
+    }
+    else if (ev === 'state' && !relaySocket() && a === 'open' && !isHost) { const p = peers.get(hostUid); if (p && p.mode !== 'direct' && p.mode !== 'connecting') repair(hostUid, p, true); }
   }
 
   /* The host connects new members and forgets those the room service removed. */
   function syncMembers(uids) {
     if (!roomId) return;
     if (isHost) {
-      for (const u of uids) if (u !== uid && !peers.has(u) && peers.size < playerLimit() - 1) connect(u);
+      for (const u of uids) {
+        if (u === uid) continue;
+        if (!peers.has(u) && peers.size < playerLimit()-1) {connect(u);continue;}
+        const p=peers.get(u);
+        if(relaySocket()&&p?.virtual&&p.dc?.readyState==='connecting'&&G.Signal.relayOnline){
+          try{signal(u,{vr:'offer',cid:p.cid});}catch{}
+        }
+      }
       for (const u of [...peers.keys()]) if (!uids.includes(u)) drop(u);
     } else if (!uids.includes(hostUid)) drop(hostUid);
   }
@@ -365,6 +397,28 @@ G.Net = (() => {
   function snapshotSpend(u, t, by) { const p = peers.get(u); if (p) { p.snapAt = t; if (by) p.snapBy = by; } }
   function snapshotClear(p) { p.snapAt = -Infinity; }
 
+  // The native protocol only sends serialized JSON strings. Emulate the two
+  // DataChannels over the authenticated same-origin socket; do not queue stale
+  // world-state frames, and retain the native wireChannel/wireState validators.
+  function virtualChannel(u,p,channel) {
+    return {
+      readyState:'connecting',
+      get bufferedAmount(){return G.Signal.relayBufferedAmount;},
+      open(){if(this.readyState!=='connecting')return;this.readyState='open';this.onopen?.();},
+      close(){this.readyState='closed';},
+      send(d){if(this.readyState!=='open'||!currentPeer(u,p)||!G.Signal.relay(u,channel,d))throw new Error('co-op relay unavailable');}
+    };
+  }
+  function retireVirtual(p) {
+    if(!p.virtual)return;
+    p.dc?.close();p.du?.close();p.dc=null;p.du=null;
+  }
+  function wireVirtual(u,p) {
+    retireVirtual(p);p.virtual=true;p.turn=false;
+    wireChannel(u,p,virtualChannel(u,p,'ctl'));wireState(u,p,virtualChannel(u,p,'state'));
+  }
+  function openVirtual(p) { p.du?.open();p.dc?.open(); }
+
   function makePc(u, p) {
     let pc;
     try { pc = new RTCPeerConnection({ iceServers: peerIce(u, p) }); }
@@ -383,7 +437,7 @@ G.Net = (() => {
 
   function wireChannel(u, p, dc) {
     p.dc = dc;
-    dc.onopen = () => { if (p.dc !== dc) return; p.lastRx = Date.now(); if (isHost) hello(u, p); checkTurn(u, p); };
+    dc.onopen = () => { if (p.dc !== dc) return; p.lastRx = Date.now(); if (isHost) hello(u, p); if(!p.virtual)checkTurn(u, p); };
     // A closed channel means the SCTP association is gone; only a fresh connection helps.
     dc.onclose = () => { if (p.dc === dc && p.mode !== 'closed') { p.dc = null; if (!p.lostAt) p.lostAt = Date.now(); setMode(u, p, 'reconnecting'); if (isHost) rebuild(u, p); } };
     dc.onmessage = e => {
@@ -445,6 +499,11 @@ G.Net = (() => {
     p.cid = ++cidSeq * 1000 + Math.floor(Math.random() * 1000);
     p.runGen = ++genSeq; p.runKey = runKey; p.ready = false;
     p.t0 = Date.now();
+    if (relaySocket()) {
+      wireVirtual(u,p);
+      try {signal(u,{vr:'offer',cid:p.cid});}catch(e){/* watchdog retries after reconnect */}
+      return;
+    }
     const pc = makePc(u, p);
     if (!pc) return;
     wireChannel(u, p, pc.createDataChannel('g', { ordered: true }));
@@ -465,6 +524,11 @@ G.Net = (() => {
     p.restartAt = t;
     if (!p.lostAt) p.lostAt = t;
     if (p.mode === 'direct' || p.mode === 'unstable' || p.mode === 'connecting') setMode(u, p, 'reconnecting');
+    if (relaySocket()) {
+      if(!G.Signal.relayOnline)return;
+      if(!isHost){try{signal(u,{rq:'restart',cid:p.cid});}catch{}return;}
+      rebuild(u,p);return;
+    }
     if (!isHost) { signal(u, { rq: 'restart', cid: p.cid }); return; }
     if (p.repairing) return;
     const pc = p.pc;
@@ -494,6 +558,7 @@ G.Net = (() => {
   function rebuild(u, p) {
     if (!isHost || !roomId || p.mode === 'closed' || p.mode === 'failed') return;
     stats.rebuilds++;
+    retireVirtual(p);
     const old = p.pc; p.pc = null; p.dc = null; p.du = null;
     try { if (old) old.close(); } catch (e) { /* Ignored. */ }
     p.restartAt = Date.now();
@@ -571,8 +636,8 @@ G.Net = (() => {
     const t = Date.now();
     for (const [u, p] of peers) {
       if (p.mode === 'closed' || p.mode === 'failed') continue;
-      if (!p.established && !p.relay && p.mode !== 'direct' && t - p.directStartedAt >= DIRECT_FIRST_MS) enableRelay(u, p);
-      if (p.mode === 'direct' && !p.turn && t - (p.turnCheckAt || 0) >= 10000) { p.turnCheckAt = t; checkTurn(u, p); }
+      if (!relaySocket() && !p.established && !p.relay && p.mode !== 'direct' && t - p.directStartedAt >= DIRECT_FIRST_MS) enableRelay(u, p);
+      if (!relaySocket() && p.mode === 'direct' && !p.turn && t - (p.turnCheckAt || 0) >= 10000) { p.turnCheckAt = t; checkTurn(u, p); }
       if (p.stateRecovering) {
         // Freshness recovery has its own budget; old-channel traffic cannot renew it, but a peer heard again
         // does open the same reconnection window as the silence path below.
@@ -598,7 +663,7 @@ G.Net = (() => {
       if (p.ready && p.startPending) { const start = p.startPending; if (send(u, start, false)) p.startPending = null; }
       if (p.dc && p.dc.readyState === 'open' && t - (p.pingAt || 0) >= PING_MS) { p.pingAt = t; rawSend(p, { k: '~p', a: t }); }
       // Optional read-only stats reuse this scheduler; no new timer or gameplay message.
-      if (!isHost && G.CoopMetrics?.collecting && G.Coop?.metricsPlaying === true && !document.hidden && p.mode === 'direct' && !p.metricsFlight && t - (p.metricsAt || 0) >= 1000) {
+      if (!relaySocket() && !isHost && G.CoopMetrics?.collecting && G.Coop?.metricsPlaying === true && !document.hidden && p.mode === 'direct' && !p.metricsFlight && t - (p.metricsAt || 0) >= 1000) {
         p.metricsAt = t; p.metricsFlight = true;
         const pc = p.pc;
         G.CoopMetrics.sample(pc).then(value => { if (currentPeer(u, p) && p.pc === pc) p.metricsObservation = value; })
@@ -652,18 +717,35 @@ G.Net = (() => {
     // heard() opens at most one window per loss episode and refuses packets after the deadline.
     if (sig.runKey !== undefined && sig.runKey !== runKey) return;
     try {
+      if(relaySocket() && sig.vr==='offer') {
+        if(isHost || p.mode==='failed' || p.mode==='closed' || !Number.isSafeInteger(sig.cid)||sig.cid<=0||sig.cid<p.cid||!G.Signal.relayOnline)return;
+        if(sig.cid!==p.cid || !p.dc || p.dc.readyState!=='open'){
+          retireVirtual(p);p.cid=sig.cid;p.ready=false;p.t0=Date.now();
+          wireVirtual(from,p);openVirtual(p);heard(p);
+        }
+        signal(from,{vr:'ack',cid:p.cid});return;
+      }
+      if(relaySocket() && sig.vr==='ack') {
+        if(isHost&&p.virtual&&p.mode!=='failed'&&p.mode!=='closed'&&sig.cid===p.cid&&G.Signal.relayOnline){heard(p);openVirtual(p);}
+        return;
+      }
       if (sig.rq === 'state-rebuild') {
         if (isHost && runKey && sig.runKey === runKey && sig.cid === p.cid && sig.runGen === p.runGen) { heard(p); rebuildState(from, p); }
         return;
       }
       // The legacy restart envelope has no run identity, so it may request repair but cannot open a window.
       if (sig.rq === 'restart') {
+        if(relaySocket() && isHost && sig.cid===0 && p.virtual && p.dc?.readyState==='connecting'){
+          try{signal(from,{vr:'offer',cid:p.cid});}catch{}return;
+        }
         if (isHost && sig.cid === p.cid) {
-          if (sig.relay === 1 && !p.relay && p.mode !== 'direct') enableRelay(from, p);
+          if (relaySocket()) rebuild(from,p);
+          else if (sig.relay === 1 && !p.relay && p.mode !== 'direct') enableRelay(from, p);
           else repair(from, p, false);
         }
         return;
       }
+      if (relaySocket()) return; // no foreign SDP/ICE path while relay is selected
       if (sig.sdp && sig.sdp.type === 'offer') {
         if (isHost) return;
         if (!Number.isSafeInteger(sig.cid) || sig.cid < p.cid) return;
@@ -733,6 +815,7 @@ G.Net = (() => {
     const p = peers.get(u);
     if (!p) return;
     p.mode = 'closed';
+    retireVirtual(p);
     try { if (p.dc) p.dc.close(); } catch (e) { /* Ignored. */ }
     try { if (p.pc) p.pc.close(); } catch (e) { /* Ignored. */ }
     peers.delete(u);
@@ -742,7 +825,7 @@ G.Net = (() => {
   // Transport send and receive.
 
   function rawSend(p, msg) {
-    try { const s = JSON.stringify(msg); p.dc.send(s); stats.bytesSent += s.length; return true; } catch (e) { return false; }
+    try { const s = JSON.stringify(msg); p.dc.send(s); stats.bytesSent += s.length; if(p.virtual)stats.relaySent++;return true; } catch (e) { return false; }
   }
 
   /* Returns false when the message was not sent. Droppable messages (whole-state frames) are skipped while
@@ -761,7 +844,7 @@ G.Net = (() => {
     if (!ch || ch.readyState !== 'open') return false;
     if (state && msg.k === 'f' && ch.bufferedAmount > HIGH_WATER) { stats.skipped++; return false; }
     stats.sent++;
-    try { const s = JSON.stringify(msg); ch.send(s); stats.bytesSent += s.length; return true; } catch (e) { return false; }
+    try { const s = JSON.stringify(msg); ch.send(s); stats.bytesSent += s.length; if(p.virtual)stats.relaySent++;return true; } catch (e) { return false; }
   }
 
   function toHost(msg, droppable) { return !isHost && hostUid ? send(hostUid, msg, droppable) : false; }
@@ -825,7 +908,7 @@ G.Net = (() => {
     hostNow() { if (isHost) return Date.now(); const p = peers.get(hostUid); return Number.isFinite(p?.clockOffset) ? Date.now() + p.clockOffset : null; },
     viaTurn(u) { const p = peers.get(u); return !!p && p.mode === 'direct' && !!p.turn; },
     /* Diagnostics for the stand and the lobby: mode, smoothed round trip, queued bytes, silence. */
-    info(u) { const p = peers.get(u); return p ? { mode: p.mode, rtt: Math.round(p.rtt), buf: p.dc ? p.dc.bufferedAmount : 0, stateBuf: p.du ? p.du.bufferedAmount : 0, quiet: p.lastRx ? Date.now() - p.lastRx : -1, turn: p.turn } : null; },
+    info(u) { const p = peers.get(u); return p ? { mode: p.mode, rtt: Math.round(p.rtt), buf: p.dc ? p.dc.bufferedAmount : 0, stateBuf: p.du ? p.du.bufferedAmount : 0, quiet: p.lastRx ? Date.now() - p.lastRx : -1, turn: p.turn, transport:p.virtual?'websocket':'webrtc' } : null; },
     peers() { return [...peers.keys()]; },
     get open_() { return !!roomId; },
     get isHost() { return isHost; },
