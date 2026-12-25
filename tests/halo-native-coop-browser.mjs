@@ -20,9 +20,10 @@ const proxy=https.createServer({key:readFileSync(join(temp,'key.pem')),cert:read
  const dest=http.request({hostname:'127.0.0.1',port,method:req.method,path:req.url,headers:req.headers},r=>{res.writeHead(r.statusCode,r.headers);r.pipe(res)});
  dest.on('error',()=>{if(!res.headersSent)res.writeHead(502);res.end();});req.pipe(dest);
 });
-const tunnels=new Set();
-proxy.on('upgrade',(req,socket,head)=>{const dst=net.connect(port,'127.0.0.1',()=>{dst.write(req.method+' '+req.url+' HTTP/'+req.httpVersion+'\r\n'+req.rawHeaders.reduce((a,v,i)=>a+(i%2? v+'\r\n':v+': '),'')+'\r\n');if(head.length)dst.write(head);socket.pipe(dst).pipe(socket);});
- for(const s of [dst,socket]){tunnels.add(s);s.on('close',()=>{tunnels.delete(s);dst.destroy();socket.destroy()});s.on('error',()=>{dst.destroy();socket.destroy()})}
+const tunnels=new Set(),relayTunnels=new Map();
+proxy.on('upgrade',(req,socket,head)=>{const peer=new URL(req.url,'https://fixture.invalid').searchParams.get('uid');const dst=net.connect(port,'127.0.0.1',()=>{dst.write(req.method+' '+req.url+' HTTP/'+req.httpVersion+'\r\n'+req.rawHeaders.reduce((a,v,i)=>a+(i%2? v+'\r\n':v+': '),'')+'\r\n');if(head.length)dst.write(head);socket.pipe(dst).pipe(socket);});
+ if(peer)relayTunnels.set(peer,socket);
+ for(const s of [dst,socket]){tunnels.add(s);s.on('close',()=>{tunnels.delete(s);if(relayTunnels.get(peer)===socket)relayTunnels.delete(peer);dst.destroy();socket.destroy()});s.on('error',()=>{dst.destroy();socket.destroy()})}
 });
 const httpsPort=await listen(proxy),origin='https://127.0.0.1:'+httpsPort,dbPath=join(temp,'test.sqlite');
 const idSecret='fixture-id-key-'.repeat(4),sessionSecret='fixture-session-key-'.repeat(4);
@@ -57,13 +58,13 @@ try{
  browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
  const host=await pageFor(users[0],{width:1280,height:800}),h=host.p;
  await host.ctx.grantPermissions(['clipboard-read','clipboard-write'],{origin});
- const initialH=await getOwn(h);assert.ok(initialH.save);
+ await h.evaluate(async()=>{G.DB.save.eggs={slots:[{tier:'common',kills:0},null,null],waiting:[],ready:[],hatched:[]};G.Eggs.ensure(G.DB.save);G.DB.commit(true);await G.HaloAccount.flush()});const initialH=await getOwn(h);assert.ok(initialH.save);
  await h.click('.pt-coop [data-focus=create]');await waitRoom(h);
  const code=await h.locator('[data-focus=room-code]').inputValue();assert.match(code,/^[A-F0-9]{12}$/);
  await h.locator('.pt-coop [data-focus=copy]').click();assert.equal(await h.evaluate(()=>navigator.clipboard.readText()),code);
  await h.locator('.pt-coop [data-focus=share]').click();
  const invite=await h.evaluate(()=>navigator.clipboard.readText());assert.equal(new URL(invite).origin,origin);assert.equal(new URL(invite).searchParams.get('coop'),code);
- const guest=await pageFor(users[1],{width:844,height:390},invite),g=guest.p;const initialG=await getOwn(g);
+ const guest=await pageFor(users[1],{width:844,height:390},invite),g=guest.p;await g.evaluate(async()=>{G.DB.save.eggs={slots:[{tier:'common',kills:0},null,null],waiting:[],ready:[],hatched:[]};G.Eggs.ensure(G.DB.save);G.DB.commit(true);await G.HaloAccount.flush()});const initialG=await getOwn(g);
  assert.notEqual(initialH.scope,initialG.scope);assert.ok(initialG.save);
  assert.equal(await g.locator('.pt-coop [data-focus=code]').inputValue(),code);
  await g.click('.pt-coop [data-focus=join]');await waitRoom(g);
@@ -104,14 +105,26 @@ try{
  assert.ok(Math.abs(both[0].time-both[1].time)<5);
  await h.screenshot({path:join(out,'coop-desktop-run.png')});await g.screenshot({path:join(out,'coop-mobile-run.png')});
  console.log('PASS native shared run + real time, enemy replica IDs/shared KOs, actual host keyboard and guest touch movement',both.map(x=>({time:x.time,x:x.x,y:x.y,kills:x.kills})));
+ // Interrupt just the guest's actual HTTPS-to-Node WS tunnel; no synthetic
+ // message injection. The native reconnect must establish a new generation.
+ const guestLink=relayTunnels.get(first[1].uid);assert.ok(guestLink);
+ const oldGen=await g.evaluate(()=>G.Net.generation(G.Net.peers()[0]).connGen);
+ guestLink.destroy();
+ await g.waitForFunction(old=>{const u=G.Net.peers()[0];return G.Coop.active&&G.Net.info(u)?.mode==='direct'&&G.Net.generation(u)?.connGen!==old&&!!G.Net.generation(u);},oldGen,{timeout:35000});
+ await h.waitForFunction(()=>G.Coop.active&&G.Net.info(G.Net.peers()[0])?.mode==='direct',{},{timeout:15000});
+ assert.equal(await g.evaluate(()=>G.Coop.boardRunId),first[0].id);assert.equal(await h.evaluate(()=>G.Coop.boardRunId),first[0].id);
+ const newGen=await g.evaluate(()=>G.Net.generation(G.Net.peers()[0]).connGen);assert.notEqual(oldGen,newGen);console.log('PASS actual backend socket drop and reconnect with same run, fresh generation');
+
  // Quit the guest via existing menu and allow normal durable save commit.
  await g.keyboard.press('Escape');if(await g.locator('#btn-quit').isVisible())await g.click('#btn-quit');else await g.evaluate(()=>G.Game.quit());
  await g.waitForFunction(()=>!G.Coop.active,{},{timeout:15000});await g.evaluate(()=>G.HaloAccount.flush());
  const afterG=await getOwn(g),beforeHLeave=await getOwn(h);
- assert.equal(afterG.scope,initialG.scope);assert.equal(beforeHLeave.scope,initialH.scope);
+ assert.equal(afterG.scope,initialG.scope);assert.equal(beforeHLeave.scope,initialH.scope);assert.equal(afterG.save.stats.runs,(initialG.save.stats.runs||0)+1);assert.ok(afterG.save.eggs.slots[0].kills>0);const gKeys=Object.keys(afterG.save.coopCredited||{}).filter(k=>k.startsWith('halo-private:'));assert.equal(gKeys.length,1);assert.ok(gKeys[0].endsWith(first[0].id));
  await h.evaluate(()=>G.Game.quit());await h.waitForFunction(()=>!G.Coop.active,{},{timeout:15000});await h.evaluate(()=>G.HaloAccount.flush());
- const afterH=await getOwn(h);assert.equal(afterH.scope,initialH.scope);
+ const afterH=await getOwn(h);assert.equal(afterH.scope,initialH.scope);assert.equal(afterH.save.stats.runs,(initialH.save.stats.runs||0)+1);assert.ok(afterH.save.eggs.slots[0].kills>0);const hKeys=Object.keys(afterH.save.coopCredited||{}).filter(k=>k.startsWith('halo-private:'));assert.equal(hKeys.length,1);assert.ok(hKeys[0].endsWith(first[0].id));assert.notEqual(hKeys[0],gKeys[0]);
  const afterAgain=await getOwn(g);assert.deepEqual(afterAgain,afterG);
+ // Guest reload through the ordinary account restore path, not a cleared browser.
+ await g.reload({waitUntil:'domcontentloaded'});await g.waitForFunction(()=>window.haloReady&&G.HaloAccount.signedIn,{},{timeout:60000});if(await g.locator('#tap-start').isVisible())await g.click('#tap-start');await g.locator('#scr-menu').waitFor({state:'visible'});const reloadG=await getOwn(g);assert.deepEqual(reloadG,afterG);console.log('PASS distinct account run markers and Cryo progress once',afterH.save.eggs.slots[0].kills,afterG.save.eggs.slots[0].kills);
  assert.ok(seen.length>=2);assert.deepEqual(errors,[]);assert.deepEqual(failed,[]);console.log('PASS actual separate authenticated saves after guest/host exits, no cross-account changes');
  await host.ctx.close();await guest.ctx.close();
 }finally{if(browser)await browser.close();for(const s of tunnels)s.destroy();await new Promise(r=>proxy.close(r));proc.kill('SIGTERM');await Promise.race([new Promise(r=>proc.once('exit',r)),pause(3000)]);rmSync(temp,{recursive:true,force:true});}
