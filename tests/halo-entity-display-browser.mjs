@@ -65,6 +65,39 @@ async function menus(p,mode,dex){
  else console.log('Overcharge test-run picker unavailable by actual native flag (source badge removed)');
  await p.evaluate(()=>G.MenuUI.open());
 }
+async function extraLabels(p,mode,dex){
+ // The native Armor Upgrades dropdown still stores exactly the numeric identity
+ // as its value, never as a display label. The equipped indicator is retained.
+ await p.evaluate(d=>G.UpgradesUI.open(d),dex);
+ await visible(p,'#spu-pick');
+ const pick=p.locator('#spu-pick'),side=p.locator('#spu-side .who');
+ assert.equal(await pick.inputValue(),String(dex));
+ const values=await pick.locator('option').evaluateAll(nodes=>nodes.map(n=>({id:n.value,text:n.textContent})));
+ assert.ok(values.some(v=>v.id===String(dex)));
+ assert.ok(values.every(v=>!/^#\d+/.test(v.text)),JSON.stringify(values));
+ assert.doesNotMatch(await side.innerText(),/#\d+/);
+ assert.ok((await side.innerText()).includes(await p.evaluate(()=>G.L('upg.partner'))));
+ await snap(p,mode+'-armor-upgrade');
+ // Test actual native co-op view's missing/loading portrait path with a local
+ // provider fixture. No production room, auth state or account is modified.
+ const result=await p.evaluate(d=>{
+  G.UpgradesUI.close();
+  const view=G.Coop.view,portrait=G.Sprites.portrait,fill=CanvasRenderingContext2D.prototype.fillText,drawn=[];
+  const backup=JSON.stringify(G.DB.save),provider={lobby:()=>({signedIn:true,generation:'local-fixture'})};
+  let ui;
+  try{
+   G.Coop.view=()=>({me:'local-test',players:[{id:'local-test',name:'Spartan Test',dex:d,level:12,hp:20,hpMax:100,ready:true}]});
+   G.Sprites.portrait=()=>null;
+   CanvasRenderingContext2D.prototype.fillText=function(t,...args){drawn.push(String(t));return fill.call(this,t,...args)};
+   ui=G.CoopUIV1.create(provider,()=>{});
+   const host=document.createElement('section');ui.renderRoster(host);
+   return {drawn,content:host.textContent,portraits:host.querySelectorAll('canvas').length,unchanged:JSON.stringify(G.DB.save)===backup};
+  }finally{ui?.destroy();G.Coop.view=view;G.Sprites.portrait=portrait;CanvasRenderingContext2D.prototype.fillText=fill;}
+ },dex);
+ assert.deepEqual(result.drawn,['?']);assert.equal(result.portraits,1);assert.ok(result.content.includes('12'));assert.ok(result.unchanged);
+ console.log('PASS actual armor ID values retained, display clean; loading co-op portrait renders unnumbered placeholder',mode,values,result);
+ await p.evaluate(()=>G.MenuUI.open());
+}
 async function mission(p,mode){
  await p.evaluate(()=>G.Flow.play());await visible(p,'#scr-regions');await p.click('#regions-play');
  await p.waitForFunction(()=>G.Game.state==='playing',{},{timeout:20000});
@@ -107,7 +140,7 @@ try{
  if(process.env.LOCALES_ONLY){for(const locale of ['en','es','pt-BR','fr','de','it','tr','vi','ru','zh','zh-Hant','ja'])await localeCheck(locale);}
  else{
   for(const [mode,view,v2] of [['desktop-classic',{width:1280,height:800},false],['mobile-new',{width:390,height:844},true]]){
-   const {c,page:p}=await fixture(view,'en',v2);try{const dex=await menu(p);const ids=await catalog(p);await menus(p,mode,dex);await mission(p,mode);
+   const {c,page:p}=await fixture(view,'en',v2);try{const dex=await menu(p);const ids=await catalog(p);await menus(p,mode,dex);await extraLabels(p,mode,dex);await mission(p,mode);
     await p.goto('https://halo-keyboard-audit.invalid/wiki/creatures/');const nameRows=await p.locator('table.filterable tbody tr td:nth-child(2)').allTextContents();assert.ok(nameRows.length>=900);assert.ok(nameRows.every(x=>!idSuffix.test(x.trim())));assert.ok((await p.locator('table.filterable tbody tr td:first-child').first().textContent()).includes('#'));
     await p.goto('https://halo-keyboard-audit.invalid/wiki/forms/charizard-x/');assert.match(await p.locator('main h1').innerText(),/Overcharge X/);assert.doesNotMatch(await p.locator('main h1').innerText(),idSuffix);
    }finally{await c.close();}

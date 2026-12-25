@@ -118,7 +118,7 @@ G.UpgradesUI = (() => {
     const s = G.DB.save, pick = el('spu-pick');
     const list = caught(s).filter(d => !query || G.DEX_BY[d].name.toLowerCase().includes(query) || String(d) === query.replace(/^#/, ''));
     if (dex && !list.includes(dex) && list.length) dex = list[0];
-    pick.innerHTML = list.map(d => `<option value="${d}">#${d} ${esc(G.DEX_BY[d].name)}${d === s.partner ? ' · ' + esc(G.L('upg.partner')) : ''}</option>`).join('');
+    pick.innerHTML = list.map(d => `<option value="${d}">${esc(G.DEX_BY[d].name)}${d === s.partner ? ' · ' + esc(G.L('upg.partner')) : ''}</option>`).join('');
     if (dex) pick.value = dex;
     render();
   }
@@ -148,7 +148,7 @@ G.UpgradesUI = (() => {
     }
     const mon = G.DEX_BY[dex], bought = G.SpeciesUpgrades.LIST.filter(u => G.SpeciesUpgrades.level(levels, u.id) > 0);
     side.innerHTML = `<div class="who">${G.UI.portrait(dex, dex === s.partner && !!s.partnerShiny && G.DB.ownsShiny(dex), 72)}
-        <div><b>${esc(mon.name)}</b><div class="sub">#${dex}${dex === s.partner ? ' · ' + esc(G.L('upg.partner')) : ''}</div></div></div>
+        <div><b>${esc(mon.name)}</b>${dex === s.partner ? `<div class="sub">${esc(G.L('upg.partner'))}</div>` : ''}</div></div>
       <b>${esc(G.L('upg.bought'))}</b>
       ${bought.length ? `<ul>${bought.map(u => { const l = G.SpeciesUpgrades.level(levels, u.id); return `<li>${u.name} · ${G.L('lab.level', l, u.max)} · <b>${EFFECT[u.id](l)}</b></li>`; }).join('')}</ul>`
         : `<p class="sub">${esc(G.L('upg.none'))}</p>`}`;

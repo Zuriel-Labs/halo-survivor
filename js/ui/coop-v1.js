@@ -122,7 +122,7 @@ G.CoopUIV1 = (() => {
       canvas.setAttribute('aria-hidden', 'true');
       const ctx = canvas.getContext('2d'), image = p.dex === null ? null : G.Sprites?.portrait?.(p.dex, false);
       if (image?.ready) { ctx.imageSmoothingEnabled = false; ctx.drawImage(image.img, 0, 0, 40, 40); }
-      else { ctx.fillStyle = '#cbdbf6'; ctx.font = '16px system-ui'; ctx.fillText(p.dex === null ? '?' : String(p.dex), 3, 25); }
+      else { ctx.fillStyle = '#cbdbf6'; ctx.font = '16px system-ui'; ctx.fillText('?', 16, 25); }
       return canvas;
     }
     // C10: the existing top3 art frames the 40 px portrait at 60 px (48*1.25, window 32*1.25=40). The uid hook is
