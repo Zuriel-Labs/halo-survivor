@@ -118,6 +118,15 @@ test('authenticated private rooms, original run fences, same-origin relay, sessi
   assert.equal((await pb.wait(m=>m.t==='error'&&m.why==='bad-target')).why,'bad-target');
   const t=await call(a,'turn?room='+room,{});assert.equal(t.status,200);assert.deepEqual(t.body.iceServers,[]);
   const view=await call(a,'room/'+room);const revision=view.body.revision;
+  const startMembers=view.body.m.map(({uid,name,dex,shiny})=>({uid,name,dex,shiny}));
+  const start={k:'start',seed:123,host:a.uid,members:startMembers,boardRunId:'f'.repeat(32),room,runKey:'fixture-run',runGen:1,connGen:1};
+  const sendStart=(peer,to,body)=>peer.send({t:'relay',to,channel:'ctl',d:JSON.stringify(body)});
+  async function refusedStart(peer,to,body){
+   const errors=()=>peer.messages.filter(m=>m.t==='error'&&m.why==='run-uncommitted').length,before=errors();
+   sendStart(peer,to,body);await peer.wait(m=>m.t==='error'&&m.why==='run-uncommitted'&&errors()>before);
+  }
+  await refusedStart(pa,b.uid,start); // no committed run yet
+
   assert.equal((await call(b,'room/'+room+'/lobby',{...v,revision,public:true})).status,403);
   assert.equal((await call(a,'room/'+room+'/lobby',{...v,revision:revision-1,ready:true})).status,409);
   for(const x of [a,b,c])assert.equal((await call(x,'room/'+room+'/lobby',{...v,revision,ready:true})).status,200);
@@ -126,9 +135,28 @@ test('authenticated private rooms, original run fences, same-origin relay, sessi
   const prepared=await call(a,roomPath,prep);assert.equal(prepared.status,200,JSON.stringify(prepared));const runId=prepared.body.run.id;
   const committed=await call(a,roomPath,{...v,mv:'coop-mega/1',op:'commit-run',runId});
   assert.equal(committed.status,200,JSON.stringify(committed));assert.equal(committed.body.run.id,runId);assert.equal(committed.body.members.length,3);
+  const legit={...start,boardRunId:runId};
+  await refusedStart(pb,a.uid,legit); // only authenticated host
+  await refusedStart(pa,b.uid,{...legit,boardRunId:'e'.repeat(32)});
+  await refusedStart(pa,b.uid,{...legit,host:b.uid});
+  await refusedStart(pa,b.uid,{...legit,members:[startMembers[0],startMembers[0],startMembers[2]]});
+  await refusedStart(pa,b.uid,{...legit,members:startMembers.slice(0,2)});
+  await refusedStart(pa,b.uid,{...legit,members:startMembers.map((m,i)=>i===1?{...m,dex:999}:m)});
+  await refusedStart(pa,b.uid,{...legit,members:startMembers.map((m,i)=>i===1?{...m,shiny:!m.shiny}:m)});
+  await refusedStart(pa,b.uid,{...legit,members:startMembers.map((m,i)=>i===1?{...m,name:'Forged'}:m)});
+  await refusedStart(pa,b.uid,{...legit,megaBinding:{run:runId}});
+  await refusedStart(pa,b.uid,{...legit,advanced:true});
+  assert.equal(pb.messages.filter(m=>m.t==='relay'&&JSON.parse(m.d).k==='start').length,0);
+  sendStart(pa,b.uid,legit);
+  const admitted=await pb.wait(m=>m.t==='relay'&&JSON.parse(m.d).k==='start');
+  assert.equal(admitted.f,a.uid);assert.deepEqual(JSON.parse(admitted.d),legit);
+  // Repeated native start after transport reconnect is the same committed ID, not a newly minted run.
+  sendStart(pa,c.uid,legit);
+  assert.equal(JSON.parse((await pc.wait(m=>m.t==='relay'&&JSON.parse(m.d).k==='start')).d).boardRunId,runId);
   const state=JSON.stringify({k:'f',ev:[],fixture:'x'.repeat(100000)});
   pa.send({t:'relay',to:b.uid,channel:'state',d:state});assert.equal((await pb.wait(m=>m.t==='relay'&&m.channel==='state')).d,state);
   assert.equal((await call(a,roomPath,{...v,mv:'coop-mega/1',op:'finish-run',runId})).status,200);
+  await refusedStart(pa,b.uid,legit); // stale after finish
   assert.equal((await call(b,'room/'+room+'/leave',{})).status,200);
   assert.equal((await call(b,'room/'+room)).status,403);
   const logout=await auth(new Request(origin+'/api/auth/logout',{method:'POST',headers:{Cookie:c.cookie,Origin:origin,'X-Halo-Account':c.scope}}));

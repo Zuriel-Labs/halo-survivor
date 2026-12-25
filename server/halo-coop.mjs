@@ -50,6 +50,33 @@ const clone=v=>v===undefined?undefined:structuredClone(v);
 const request=(url,init)=>url instanceof Request?url:new Request(url,init);
 const digest=x=>createHash('sha256').update(x).digest('hex');
 
+// The directory's committed ordinary run is the only start authority. Its
+// stable run ID is the client-side per-account dedupe fence; never let a
+// peer mint, replace or replay someone else's admission through the relay.
+function committedStart(payload,room,actor){
+  const run=room.run,roster=run?.roster,members=payload.members;
+  if(actor!==room.host||room.phase!=='playing'||room.mode!=='normal'||!validId(run?.id)||!Number.isSafeInteger(run.startedAt)||
+    payload.boardRunId!==run.id||payload.host!==room.host||
+    (Object.hasOwn(payload,'room')&&payload.room!==room.room)||
+    !Array.isArray(roster)||roster.length<2||roster.length>4||
+    !Array.isArray(members)||members.length!==roster.length||
+    !Array.isArray(room.m)||room.m.length!==roster.length)return false;
+  const allowed=new Set(['k','seed','host','members','boardRunId','room','runKey','runGen','connGen','megaJournal','relay8hz']);
+  if(Object.keys(payload).some(key=>!allowed.has(key))||
+    (Object.hasOwn(payload,'megaJournal')&&payload.megaJournal!==false)||
+    roster.some(uid=>typeof uid!=='string')||new Set(roster).size!==roster.length)return false;
+  const byUid=new Map(room.m.map(m=>[m.uid,m]));
+  if(byUid.size!==roster.length||!roster.every(uid=>byUid.has(uid)))return false;
+  const seen=new Set();
+  for(const member of members){
+    const live=byUid.get(member?.uid);
+    if(!live||!member||Object.keys(member).length!==4||!['uid','name','dex','shiny'].every(key=>Object.hasOwn(member,key))||seen.has(live.uid)||member.dex!==live.dex||member.shiny!==live.shiny||member.name!==live.name)return false;
+    seen.add(live.uid);
+  }
+  return seen.size===roster.length;
+}
+
+
 // The small Durable Object storage subset used by the native workers.
 // Copy-on-read/write avoids sharing mutable records between operations.
 class MemoryStorage {
@@ -132,6 +159,8 @@ class NodeRoom extends CoopRoom {
       const room=await directoryValue(this.env,'check',a);
       if(m.to===a.uid||!room.m.some(p=>p.uid===m.to)||(a.uid!==room.host&&m.to!==room.host))
         return this.send(ws,{t:'error',why:'bad-target'});
+      if(payload.k==='start'&&!committedStart(payload,room,a.uid))
+        return this.send(ws,{t:'error',why:'run-uncommitted'});
       const target=this.ctx.getWebSockets().find(w=>{const t=w.deserializeAttachment();return t?.uid===m.to&&t.epoch===room.epochs.find(p=>p.uid===m.to)?.epoch;});
       if(!target)return; // Never queue gameplay; peers reconnect/resync through their native protocol.
       // Reserve room for this serialized envelope within the process-wide
