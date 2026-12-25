@@ -137,8 +137,9 @@
  for(const [locale,copy] of Object.entries(release0316))G.HaloLocales.extend(locale,{'halo.release.0316.title':copy[0],'halo.release.0316.landing':copy[1]});
  const release0317={"en":["Operation: Mission choice pages","Long mission choice lists now show four cards per page. Q/E or LB/LT change pages; 1–4 or the displayed D-pad direction select a card. Touch arrows also work."],"es":["Operación: Páginas de misión","Las listas largas de misión muestran cuatro cartas por página. Q/E o LB/LT cambian de página; 1–4 o la dirección indicada del mando eligen una carta. También puedes tocar las flechas."],"pt-BR":["Operação: Páginas de missão","Listas longas de missão mostram quatro cartas por página. Q/E ou LB/LT mudam a página; 1–4 ou a direção indicada do controle selecionam uma carta. As setas também aceitam toque."],"fr":["Opération : Pages de mission","Les longues listes de mission affichent quatre cartes par page. Q/E ou LB/LT changent de page ; 1–4 ou la direction indiquée sélectionnent une carte. Les flèches tactiles fonctionnent aussi."],"de":["Operation: Missionsauswahlseiten","Lange Missionslisten zeigen vier Karten pro Seite. Q/E oder LB/LT blättern; 1–4 oder die angezeigte Steuerkreuzrichtung wählen eine Karte. Die Pfeile sind auch antippbar."],"it":["Operazione: Pagine missione","Le liste missione lunghe mostrano quattro carte per pagina. Q/E o LB/LT cambiano pagina; 1–4 o la direzione indicata del controller scelgono una carta. Puoi anche toccare le frecce."],"tr":["Operasyon: Görev seçim sayfaları","Uzun görev listeleri sayfada dört kart gösterir. Q/E veya LB/LT sayfa değiştirir; 1–4 veya gösterilen yön tuşu kart seçer. Oklara da dokunulabilir."],"vi":["Chiến dịch: Trang lựa chọn nhiệm vụ","Danh sách nhiệm vụ dài hiển thị bốn thẻ mỗi trang. Q/E hoặc LB/LT chuyển trang; 1–4 hoặc hướng D-pad hiển thị chọn thẻ. Có thể chạm các mũi tên."],"ru":["Операция: Страницы выбора миссии","Длинные списки миссии показывают четыре карточки на странице. Q/E или LB/LT листают страницы; 1–4 или указанное направление крестовины выбирают карточку. Можно нажимать стрелки."],"zh":["行动：任务选项分页","较长的任务选项每页显示四张卡片。Q/E 或 LB/LT 翻页，1–4 或显示的方向键选择卡片，也可点击箭头。"],"zh-Hant":["行動：任務選項分頁","較長的任務選項每頁顯示四張卡片。Q/E 或 LB/LT 翻頁，1–4 或顯示的方向鍵選擇卡片，也可點擊箭頭。"],"ja":["作戦：任務選択ページ","長い任務リストは1ページに4枚のカードを表示します。Q/E または LB/LT でページ切替、1–4 または表示された方向キーで選択。矢印のタップにも対応します。"]};
  for(const [locale,copy] of Object.entries(release0317))G.HaloLocales.extend(locale,{'halo.release.0317.title':copy[0],'halo.release.0317.pages':copy[1]});
- G.PUBLIC_VERSION='0.3.17-alpha';
- const changelog=[{version:G.PUBLIC_VERSION,date:'2026-12-25',chg:['halo.release.0317.pages']},
+ G.PUBLIC_VERSION='0.3.18-alpha';
+ const changelog=[{version:G.PUBLIC_VERSION,date:'2026-12-25',chg:['halo.release.0318.upgrades']},
+  {version:'0.3.17-alpha',date:'2026-12-25',chg:['halo.release.0317.pages']},
   {version:'0.3.16-alpha',date:'2026-12-25',chg:['halo.release.0316.landing']},
   {version:'0.3.15-alpha',date:'2026-12-25',chg:['halo.release.0315.carpet']},
   {version:'0.3.14-alpha',date:'2026-12-25',chg:['halo.release.0314.armory']},
@@ -160,7 +161,8 @@
   {version:'0.2.0-alpha',date:'2026-12-23',new:['halo.release.new'],chg:['halo.release.change'],fix:['halo.release.fix','halo.release.pending']},
   {version:'0.1-alpha',date:'2026-12-23',new:['halo.release.priorNew'],chg:['halo.release.priorChange'],fix:['halo.release.priorFix']}];
  G.HALO_CHANGELOG=changelog;
- const articles=[{id:'halo-0.3.17-alpha',tag:'patch',date:'2026-12-25',title:'halo.release.0317.title',items:['halo.release.0317.pages']},
+ const articles=[{id:'halo-0.3.18-alpha',tag:'patch',date:'2026-12-25',title:'halo.release.0318.title',items:['halo.release.0318.upgrades']},
+  {id:'halo-0.3.17-alpha',tag:'patch',date:'2026-12-25',title:'halo.release.0317.title',items:['halo.release.0317.pages']},
   {id:'halo-0.3.16-alpha',tag:'patch',date:'2026-12-25',title:'halo.release.0316.title',items:['halo.release.0316.landing']},
   {id:'halo-0.3.15-alpha',tag:'patch',date:'2026-12-25',title:'halo.release.0315.title',items:['halo.release.0315.carpet']},
   {id:'halo-0.3.14-alpha',tag:'patch',date:'2026-12-25',title:'halo.release.0314.title',items:['halo.release.0314.armory']},

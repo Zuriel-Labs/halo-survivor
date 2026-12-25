@@ -94,7 +94,7 @@ G.Atlas = (() => {
     let inRun = null;
     if (owned) {
       const lab = (save && save.lab) || {};
-      const levels = (save && save.speciesUpg && save.speciesUpg[dex]) || {};
+      const levels = G.SpeciesUpgrades.accountLevels(save);
       const S = G.Stats.total({
         lab: G.Upgrades.perks(lab).lab,
         species: G.SpeciesUpgrades.perks(levels).species,
@@ -128,7 +128,7 @@ G.Atlas = (() => {
     let personal = null;
     if (owned) {
       let upgrades = 0;
-      const levels = (save.speciesUpg && save.speciesUpg[dex]) || {};
+      const levels = G.SpeciesUpgrades.accountLevels(save);
       for (const id in levels) if (G.SpeciesUpgrades.BY[id]) upgrades += G.SpeciesUpgrades.level(levels, id);
       const m = G.Mastery.status(save, dex);
       personal = {

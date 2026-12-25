@@ -26,7 +26,7 @@ G.PCBulkUI = (() => {
     dialog.innerHTML = `<h2 id="pc-bulk-title">${esc(L(request.kind === 'auto' ? 'auto' : 'all'))}</h2>
       <p>${esc(L(request.kind === 'auto' ? 'priority' : 'normalOnly'))}</p>
       <p>${esc(L('total', plan.dust, plan.copies))}</p>
-      <ul>${plan.changes.map(x => `<li>${esc(G.DEX_BY[x.dex].name)} · ${esc(x.kind === 'star' ? L('star') : G.SpeciesUpgrades.BY[x.id].name)} ${x.from} → ${x.to} · ${esc(x.kind === 'star' ? L('copy', x.copies) : L('dust', x.price))}</li>`).join('')}</ul>
+      <ul>${plan.changes.map(x => `<li>${esc(x.kind==='star'?G.DEX_BY[x.dex].name:G.L('halo.upg.global'))} · ${esc(x.kind === 'star' ? L('star') : G.SpeciesUpgrades.BY[x.id].name)} ${x.from} → ${x.to} · ${esc(x.kind === 'star' ? L('copy', x.copies) : L('dust', x.price))}</li>`).join('')}</ul>
       <p data-status role="status"></p><div class="pc-dialog-actions"><button data-cancel class="btn ghost">${esc(L('cancel'))}</button><button data-confirm class="btn gold">${esc(L('confirm'))}</button></div>`;
     document.body.appendChild(dialog); dialog.showModal();
     dialog.querySelector('[data-cancel]').focus();

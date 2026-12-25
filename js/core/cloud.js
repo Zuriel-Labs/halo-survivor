@@ -1711,7 +1711,7 @@ G.Cloud = (() => {
   let c8Adoption = null;
   // Inspect captured snapshots only after refusal; output known field names and booleans, never values.
   function c8MemoryDurableFacts(memory, durable) {
-    const allowed = new Set(['v','name','created','updated','coins','owned','shiny','fav','partner','partnerShiny','megaStyle','starter','personality','upgrades','pupg','speciesUpg','pstart2','tickets','pity','fresh','legends','arenas','itemsFound','evoMoves','ach','missions','profile','stats','lab','itemsUnlocked','archive','koByDex','regionBest','research','researchKo','pupgDone','eggs','regions','regionRewards','c8Economy','megaForms','evt','history','pbind','pban']);
+    const allowed = new Set(['v','name','created','updated','coins','owned','shiny','fav','partner','partnerShiny','megaStyle','starter','personality','upgrades','pupg','speciesUpg','armorUpg','pstart2','tickets','pity','fresh','legends','arenas','itemsFound','evoMoves','ach','missions','profile','stats','lab','itemsUnlocked','archive','koByDex','regionBest','research','researchKo','pupgDone','eggs','regions','regionRewards','c8Economy','megaForms','evt','history','pbind','pban']);
     try {
       const a = JSON.parse(memory), b = JSON.parse(durable);
       if (!a || !b || Array.isArray(a) || Array.isArray(b) || typeof a !== 'object' || typeof b !== 'object') return {memoryDurableAnalysisComplete:false};

@@ -304,6 +304,7 @@ G.PCUI = (() => {
       $('pc-picker-next').disabled = !p;
       el.innerHTML = p ? `<div class="pc-panel-head"><div class="pc-panel-sprite"></div><div><h2 id="pc-panel-name">${esc(p.name)}</h2><div class="pc-panel-tags">${G.UI.typeChips(p.types)}</div></div></div>` : `<p class="pc-panel-hint">${esc(G.L('extractionFlow.partner.none'))}</p>`;
       if (p) el.querySelector('.pc-panel-sprite').appendChild(G.UI.spriteCanvas(p.dex, 176, 150, { scale: 4, shadow: true, shiny: p.dex === s.partner && s.partnerShiny }));
+      if(p){const second=G.StartMoveUI?.second(p.dex,render);if(second)el.appendChild(second);}
       return;
     }
     if (!p) { el.innerHTML = `<p class="pc-panel-hint">${esc(L('panel.hint'))}</p>`; return; }
@@ -341,6 +342,7 @@ G.PCUI = (() => {
     const megaHelp = el.querySelector('[data-mega-discover]');
     if (megaHelp) el.insertBefore(megaHelp, el.querySelector('.pc-panel-row'));
     el.querySelector('.pc-panel-sprite').appendChild(G.UI.spriteCanvas(dex, 120, 104, { scale: 3, shadow: true, shiny: partner && s.partnerShiny }));
+    const second=G.StartMoveUI?.second(dex,render);if(second)el.insertBefore(second,el.querySelector('.pc-panel-foot'));
   }
   function dismissDialog() { if (!dialog) return; dialog.close(); dialog.remove(); dialog = null; if (active) { render(); $('pc-recycle').focus(); } }
   async function confirmRecycle() {

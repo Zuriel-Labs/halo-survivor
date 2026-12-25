@@ -1,6 +1,28 @@
 // Minimal halo-specific SQLite adapter. Revision compare-and-swap is atomic;
 // no user-supplied identity is used, only verified OAuth-session account IDs.
 import { DatabaseSync } from 'node:sqlite';
+// Preserve the account-wide field when a same-profile pre-0.3.18 client
+// writes a freshly revisioned save. Reset/new profile identity is not merged.
+const ARMOR_CAPS={hp:10,atk:10,spd:8,cd:8,def:8,regen:5,magnet:6,xp:8,coins:8,crit:10};
+function preserveArmor(save,previous){
+  if(!previous||previous.created!==save.created||!previous.armorUpg)return save;
+  const armorUpg={};
+  for(const [id,cap] of Object.entries(ARMOR_CAPS)){
+    const rank=x=>Math.max(0,Math.min(cap,Math.floor(Number(x)||0)));
+    const n=Math.max(rank(previous.armorUpg[id]),rank(save.armorUpg?.[id]));
+    if(n)armorUpg[id]=n;
+  }
+  // Keep the original historical paid ranks as well, even if an older
+  // writer omitted that field. Valid existing entries are not rewritten.
+  const speciesUpg=save.speciesUpg&&typeof save.speciesUpg==="object"&&!Array.isArray(save.speciesUpg)?structuredClone(save.speciesUpg):{};
+  for(const [dex,levels] of Object.entries(previous.speciesUpg||{})){
+    if(!/^\d+$/.test(dex)||!levels||typeof levels!=='object')continue;
+    const entry=speciesUpg[dex]&&typeof speciesUpg[dex]==='object'?speciesUpg[dex]:(speciesUpg[dex]={});
+    for(const id of Object.keys(ARMOR_CAPS))if(Number.isFinite(levels[id])&&levels[id]>0)
+      entry[id]=Math.max(Number(entry[id])||0,levels[id]);
+  }
+  return {...save,armorUpg,speciesUpg};
+}
 export function openStore(path) {
   const db = new DatabaseSync(path);
   db.exec('PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON;');
@@ -14,7 +36,9 @@ export function openStore(path) {
   return {
     read(account) { const row=read.get(account); return row ? {save:JSON.parse(row.save),rev:row.rev,updatedAt:row.updated_at} : {save:null,rev:0,updatedAt:0}; },
     write(account,save,expected,now) {
-      const result=expected===0?insert.run(account,JSON.stringify(save),now):update.run(JSON.stringify(save),now,account,expected);
+      const prior=expected>0?read.get(account):null;
+      const next=prior?.rev===expected?preserveArmor(save,JSON.parse(prior.save)):save;
+      const result=expected===0?insert.run(account,JSON.stringify(next),now):update.run(JSON.stringify(next),now,account,expected);
       return result.changes===1;
     },
     createSession(hash,account,expires,now) {

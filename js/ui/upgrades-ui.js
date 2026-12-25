@@ -5,7 +5,7 @@
  * G.UpgradesUI.open(). */
 G.UpgradesUI = (() => {
   const ID = 'scr-species';
-  let dex = null, query = '', built = false;
+  let built = false;
   let onBack = null, generation = 0;
   let purchase = null, intentGeneration = 0, screenActive = false;
   function invalidate() { ++intentGeneration; purchase?.abort.abort(); purchase = null; G.PCBulkUI?.close(); }
@@ -58,18 +58,14 @@ G.UpgradesUI = (() => {
     sec.id = ID; sec.className = 'scr dim hidden';
     sec.innerHTML = `<div class="box wide spu-box">
       <div class="row between"><h2>${esc(G.L('upg.title'))}</h2><b id="spu-dust" class="lab-dust"></b><button class="btn small" id="spu-auto">${esc(G.L('pc.bulk.auto'))}</button><button class="btn small ghost" id="spu-back">${esc(G.L('html.84a715a785'))}</button></div>
-      <div class="spu-top"><input class="field" id="spu-search" type="search" autocomplete="off" spellcheck="false" placeholder="${esc(G.L('upg.search'))}" aria-label="${esc(G.L('upg.search'))}">
-        <select class="field" id="spu-pick" aria-label="${esc(G.L('upg.pick'))}"></select></div>
       <p class="sub">${esc(G.L('upg.stack'))}</p>
       <div class="spu-main"><div class="spu-grid" id="spu-grid"></div><div class="panel spu-side" id="spu-side"></div></div></div>`;
     document.body.appendChild(sec);
     el('spu-auto').onclick = () => {
       if (purchase) return;
-      const target = dex, id = intentGeneration;
-      G.PCBulkUI?.open({ kind: 'auto', dex: target }, render, () => visible() && dex === target && id === intentGeneration);
+      const id = intentGeneration;
+      G.PCBulkUI?.open({ kind: 'auto' }, render, () => visible() && id === intentGeneration);
     };
-    el('spu-search').oninput = e => { invalidate(); query = e.target.value.trim().toLowerCase(); renderPicker(); };
-    el('spu-pick').onchange = e => { invalidate(); dex = +e.target.value; render(); };
     // Opening any other screen closes this one, since the shared screen list does not know it.
     new MutationObserver(() => {
       if (sec.classList.contains('hidden')) { if (screenActive) close(); return; }
@@ -85,12 +81,6 @@ G.UpgradesUI = (() => {
     addEventListener('pagehide', close);
   }
 
-  /* Caught species, the partner first, then by dex number. */
-  function caught(save) {
-    const list = Object.keys(save.owned || {}).map(Number).filter(d => G.DEX_BY[d]);
-    return list.sort((a, b) => (b === save.partner) - (a === save.partner) || a - b);
-  }
-
   /* @param target Species to show; the partner by default. */
   function open(target = null, options = {}) {
     const s = G.DB.save;
@@ -100,28 +90,16 @@ G.UpgradesUI = (() => {
     invalidate();
     const id = ++generation; onBack = typeof options.onBack === 'function' ? options.onBack : null;
     el('spu-back').onclick = () => back(id);
-    const list = caught(s);
-    dex = target && s.owned[target] ? +target : (s.owned[s.partner] ? s.partner : list[0] || null);
-    query = ''; el('spu-search').value = '';
     // Same layering as the Lab: the menu stays underneath.
     for (const sc of document.querySelectorAll('section.scr')) if (sc.id !== 'scr-menu') sc.classList.add('hidden');
     el(ID).classList.remove('hidden');
     screenActive = true;
-    renderPicker();
+    render();
     el('spu-back').focus({ preventScroll: true });
   }
 
   function close() { screenActive = false; invalidate(); ++generation; onBack = null; const sec = el(ID); if (sec && !sec.classList.contains('hidden')) sec.classList.add('hidden'); }
   const isOpen = () => !!el(ID) && !el(ID).classList.contains('hidden');
-
-  function renderPicker() {
-    const s = G.DB.save, pick = el('spu-pick');
-    const list = caught(s).filter(d => !query || G.DEX_BY[d].name.toLowerCase().includes(query) || String(d) === query.replace(/^#/, ''));
-    if (dex && !list.includes(dex) && list.length) dex = list[0];
-    pick.innerHTML = list.map(d => `<option value="${d}">${esc(G.DEX_BY[d].name)}${d === s.partner ? ' · ' + esc(G.L('upg.partner')) : ''}</option>`).join('');
-    if (dex) pick.value = dex;
-    render();
-  }
 
   function render() {
     const s = G.DB.save;
@@ -130,8 +108,7 @@ G.UpgradesUI = (() => {
     el('spu-grid').setAttribute('aria-busy', String(!!purchase));
     el('spu-dust').innerHTML = dust(s.coins || 0);
     const grid = el('spu-grid'), side = el('spu-side');
-    if (!dex || !s.owned[dex]) { grid.innerHTML = ''; side.innerHTML = `<p class="sub">${esc(G.L('upg.empty'))}</p>`; return; }
-    const levels = s.speciesUpg?.[dex] || {};
+    const levels = G.SpeciesUpgrades.accountLevels(s);
     grid.innerHTML = '';
     for (const u of G.SpeciesUpgrades.LIST) {
       const lvl = G.SpeciesUpgrades.level(levels, u.id), maxed = lvl >= u.max, price = maxed ? 0 : G.SpeciesUpgrades.cost(u.id, lvl);
@@ -146,22 +123,18 @@ G.UpgradesUI = (() => {
       card.querySelector('[data-buy]').onclick = () => buy(u.id);
       grid.appendChild(card);
     }
-    const mon = G.DEX_BY[dex], bought = G.SpeciesUpgrades.LIST.filter(u => G.SpeciesUpgrades.level(levels, u.id) > 0);
-    side.innerHTML = `<div class="who">${G.UI.portrait(dex, dex === s.partner && !!s.partnerShiny && G.DB.ownsShiny(dex), 72)}
-        <div><b>${esc(mon.name)}</b>${dex === s.partner ? `<div class="sub">${esc(G.L('upg.partner'))}</div>` : ''}</div></div>
-      <b>${esc(G.L('upg.bought'))}</b>
+    const bought = G.SpeciesUpgrades.LIST.filter(u => G.SpeciesUpgrades.level(levels, u.id) > 0);
+    side.innerHTML = `<b>${esc(G.L('halo.upg.global'))}</b><p class="sub">${esc(G.L('halo.upg.scope'))}</p>
       ${bought.length ? `<ul>${bought.map(u => { const l = G.SpeciesUpgrades.level(levels, u.id); return `<li>${u.name} · ${G.L('lab.level', l, u.max)} · <b>${EFFECT[u.id](l)}</b></li>`; }).join('')}</ul>`
         : `<p class="sub">${esc(G.L('upg.none'))}</p>`}`;
-    const picker = G.StartMoveUI && G.StartMoveUI.second(dex, render);
-    if (picker) side.appendChild(picker);
   }
 
   async function buy(id) {
     if (purchase || !visible() || G.PCBulkUI?.active) return;
-    const binding = G.DB.binding?.(), target = dex, epoch = intentGeneration;
+    const binding = G.DB.binding?.(), epoch = intentGeneration;
     const token = purchase = { abort: new AbortController() };
-    const live = () => purchase === token && visible() && dex === target && epoch === intentGeneration && binding === G.DB.binding?.();
-    const request = Object.freeze({ kind: 'species', dex: target, id });
+    const live = () => purchase === token && visible() && epoch === intentGeneration && binding === G.DB.binding?.();
+    const request = Object.freeze({ kind: 'species', id });
     render();
     try {
       const r = G.DB.mutatePC ? await G.DB.mutatePC(request, { binding, live, signal: token.abort.signal }) : { reason: 'unsupported' };
@@ -173,5 +146,5 @@ G.UpgradesUI = (() => {
     finally { if (purchase === token) { purchase = null; if (visible() && binding === G.DB.binding?.()) render(); } }
   }
 
-  return { open, close, render, get isOpen() { return isOpen(); }, get dex() { return dex; } };
+  return { open, close, render, get isOpen() { return isOpen(); }, get dex() { return null; } };
 })();

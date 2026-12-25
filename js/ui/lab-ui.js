@@ -35,7 +35,7 @@ G.LabUI = (() => {
   function renderUpgrades(s) {
     const lab = G.Eco.lab(s), box = $('lab-body');
     box.className = 'lab-list';
-    box.innerHTML = '';
+    box.innerHTML = '<p class="sub">'+G.L('halo.upg.labScope')+'</p>';
     for (const u of G.Upgrades.LIST) {
       const lvl = Math.min(u.max, lab[u.id] || 0), maxed = lvl >= u.max, price = maxed ? 0 : G.Upgrades.cost(u.id, lvl);
       const el = document.createElement('div');

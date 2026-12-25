@@ -47,6 +47,14 @@ async function pageFor(user,viewport,url=origin){
  assert.equal(await p.locator('[data-go=matchmaking],#pt-duel-entry').count(),0);
  assert.ok(await p.evaluate(()=>G.HaloAccount.signedIn));await p.evaluate(()=>G.HaloAccount.flush());
  console.log('native account/coop config',await p.evaluate(async()=>{const r=await fetch('/api/coop/config');const j=await r.json();return {status:r.status,error:j.error,enabled:j.beta?.enabled,allowed:j.beta?.allowed,build:j.build,local:G.HaloAccount.signedIn,gate:G.CoopUIEntry.gate,client:G.CoopUIProvider.clientBuild()} }));
+ if(user===users[0]){
+   const legacy=await p.evaluate(async()=>{const s=G.DB.save;s.speciesUpg={[s.partner]:{hp:3}};delete s.armorUpg;s.coins=1000;s.lab={hp:2};G.DB.commit(true);await G.HaloAccount.flush();return JSON.stringify(s.speciesUpg);});
+   await p.reload({waitUntil:'domcontentloaded'});await p.waitForFunction(()=>window.haloReady&&G.HaloAccount.signedIn,{},{timeout:60000});if(await p.locator('#tap-start').isVisible())await p.click('#tap-start');await p.locator('#scr-menu').waitFor({state:'visible'});if(await p.locator('#cl-close').isVisible())await p.click('#cl-close');
+   assert.equal(await p.evaluate(()=>G.DB.save.armorUpg.hp),3);
+   await p.locator('[data-go=species-upgrades]').click();await p.locator('#spu-grid [data-buy=hp]').click();await p.waitForFunction(()=>G.DB.save.armorUpg.hp===4);
+   await p.evaluate(()=>G.HaloAccount.flush());const saved=await getOwn(p);assert.equal(saved.save.armorUpg.hp,4);assert.equal(saved.save.coins,1000-await p.evaluate(()=>G.SpeciesUpgrades.cost("hp",3)));assert.equal(JSON.stringify(saved.save.speciesUpg),legacy);
+   await p.locator('#spu-back').click();await p.locator('#scr-menu').waitFor({state:'visible'});
+ }
  await p.locator('#pt-coop-entry').waitFor({state:'visible',timeout:30000});
  await p.click('#pt-coop-entry');await p.locator('.pt-coop [data-focus=create]').waitFor({state:'visible'});
  return {ctx,p};
@@ -83,6 +91,7 @@ try{
  await Promise.all([h,g].map(p=>p.waitForFunction(()=>G.Game.state==='playing'&&G.Coop.active&&!!G.Coop.boardRunId,{},{timeout:30000})));
  const first=await Promise.all([h,g].map(p=>p.evaluate(()=>({id:G.Coop.boardRunId,time:G.Game.st.time,x:G.Game.player.x,y:G.Game.player.y,net:G.Net.info(G.Net.peers()[0]),uid:G.Net.uid}))));
  assert.equal(first[0].id,first[1].id);assert.notEqual(first[0].uid,first[1].uid);
+ assert.equal(await h.evaluate(()=>G.Game.player.mods.species.hp),32);assert.equal(await h.evaluate(()=>G.Game.player.mods.lab.hp),16);assert.equal(await g.evaluate(()=>G.Game.player.mods.species.hp),0);assert.equal(await g.evaluate(()=>G.Game.player.mods.lab.hp),0);
  // Move from actual keyboard and confirm remote player's replica tracks.
  await h.keyboard.down('d');await pause(1200);await h.keyboard.up('d');
  await h.waitForFunction(({x,y})=>Math.hypot(G.Game.player.x-x,G.Game.player.y-y)>20,first[0],{timeout:10000});
@@ -122,7 +131,7 @@ try{
  assert.equal(afterG.scope,initialG.scope);assert.equal(beforeHLeave.scope,initialH.scope);assert.equal(afterG.save.stats.runs,(initialG.save.stats.runs||0)+1);assert.ok(afterG.save.eggs.slots[0].kills>0);const gKeys=Object.keys(afterG.save.coopCredited||{}).filter(k=>k.startsWith('halo-private:'));assert.equal(gKeys.length,1);assert.ok(gKeys[0].endsWith(first[0].id));
  await h.evaluate(()=>G.Game.quit());await h.waitForFunction(()=>!G.Coop.active,{},{timeout:15000});await h.evaluate(()=>G.HaloAccount.flush());
  const afterH=await getOwn(h);assert.equal(afterH.scope,initialH.scope);assert.equal(afterH.save.stats.runs,(initialH.save.stats.runs||0)+1);assert.ok(afterH.save.eggs.slots[0].kills>0);const hKeys=Object.keys(afterH.save.coopCredited||{}).filter(k=>k.startsWith('halo-private:'));assert.equal(hKeys.length,1);assert.ok(hKeys[0].endsWith(first[0].id));assert.notEqual(hKeys[0],gKeys[0]);
- const afterAgain=await getOwn(g);assert.deepEqual(afterAgain,afterG);
+ const afterAgain=await getOwn(g);assert.deepEqual(afterAgain,afterG);assert.equal(afterH.save.armorUpg.hp,4);assert.deepEqual(afterG.save.armorUpg,{});
  // Guest reload through the ordinary account restore path, not a cleared browser.
  await g.reload({waitUntil:'domcontentloaded'});await g.waitForFunction(()=>window.haloReady&&G.HaloAccount.signedIn,{},{timeout:60000});if(await g.locator('#tap-start').isVisible())await g.click('#tap-start');await g.locator('#scr-menu').waitFor({state:'visible'});const reloadG=await getOwn(g);assert.deepEqual(reloadG,afterG);console.log('PASS distinct account run markers and Cryo progress once',afterH.save.eggs.slots[0].kills,afterG.save.eggs.slots[0].kills);
  assert.ok(seen.length>=2);assert.deepEqual(errors,[]);assert.deepEqual(failed,[]);console.log('PASS actual separate authenticated saves after guest/host exits, no cross-account changes');

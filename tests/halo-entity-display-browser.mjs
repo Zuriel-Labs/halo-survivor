@@ -66,17 +66,12 @@ async function menus(p,mode,dex){
  await p.evaluate(()=>G.MenuUI.open());
 }
 async function extraLabels(p,mode,dex){
- // The native Armor Upgrades dropdown still stores exactly the numeric identity
- // as its value, never as a display label. The equipped indicator is retained.
+ // Account-wide Armor Upgrades no longer exposes a loadout picker or ID.
  await p.evaluate(d=>G.UpgradesUI.open(d),dex);
- await visible(p,'#spu-pick');
- const pick=p.locator('#spu-pick'),side=p.locator('#spu-side .who');
- assert.equal(await pick.inputValue(),String(dex));
- const values=await pick.locator('option').evaluateAll(nodes=>nodes.map(n=>({id:n.value,text:n.textContent})));
- assert.ok(values.some(v=>v.id===String(dex)));
- assert.ok(values.every(v=>!/^#\d+/.test(v.text)),JSON.stringify(values));
- assert.doesNotMatch(await side.innerText(),/#\d+/);
- assert.ok((await side.innerText()).includes(await p.evaluate(()=>G.L('upg.partner'))));
+ await visible(p,'#spu-grid');
+ assert.equal(await p.locator('#spu-pick,#spu-search').count(),0);
+ assert.doesNotMatch(await p.locator('#spu-side').innerText(),/#\d+/);
+ assert.ok((await p.locator('#spu-side').innerText()).includes(await p.evaluate(()=>G.L('halo.upg.global'))));
  await snap(p,mode+'-armor-upgrade');
  // Test actual native co-op view's missing/loading portrait path with a local
  // provider fixture. No production room, auth state or account is modified.

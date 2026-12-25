@@ -5,15 +5,15 @@ G.PCBulk = (() => {
     if (!source || !request || !Number.isSafeInteger(source.coins) || source.coins < 0) return { ok: false, reason: 'save' };
     const save = clone(source), changes = [];
     if (request.kind === 'auto') {
-      if (!save.owned?.[request.dex] || typeof buySpecies !== 'function') return { ok: false, reason: 'adapter' };
+      if (typeof buySpecies !== 'function' || (request.dex != null && !save.owned?.[request.dex])) return { ok: false, reason: 'adapter' };
       let advanced;
       do {
         advanced = false;
         for (const u of G.SpeciesUpgrades.LIST) {
-          const before = G.SpeciesUpgrades.level(save.speciesUpg?.[request.dex], u.id);
+          const before = G.SpeciesUpgrades.level(G.SpeciesUpgrades.accountLevels(save), u.id);
           const result = buySpecies(save, request.dex, u.id);
           if (result.ok) {
-            changes.push({ kind: 'species', dex: request.dex, id: u.id, from: before, to: result.level, price: result.price });
+            changes.push({ kind: 'species', id: u.id, from: before, to: result.level, price: result.price });
             advanced = true;
           } else if (!['max', 'dust'].includes(result.reason)) return { ok: false, reason: result.reason };
         }
@@ -27,7 +27,7 @@ G.PCBulk = (() => {
         }
       }
     } else return { ok: false, reason: 'request' };
-    return { ok: true, request: { kind: request.kind, ...(request.kind === 'auto' ? { dex: request.dex } : {}) },
+    return { ok: true, request: { kind: request.kind, ...(request.kind === 'auto' && request.dex != null ? { dex: request.dex } : {}) },
       changes, dust: source.coins - save.coins, copies: changes.filter(x => x.kind === 'star').length, after: save };
   }
   function plan(request) {

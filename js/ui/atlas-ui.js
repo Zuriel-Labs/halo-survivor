@@ -222,7 +222,7 @@ G.AtlasUI = (() => {
           [G.L('atlas.copies'), c.personal.copies],
           [G.L('atlas.shiny'), c.personal.shiny],
           [G.L('atlas.stars'), c.personal.stars],
-          [G.L('atlas.upgrades'), c.personal.upgrades],
+          [G.L('halo.upg.global'), c.personal.upgrades],
           [G.L('atlas.runs'), c.personal.runs],
           [G.L('atlas.kos'), c.personal.ko],
           [G.L('atlas.best'), c.personal.best ? G.U.mmss(c.personal.best) : '—']

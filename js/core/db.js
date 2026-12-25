@@ -314,6 +314,7 @@ G.DB = (() => {
       personality: null,      // { trait, scores }
       upgrades: {},           // Legacy account upgrades; upgrades now belong to individual species.
       pupg: {},               // dex -> { id -> level }: 1.0 per-species upgrades, kept as stored; 1.1 moved them into the Lab.
+      armorUpg: {},           // Global paid armor stat levels; legacy records below remain unchanged.
       speciesUpg: {},         // dex -> { id -> level }: 1.15 species upgrades bought with stardust (data/species-upgrades.js).
       pstart2: {},            // Species-specific second starting moves (Lab Repertoire); '' is an explicit random choice.
       tickets: { t1: 0, t10: 0 },   // Single and ten-pull gacha tickets.
@@ -436,6 +437,7 @@ G.DB = (() => {
         else u[id] = Math.min(G.SpeciesUpgrades.BY[id].max, n(u[id]));
       }
     }
+    if(G.SpeciesUpgrades)G.SpeciesUpgrades.ensureAccount(s);
     if (G.cleanStart2) G.cleanStart2(s);
     // The saved Mega version is a choice, not an entitlement: keep only a known form key and version, and the run
     // reads the shiny right from the Limited receipts (js/systems/mega.js), never from this map.
@@ -502,6 +504,11 @@ G.DB = (() => {
     for (const d in older.speciesUpg || {}) {
       const mine = r.speciesUpg[d] = r.speciesUpg[d] || {};
       for (const k in older.speciesUpg[d]) mine[k] = Math.max(mine[k] || 0, older.speciesUpg[d][k]);
+    }
+    if(G.SpeciesUpgrades){
+      const aLevels=G.SpeciesUpgrades.accountLevels(a),bLevels=G.SpeciesUpgrades.accountLevels(b);
+      r.armorUpg={};
+      for(const u of G.SpeciesUpgrades.LIST){const n=Math.max(aLevels[u.id]||0,bLevels[u.id]||0);if(n)r.armorUpg[u.id]=n;}
     }
     r.pstart2 = Object.assign({}, older.pstart2 || {}, r.pstart2 || {});
     // An older second move must not survive next to a different newer first move (re-checked after the merge).
@@ -1172,8 +1179,7 @@ G.DB = (() => {
   /* 1.15 species upgrades of dex, mapped from upgrade ID to level. */
   function speciesOf(dex) {
     if (!save) return {};
-    save.speciesUpg = save.speciesUpg || {};
-    return save.speciesUpg[dex] || (save.speciesUpg[dex] = {});
+    return G.SpeciesUpgrades.ensureAccount(save);
   }
 
   /* Buy the next species upgrade level of dex for stardust. Balance and level change together or not at all.
@@ -1186,9 +1192,9 @@ G.DB = (() => {
   const quotePC = r => ({ request: r.request, changes: r.changes, dust: r.dust, copies: r.copies });
   function buySpeciesOn(candidate, dex, id) {
     const u = G.SpeciesUpgrades && G.SpeciesUpgrades.BY[id];
-    if (!candidate || !G.DEX_BY[dex] || !candidate.owned[dex]) return { ok: false, reason: 'species' };
+    if (!candidate || (dex != null && (!G.DEX_BY[dex] || !candidate.owned[dex]))) return { ok: false, reason: 'species' };
     if (!u) return { ok: false, reason: 'upgrade' };
-    const box = candidate.speciesUpg ||= {}, levels = box[dex] ||= {};
+    const levels = G.SpeciesUpgrades.ensureAccount(candidate);
     const now = G.SpeciesUpgrades.level(levels, id);
     if (now >= u.max) return { ok: false, reason: 'max' };
     const price = G.SpeciesUpgrades.cost(id, now), coins = Math.floor(+candidate.coins || 0);

@@ -37,6 +37,24 @@ G.SpeciesUpgrades = (() => {
   /* Level of id in a species level map, clamped to [0, max] even for an edited save. */
   function level(levels, id) { return Math.max(0, Math.min(BY[id].max, Math.floor(+(levels && levels[id]) || 0))); }
 
+  /* Account-wide paid armor levels. Old per-unit purchases stay intact for
+   * rollback/reconciliation. Highest earned rank wins (not sum), bounded by
+   * the same native cap. Repeating migration or merging an old writer never
+   * charges, refunds or accumulates duplicate ranks. */
+  function accountLevels(save) {
+    const result={};
+    if(!save)return result;
+    for(const u of LIST){
+      let n=level(save.armorUpg,u.id);
+      for(const old of Object.values(save.speciesUpg||{})){
+        if(old&&typeof old==='object')n=Math.max(n,level(old,u.id));
+      }
+      if(n>0)result[u.id]=n;
+    }
+    return result;
+  }
+  function ensureAccount(save){return save.armorUpg=accountLevels(save);}
+
   /* Convert levels into the species stats group; same per-level effects as the Lab's stat upgrades. */
   function perks(levels = {}) {
     const L = id => level(levels, id);
@@ -56,5 +74,5 @@ G.SpeciesUpgrades = (() => {
     };
   }
 
-  return { LIST, BY, cost, spent, level, perks };
+  return { LIST, BY, cost, spent, level, perks, accountLevels, ensureAccount };
 })();
