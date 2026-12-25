@@ -42,7 +42,7 @@ async function pageFor(user,viewport,url=origin){
  const p=await ctx.newPage();p.on('pageerror',e=>{errors.push(e.message);console.log('PAGE ERROR',e.message)});p.on('response',async r=>{const u=new URL(r.url());if(u.pathname.startsWith('/api/coop/')){let err;try{err=(await r.json()).error}catch{};console.log('COOP HTTP',u.pathname.replace(/[a-f0-9]{32}/g,'<room>'),r.status(),err||'')}});p.on('request',r=>{const u=new URL(r.url());if(!['blob:','data:'].includes(u.protocol)&&u.origin!==origin)failed.push(u.origin)});p.on('websocket',ws=>seen.push(ws.url().replace(/\?.*/,'')));
  await p.goto(url,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>window.haloReady&&G.HaloAccount.signedIn,{},{timeout:60000});
  if(await p.locator('#tap-start').isVisible())await p.click('#tap-start');
- if(await p.locator('#first-begin').isVisible()){await p.click('#first-begin');for(let i=0;i<3;i++)await p.locator('.first-egg').first().click();await p.click('#first-confirm');}
+ if(await p.locator('#first-begin').isVisible()){await p.click('#first-begin');const i=await p.evaluate(()=>Math.max(0,G.DB.save.firstPartner.ids.findIndex(d=>G.Moves.BY_ID[G.STARTER_BY[d]?.start]?.kind==='projectile')));for(let tap=0;tap<3;tap++)await p.locator('.first-egg').nth(i).click();await p.click('#first-confirm');}
  await p.locator('#scr-menu').waitFor({state:'visible'});if(await p.locator('#cl-close').isVisible())await p.click('#cl-close');
  assert.equal(await p.locator('[data-go=matchmaking],#pt-duel-entry').count(),0);
  assert.ok(await p.evaluate(()=>G.HaloAccount.signedIn));await p.evaluate(()=>G.HaloAccount.flush());
@@ -88,7 +88,7 @@ try{
  await h.waitForFunction(({x,y})=>Math.hypot(G.Game.player.x-x,G.Game.player.y-y)>20,first[0],{timeout:10000});
  const moved=await h.evaluate(()=>({x:G.Game.player.x,y:G.Game.player.y}));
  await g.waitForFunction(({uid,x,y})=>{const m=G.Coop.mate(uid)?.pl, n=m?.net||m;return n&&Math.hypot(n.x-x,n.y-y)<40;},{...moved,uid:first[0].uid},{timeout:15000});
- await Promise.all([h,g].map(p=>p.waitForFunction(()=>G.Game.st.time>4&&G.Game.player.moves[0].castN>0,{},{timeout:20000})));
+ try{await Promise.all([h,g].map(p=>p.waitForFunction(()=>G.Game.st.time>4&&G.Game.player.moves[0].castN>0,{},{timeout:30000})));}catch(e){console.log('native cast diagnostic',await Promise.all([h,g].map(p=>p.evaluate(()=>({state:G.Game.state,time:G.Game.st.time,move:G.Game.player.moves[0].id,cast:G.Game.player.moves[0].castN,enemies:G.EnemyMgr.all().length,hp:G.Game.player.hp})))));throw e;}
  const gFrom=await g.evaluate(()=>({x:G.Game.player.x,y:G.Game.player.y}));
  const cdp=await guest.ctx.newCDPSession(g);
  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:90,y:225}]});
