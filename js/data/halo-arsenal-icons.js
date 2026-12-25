@@ -19,7 +19,7 @@
     let id = name.slice(5), evolved = id.startsWith('refit:');
     if (evolved) id = id.slice(6);
     id = baseId(id);
-    return id ? assets + (evolved && namedRefits.has(id) ? 'refit-' : '') + id + '.png' : null;
+    return id ? assets + (evolved && namedRefits.has(id) ? 'refit-' : '') + id + '.png' + (id==='confusion'?'?v=pulse-purple-0312':'') : null;
   }
   function picture(path) {
     let img = pictures.get(path);

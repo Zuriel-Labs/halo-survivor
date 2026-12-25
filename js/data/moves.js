@@ -184,7 +184,7 @@
     // Existing balance reduces damage and target tracking for these attacks.
     { id: 'confusion', name: G.L('text.fae92925aa'), type: 'psychic', kind: 'projectile',
       desc: G.L('text.c3921abfe4'),
-      cd: 0.58, dmg: 13, speed: 280, count: 1, spread: 0.1, pierce: 0, life: 2.2, size: 8, homing: 2.0 },
+      cd: 0.58, dmg: 13, speed: 350, count: 1, spread: 0.1, pierce: 0, life: 1.76, size: 8 },
 
     { id: 'psybeam', name: G.L('text.96c017936b'), type: 'psychic', kind: 'beam',
       desc: G.L('text.32fd563ac8'),
@@ -685,6 +685,14 @@
     }
   }
 
-  G.Moves = { ALL: RAW, BY_ID, POOL, poolFor, instance, levelUp, nextUpText, startFor, registerPack,
+  // The original count and damage ladders remain the burst budget, including extra-projectile perks.
+  // Five to eight sequential bolts share the whole original cast damage.
+  function pulseBurst(m) {
+    if (m?.id !== "confusion" || m.megaSignature) return null;
+    const count = Math.max(1, m.count | 0), shots = Math.min(8, count + 4);
+    return { shots, damage: m.dmg * count, perShot: m.dmg * count / shots, interval: 0.05 };
+  }
+
+  G.Moves = { pulseBurst, ALL: RAW, BY_ID, POOL, poolFor, instance, levelUp, nextUpText, startFor, registerPack,
               EVO, NEED_NAME, evoInfo, evolve };
 })();

@@ -46,13 +46,15 @@ G.Atlas = (() => {
       || [...new Set([...e.starts,...e.learns,...e.inherited])].some(d=>G.DEX_BY[d].name.toLocaleLowerCase('en').includes(q))));
   }
   function params(entry) {
-    const m=entry.move;
+    const burst=G.Moves.pulseBurst(entry.move);
+    const m=burst?{...entry.move,count:burst.shots,dmg:burst.damage}:entry.move;
     const facts=['dmg','cd','radius','width','speed','count','pierce','dur','life','range','rate','amount','stacks',
       'duration','bounce','pull','knock','stun','charge','homing','drain'].filter(k=>typeof m[k]==='number').map(key=>{
       let label='atlas.param.'+(key==='duration'?'dur':key),unit='';   // the duration field shares the dur label
       if (key==='cd'&&m.kind==='orbit') label='atlas.param.rehit';
       if (key==='radius'&&['beam','dash','boomerang'].includes(m.kind)) label='atlas.param.reach';
-      if (key==='count') label='atlas.count.'+m.kind;
+      if (key==='count') label=burst?'halo.weapon.burstShots':'atlas.count.'+m.kind;
+      if (key==='dmg'&&burst) label='halo.weapon.burstDamage';
       if (key==='amount') label='atlas.buff.'+m.stat;
       if (['cd','dur','life','rate','duration','stun','charge'].includes(key)) unit=G.L('atlas.seconds');
       if (['radius','width','range'].includes(key)) unit=G.L('atlas.units');

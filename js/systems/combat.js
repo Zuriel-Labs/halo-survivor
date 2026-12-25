@@ -97,6 +97,8 @@ G.Combat = (() => {
   }
 
   function run(pl, m, sig) {
+    // Distinct Overcharge signatures that inherit this base slot keep their prior motion.
+    if (m.id === "confusion" && m.megaSignature) m = {...m,speed:280,life:2.2,homing:2};
     if (G.MegaMoon282?.handles(m)) { G.MegaMoon282.cast(pl, m, sig, ghost); return; } // Mega 282: burst on the first enemy, then the split orbs' rings (replaces the native cast)
     if (G.MegaGameplay?.handles(m)) { G.MegaGameplay.cast(pl, m, sig, ghost); return; } // Mega 1.45 per-form gameplay (js/systems/mega-gameplay.js): replaces the native cast while that form's flag is exactly true
     if (G.MegaLuster381?.handles(m)) { G.MegaLuster381.cast(pl, m, sig, ghost); return; }
@@ -177,6 +179,14 @@ G.Combat = (() => {
   }
 
   function fireProjectiles(pl, m) {
+    const burst = G.Moves.pulseBurst(m);
+    if (burst) {
+      const n = Math.max(1, m.count | 0), spread = n === 1 ? 0 : (m.spread || 0) * n;
+      // Keep aim at cast time; do not track or retarget during the burst.
+      const f = { kind: "pulse-burst", owner: pl, m, burst, ghost, aim: pl.aim,
+        offsets: fan(pl, burst.shots, spread), dmg: burst.perShot * pl.atk, t: 0, sent: 0 };
+      pulseShot(f); fields.push(f); return;
+    }
     const col = G.U.TYPE_COLOR[m.type];
     const vis = G.VFX.forMove(m);
     const n = Math.max(1, m.count | 0);
@@ -196,6 +206,18 @@ G.Combat = (() => {
     }
     G.FX.spark(pl.x + Math.cos(pl.aim) * pl.r, pl.y - G.LIFT + Math.sin(pl.aim) * pl.r,
                col, Math.cos(pl.aim), Math.sin(pl.aim), 3);
+  }
+
+  function pulseShot(f) {
+    const pl = f.owner, m = f.m, a = f.aim + f.offsets[f.sent++] + G.U.rand(-0.03,0.03), color = "#53dfff";
+    G.Projectiles.spawn(Object.assign({
+      x: pl.x + Math.cos(a)*3, y: pl.y + Math.sin(a)*3,
+      vx: Math.cos(a)*m.speed, vy: Math.sin(a)*m.speed,
+      dmg: f.dmg, r: m.size, life: m.life, pierce: m.pierce | 0,
+      color, homing: 0, hits: new Set(), vis: G.VFX.forMove(m), ghost: f.ghost, owner: pl,
+      haloProcScale: Math.min(1, Math.max(1, m.count | 0) / f.burst.shots)
+    }, payload(m)));
+    G.FX.spark(pl.x + Math.cos(a)*pl.r, pl.y-G.LIFT+Math.sin(a)*pl.r, color, Math.cos(a), Math.sin(a), 2);
   }
 
   function nova(pl, m) {
@@ -670,6 +692,12 @@ G.Combat = (() => {
       G.FX.withAlly(!!f.owner && f.owner !== G.Game.player, () => {
       f.t += dt;
       if (f.gone || !f.owner || (f.life && f.t >= f.life && f.kind !== 'mine')) { fields.splice(i, 1); return; }
+      if (f.kind === 'pulse-burst') {
+        if (f.owner.dead) { fields.splice(i,1); return; }
+        while (f.sent < f.burst.shots && f.t + 1e-9 >= f.sent * f.burst.interval) pulseShot(f);
+        if (f.sent >= f.burst.shots) fields.splice(i,1);
+        return;
+      }
       if (Object.hasOwn(areaUpdates, f.kind)) {
         if (f.owner.dead || areaUpdates[f.kind](f, dt)) fields.splice(i, 1);
         return;
@@ -726,6 +754,7 @@ G.Combat = (() => {
     G.Moves12Bridge?.draw(ctx,false);
     const now = performance.now() / 1000;
     for (const f of fields) {
+      if (f.kind === "pulse-burst") continue;
       const alpha = G.Settings.attackAlpha(true, !!f.owner && f.owner !== G.Game.player);
       if (!G.Camera.sees(f.x, f.y, 60)) continue;
       ctx.save();
@@ -797,6 +826,7 @@ G.Combat = (() => {
     G.Moves12Bridge?.draw(ctx,true);
     const now = performance.now() / 1000;
     for (const f of fields) {
+      if (f.kind === "pulse-burst") continue;
       const alpha = G.Settings.attackAlpha(true, !!f.owner && f.owner !== G.Game.player);
       if (!G.Camera.sees(f.x, f.y, 200)) continue;
       if (f.kind === 'meteor' && f.t > 0) {
@@ -884,13 +914,13 @@ G.Combat = (() => {
   const isCrit = pl => !ghost && pl.critChance > 0 && Math.random() < pl.critChance;
 
   /* Item status chances on hit: burn, poison, slow and stun (a full slow for 0.5 s). */
-  function itemStatus(pl, e) {
+  function itemStatus(pl, e, chanceScale=1) {
     const S = pl.S;
     if (!S || ghost || e.dead) return;
-    if (S.burn > 0 && Math.random() < S.burn) e.applyBurn(1);
-    if (S.poison > 0 && Math.random() < S.poison) e.applyPoison(1);
-    if (S.slow > 0 && Math.random() < S.slow) e.applySlow(G.ITEM_EFFECTS.slowFactor, G.ITEM_EFFECTS.slowDuration);
-    if (S.stun > 0 && !e.boss && Math.random() < S.stun) e.applySlow(1, G.Items.BY.kingsrock.stunDur);
+    if (S.burn > 0 && Math.random() < S.burn * chanceScale) e.applyBurn(1);
+    if (S.poison > 0 && Math.random() < S.poison * chanceScale) e.applyPoison(1);
+    if (S.slow > 0 && Math.random() < S.slow * chanceScale) e.applySlow(G.ITEM_EFFECTS.slowFactor, G.ITEM_EFFECTS.slowDuration);
+    if (S.stun > 0 && !e.boss && Math.random() < S.stun * chanceScale) e.applySlow(1, G.Items.BY.kingsrock.stunDur);
   }
 
   function hit(pl, e, dmg, col, dx, dy, knock, m, meta = {}) {
@@ -1102,7 +1132,7 @@ G.Combat = (() => {
         if (p.slow) e.applySlow(p.slow);
         const lifeSteal = p.drain || 0;   // draining shots give the caster this much HP per hit
         if (lifeSteal) pl.heal(lifeSteal);
-        itemStatus(pl, e);
+        itemStatus(pl, e, p.haloProcScale ?? 1);
         if (passive) G.MegaPassives.finishHit(passive);
 
         if (!p.orb && redirectShot(p, e)) break;

@@ -1433,16 +1433,16 @@
         32,
         32
       ],
-      "sourceSheet": "b1",
-      "sourceCell": 4,
+      "sourceSheet": "pulse-carbine-0312-imagegen",
+      "sourceCell": 0,
       "alphaBounds": [
         2,
-        7,
+        9,
         30,
-        24
+        22
       ],
-      "opaquePixels": 296,
-      "sha256": "ce0fdda97be58145217d0a1356b2edb4452fac2c5e88cb741a216bd323f0c795"
+      "opaquePixels": 243,
+      "sha256": "0b8ef6d777e6590c1715be09f245cc277f27caf2323c7926f64ee4dd91586d8e"
     },
     {
       "id": "sludge",

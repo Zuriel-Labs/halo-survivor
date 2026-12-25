@@ -7,6 +7,7 @@ G.HaloAttackArt = (() => {
     tracer:[19,5,1,0,['#593c08','#a86c18','#e8aa38','#ffdb77','#fff8dd']],
     plasma:[17,8,1,0,['#0b4432','#197552','#40d986','#86ffd2','#f0fff8']],
     needler:[18,3,1,0,['#5d0b43','#9b206c','#e849ad','#ff94d9','#fff1fa']],
+    'pulse-carbine':[5,3,1,0,['#123864','#246fc0','#50bcff','#9ce8ff','#f7ffff']],
     shock:[18,8,1,0,['#123864','#246fc0','#50bcff','#9ce8ff','#f7ffff']],
     grenade:[12,13,0,1,['#2c3228','#5b6743','#a1a76a','#e3b45a','#fff1b4']],
     'plasma-grenade':[13,13,0,1,['#101b42','#17477c','#25a0dd','#66e7ff','#eaffff']],
@@ -28,7 +29,7 @@ G.HaloAttackArt = (() => {
   const images={},ready=Promise.all(Object.keys(FAMILIES).map(name=>new Promise(resolve=>{
     const img=images[name]=new Image();img.onload=()=>resolve(name);img.onerror=()=>resolve(null);
     // Reuse the exact arsenal selection art, not the generic hardlight orb.
-    img.src=name==='hardlight-blade'?'assets/halo/arsenal/icons/psycho-cut.png':'assets/halo/attacks/'+name+'.png?v=attack-03';
+    img.src=name==='hardlight-blade'?'assets/halo/arsenal/icons/psycho-cut.png':'assets/halo/attacks/'+(name==='pulse-carbine'?'shock':name)+'.png?v=attack-03';
   }))).then(results=>results.every(Boolean));
   const loaded=name=>images[name]?.complete&&images[name].naturalWidth>0;
   const TYPES={normal:'tracer',fire:'plasma',water:'tracer',grass:'tracer',electric:'shock',psychic:'hardlight',poison:'toxin',ground:'grenade',flying:'rocket',bug:'needler',rock:'rocket',ice:'cryo',fighting:'hammer',ghost:'hardlight',dragon:'plasma',fairy:'shield',steel:'tracer',dark:'hardlight',aura:'hardlight'};
@@ -56,7 +57,8 @@ G.HaloAttackArt = (() => {
   // Match the reviewed UNSC/Covenant/Banished/Forerunner arsenal presentation.
   // Gameplay kinds and stable move IDs remain authoritative.
   group('tracer','water-gun bubble-beam flash-cannon knock-off');
-  group('plasma','ember confusion hydro-pump shadow-ball dragon-breath mirror-shot will-o-wisp');
+  group('plasma','ember hydro-pump shadow-ball dragon-breath mirror-shot will-o-wisp');
+  group('pulse-carbine','confusion');
   group('needler','bubble shadow-sneak');
   group('shock','thunder-shock thunderbolt thunder-wave electro-ball electroweb');
   group('rocket','rock-throw rock-slide seed-bomb air-slash sucker-punch meteor-mash');
@@ -77,7 +79,7 @@ G.HaloAttackArt = (() => {
   for(const [name,[w,h,dir,spin,pal]] of Object.entries(FAMILIES)){
     V.PAL[PALETTE+name]=pal; V.SHAPES[prefixes+name]={w,h,dir:!!dir,spin:!!spin,gen(){}};
   }
-  const family=m=>overrides[m?.id]||({mine:'beacon',turret:'beacon',buff:'shield',meteor:'rocket',dash:'tracer',melee:'sword',charge:'laser',beam:'laser',chain:'shock',aura:'emp',vortex:'emp',stun:'emp',detonate:'explosion',counter:'shield',wall:'cryo',blink:'hardlight',zone:'emp',link:'shock',execute:'sword',swarm:'beacon',snowball:'grenade',throw:'hammer',charm:'shield',scale:'cryo'}[m?.kind])||TYPES[m?.type]||'plasma';
+  const family=m=>m?.id==='confusion'&&m.megaSignature?'plasma':overrides[m?.id]||({mine:'beacon',turret:'beacon',buff:'shield',meteor:'rocket',dash:'tracer',melee:'sword',charge:'laser',beam:'laser',chain:'shock',aura:'emp',vortex:'emp',stun:'emp',detonate:'explosion',counter:'shield',wall:'cryo',blink:'hardlight',zone:'emp',link:'shock',execute:'sword',swarm:'beacon',snowball:'grenade',throw:'hammer',charm:'shield',scale:'cryo'}[m?.kind])||TYPES[m?.type]||'plasma';
   const nameOf=shape=>shape?.startsWith(prefixes)?shape.slice(prefixes.length):null;
   const palName=pal=>pal?.startsWith(PALETTE)?pal.slice(PALETTE.length):null;
   function resolve(shape,pal){
@@ -100,7 +102,7 @@ G.HaloAttackArt = (() => {
     if(!paint(ctx,name,x,y,o)){
       // The original boot-time effect is the only fallback. Explicit new names
       // have a matching legacy shape so network failures never yield blank cues.
-      const fallback={tracer:'streak',plasma:'fire',needler:'needle',shock:'bolt',grenade:'rock',rocket:'streak',sword:'crescent',hammer:'impact',laser:'streak',cryo:'shard',toxin:'blob',hardlight:'ball','hardlight-blade':'crescent',emp:'ring',explosion:'impact',shield:'ring',beacon:'ball'};
+      const fallback={tracer:'streak',plasma:'fire',needler:'needle',shock:'bolt','pulse-carbine':'bolt',grenade:'rock',rocket:'streak',sword:'crescent',hammer:'impact',laser:'streak',cryo:'shard',toxin:'blob',hardlight:'ball','hardlight-blade':'crescent',emp:'ring',explosion:'impact',shield:'ring',beacon:'ball'};
       base.draw(ctx,nameOf(shape)?fallback[name]:shape,palName(pal)?'normal':pal,x,y,o);
     }
   }
@@ -116,7 +118,7 @@ G.HaloAttackArt = (() => {
     const v=base.forMove(m),n=family(m),key=prefixes+n;
     // Keep all flags from the native selector (bolt, pulse, rise, inward, etc.).
     // Melee's accent choice remains native, only its paint/texture changes.
-    return {...v,pal:PALETTE+n,proj:key,trail:({tracer:'spark',plasma:'spark',needler:'needle-spark',cryo:'spark',rocket:'ember',toxin:'wisp',shock:'spark',hardlight:'wisp','hardlight-blade':'wisp'}[n]||v.trail),
+    return {...v,pal:PALETTE+n,proj:key,trail:n==='pulse-carbine'?null:({tracer:'spark',plasma:'spark',needler:'needle-spark',cryo:'spark',rocket:'ember',toxin:'wisp',shock:'spark',hardlight:'wisp','hardlight-blade':'wisp'}[n]||v.trail),
       ...(v.aura?{aura:prefixes+n}:{}),...(v.buff?{buff:prefixes+'shield'}:{}),
       ...(v.beam?{beam:v.beam==='lightning'?'lightning':key}:{}),haloFamily:n};
   };

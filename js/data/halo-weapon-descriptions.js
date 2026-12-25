@@ -22,7 +22,7 @@ giga-drain|A containment field damages hostiles close to your armor. It does not
 thunder-shock|Fires a fast piercing Arc bolt.
 discharge|Pulses Arc damage around your armor. It does not disable enemy weapons.
 thunderbolt|An Arc discharge chains between nearby hostiles, losing 15% damage at each jump.
-confusion|Fires a guided plasma pulse that curves toward a hostile.
+confusion|Fires 5–8 rapid, straight electric-blue plasma bolts per burst. Damage is shared across the burst; bolts never track targets.
 psybeam|Projects a broad, heavy-hitting hardlight beam.
 psychic|Fires radial Signal bolts that seek nearby hostiles.
 sludge|Launches corrosive material that poisons on impact.
@@ -179,6 +179,8 @@ night-slash|Each covert blade sweep strikes any hostile within reach.`.split('\n
   for(const [id, text] of Object.entries(descriptions))strings['halo.weapon.'+id+'.desc']=factionCopy(id,text)+statusCopy(G.Moves.BY_ID[id]);
   for(const [id,key] of Object.entries(directDescriptionKeys))strings[key]=strings['halo.weapon.'+id+'.desc'];
   for(const id of Object.keys(descriptions))if(!moveSourceKeys[id])strings['moves38.'+id+'.desc']=strings['halo.weapon.'+id+'.desc'];
+  strings["halo.weapon.burstShots"]="Bolts per burst";
+  strings["halo.weapon.burstDamage"]="Burst damage";
   for(const lang of locales)G.HaloLocales.extend(lang,strings);
   for(const id of Object.keys(descriptions)){
     if(G.Moves.BY_ID[id])G.Moves.BY_ID[id].desc=G.L('halo.weapon.'+id+'.desc');
@@ -206,6 +208,8 @@ night-slash|Each covert blade sweep strikes any hostile within reach.`.split('\n
   };
   const countLabel={orbit:'orbiting charges',boomerang:'returning projectiles',chain:'maximum targets',mine:'mines per deployment',meteor:'bombardment payloads',turret:'maximum active turrets',spin:'sweeps',quake:'seismic pulses'};
   function fieldLabel(m,k){
+    if(G.Moves.pulseBurst(m)&&k==='count')return 'bolts per burst';
+    if(G.Moves.pulseBurst(m)&&k==='dmg')return 'burst damage';
     if(k==='count')return countLabel[m.kind]||label.count;
     if(k==='cd'&&m.kind==='orbit')return 'hit interval';
     if(k==='speed'&&m.kind==='orbit')return 'orbital speed';
@@ -216,6 +220,9 @@ night-slash|Each covert blade sweep strikes any hostile within reach.`.split('\n
   const rounded=n=>Math.round(n*100)/100;
   function deltaText(before,after){
     const parts=[];
+    const aPulse=G.Moves.pulseBurst(before),bPulse=G.Moves.pulseBurst(after);
+    if(aPulse)before={...before,count:aPulse.shots,dmg:aPulse.damage};
+    if(bPulse)after={...after,count:bPulse.shots,dmg:bPulse.damage};
     for(const key of Object.keys(label)){
       let a=before[key],b=after[key];if(!Number.isFinite(b))continue;
       if(key==='arc'){a=Math.min(a||0,Math.PI*2);b=Math.min(b,Math.PI*2);}

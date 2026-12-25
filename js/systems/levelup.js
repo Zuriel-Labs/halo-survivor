@@ -56,6 +56,9 @@ G.LevelUp = (() => {
   ];
   function moveRows(pl, before, after) {
     const rows = [];
+    const burst=G.Moves.pulseBurst(after), prior=before&&G.Moves.pulseBurst(before);
+    if(burst)after={...after,count:burst.shots,dmg:burst.damage};
+    if(prior)before={...before,count:prior.shots,dmg:prior.damage};
     for (const [k, label, f] of MOVE_ROWS) {
       if (after[k] == null || (k === 'cd' && after.kind === 'orbit')) continue;
       const to = f(after, pl), from = before && before[k] != null ? f(before, pl) : '—';
@@ -63,7 +66,8 @@ G.LevelUp = (() => {
       // The shared card layout keeps the same values, but the label follows
       // the active weapon family (e.g. execution hits vs missile count).
       let key=label;
-      if(k==='count')key='atlas.count.'+after.kind;
+      if(k==='count')key=burst?'halo.weapon.burstShots':'atlas.count.'+after.kind;
+      if(k==='dmg'&&burst)key='halo.weapon.burstDamage';
       if(k==='radius')key=['beam','dash','boomerang','charge'].includes(after.kind)?'atlas.param.reach':after.kind==='chain'?'halo.weapon.chainRadius':'atlas.param.radius';
       if(k==='speed'&&after.kind==='orbit')key='halo.weapon.orbitSpeed';
       if(k==='amount')key='atlas.buff.'+after.stat;
