@@ -7,6 +7,9 @@ G.Game = (() => {
   let extractionLocal = null;   // Extraction lease (S1b): null for every ordinary run; the hooks below are inert while it is null
   const nativeCoopHurt = new WeakMap();
   const nativeCoopUi = new WeakMap();
+  // Ordinary Halo relay rewards belong to this concrete run and original save
+  // binding, not the ephemeral channel generation or a later account.
+  const privateCoopRewards = new WeakMap();
   let caught = [];          // Shiny variants collected during this run.
   let biome = -1;
   let soloEvKey = null;
@@ -297,6 +300,8 @@ G.Game = (() => {
     }
 
     if (coop) {
+      const key = G.Coop.privateRewardKey(coop);
+      if (key !== undefined) privateCoopRewards.set(pl, { key, save, binding: G.DB.binding() });
       G.Coop.begin(coop, pl, coopApi);
       // Choice invulnerability is local to this hidden mode, including hazards that clear invuln.
       const hurt = pl.hurt;
@@ -755,7 +760,10 @@ G.Game = (() => {
     const wasHost = !!pl.coopHost;
     // T025 A1: in an A1 run every member settles once per runKey, because a member may carry or rejoin the run in a tab.
     const a1Key = coop && G.Coop.a1EndKey ? G.Coop.a1EndKey() : null;
-    const coopRunKey = coop && wasHost ? (endRunKeyHint || (G.Coop.runKey ? G.Coop.runKey() : null) || a1Key) : a1Key;   // read before Coop.end() clears the run
+    const privateReward = coop ? privateCoopRewards.get(pl) : undefined;
+    // This value was captured before the quit/leave path can clear resumeCfg;
+    // the same server board run is settled once for each authenticated member.
+    const coopRunKey = privateReward ? privateReward.key : coop && wasHost ? (endRunKeyHint || (G.Coop.runKey ? G.Coop.runKey() : null) || a1Key) : a1Key;   // read before Coop.end() clears the run
     const evKey = coop ? coopRunKey || G.Coop.runKey?.() : soloEvKey;
     const a1NoResult = coop && G.Coop.a1NoResult === true;   // A1: a leader that handed the run on posts no result for it
     if (wasHost && G.Coop.hostResumed) G.Coop.finishResumedRun();   // 1.42f: a resumed host has no provider session; its board finish goes out here
@@ -775,8 +783,9 @@ G.Game = (() => {
     // written in the first place.
     // The reward block is the shared settleRunRewards. A co-op host run settles once per runKey: when a reloaded tab (or another tab) already settled it, this end pays nothing again.
     const judge = G.Judgment.summary();
-    const a1Settle = !!coopRunKey && coopRunKey === a1Key;
-    const settle = !duel && !en && !serverReward && (!coopRunKey || (a1Settle ? claimA1Reward(coopRunKey, coopApi.rewardTotals(), pl.starterDex || pl.dex) : claimCoopReward(coopRunKey, 'end')));
+    const a1Settle = !privateReward && !!coopRunKey && coopRunKey === a1Key;
+    const privateValid = !privateReward || (!!privateReward.key && privateReward.save === save && privateReward.binding === G.DB.binding() && G.HaloAccount?.signedIn === true);
+    const settle = !duel && !en && !serverReward && privateValid && (!coopRunKey || (a1Settle ? claimA1Reward(coopRunKey, coopApi.rewardTotals(), pl.starterDex || pl.dex) : claimCoopReward(coopRunKey, 'end')));
     let dustRun = null, parts = {}, coins = 0, record = false, runEnd = {}, mastery = null, committedRun = false;
     if (settle) {
       ({ dustRun, parts, coins, record, runEnd, mastery, committed: committedRun } = settleRunRewards(pl, time, { coop, megaMode, region: runRegion, evRegion: runRegion || coopHistoryRegion, evKey, evBase: a1Settle && G.IvEv?.on() ? journalRead(save.created)[coopRunKey]?.evBase : null, shinies: caught.length, hardK: G.MapObj.hard ? G.MapObj.hardK : null,

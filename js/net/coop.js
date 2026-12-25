@@ -15,9 +15,10 @@ G.Coop = (() => {
   const RATE_TURN_8HZ = 1 / 8;
   let relay8hz = false;
   const rateFor = u => {
+    const info = G.Net.info ? G.Net.info(u) : null;
+    if (info?.transport === 'websocket') return RATE_TURN;
     if (G.Net.slow(u)) return RATE_SLOW;
     if (G.Net.viaTurn(u)) return relay8hz ? RATE_TURN_8HZ : RATE_TURN;
-    const info = G.Net.info ? G.Net.info(u) : null;
     return info && info.rtt > 500 ? RATE_TURN : RATE_FAST;
   };
   const NEAR = 950;                     // Enemy replication radius for each recipient.
@@ -446,6 +447,20 @@ const moSeen = new Set();              // host: guest|ref already spawned; a rep
   function cancelRestore() {
     if (!admission || quarantined()) return;
     admission.cancelled = true; admission.controller?.abort(); G.Net.cancelResume?.();
+  }
+  // undefined: upstream/legacy run, whose native settlement is unchanged.
+  // null: private relay admission cannot be credited. A valid key combines the
+  // server-committed boardRunId and authenticated opaque member UID (never the
+  // save-scope token), so two users at the same save timestamp remain distinct.
+  function privateRewardKey(cfg) {
+    if (!cfg || G.COOP_CONFIG?.relaySocket !== true || G.COOP_CONFIG?.a1Handoff === true || cfg.megaBinding || G.Cloud?.coopRewards === true) return undefined;
+    const uid = G.Net?.uid, room = G.Net?.roomId, run = G.Signal?.run;
+    if (G.HaloAccount?.signedIn !== true || typeof uid !== 'string' || !uid || uid !== G.Signal?.uid ||
+        !/^[a-f0-9]{32}$/.test(room || '') || !/^[a-f0-9]{32}$/.test(cfg.boardRunId || '') ||
+        cfg.host !== G.Net.hostUid || (cfg.room !== undefined && cfg.room !== room) ||
+        !Array.isArray(cfg.members) || !cfg.members.some(m => m.uid === uid) ||
+        !run || run.id !== cfg.boardRunId || !Number.isSafeInteger(run.startedAt) || !Array.isArray(run.roster) || !run.roster.includes(uid)) return null;
+    return 'halo-private:' + uid + ':' + cfg.boardRunId;
   }
   function accountKey() { try { return G.Server?.historyKey?.() || null; } catch (e) { return null; } }
   function resumeIdentity() {
@@ -894,7 +909,7 @@ const moSeen = new Set();              // host: guest|ref already spawned; a rep
      finished on the next load (reconcileCredits). A Mega-bound checkpoint is untouched. */
   function journalOrphanedHost(s) {
     if (G.Cloud?.coopRewards === true) return false;
-    if ((s.cfg && s.cfg.megaBinding) || !G.Game || typeof G.Game.journalOrphanCredit !== 'function') return false;
+    if ((s.cfg && (s.cfg.megaBinding || s.cfg.haloPrivate)) || !G.Game || typeof G.Game.journalOrphanCredit !== 'function') return false;
     try {
       const totals = s.run && typeof s.run === 'object' ? s.run : { time: s.team && s.team.time, level: s.partner && s.partner.fields && s.partner.fields.level };
       return G.Game.journalOrphanCredit(totals, s.cfg && s.cfg.runKey, s.partner && s.partner.dex, s.line, s.cfg && s.cfg.room, s.cfg && s.cfg.host);
@@ -1496,8 +1511,21 @@ const moSeen = new Set();              // host: guest|ref already spawned; a rep
   async function restoreSession({ stillCurrent = () => true } = {}) {
     if (quarantined()) return { state: 'initializer-failed' };
     cancelRestore();
-    creditsDone = reconcileCredits();
     let raw = sessionStorage.getItem(SESSION_KEY);
+    // The private Halo relay currently supports reconnect within a live page,
+    // not authenticated world restoration after a full refresh. Never turn a
+    // persisted peer snapshot into a reward or pass it to upstream identity.
+    // A normal completed run's save/marker remains intact.
+    if (raw && G.HaloAccount) {
+      let checkpoint;
+      try { checkpoint = JSON.parse(raw); } catch (e) { /* native validation below */ }
+      if (checkpoint?.cfg?.haloPrivate === true) {
+        if (!stillCurrent() || sessionStorage.getItem(SESSION_KEY) !== raw) return { state: 'superseded' };
+        try { sessionStorage.removeItem(SESSION_KEY); } catch (e) { /* no credit, even if session storage is blocked */ }
+        return { state: 'none', reason: 'private-full-reload-unsupported' };
+      }
+    }
+    creditsDone = reconcileCredits();
     if (!raw) return { state: 'none' };
     let s = savedSession(), identity = resumeIdentity();
     if (!s || !Number.isFinite(s.cfg.seed) || typeof s.cfg.runKey !== 'string' || !s.cfg.runKey || typeof s.cfg.host !== 'string' || !s.cfg.host) return { state: 'invalid' };
@@ -1714,6 +1742,7 @@ const moSeen = new Set();              // host: guest|ref already spawned; a rep
     members = cfg.members;
     resumeCfg = { seed: cfg.seed, host: cfg.host, members: cfg.members, room: G.Net.roomId, runKey: cfg.runKey, boardRunId: cfg.boardRunId || cfg.megaBinding?.run, relay8hz };
     if (cfg.megaBinding) resumeCfg.megaBinding = { ...cfg.megaBinding };
+    if (privateRewardKey(cfg) !== undefined) resumeCfg.haloPrivate = true;
     // The authenticated start supplies this table on entry and resume. Lobby config can refresh independently.
     megaRunPassives = cfg.megaBinding ? verifiedMegaStarts.get(cfg).passives : null;
     // The announcement this host made, kept verbatim so a peer that was not reachable then (or that lost the link right
@@ -3620,6 +3649,7 @@ const moSeen = new Set();              // host: guest|ref already spawned; a rep
     a1EncounterMark, a1EncounterGate, get a1Active() { return a1Run(); },
     a1EndKey() { return a1LastKey && a1Keys.has(a1LastKey) ? a1LastKey : null; },
     a1Diag() { return { ...a1Diag, gate: !!a1Gate, pending: !!a1Pending, run: !!a1RunInfo() }; },
+    privateRewardKey,
     get boardRunId() { return resumeCfg?.boardRunId || resumeCfg?.megaBinding?.run || null; },
     get local() { return local; }
   };
