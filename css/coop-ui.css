@@ -149,7 +149,7 @@ body > .pt-coop-entry small { display: block; color: #cbdbf6; font-weight: 400; 
    comes back when the entry shows (css/style.css hides the grey row then; #scr-menu.scr outranks both that rule and the
    Duel one, which make it one column). */
 #scr-menu.scr .mg-play:has(#pt-coop-entry:not([hidden])) .mg-unavail-row:has(> #pt-coop-entry:not([hidden])) {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  display: grid; grid-template-columns: minmax(0, 1fr);
 }
 @media (max-aspect-ratio: 1/1) {
   #scr-menu.scr .mg-play:has(#pt-coop-entry:not([hidden])) .mg-unavail-row:has(> #pt-coop-entry:not([hidden])) { grid-template-columns: minmax(0, 1fr); }
@@ -177,3 +177,6 @@ body > .pt-coop-entry small { display: block; color: #cbdbf6; font-weight: 400; 
   background: #112955; border: 2px solid #8dacdf; color: #fff; box-shadow: 0 3px 0 #080e24;
   font: inherit; font-weight: 700; padding: 8px 14px; min-height: 44px; cursor: pointer;
 }
+
+/* Halo keeps the original co-op tile but no PvP entry. */
+#scr-menu .mg-unavail-row { grid-template-columns: minmax(0,1fr); }

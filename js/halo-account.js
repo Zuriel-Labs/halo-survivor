@@ -133,5 +133,5 @@ G.HaloAccount = (() => {
     $('login-cloud-note').textContent=available?'Keep progress on your own account.':'Google sign-in unavailable. Local play is available.';
     status(lastStatus);
   }
-  return {init,canPlay:()=>!blocked,flush,paintLogin,get signedIn(){return !!scope;},get available(){return available;},get forceLogin(){return forceLogin;},get statusText(){return lastStatus;}};
+  return {init,canPlay:()=>!blocked,flush,paintLogin,get signedIn(){return !!scope;},get accountScope(){return scope;},get available(){return available;},get forceLogin(){return forceLogin;},get statusText(){return lastStatus;}};
 })();

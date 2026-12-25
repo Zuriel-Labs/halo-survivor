@@ -32,7 +32,7 @@ G.ProfileV2 = (() => {
       megas: Array.isArray(d?.megas) ? d.megas.map(m => ({ form: formOf(m && m.form), shiny: m && m.shiny === true })).filter(m => m.form && !hidden(m.form.key)).slice(0, SLOTS) : null,
       shinies: count(stats.shiny),
       records: [['bestSolo', solo ? G.U.mmss(solo.time) + ' · ' + regionName(solo.region) : null],
-        ['bestCoopKills', coop ? coop.kills.toLocaleString(G.I18n.locale()) : null], ['duelRating', count(d?.duelRating)]],
+        ['bestCoopKills', coop ? coop.kills.toLocaleString(G.I18n.locale()) : null]],
       battle: [['runs', count(stats.runs)], ['knockouts', count(stats.kills)], ['bosses', count(d?.bosses)], ['legends', count(d?.legends)]],
       collection: [['species', count(stats.species)], ['shinies', count(stats.shiny)], ['megaCount', count(d?.megaCount)]],
       regions: (Array.isArray(d?.regions) ? d.regions : []).filter(r => r && typeof r.id === 'string' && count(r.owned) !== null && count(r.total))

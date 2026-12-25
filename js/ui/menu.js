@@ -159,7 +159,7 @@ G.MenuUI = (() => {
       // The Duel tile speaks for G.DuelEntry: it shows the account's real Duel state and its click helps with it.
       if (b.classList.contains('mg-unavail')) {
         b.dataset.sfx = 'none';
-        b.onclick = () => (b.dataset.go === 'matchmaking' && G.DuelEntry ? G.DuelEntry.tileClick() : G.UI.toast(G.L('menu.notAvailable'), 2500));
+        b.onclick = () => G.UI.toast(G.L(b.dataset.go === 'coop-soon' ? 'coop.ui.signIn' : 'menu.notAvailable'), 2500);
         return;
       }
       b.dataset.sfx = b.dataset.go === 'play' ? 'confirm' : 'click';

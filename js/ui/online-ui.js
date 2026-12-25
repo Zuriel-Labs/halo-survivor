@@ -293,7 +293,7 @@ G.OnlineUI = (() => {
     if (!G.Server.on) boardQ.friends = false;
     boardQ.season = boardQ.period === 'a' ? 'all' : 'current';
     const periods = [['d', 'board.daily'], ['w', 'board.weekly'], ['m', 'board.monthly'], ['a', 'online.allTime'], ['shiny', 'trainer.board'],
-      ['coop', 'board.coopBest'], ['coopkills', 'board.coopKills'], ['duel', 'board.duelRating']];
+      ['coop', 'board.coopBest'], ['coopkills', 'board.coopKills']];
     // Clans tab (all-time clan board) only while the server reports CLAN_BOARD_ENABLED; js/ui/clans-board-ui.js renders it.
     const clansTab = !!G.ClansBoard?.available();
     if (clansTab) periods.push(['clans', 'clans.boardTab']);

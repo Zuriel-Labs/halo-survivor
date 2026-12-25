@@ -268,7 +268,7 @@ G.CoopUIV1 = (() => {
           const publicLabel = el('label', undefined, 'pt-coop-choice'), checkbox = el('input'); checkbox.type = 'checkbox'; checkbox.checked = l.isPublic === true;
           checkbox.disabled = pending || !allowed(l, 'setPublic') || typeof l.isPublic !== 'boolean' || l.phase !== 'lobby' || revision === null;
           checkbox.onchange = () => { if (gen === token(lobby().generation)) act('setPublic', { isPublic: checkbox.checked, revision }); };
-          publicLabel.append(checkbox, document.createTextNode(L('publicRoom'))); controls.append(publicLabel);
+          publicLabel.append(checkbox, document.createTextNode(L('publicRoom'))); if(!l.privateOnly) controls.append(publicLabel);
         }
       }
       const shownGeneration = generation;
@@ -320,6 +320,8 @@ G.CoopUIV1 = (() => {
         back.dataset.focus = 'v1:cancelChoosing:';
         back.onclick = () => { sync(lobby()); if (shownGeneration === generation) cancelChoice(); };
         controls.append(normal, advanced, back);
+        panel.append(controls);
+      } else if (!inRoom && l.privateOnly) {
         panel.append(controls);
       } else if (!inRoom) {
         // Idle: one find control (D9), the manual open-rooms list, and the create tail when the server had none.

@@ -54,6 +54,7 @@ G.CoopUIProvider = (() => {
     const c = G.COOP_CONFIG || (G.COOP_CONFIG = { signalUrl: null, ice: null });
     if (!c.signalUrl && typeof location !== 'undefined' && /^https?:$/.test(location.protocol)) c.signalUrl = location.origin.replace(/^http/, 'ws') + '/api/coop/room/';
     if (configCache && typeof configCache.build === 'string' && configCache.build) c.build = configCache.build;
+    c.relaySocket = configCache?.relaySocket === true;
     if (configCache && configCache.relay8hz === true) c.relay8hz = true; else delete c.relay8hz;   // COOP_RELAY_8HZ, default OFF
     if (configCache && configCache.a1Handoff === true) c.a1Handoff = true; else delete c.a1Handoff;   // T025 COOP_A1_HANDOFF, default OFF
     if (configCache && configCache.boardRanked === true) c.boardRanked = true; else delete c.boardRanked;   // COOP_BOARD_RANKED, default OFF
@@ -70,7 +71,7 @@ G.CoopUIProvider = (() => {
   const LOBBY_BACKOFF_MAX_MS = 30000;
 
   function clientBuild() {
-    return (G.Updater && G.Updater.version) || (G.COOP_CONFIG && G.COOP_CONFIG.build) || null;
+    return 'halo-0.3.8-alpha-coop-1';
   }
 
   function clearPassivesConfig() {
@@ -87,6 +88,7 @@ G.CoopUIProvider = (() => {
         const r = await coopFetch('/api/coop/config');
         if (r.status !== 200 || !r.body || typeof r.body !== 'object') { clearPassivesConfig(); return null; }
         configCache = r.body; configAt = Date.now();
+        if (G.COOP_CONFIG) G.COOP_CONFIG.relaySocket = r.body.relaySocket === true;
         if (G.COOP_CONFIG) {
           if (G.MegaPassives?.FLAG === true && r.body.megaPassives) G.COOP_CONFIG.megaPassives = r.body.megaPassives; else delete G.COOP_CONFIG.megaPassives;
           if (r.body.metrics === true && r.body.beta?.allowed === true) G.COOP_CONFIG.metrics = true;
@@ -123,7 +125,7 @@ G.CoopUIProvider = (() => {
     return {
       enabled: beta.enabled === true,
       allowed: beta.allowed === true,
-      turnAvailable: turn.available === true,
+      turnAvailable: turn.available === true || config.relaySocket === true,
       build: buildCheck(config)
     };
   }
@@ -143,7 +145,7 @@ G.CoopUIProvider = (() => {
     try {
       const r = await fetch(path, {
         method, credentials: 'same-origin', cache: 'no-store',
-        headers: { ...(body ? { 'Content-Type': 'application/json' } : {}), ...(G.Cloud?.megaExtraForms?.length ? { 'X-PT-Mega-Extras': G.Cloud.megaExtraForms.join(',') } : {}) },
+        headers: { ...(body ? { 'Content-Type': 'application/json' } : {}), ...(G.HaloAccount?.accountScope ? { 'X-Halo-Account':G.HaloAccount.accountScope } : {}), ...(G.Cloud?.megaExtraForms?.length ? { 'X-PT-Mega-Extras': G.Cloud.megaExtraForms.join(',') } : {}) },
         body: body ? JSON.stringify(body) : undefined, signal: ctl.signal
       });
       let j = null; try { j = await r.json(); } catch (e) { j = null; }
@@ -658,8 +660,8 @@ G.CoopUIProvider = (() => {
     const listeners = { members: new Set(), status: new Set(), reconnecting: new Set(), end: new Set() };
 
     const localPlayer = () => (G.Coop && G.Coop.local) || null;
-    const localUid = () => selfUid || (G.Net && G.Net.uid) || (G.Social && G.Social.me && G.Social.me.uid) || (G.Server && G.Server.me && G.Server.me.uid) || null;
-    const nick = () => selfNick || selfName();
+    const localUid = () => selfUid || configCache?.self?.uid || (G.Net && G.Net.uid) || (G.Social && G.Social.me && G.Social.me.uid) || (G.Server && G.Server.me && G.Server.me.uid) || null;
+    const nick = () => selfNick || configCache?.self?.name || selfName();
 
     /* A run that never entered the co-op game leaves an admission nobody can finish. The journal record holds the
        request id, so the slot is freed by that id; a record with a finish or a receipt is kept, never cancelled. */
@@ -737,7 +739,8 @@ G.CoopUIProvider = (() => {
         startRunWatch(); announceRun();
       }
       return {
-        signedIn: !!(G.Server && G.Server.on),
+        signedIn: configCache?.beta?.allowed === true && !!configCache?.self?.uid && G.HaloAccount?.signedIn === true,
+        privateOnly: configCache?.privateOnly === true,
         phase: ended ? 'ended' : (G.Coop && G.Coop.active ? 'playing' : room ? 'lobby' : phase),
         room: room ? { id: room.id, code: room.code, host: room.host, maxPlayers: room.maxPlayers } : null,
         local: { uid, name: nick(), dead: !!(G.Coop && G.Coop.local && G.Coop.local.dead), player: localPlayer() },
@@ -745,7 +748,7 @@ G.CoopUIProvider = (() => {
         view: viewSel,
         // A relay the room service refused (/turn 503) is not offered either: the lobby then warns that the
         // team needs a direct path, the same words the config gate uses.
-        turnAvailable: turnAvailable && !(G.Signal && G.Signal.relayUnavailable === true)
+        turnAvailable: configCache?.relaySocket === true || (turnAvailable && !(G.Signal && G.Signal.relayUnavailable === true))
       };
     }
 
@@ -922,17 +925,18 @@ G.CoopUIProvider = (() => {
         players.push({ id: m.uid, name: m.name, dex: m.dex, shiny: !!m.shiny, connected: m.on !== false, ready: ready.get(m.uid) === true });
       }
       canStart = allReady();
+      const privateOnly = configCache?.privateOnly === true;
       const permissions = {
-        createRoom: !room && !lockedRoom, joinRoom: !room && !lockedRoom, leaveRoom: canLeaveRoom(), inviteFriend: !!room && isHost,
-        listOpenRooms: !room && !lockedRoom, joinOpenRoom: !room && !lockedRoom, findGame: !room && !lockedRoom, cancelFindGame: !room && !lockedRoom,
-        findMatch: !room && !lockedRoom, cancelFindMatch: !room && !lockedRoom,
+        createRoom: !room && !lockedRoom, joinRoom: !room && !lockedRoom, leaveRoom: canLeaveRoom(), inviteFriend: !privateOnly && !!room && isHost,
+        listOpenRooms: !privateOnly && !room && !lockedRoom, joinOpenRoom: !privateOnly && !room && !lockedRoom, findGame: !privateOnly && !room && !lockedRoom, cancelFindGame: !privateOnly && !room && !lockedRoom,
+        findMatch: !privateOnly && !room && !lockedRoom, cancelFindMatch: !privateOnly && !room && !lockedRoom,
         setReady: !!room && phase === 'lobby',
-        setMode: !!room && isHost && phase === 'lobby', setPublic: !!room && isHost && phase === 'lobby',
+        setMode: !!room && isHost && phase === 'lobby', setPublic: !privateOnly && !!room && isHost && phase === 'lobby',
         startRun: !!room && isHost && phase === 'lobby' && canStart, choosePartner: false, addFriend: false,
         ping: false, pause: false, resume: false, votePause: false
       };
       return {
-        generation, signedIn: snapshot().signedIn, roomToken: room ? room.id : null,
+        generation, signedIn: snapshot().signedIn, privateOnly, roomToken: room ? room.id : null,
         revision, phase: ended ? 'ended' : (G.Coop && G.Coop.active ? 'playing' : room ? (liveRoomPhase(phase) ? phase : 'lobby') : 'inactive'),
         hostId: room ? room.host : null, isHost,
         // Display facts only, taken from the room state; an absent field is unknown (null), never a guess.
@@ -1442,7 +1446,7 @@ G.CoopUIProvider = (() => {
         if (locked) { ordinaryRun = locked; void endOrdinaryRun(); }
         return { ok: true, body: { state: 'abandoned' } };
       }
-      if (!locked && G.Cloud?.coopRewards === true) return fail('unavailable');
+      if (!locked && (configCache?.privateOnly === true || G.Cloud?.coopRewards === true)) return fail('unavailable');
       ordinaryRun = locked;
       boardRunId = locked?.id || null;
       if (locked) message.boardRunId = locked.id;

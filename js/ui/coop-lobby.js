@@ -144,7 +144,7 @@ G.CoopUI = (() => {
         if (uiGeneration !== context.generation) {
           uiGeneration = context.generation; request++; loading = false; friends = []; listVersion = null; invited = new Set();
           const generation = uiGeneration;
-          if (context.signedIn && generation) Promise.resolve().then(() => { if (!destroyed && uiGeneration === generation) refreshFriends(); });
+          if (context.signedIn && generation && !s.privateOnly) Promise.resolve().then(() => { if (!destroyed && uiGeneration === generation) refreshFriends(); });
         }
       }
       const playing = s.phase === 'playing' && !ended;
@@ -164,6 +164,7 @@ G.CoopUI = (() => {
       else { const close = element('button', 'pt-coop-button pt-coop-close', G.L('link.close')); close.type = 'button'; close.dataset.focus = 'close'; close.onclick = destroy; head.append(close); }
       root.append(head);
       if (!signedIn) root.append(element('p', 'pt-coop-note', L('signIn')));
+      if (signedIn && s.privateOnly) root.append(element('p','pt-coop-note',L('haloPrivate')));
       if (signedIn && s.turnAvailable === false) root.append(element('p', 'pt-coop-note', L('turnUnavailable')));
       const grid = element('div', 'pt-coop-grid');
       const team = element('div', 'pt-coop-panel');
@@ -241,7 +242,7 @@ G.CoopUI = (() => {
         }, sent || !canInvite || !f.uid || typeof session.inviteFriend !== 'function', 'friend:' + nick));
         list.append(row);
       }
-      side.append(list); grid.append(team, side); root.append(grid);
+      side.append(list); grid.append(team); if(!s.privateOnly) grid.append(side); root.append(grid);
       const effects = element('fieldset', 'pt-coop-effects'); effects.append(element('legend', '', L('effects')));
       for (const n of G.CoopUIPreferences.VALUES) {
         const label = element('label', 'pt-coop-choice');
@@ -328,7 +329,7 @@ G.CoopUI = (() => {
         off.push(fn);
       }
       render(); current = handle;
-      if (get().signedIn === true) refreshFriends();
+      if (get().signedIn === true && !get().privateOnly) refreshFriends();
       return handle;
     } catch (e) { destroy(); throw e; }
   }

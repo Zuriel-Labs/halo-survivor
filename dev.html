@@ -246,10 +246,8 @@ if(url.origin!==location.origin||(url.pathname.startsWith('/api/')&&!haloAccount
               <!-- Small Random button: a random owned partner, then the usual run start (region screen). -->
               <button class="menu-item mg-random" data-go="random" type="button" data-i18n-title="research.random" data-i18n-aria-label="research.random"><span class="mg-dice" aria-hidden="true"></span><span class="mg-random-label"></span></button>
             </div>
-            <!-- Matchmaking Duel and co-op are announced but not available yet: two grey tiles in one row under Play that take
-                 focus and only show a hint; co-op itself appears through G.CoopUIEntry, the one switch. -->
+            <!-- Co-op appears through the authenticated native lobby. Signed-out players see the sign-in prompt. -->
             <div class="mg-unavail-row">
-              <button class="menu-item mg-unavail" data-go="matchmaking" type="button"><span data-i18n="menu.matchmakingDuel"></span><small data-i18n="menu.notAvailable"></small></button>
               <button class="menu-item mg-unavail" data-go="coop-soon" type="button"><span data-i18n="menu.coop"></span><small data-i18n="menu.notAvailable"></small></button>
             </div>
           </div>
@@ -1205,7 +1203,6 @@ if(url.origin!==location.origin||(url.pathname.startsWith('/api/')&&!haloAccount
 <script defer src="js/ui/duel-hud.js"></script>
 <script defer src="js/ui/duel-table.js"></script>
 <script defer src="js/ui/duel-find.js?v=halo-035-1"></script>
-<script defer src="js/ui/duel-entry.js"></script>
 <script defer src="js/ui/duel-rewards.js"></script>
 <!-- Chat v1: transport and the menu/in-run panel. Loaded after the shared UI modules it reads; the dictionary and the stylesheet are loaded on demand by chat-ui.js. -->
 <script defer src="js/net/chat.js"></script>

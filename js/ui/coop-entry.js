@@ -103,6 +103,8 @@ G.CoopUIEntry = (() => {
     if (typeof window !== 'undefined' && window.PT_FOREIGN_FRAME) return;                 // Someone else's frame: no button, no request (js/core/lang-boot.js).
     if (!button) place(null);
     refresh();
+    let checks = 0; const whenReady = () => { if(window.haloReady) refresh(true).catch(()=>{}); else if(++checks < 200) setTimeout(whenReady, 150); };
+    whenReady();
     // A sign-in, a sign-out or a new nickname changes the gate (the server answers profile-required without a nick): ask
     // again then too, as the Duel entry does (e29c876d).
     if (typeof G !== 'undefined' && G.Server && typeof G.Server.listen === 'function') G.Server.listen(() => { refresh(true).catch(() => {}); });
