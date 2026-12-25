@@ -99,7 +99,7 @@ try{
  await g.waitForFunction(ids=>G.EnemyMgr.all().some(e=>ids.includes(e.id)),enemyIds,{timeout:15000});
  await h.waitForFunction(()=>G.Game.player.kills>=1,{},{timeout:20000});const ko=await h.evaluate(()=>G.Game.player.kills);
  await g.waitForFunction(n=>G.Game.player.kills>=n,ko,{timeout:10000});
- 
+
  const both=await Promise.all([h,g].map(p=>p.evaluate(()=>({id:G.Coop.boardRunId,time:G.Game.st.time,x:G.Game.player.x,y:G.Game.player.y,kills:G.Game.player.kills}))));
  assert.ok(Math.abs(both[0].time-both[1].time)<5);
  await h.screenshot({path:join(out,'coop-desktop-run.png')});await g.screenshot({path:join(out,'coop-mobile-run.png')});
