@@ -742,19 +742,143 @@ G.Combat = (() => {
         f.tick -= dt;
         if (f.tick <= 0) { f.tick = 0.5; blast(f, f.r); }
         if (f.vis.aura && G.U.fxRandom() < dt * 3 && G.Camera.sees(f.x, f.y, 20)) {
-          G.FX.sp(f.vis.aura, f.vis.pal, f.x + G.U.fxRand(-f.r, f.r) * 0.6, f.y - 4, { vy: -40, life: 0.4 });
+          const x=f.x+G.U.fxRand(-f.r,f.r)*0.6;
+          // Ravager has its own amber flecks. Keep the legacy RNG draws (including
+          // old shared-RNG flags) but omit only its former green aura sprite.
+          if(f.m?.id !== 'flame-wheel') G.FX.sp(f.vis.aura,f.vis.pal,x,f.y-4,{vy:-40,life:0.4});
         }
       }
       });
     }
   }
 
+  /* Ravager Burn Trail — approved F4 Scorched Carpet. Cached 8 × 3 low pixel flame
+     sprites, layered in footprint order; the native patch's timer and radius are read-only. */
+  const scorchedPalette = ['#411617','#963922','#ee5b16','#ffad37','#ffe7a1'];
+  const scorchedSprites = new Map();
+  const scorchedHash = (a,b,c) => {
+    const k=Math.sin(a*12.9898+b*78.233+c*37.719)*43758.5453;
+    return k-Math.floor(k);
+  };
+  function scorchedPoly(ctx, pts, color) {
+    ctx.fillStyle=color; ctx.beginPath();
+    pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+    ctx.closePath(); ctx.fill();
+  }
+  function scorchedSprite(frame,variant) {
+    const key=frame*3+variant;
+    if(scorchedSprites.has(key)) return scorchedSprites.get(key);
+    const p=scorchedPalette,H=scorchedHash,cv=document.createElement('canvas');
+    cv.width=24;cv.height=32;
+    const c=cv.getContext('2d');c.imageSmoothingEnabled=false;
+    const lean=Math.round(Math.sin(frame*Math.PI/4+variant*2)*2);
+    const tip=5+Math.round(4*H(frame,variant,5)),side=3+Math.floor(H(frame,variant,2)*4);
+    const outer=[[2,30],[1,25],[4,21],[2,16],[6,18],[7,12],[5,9],[10,14],[12+lean,tip],[16,2+Math.floor(H(frame,variant,9)*6)],[15+lean,13],[18,17],[19+side/2,10],[21,20],[23,24],[21,29],[17,31],[8,31]];
+    const inner=[[4,29],[4,24],[8,18],[7,22],[11,15],[13+lean,10],[15,18],[18,14],[18,22],[21,25],[19,29],[15,30],[8,31]];
+    const core=[[7,30],[8,24],[11,26],[12,20],[14+lean,15],[15,22],[18,25],[17,29],[14,31],[10,31]];
+    const hot=[[11,30],[11,26],[13+lean,23],[14,28],[16,30]];
+    scorchedPoly(c,outer,p[0]);
+    scorchedPoly(c,[[2,28],[3,23],[6,21],[5,17],[8,19],[10,13],[12+lean,8],[14,18],[17,16],[20,20],[22,25],[19,29],[15,31],[6,31]],p[1]);
+    scorchedPoly(c,inner,p[2]);scorchedPoly(c,core,p[3]);scorchedPoly(c,hot,p[4]);
+    c.fillStyle=p[2];c.fillRect(13+lean,8+Math.floor(H(frame,variant,7)*5),2,3);
+    // Quantize edge coverage to opaque palette cells for crisp native pixel art.
+    const data=c.getImageData(0,0,24,32),rgb=p.map(s=>[parseInt(s.slice(1,3),16),parseInt(s.slice(3,5),16),parseInt(s.slice(5),16)]);
+    for(let i=0;i<data.data.length;i+=4) {
+      if(data.data[i+3]<100){data.data[i+3]=0;continue;}
+      let best=0,dist=Infinity;
+      for(let j=0;j<rgb.length;j++){
+        const d=rgb[j].reduce((sum,v,k)=>sum+(data.data[i+k]-v)**2,0);
+        if(d<dist){dist=d;best=j;}
+      }
+      for(let k=0;k<3;k++)data.data[i+k]=rgb[best][k];
+      data.data[i+3]=255;
+    }
+    c.putImageData(data,0,0);scorchedSprites.set(key,cv);return cv;
+  }
+  function drawScorchedCarpet(ctx,f,alpha,now) {
+    const H=scorchedHash,p=scorchedPalette,seed=Math.round(f.x*17+f.y*31);
+    const a=Math.min(1,(f.life-f.t)*2,f.t*6),r=f.r;
+    if(a<=0||alpha<=0)return;
+    ctx.save();ctx.imageSmoothingEnabled=false;
+    // Selected F4: a low, wide bed of irregular cinders, never a warning ellipse.
+    for(let i=0;i<14;i++){
+      const ang=H(seed,i,2)*Math.PI*2,rad=Math.sqrt(H(seed,i,5))*r*.89;
+      const x=Math.round(f.x+Math.cos(ang)*rad),y=Math.round(f.y+Math.sin(ang)*rad*.61);
+      const w=3+Math.floor(H(seed,i,7)*8),h=2+Math.floor(H(seed,i,9)*2);
+      ctx.globalAlpha=alpha*a*(.48+.32*H(seed,i,19));ctx.fillStyle=p[1];ctx.fillRect(x-w/2,y,w,h);
+      ctx.fillStyle=p[2];ctx.fillRect(x-w/3,y,w*.45,Math.max(1,h-1));
+      if(i%3===0){ctx.fillStyle=p[3];ctx.fillRect(x-1,y,Math.min(w,4),1);}
+    }
+    const positions=[];
+    for(let i=0;i<11;i++){
+      const ang=i*2.399963+H(seed,0,3)*6.28,rr=i===0?0:Math.sqrt((i+.35)/11)*r*.77;
+      positions.push({x:f.x+Math.cos(ang)*rr,y:f.y+Math.sin(ang)*rr*.53,i});
+    }
+    positions.sort((a,b)=>a.y-b.y);
+    for(const {x,y,i} of positions){
+      const variant=Math.floor(H(seed,i,117)*3),phase=Math.floor(now*10+H(seed,i,41)*8)%8;
+      const rel=.72+.52*H(seed,i,6),flick=.93+.10*Math.sin(now*10+i*1.8+seed);
+      const w=Math.round(17*rel),h=Math.round(12*rel*flick*Math.max(.45,Math.sqrt(a)));
+      ctx.globalAlpha=alpha*a*(.76+.24*H(seed,i,11));
+      ctx.drawImage(scorchedSprite(phase,variant),Math.round(x-w/2),Math.round(y-h),w,h);
+    }
+    // Sparse freely rising amber sparks replace the former green aura sprite.
+    for(let i=0;i<3;i++){
+      const phase=(now*.75+H(seed,i,24))%1,q=H(seed,i,25),dx=(q-.5)*r*1.45;
+      const y=f.y-(7+12*.65)*phase-H(seed,i,31)*8;
+      const x=f.x+dx+Math.sin(phase*5+i)*phase*4;
+      ctx.globalAlpha=alpha*a*(1-phase)*.82;
+      ctx.fillStyle=p[i%3===0?4:3];ctx.fillRect(Math.round(x),Math.round(y),i%4===0?2.3:1.4,i%4===0?2.3:1.6);
+    }
+    ctx.restore();
+  }
+  function isScorchedField(f) { return f.kind==='patch' && f.m?.id==='flame-wheel'; }
+  // The game draws these below hostile telegraphs so their dashed outlines and
+  // windup fills remain visible; standalone atlas demos still render them.
+  function drawScorchedFields(ctx) {
+    const now=performance.now()/1000;
+    const warnings=(G.Hazards?.all||[]).filter(h=>!h.hit);
+    const overlaps=[];
+    for(const f of fields){
+      if(!isScorchedField(f)||!G.Camera.sees(f.x,f.y,60))continue;
+      const alpha=G.Settings.attackAlpha(true,!!f.owner&&f.owner!==G.Game.player);
+      // Attenuate only overlapping fire. A dark keyline beneath the existing
+      // enemy dashes provides luminance contrast, clipped to the carpet.
+      const overlap=warnings.some(h=>G.Hazards.inside(h,f.x,f.y,f.r));
+      drawScorchedCarpet(ctx,f,alpha*(overlap ? .52 : 1),now);
+      if(overlap&&alpha>0&&f.t>0&&f.t<f.life)overlaps.push(f);
+    }
+    if(!overlaps.length)return;
+    ctx.save();
+    ctx.beginPath();
+    for(const f of overlaps){
+      ctx.moveTo(f.x+f.r,f.y-4);
+      ctx.ellipse(f.x,f.y-4,f.r,f.r*.75+6,0,0,Math.PI*2);
+    }
+    ctx.clip();
+    ctx.globalAlpha=.78;ctx.strokeStyle='#111820';ctx.lineWidth=5;
+    for(const h of warnings){
+      if(!overlaps.some(f=>G.Hazards.inside(h,f.x,f.y,f.r)))continue;
+      ctx.save();
+      if(h.kind==='zone'){
+        ctx.setLineDash([4,4]);ctx.beginPath();
+        ctx.ellipse(h.x,h.y,h.r,h.r*.75,0,0,Math.PI*2);ctx.stroke();
+      }else{
+        ctx.translate(h.x,h.y);ctx.rotate(h.angle);ctx.setLineDash([6,4]);
+        ctx.strokeRect(0,-h.w/2,h.len,h.w);
+      }
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
   /* Render ground-level field elements below creatures. */
-  function drawGroundFields(ctx) {
+  function drawGroundFields(ctx, scorchedAlready=false) {
+    if(!scorchedAlready)drawScorchedFields(ctx);
     G.Moves12Bridge?.draw(ctx,false);
     const now = performance.now() / 1000;
     for (const f of fields) {
-      if (f.kind === "pulse-burst") continue;
+      if (f.kind === "pulse-burst" || isScorchedField(f)) continue;
       const alpha = G.Settings.attackAlpha(true, !!f.owner && f.owner !== G.Game.player);
       if (!G.Camera.sees(f.x, f.y, 60)) continue;
       ctx.save();
@@ -1195,7 +1319,7 @@ G.Combat = (() => {
   }
 
   return { captureSolo() { return {fields}; },
-    restoreSolo(s) { ({fields}=s); },  duelCheckpoint(s) { if (s) ({ fields } = s); return { fields }; },  tick, castManual, resolve, ghostCast, ghostOrbit, updateFields, drawGroundFields, drawAirFields, clearFields, contextFor, packHit, targetReach,
+    restoreSolo(s) { ({fields}=s); },  duelCheckpoint(s) { if (s) ({ fields } = s); return { fields }; },  tick, castManual, resolve, ghostCast, ghostOrbit, updateFields, drawScorchedFields, drawGroundFields, drawAirFields, clearFields, contextFor, packHit, targetReach,
            get ghosting(){return ghost;},
            get fieldCount() { return fields.length; } };
 })();

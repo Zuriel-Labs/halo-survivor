@@ -1396,8 +1396,10 @@ G.Game = (() => {
     G.World.drawGround(ctx, cam);
     G.World.drawLiquid(ctx, cam, t);
     if(extractionLocal)extractionLocal.drawFx("ground",ctx,cam);
+    const showAttacks=!G.Settings.get('hideAttacks');
+    if (showAttacks) G.Combat.drawScorchedFields(ctx);
     G.Hazards.draw(ctx);
-    if (!G.Settings.get('hideAttacks')) G.Combat.drawGroundFields(ctx);
+    if (showAttacks) G.Combat.drawGroundFields(ctx,true);
     G.FX.drawUnder(ctx);
     G.Pickups.draw(ctx);
 
