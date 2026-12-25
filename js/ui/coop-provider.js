@@ -140,7 +140,27 @@ G.CoopUIProvider = (() => {
 
   /* ------------------------------------------------------------------ HTTP */
 
+  // Trace only a closed stage name, numeric HTTP status and allowlisted result.
+  // Never retain request paths, bodies, invitation codes, identities or payloads.
+  function diagnosticStage(path,method,body){
+    if(path==='/api/coop/config'&&method==='GET')return 'config';
+    if(path==='/api/coop/rooms'&&method==='POST')return 'create';
+    if(path==='/api/coop/join'&&method==='POST')return 'join';
+    if(/^\/api\/coop\/room\/[a-f0-9]{32}\/lobby$/.test(path)&&method==='POST'&&typeof body?.ready==='boolean')return 'ready';
+    if(/^\/api\/coop\/room\/[a-f0-9]{32}\/mega$/.test(path)&&method==='POST'){
+      if(body?.op==='prepare')return 'start-prepare';
+      if(body?.op==='commit-run')return 'start-commit';
+    }
+    if(/^\/api\/coop\/room\/[a-f0-9]{32}$/.test(path)&&method==='GET'&&startTrace?.step==='read')return 'start-read';
+    return null;
+  }
+  function observeAction(stage,run){
+    G.CoopUIDiag?.recordAction(stage,'pending');
+    run.then(result=>{G.CoopUIDiag?.recordAction(stage,result?.ok===true?'ok':'rejected',result?.error?.code)},()=>{G.CoopUIDiag?.recordAction(stage,'exception','exception')});
+    return run;
+  }
   async function coopFetch(path, method = 'GET', body) {
+    const stage=diagnosticStage(path,method,body);
     const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 8000);
     try {
       const r = await fetch(path, {
@@ -149,8 +169,9 @@ G.CoopUIProvider = (() => {
         body: body ? JSON.stringify(body) : undefined, signal: ctl.signal
       });
       let j = null; try { j = await r.json(); } catch (e) { j = null; }
+      if(stage)G.CoopUIDiag?.recordHttp(stage,r.status,j?.error||(r.ok?(j&&typeof j==='object'?'ok':'invalid-response'):'rejected'));
       return { status: r.status, body: j };
-    } catch (e) { return { status: 0, body: null }; }
+    } catch (e) { if(stage)G.CoopUIDiag?.recordHttp(stage,0,'network-error'); return { status: 0, body: null }; }
     finally { clearTimeout(t); }
   }
   async function memberMegaOp(op,input) {
@@ -1148,7 +1169,7 @@ G.CoopUIProvider = (() => {
         () => { if (intentInflight === run) intentInflight = null; });
       return run;
     }
-    function createRoom() { return runIntent(runCreateRoom, { mayReconcile: true }); }
+    function createRoom() { return observeAction('create',runIntent(runCreateRoom, { mayReconcile: true })); }
 
     async function runCreateRoom() {
       const intentEpoch = hydrationEpoch, intentGen = searchGeneration;
@@ -1190,7 +1211,7 @@ G.CoopUIProvider = (() => {
       applyRoom(r.body, true); return { ok: true, body: room };
     }
 
-    function joinRoom(code) { return runIntent(() => runJoinRoom(code)); }
+    function joinRoom(code) { return observeAction('join',runIntent(() => runJoinRoom(code))); }
     async function runJoinRoom(code) {
       if (!CODE.test(code)) return fail('invalid-code');
       const cfg = await loadConfig();
@@ -1235,7 +1256,8 @@ G.CoopUIProvider = (() => {
       }
     }
 
-    async function setReady(arg) {
+    function setReady(arg) { return observeAction('ready',runSetReady(arg)); }
+    async function runSetReady(arg) {
       if (!room || !Number.isSafeInteger(revision)) return fail('lobby-stale');
       return mutateLobby({ ready: arg && arg.ready === true });
     }
@@ -1274,7 +1296,7 @@ G.CoopUIProvider = (() => {
     /* Duplicate start intents share one attempt: at most one broadcast and one Flow enter per actual start. */
     function startRun(arg) {
       if (startInflight) return startInflight;
-      const run = runStartRun(arg);
+      const run = observeAction('start',runStartRun(arg));
       startInflight = run;
       run.then(() => { if (startInflight === run) startInflight = null; },
         () => { if (startInflight === run) startInflight = null; });
@@ -2489,6 +2511,6 @@ G.CoopUIProvider = (() => {
     clientBuild, loadConfig, prepareResumeSignaling, configGate, buildCheck, view, installView,
     registerMegaParticipant,readMegaParticipantEvidence,claimMegaParticipant,cancelMegaParticipant,prepareGuestMegaJournal,
     submitHoststats, buildHoststatsRoster, normalizeHoststats, createSession, openLobby, showUpdateRequired, playerLimit, startDiagnostics,
-    copyDiagnostics: room => G.CoopUIDiag ? G.CoopUIDiag.copy(room) : Promise.resolve(false)
+    copyDiagnostics: () => G.CoopUIDiag ? G.CoopUIDiag.copy() : Promise.resolve(false)
   };
 })();

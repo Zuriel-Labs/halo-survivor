@@ -390,14 +390,15 @@ G.CoopUIV1 = (() => {
         const warn = el('p', L('megaJournalOff'), 'pt-coop-warn'); warn.setAttribute('role', 'note'); panel.append(warn);
       }
       const message = el('p', text, 'pt-coop-message'); message.setAttribute('role', 'status'); panel.append(message);
+      if(!result)panel.append(copyDiagnosticsButton());
       parent.append(panel);
     }
-    function copyDiagnosticsButton(l) {
+    function copyDiagnosticsButton() {
       const b = el('button', L('copyDiagnostics'), 'pt-coop-button'); b.type = 'button';
+      b.dataset.focus='v1:copyDiagnostics:';
       b.onclick = async () => {
-        const roomId = token(l && l.roomToken) || null;
         const provider = G.CoopUIProvider && typeof G.CoopUIProvider.copyDiagnostics === 'function' ? G.CoopUIProvider : null;
-        const ok = provider ? await provider.copyDiagnostics(roomId) : false;
+        const ok = provider ? await provider.copyDiagnostics() : false;
         notice = ok ? L('diagnosticsCopied') : L('diagnosticsError');
         if (!destroyed) refresh();
       };
@@ -408,7 +409,7 @@ G.CoopUIV1 = (() => {
       if (!r) {
         // Pending, or a refused hoststats submission: neutral copy, never partial or invented totals.
         panel.append(el('p', L('resultsPending'), 'pt-coop-note'));
-        panel.append(copyDiagnosticsButton(l));
+        panel.append(copyDiagnosticsButton());
         return;
       }
       const scroll = el('div', undefined, 'pt-coop-table-scroll'), table = el('table'), head = el('tr');
@@ -433,7 +434,7 @@ G.CoopUIV1 = (() => {
         panel.append(badge);
       }
       // P9: the diagnostics button stays reachable on every results screen, final or pending.
-      panel.append(copyDiagnosticsButton(l));
+      panel.append(copyDiagnosticsButton());
       const me = view().me;
       for (const p of r.players) if (p.id !== me) { const line = el('div', undefined, 'pt-coop-line'); line.append(el('span', String(p.name || '').slice(0, 80)), friend(l, p, true)); panel.append(line); }
     }

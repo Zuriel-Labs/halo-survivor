@@ -11,6 +11,7 @@ import { randomBytes,createHash } from 'node:crypto';
 import http from 'node:http'; import https from 'node:https'; import net from 'node:net';
 import { openStore } from '../server/halo-store.mjs';
 import { seal,googleIdentity } from '../server/halo-google.mjs';
+const release=readFileSync(resolve('js/data/halo-release.js'),'utf8').match(/G\.PUBLIC_VERSION='([^']+)'/)[1];
 const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE||'playwright');
 const temp=mkdtempSync(join(tmpdir(),'halo-coop-browser-')),out=resolve(process.env.SCREENSHOT_DIR||join(temp,'shots'));mkdirSync(out,{recursive:true});
 const pause=ms=>new Promise(r=>setTimeout(r,ms)),listen=s=>new Promise(r=>s.listen(0,'127.0.0.1',()=>r(s.address().port)));
@@ -64,11 +65,38 @@ const waitRoom=async p=>{try{await p.waitForFunction(()=>G.Net.open_&&G.Signal.o
 try{
  for(let i=0;i<100;i++){try{if((await fetch('http://127.0.0.1:'+port+'/healthz')).ok)break;}catch{}await pause(100);}
  browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
+ // Fresh signed-out context: no Google account or real user information involved.
+ const signedOut=await browser.newContext({viewport:{width:1280,height:800},ignoreHTTPSErrors:true});
+ const o=await signedOut.newPage(); await o.goto(origin,{waitUntil:'domcontentloaded'});
+ await o.waitForFunction(()=>window.haloReady,{},{timeout:60000});
+ await o.evaluate(()=>G.CoopUIEntry.refresh(true));
+ const signedOutDiag=await o.evaluate(()=>G.CoopUIDiag.collect());
+ assert.match(signedOutDiag,/signedIn=false/);assert.match(signedOutDiag,/role=none/);assert.match(signedOutDiag,/http.config=401\/signed-out\//);
+ assert.ok(signedOutDiag.includes('release='+release+'\n'));assert.match(signedOutDiag,/protocolBuild=halo-0\.3\.8-alpha-coop-1/);
+ await signedOut.close();
  const host=await pageFor(users[0],{width:1280,height:800}),h=host.p;
  await host.ctx.grantPermissions(['clipboard-read','clipboard-write'],{origin});
+ const preRoom=await h.evaluate(()=>G.CoopUIDiag.collect());
+ assert.match(preRoom,/signedIn=true/);assert.match(preRoom,/role=none/);assert.match(preRoom,/gate=allowed\/match/);
+ assert.match(preRoom,/http.config=200\/ok\//);
+ // Closed-vocabulary and no-room-ID privacy check even with hostile fixture strings.
+ const malicious=await h.evaluate(()=>G.CoopUIDiag.coopDiagText({release:'https://private.example',room:'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',http:{config:{status:'private-token',code:'https://private.example',at:'secret'}},actions:{create:{outcome:'private',code:'secret-token',at:'private-name'}},start:{step:'private-name',code:'private@example.com',status:'secret'}},[{uid:'private-name',mode:'private-token'}],'secret-token',Date.now()));
+ assert.doesNotMatch(malicious,/private|secret|aaaaaaaa|https:/);
+ // Actual invalid join to same-origin synthetic server only, then native lobby clipboard button.
+ const denied=await h.evaluate(()=>G.CoopUIEntry.session.joinRoom('FFFFFFFFFFFF'));assert.equal(denied.ok,false);
+ const failure=await h.evaluate(()=>G.CoopUIDiag.collect());
+ assert.match(failure,/http.join=(404|403)\/(no-room|not-found|invitation-required)\//);assert.match(failure,/action.join=rejected\//);
+ assert.doesNotMatch(failure,/FFFFFFFFFFFF|room=[a-f0-9]{32}|https?:/);
+ await h.locator('[data-focus="v1:copyDiagnostics:"]').click();
+ const copied=await h.evaluate(()=>navigator.clipboard.readText());
+ assert.ok(copied.includes('release='+release+'\n'));assert.match(copied,/http.join=(404|403)\//);
+ console.log('PASS clipboard signed-out vs signed-in pre-room, controlled HTTP refusal, no invitation/identifiers or raw strings');
  await h.evaluate(async()=>{G.DB.save.eggs={slots:[{tier:'common',kills:0},null,null],waiting:[],ready:[],hatched:[]};G.Eggs.ensure(G.DB.save);G.DB.commit(true);await G.HaloAccount.flush()});const initialH=await getOwn(h);assert.ok(initialH.save);
  await h.click('.pt-coop [data-focus=create]');await waitRoom(h);
  const code=await h.locator('[data-focus=room-code]').inputValue();assert.match(code,/^[A-F0-9]{12}$/);
+ const hostDiag=await h.evaluate(()=>G.CoopUIDiag.collect());
+ assert.match(hostDiag,/role=host/);assert.match(hostDiag,/http.create=201\/ok\//);assert.match(hostDiag,/action.create=ok\//);
+ assert.ok(!hostDiag.includes(code));assert.doesNotMatch(hostDiag,/room=[a-f0-9]{32}/);
  await h.locator('.pt-coop [data-focus=copy]').click();assert.equal(await h.evaluate(()=>navigator.clipboard.readText()),code);
  await h.locator('.pt-coop [data-focus=share]').click();
  const invite=await h.evaluate(()=>navigator.clipboard.readText());assert.equal(new URL(invite).origin,origin);assert.equal(new URL(invite).searchParams.get('coop'),code);
@@ -78,6 +106,7 @@ try{
  await g.click('.pt-coop [data-focus=join]');await waitRoom(g);
  await Promise.all([h,g].map(p=>p.waitForFunction(()=>{const net=G.Net.peers();return net.length===1&&G.Net.info(net[0])?.mode==='direct'&&!!G.Net.generation(net[0]);},{},{timeout:30000})));
  assert.equal(await h.evaluate(()=>G.Net.isHost),true);assert.equal(await g.evaluate(()=>G.Net.isHost),false);
+ const joinDiag=await g.evaluate(()=>G.CoopUIDiag.collect());assert.match(joinDiag,/role=guest/);assert.match(joinDiag,/signedIn=true/);assert.match(joinDiag,/http.join=200\/ok\//);assert.match(joinDiag,/action.join=ok\//);assert.ok(!joinDiag.includes(code));
  assert.equal(await g.locator('[data-focus^="v1:startRun:"]').count(),0);
  const room=await h.evaluate(()=>G.CoopUIEntry.session.snapshot().room.id);
  console.log('PASS actual native copy/share invitation, prefilled code, create/join/authenticated socket/peer hello',room.slice(0,4)+'…');
@@ -89,6 +118,9 @@ try{
  await h.screenshot({path:join(out,'coop-host-lobby.png')});await g.screenshot({path:join(out,'coop-mobile-lobby.png')});
  await h.locator('[data-focus^="v1:startRun:"]').click();
  await Promise.all([h,g].map(p=>p.waitForFunction(()=>G.Game.state==='playing'&&G.Coop.active&&!!G.Coop.boardRunId,{},{timeout:30000})));
+ const runDiag=await h.evaluate(()=>G.CoopUIDiag.collect());
+ assert.match(runDiag,/http.ready=200\/ok\//);assert.match(runDiag,/http.start-prepare=200\/ok\//);assert.match(runDiag,/http.start-commit=200\/ok\//);assert.match(runDiag,/action.start=ok\//);
+ console.log('PASS successful create/join/ready/prepare/commit diagnostic stages, no room code or IDs');
  const first=await Promise.all([h,g].map(p=>p.evaluate(()=>({id:G.Coop.boardRunId,time:G.Game.st.time,x:G.Game.player.x,y:G.Game.player.y,net:G.Net.info(G.Net.peers()[0]),uid:G.Net.uid}))));
  assert.equal(first[0].id,first[1].id);assert.notEqual(first[0].uid,first[1].uid);
  assert.equal(await h.evaluate(()=>G.Game.player.mods.species.hp),32);assert.equal(await h.evaluate(()=>G.Game.player.mods.lab.hp),16);assert.equal(await g.evaluate(()=>G.Game.player.mods.species.hp),0);assert.equal(await g.evaluate(()=>G.Game.player.mods.lab.hp),0);
