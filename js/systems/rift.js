@@ -193,7 +193,7 @@ G.Rift = (() => {
     else if (G.Mega && !arena.c8Declined) G.Mega.riftLegend(e, t);      // 1.1: Mega or Primal legendaries after 15:00.
     G.EnemyMgr.add(e);
     arena.bossId = e.id; arena.bossHp = e.maxHp;
-    G.Spawner.say('' + e.name + (e.shiny ? ' shiny' : '') + G.L('text.a2285a0d96'), 3.2);
+    G.Spawner.say('' + e.name + (e.shiny ? ' · ' + G.L('scToggle.shiny') : '') + G.L('text.a2285a0d96'), 3.2);
     G.Camera.kick(1.1);
     G.Audio.sfx('boss');
   }

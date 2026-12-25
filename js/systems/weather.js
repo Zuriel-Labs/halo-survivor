@@ -2,17 +2,33 @@
 G.Weather = (() => {
   const KINDS = {
     sun:  { name: G.L('text.017a89d90e'), icon: 'wsun', color: '#ffcb3d', tint: [255, 190, 90, 0.07],
-            mult: { fire: 1.5, water: 0.5 }, hint: G.L('text.de94374d13') },
+            mult: { fire: 1.5, water: 0.5 } },
     rain: { name: G.L('text.d1127480c3'), icon: 'wrain', color: '#7fb8ff', tint: [50, 90, 170, 0.09],
-            mult: { water: 1.5, electric: 1.2, fire: 0.5 }, hint: G.L('text.82cfa7fabd') },
+            mult: { water: 1.5, electric: 1.2, fire: 0.5 } },
     sand: { name: G.L('text.68139d0507'), icon: 'wsand', color: '#e0bf73', tint: [200, 160, 90, 0.09],
-            mult: { rock: 1.3, ground: 1.3, steel: 1.3 }, safe: ['rock', 'ground', 'steel'],
-            hint: G.L('text.062cf33718') },
+            mult: { rock: 1.3, ground: 1.3, steel: 1.3 }, safe: ['rock', 'ground', 'steel'] },
     snow: { name: G.L('text.b93191caeb'), icon: 'wsnow', color: '#d8f1ff', tint: [210, 230, 255, 0.08],
-            mult: { ice: 1.5 }, safe: ['ice'], slow: true, hint: G.L('text.b578168756') },
+            mult: { ice: 1.5 }, safe: ['ice'], slow: true },
     fog:  { name: G.L('text.4f3de0e704'), icon: 'wfog', color: '#c9cfdc', tint: [190, 195, 210, 0.12],
-            mult: { ghost: 1.3, fairy: 1.3, psychic: 1.3 }, hint: G.L('text.ee7cd6bf7a') }
+            mult: { ghost: 1.3, fairy: 1.3, psychic: 1.3 } }
   };
+  // Compose live radio text from the same type/multiplier table as the Atlas.
+  // Never reuse legacy strings with embedded franchise type names.
+  function hint(d) {
+    const rows = predicate => Object.entries(d.mult)
+      .filter(([,m]) => predicate(m))
+      .map(([type,m]) => G.L('type.' + type) + ' ×' + m).join(', ');
+    const parts = [];
+    const boost = rows(m => m > 1), weaken = rows(m => m < 1);
+    if (boost) parts.push(G.L('types.weatherBoost') + ': ' + boost);
+    if (weaken) parts.push(G.L('types.weatherWeaken') + ': ' + weaken);
+    if (d.safe) parts.push(G.L('types.weatherChip', d.safe.map(type => G.L('type.' + type)).join(', ')));
+    if (d.slow) parts.push(G.L('types.weatherSlow', d.safe.map(type => G.L('type.' + type)).join(', ')));
+    return parts.join(' · ');
+  }
+  for (const d of Object.values(KINDS)) Object.defineProperty(d, 'hint', {
+    enumerable: true, get() { return hint(d); }
+  });
   // Legacy weather weights for forest, cave and volcano profiles.
   const BIOME_W = [
     { rain: 3, fog: 2, sun: 1.5, snow: 0.5, sand: 0.5 },
