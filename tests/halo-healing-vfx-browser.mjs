@@ -82,6 +82,8 @@ try{
  // actual player regeneration triggers the B stream, not an overlay.
  const scene=await p.evaluate(()=>{
   const pl=G.Game.player;G.FX.clear();G.EnemyMgr.clear();G.Projectiles.clear();G.Combat.clearFields();
+  // Prior parity-only reward announcements are not part of the busy scene.
+  document.getElementById('ach-pop')?.classList.add('hidden');G.Spawner.say('',0,true);
   pl.hp=pl.maxHp*.24;pl.regenFlat=4;pl.bellHeal=0;pl.invuln=15;pl.frozen=true;
   const def={...G.Enemies.pickCrowd(),hp:10000,spd:0,dmg:1,behavior:'chase'};
   const e=G.EnemyMgr.add(new G.Enemy(def,pl.x+115,pl.y+45,{hp:1,spd:1,dmg:1}));e.atkType='grass';e.hp=e.maxHp=10000;
