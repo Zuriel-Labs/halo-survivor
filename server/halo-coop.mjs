@@ -13,8 +13,39 @@ import {reply,bad,readBody,validId,directoryValue,PROTOCOL,sameOrigin,MAX_MESSAG
 import {sessionIdentity} from './halo-google.mjs';
 
 export const HALO_COOP_BUILD='halo-0.3.8-alpha-coop-1';
-const MAX_ROOMS=64,MAX_SOCKETS=256,MAX_RELAY_BYTES=262144,MAX_RELAY_QUEUE=512*1024,
+const MAX_ROOMS=16,MAX_SOCKETS=64,MAX_RELAY_BYTES=262144,MAX_RELAY_QUEUE=384*1024,
   MAX_RELAY_PER_SECOND=120,MAX_RELAY_SECOND_BYTES=4*1024*1024,MAX_ENVELOPE=512*1024+4096;
+export const HALO_COOP_LIMITS=Object.freeze({
+  rooms:MAX_ROOMS,sockets:MAX_SOCKETS,pendingBytes:12*1024*1024,pendingMessages:256,
+  socketPendingBytes:768*1024,socketPendingMessages:24,outboundBytes:8*1024*1024
+});
+
+// Reserve before retaining raw input in an async room queue. Closing a socket
+// immediately frees unstarted buffers; an active operation keeps its
+// reservation until it settles. Each reservation is released exactly once.
+export function makePendingBudget(limits=HALO_COOP_LIMITS){
+  let bytes=0,count=0;
+  const socket=()=>{
+    let localBytes=0,localCount=0,closed=false;
+    const held=new Set();
+    function release(entry){
+      if(!held.delete(entry))return;
+      bytes-=entry.bytes;count--;localBytes-=entry.bytes;localCount--;entry.raw=null;
+    }
+    return {
+      reserve(raw){
+        const n=raw.length;
+        if(closed||!Number.isSafeInteger(n)||n<0||bytes+n>limits.pendingBytes||count>=limits.pendingMessages||
+          localBytes+n>limits.socketPendingBytes||localCount>=limits.socketPendingMessages)return null;
+        const entry={raw,bytes:n,active:false};held.add(entry);bytes+=n;count++;localBytes+=n;localCount++;return entry;
+      },
+      start(entry){if(closed||!held.has(entry))return null;entry.active=true;return entry.raw;},
+      release,
+      close(){closed=true;for(const entry of held)if(!entry.active)release(entry);}
+    };
+  };
+  return {socket,usage:()=>({count,bytes})};
+}
 const clone=v=>v===undefined?undefined:structuredClone(v);
 const request=(url,init)=>url instanceof Request?url:new Request(url,init);
 const digest=x=>createHash('sha256').update(x).digest('hex');
@@ -103,15 +134,22 @@ class NodeRoom extends CoopRoom {
         return this.send(ws,{t:'error',why:'bad-target'});
       const target=this.ctx.getWebSockets().find(w=>{const t=w.deserializeAttachment();return t?.uid===m.to&&t.epoch===room.epochs.find(p=>p.uid===m.to)?.epoch;});
       if(!target)return; // Never queue gameplay; peers reconnect/resync through their native protocol.
-      if(target.bufferedAmount>MAX_RELAY_QUEUE){if(m.channel==='ctl')target.close(4008,'relay-backpressure');return;}
+      // Reserve room for this serialized envelope within the process-wide
+      // socket buffer budget. Drop state (native resync); a saturated reliable
+      // control link is closed so the normal reconnect fence takes over.
+      const outgoing={t:'relay',f:a.uid,d:m.d,channel:m.channel},outBytes=size(outgoing);
+      if(target.bufferedAmount+outBytes>MAX_RELAY_QUEUE+MAX_ENVELOPE||
+         (this.env.HALO_BUFFERED?.()||0)+outBytes>HALO_COOP_LIMITS.outboundBytes){
+        if(m.channel==='ctl')target.close(4008,'relay-backpressure');return;
+      }
       if(m.channel==='state'&&target.bufferedAmount>65536)return;
-      this.send(target,{t:'relay',f:a.uid,d:m.d,channel:m.channel});
+      this.send(target,outgoing);
     }catch(e){if([403,404].includes(e.status))ws.close(4003,e.code||'not-member');else this.send(ws,{t:'error',why:'room-unavailable'});}
   }
 }
 
 export function createHaloCoop(cfg,store,{enabled=false,build=HALO_COOP_BUILD}={}){
-  const active=enabled===true&&cfg.enabled===true,rooms=new Map(),env={};
+  const active=enabled===true&&cfg.enabled===true,rooms=new Map(),env={},pending=makePendingBudget();
   let directory;
   const ds=new MemoryStorage(4096,()=>directory.alarm());
   directory=new CoopDirectory({storage:ds,blockConcurrencyWhile:fn=>fn()},env);
@@ -188,6 +226,9 @@ export function createHaloCoop(cfg,store,{enabled=false,build=HALO_COOP_BUILD}={
       if(route==='hoststats'&&method==='POST'){
         if(!validId(b.room))bad('no-room',404);const value=await dir('check',{room:b.room,uid:me.uid});
         if(value.host!==me.uid)bad('not-host',403);
+        // A host cannot fabricate a roster or recover a departed account's
+        // result. If a run's member was removed before submission, keep the
+        // native neutral/unavailable result. This route never writes rewards.
         const members=new Map(value.m.map(m=>[m.uid,m.name])),roster=b.roster;
         if(!Array.isArray(roster)||roster.length<2||roster.length>4||roster.length!==members.size||new Set(roster.map(e=>e?.uid)).size!==roster.length||!roster.every(e=>members.has(e?.uid)))bad('roster',409);
         if(!Number.isSafeInteger(b.elapsedMs)||b.elapsedMs<0||b.elapsedMs>MAX_TIME_S*1000)return reply(400,{error:'hoststats-invalid',reasons:['elapsed-ms']});
@@ -240,6 +281,7 @@ export function createHaloCoop(cfg,store,{enabled=false,build=HALO_COOP_BUILD}={
   }
 
   const wss=new WebSocketServer({noServer:true,perMessageDeflate:false,maxPayload:MAX_ENVELOPE});
+  env.HALO_BUFFERED=()=>[...wss.clients].reduce((n,ws)=>n+ws.bufferedAmount,0);
   const closeHttp=(socket,status)=>{if(!socket.destroyed){socket.write('HTTP/1.1 '+status+' Refused\r\nConnection: close\r\nContent-Length: 0\r\n\r\n');socket.destroy();}};
   let shuttingDown=false;
   function attach(server){
@@ -261,15 +303,20 @@ export function createHaloCoop(cfg,store,{enabled=false,build=HALO_COOP_BUILD}={
         wss.handleUpgrade(req,socket,head,ws=>{
           let attachment=null;
           ws.serializeAttachment=a=>{attachment=clone(a);};ws.deserializeAttachment=()=>clone(attachment);
-          let pendingMessages=0,pendingBytes=0;
+          const budget=pending.socket();
           const signedIn=()=>{try{return store.sessionMatches(i.hash,i.account,Date.now());}catch{return false;}};
           ws.on('message',(raw,binary)=>{
             if(!signedIn()){ws.close(4003,'signed-out');return;}
             if(binary){ws.close(4008,'bad-message');return;}
-            if(++pendingMessages>128||(pendingBytes+=raw.length)>4*1024*1024){ws.close(4008,'relay-limit');return;}
-            room.webSocketMessage(ws,raw.toString('utf8')).catch(()=>ws.close(1011,'room-unavailable')).finally(()=>{pendingMessages--;pendingBytes-=raw.length;});
+            const entry=budget.reserve(raw);
+            if(!entry){ws.close(4008,'relay-limit');return;}
+            room.ctx.blockConcurrencyWhile(async()=>{
+              const next=budget.start(entry);
+              if(next&&ws.readyState===WebSocket.OPEN&&signedIn())await room.message(ws,next.toString('utf8'));
+            }).catch(()=>ws.close(1011,'room-unavailable')).finally(()=>budget.release(entry));
           });
           ws.on('close',(code,why)=>{
+            budget.close();
             room.ctx.sockets.delete(ws);
             room.ctx.blockConcurrencyWhile(()=>room.webSocketClose(ws,code,why.toString(),true)).catch(()=>{});
           });

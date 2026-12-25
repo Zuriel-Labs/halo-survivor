@@ -6,7 +6,7 @@ import {createRequire} from 'node:module';
 import {openStore} from '../server/halo-store.mjs';
 import {haloConfig,GOOGLE_ENDPOINTS} from '../server/halo-google.mjs';
 import {createApi} from '../server/halo-api.mjs';
-import {createHaloCoop,HALO_COOP_BUILD} from '../server/halo-coop.mjs';
+import {createHaloCoop,HALO_COOP_BUILD,HALO_COOP_LIMITS,makePendingBudget} from '../server/halo-coop.mjs';
 const {WebSocket}=createRequire(new URL('../server/package.json',import.meta.url))('ws');
 const origin='https://halo-test.invalid';
 const cfg=haloConfig({PUBLIC_ORIGIN:origin,GOOGLE_LOGIN:'true',GOOGLE_CLIENT_ID:'synthetic-client',GOOGLE_CLIENT_SECRET:'synthetic-secret',GOOGLE_ID_SECRET:'fixture-id-key-'.repeat(4),SESSION_SECRET:'fixture-session-key-'.repeat(4)});
@@ -18,6 +18,33 @@ function jar(response,base=''){
  for(const line of response.headers.getSetCookie()){const [nv]=line.split(';'),i=nv.indexOf('=');if(/Max-Age=0(?:;|$)/.test(line))m.delete(nv.slice(0,i));else m.set(nv.slice(0,i),nv.slice(i+1));}
  return [...m].map(([k,v])=>k+'='+v).join('; ');
 }
+test('private relay reserves bounded aggregate bytes/counts and releases closed sockets safely',()=>{
+ const l=HALO_COOP_LIMITS;assert.equal(l.rooms,16);assert.equal(l.sockets,64);
+ const pending=makePendingBudget(l),sockets=Array.from({length:l.sockets},()=>pending.socket());
+ const chunk=Buffer.alloc(512*1024),entries=[];
+ for(const socket of sockets){
+  const e=socket.reserve(chunk);if(!e)break;entries.push([socket,e]);
+ }
+ assert.equal(entries.length,24);assert.equal(pending.usage().bytes,l.pendingBytes);
+ assert.equal(sockets.at(-1).reserve(chunk),null);
+ const [first,e]=entries[0];assert.equal(first.start(e),chunk);first.close();
+ assert.equal(pending.usage().bytes,l.pendingBytes,'active buffer remains reserved until done');
+ entries[1][0].close();assert.equal(pending.usage().bytes,l.pendingBytes-chunk.length);
+ assert.equal(entries[1][0].start(entries[1][1]),null,'cancelled entry never reaches room');
+ const again=sockets.at(-1).reserve(chunk);assert.ok(again);
+ first.release(e);first.release(e); // exact once
+ for(const [s,h] of entries)s.release(h);
+ sockets.at(-1).release(again);
+ assert.deepEqual(pending.usage(),{bytes:0,count:0});
+ const capped=makePendingBudget(l),one=capped.socket();
+ assert.ok(one.reserve(chunk));assert.equal(one.reserve(chunk),null);one.close();
+ assert.deepEqual(capped.usage(),{bytes:0,count:0});
+ const tiny=Buffer.alloc(1),many=Array.from({length:64},()=>capped.socket());
+ let n=0;for(const socket of many)for(let i=0;i<l.socketPendingMessages+1;i++)if(socket.reserve(tiny))n++;
+ assert.equal(n,l.pendingMessages);for(const socket of many)socket.close();
+ assert.deepEqual(capped.usage(),{bytes:0,count:0});
+});
+
 test('authenticated private rooms, original run fences, same-origin relay, session revocation and no writes to other saves',async()=>{
  const store=openStore(':memory:'),tokens=new Map();
  const fetchImpl=async(url,opts)=>{
@@ -111,6 +138,13 @@ test('authenticated private rooms, original run fences, same-origin relay, sessi
   assert.equal((await call(a,'room/'+room+'/leave',{})).status,200);
   assert.equal((await call(a,'room/'+room)).status,404);
   for(const x of [a,b,outsider])assert.equal((await (await apiGet('/api/save',x.cookie)).json()).rev,0);
+  for(let index=0;index<HALO_COOP_LIMITS.rooms;index++){
+   const x=await login('room-cap-'+index);
+   assert.equal((await call(x,'rooms',v)).status,201);
+  }
+  const tooMany=await login('room-cap-excess');
+  assert.equal((await call(tooMany,'rooms',v)).status,429);
+
  }finally{
   service.close();for(const p of peers)p.ws.terminate();await new Promise(r=>server.close(r));store.close();
  }
