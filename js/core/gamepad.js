@@ -275,7 +275,23 @@ G.Gamepad = (() => {
       return;
     }
 
-    if (menu) { navigate(s, now); scroll(s, now); }
+    // These physical standard controls are scoped to a paginated mission
+    // choice. Consume the whole frame on a fresh edge; held input cannot
+    // spill into another choice or resumed gameplay.
+    const choiceRoot=menu&&G.GamepadUI?.root?.();
+    const pages=choiceRoot&&G.SelectionKeys?.pageState(choiceRoot);
+    if(pages){
+      const pageEdge=edges.find(i=>i===4||i===6||i===5||i>=12&&i<=15);
+      if(pageEdge!==undefined){
+        if(pageEdge===4||pageEdge===6)G.SelectionKeys.stepPage(choiceRoot,pageEdge===4?-1:1);
+        else if(pageEdge>=12)G.SelectionKeys.controllerPick(choiceRoot,pageEdge-12);
+        latchAll();return;
+      }
+      // X highlights the next enabled footer action; A confirms it through
+      // the same guarded native controller path. B retains its native Back.
+      if(edges.includes(2)){route('pageFooter',{button:2,ctx,sincePrev:Infinity});latchAll();return;}
+      scroll(s,now);
+    }else if (menu) { navigate(s, now); scroll(s, now); }
     // Layers in precedence order; the first layer that uses a button consumes it (contract v1.1: while spectating,
     // L1/R1 switch the observed teammate and do not toggle the dead player's move slots).
     const layers = menu ? ['ui'] : ctx === 'spectate' ? ['spectate', 'game'] : ['game'];

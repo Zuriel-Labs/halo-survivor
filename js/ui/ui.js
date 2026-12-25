@@ -22,7 +22,7 @@ G.UI = (() => {
     if (id === 'scr-pc' && G.PCUI?.active) { G.PCUI.close(); return; }
     if (id === 'scr-atlas') G.AtlasUI?.close(); closeSprites($(id)); $(id).classList.add('hidden');G.SelectionKeys?.schedule();
   }
-  function hideAll() { G.CardTip?.hide(); if (G.PCUI?.active) G.PCUI.close(); G.RegionsUI?.close(); G.AtlasUI?.close(); for (const s of SCREENS) { closeSprites($(s)); $(s).classList.add('hidden'); } }
+  function hideAll() { G.CardTip?.hide(); if (G.PCUI?.active) G.PCUI.close(); G.RegionsUI?.close(); G.AtlasUI?.close(); for (const s of SCREENS) { closeSprites($(s)); $(s).classList.add('hidden'); } G.SelectionKeys?.schedule(); }
   function isOpen(id) { return !$(id).classList.contains('hidden'); }
   /* The main menu with nothing over it. Gacha, the PC, the Dex and other panels leave #scr-menu open underneath. */
   function onlyMenu() {
@@ -632,15 +632,70 @@ G.SelectionKeys=(()=>{
     'scr-dex':'[data-back]','scr-upgrades':'[data-back]','scr-gacha':'[data-back]',
     'scr-goals':'[data-back]','scr-news':'#news-close','scr-over':'#btn-over-menu'
   };
+  // Keep one underlying native card/action per offer. Pagination only hides DOM
+  // siblings; their original click closures, details and disabled state survive.
+  const cardLists={'scr-levelup':'#cards','scr-pick':'#pick-cards','scr-bond':'#bond-cards','scr-item':'#item-cards'};
+  const directions=['↑','↓','←','→'];
+  let paging=null;
+  function clearPage(){
+    if(!paging)return;
+    for(const el of paging.cards){el.classList.remove('halo-page-hidden');el.removeAttribute('data-halo-page-dir');el.removeAttribute('aria-hidden');el.inert=false;}
+    paging.bar.remove();paging.list.classList.remove('halo-paged');paging=null;
+  }
+  function showPage(p){
+    const start=p.index*4;
+    p.cards.forEach((el,i)=>{
+      const on=i>=start&&i<start+4;
+      el.classList.toggle('halo-page-hidden',!on);
+      el.inert=!on;
+      if(on){el.removeAttribute('aria-hidden');el.dataset.haloPageDir=directions[i-start];
+        const key=el.querySelector(':scope > .key');if(key)key.textContent=String(i-start+1);
+        el.setAttribute('aria-keyshortcuts',String(i-start+1));
+      }else{el.setAttribute('aria-hidden','true');el.removeAttribute('data-halo-page-dir');el.removeAttribute('aria-keyshortcuts');}
+    });
+    p.prev.disabled=p.index===0;p.next.disabled=p.index===p.count-1;
+    p.counter.textContent=String(p.index+1)+' / '+String(p.count);
+    p.list.scrollTop=0;
+  }
+  function pageState(r){
+    const list=activeRun()&&r&&cardLists[r.id]?r.querySelector(cardLists[r.id]):null;
+    const cards=list?[...list.querySelectorAll(':scope > .card')]:[];
+    if(!list||cards.length<=4){clearPage();return null;}
+    if(paging&&paging.list===list&&paging.cards.length===cards.length&&cards.every((el,i)=>el===paging.cards[i]))return paging;
+    clearPage();
+    const bar=document.createElement('nav');bar.className='halo-choice-pages';
+    bar.setAttribute('aria-label',G.L('halo.pages.label'));
+    const button=(dir,label,keys)=>{const b=document.createElement('button');b.type='button';b.className='btn small ghost';b.setAttribute('aria-label',G.L(label));b.setAttribute('aria-keyshortcuts',keys[0]);b.textContent=dir+' '+keys.join(' / ');return b;};
+    const prev=button('←','halo.pages.prev',['Q','LB']),next=button('→','halo.pages.next',['E','LT']);
+    const counter=document.createElement('span');counter.className='halo-choice-page-count';counter.setAttribute('aria-live','polite');
+    const foot=[...r.querySelectorAll('#pick-foot > button,#lvl-reroll,#lvl-skip,#lvl-ban,#lvl-auto,#bond-back,#bond-skip')].find(enabled);
+    if(foot){const hint=document.createElement('span');hint.className='halo-page-footer-hint';hint.textContent=G.L('halo.pages.footer');bar.append(hint);}
+    bar.append(prev,counter,next);list.before(bar);list.classList.add('halo-paged');
+    paging={r,list,cards,bar,prev,next,counter,index:0,count:Math.ceil(cards.length/4)};
+    prev.onclick=()=>stepPage(r,-1);next.onclick=()=>stepPage(r,1);showPage(paging);return paging;
+  }
+  function pageSlots(r){const p=pageState(r);return p?p.cards.slice(p.index*4,p.index*4+4):null;}
+  function stepPage(r,step){
+    const p=pageState(r);if(!p)return false;
+    G.RunUI?.cancelAuto?.();G.PickUI?.cancelAuto?.();G.CardTip?.hide();
+    const i=Math.max(0,Math.min(p.count-1,p.index+step));if(i!==p.index){
+      if(p.list.contains(document.activeElement))document.activeElement.blur();
+      p.index=i;showPage(p);refresh();
+    }return true;
+  }
+  function controllerPick(r,index){const slots=pageSlots(r);if(!slots)return false;
+    G.RunUI?.cancelAuto?.();G.PickUI?.cancelAuto?.();click(slots[index]);return true;}
   // Numbered card slots keep their visual index even when unaffordable;
   // footer controls use the next available number, not a shifting card index.
   function targets(r,allOptions=false){
-    if(!activeRun()||!r)return [];
+    if(!activeRun()||!r){clearPage();return [];}
     let q=selectors[r.id];
     if(r.matches?.('.endless-break'))q=allOptions?'[data-act=continue],[data-act=quit]':'[data-act=continue]';
-    if(!q)return [];
+    if(!q){clearPage();return [];}
     // Do not bind links to outside destinations; ordinary menu tiles stay navigable.
+    const slots=pageSlots(r);
     const all=[...r.querySelectorAll(q)].filter(visible);
+    if(slots)return allOptions?[...all,...r.querySelectorAll('.halo-choice-pages button')].filter(enabled):slots;
     if(allOptions)return all.filter(enabled);
     if(r.id==='scr-pick'&&all.length>9){
       const cards=all.filter(el=>el.classList.contains('card')),foot=all.filter(el=>!cards.includes(el));
@@ -677,7 +732,7 @@ G.SelectionKeys=(()=>{
         el.setAttribute('aria-keyshortcuts',number);el.dataset.haloShortcutOwned='1';
       }
       // Native reward cards already display their own numeric badge.
-      if(el.querySelector(':scope > .key'))continue;
+      const native=el.querySelector(':scope > .key');if(native){native.textContent=number;continue;}
       let badge=el.querySelector(':scope > .halo-choice-kbd');
       if(!badge){badge=document.createElement('kbd');badge.className='halo-choice-kbd';badge.setAttribute('aria-hidden','true');el.append(badge);}
       if(badge.textContent!==number)badge.textContent=number;
@@ -702,6 +757,9 @@ G.SelectionKeys=(()=>{
     if(e.shiftKey||editable(e.target))return;
     if(!activeRun()&&m)return; // Never attach new numeric commands to Command Deck or other non-mission menus.
     if(G.Game?.megaEvolutionPaused||G.Judgment?.cinematic){if(m){held.add(code);consume(e);}return;}
+    if((code==='KeyQ'||code==='KeyE')&&pageState(r)){
+      held.add(code);consume(e);if(!e.repeat)stepPage(r,code==='KeyQ'?-1:1);return;
+    }
     if(m){
       // Even an unmapped modal digit cannot toggle a gameplay weapon.
       held.add(code);consume(e);
@@ -732,5 +790,5 @@ G.SelectionKeys=(()=>{
   },true);
   addEventListener('keyup',e=>held.delete(e.code||e.key),true);
   addEventListener('blur',()=>held.clear());
-  return {schedule,refresh,root,targets,activeRun,missionOptions,backTarget};
+  return {schedule,refresh,root,targets,activeRun,missionOptions,backTarget,pageState,stepPage,controllerPick};
 })();

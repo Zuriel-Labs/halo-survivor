@@ -292,7 +292,7 @@ G.SettingsUI = (() => {
     } else if (tab === 'ctl') {
       const recycle = !!G.DB.save && G.Copies.recycleOn(G.DB.save);
       box.innerHTML = G.L('ui.ab7706e0f3')
-        + G.L('ui.6408e43ce3')
+        + G.L('ui.6408e43ce3') + '<p>'+G.L('halo.release.0317.pages')+'</p>'
         + G.L('ctl.keyE')
         + G.L('life.map.ctl')
         // 1.3.1: dash in place and skipping cinematics (in co-op the host's choice applies to the group).

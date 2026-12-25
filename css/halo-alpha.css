@@ -259,3 +259,41 @@ html:not(.ui-v2) #scr-menu .mg-play-row>.menu-item.mg-random {
      the result cards and Continue remain below in normal scroll flow. */
   #pull-fx #slot{width:min(400px,calc(100vw - 16px),calc(114vh - 28px));}
 }
+
+
+/* Four native choices with stable local keyboard and physical pad labels.
+   Hidden pages are excluded from focus, pointer, layout and accessibility. */
+.halo-page-hidden{display:none!important}
+.halo-choice-pages{display:flex;justify-content:center;align-items:center;gap:12px;flex:none;min-width:0;margin:4px 0 8px!important}
+.halo-choice-pages .btn{margin:0!important;min-height:32px;white-space:nowrap}
+.halo-choice-pages .btn:disabled{opacity:.38}
+.halo-choice-page-count{font-weight:800;white-space:nowrap;color:#e9d08e;min-width:44px;text-align:center}
+.halo-paged>.card[data-halo-page-dir]{position:relative}
+.halo-paged>.card[data-halo-page-dir]::after{content:attr(data-halo-page-dir);display:block;position:absolute;top:5px;right:5px;font-size:13px;color:#e9d08e;border:1px solid #9b875a;border-radius:4px;line-height:1.15;padding:2px 4px;background:#102023;pointer-events:none}
+.halo-paged>.card>.key{display:block!important;margin-right:25px}
+.halo-paged{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+.halo-page-footer-hint{font-size:11px;color:#c2cfc8;order:4}
+@media(max-width:520px){.halo-choice-pages{flex-wrap:wrap}.halo-page-footer-hint{flex-basis:100%;text-align:center}}
+.halo-choice-pages + .halo-paged{flex:0 1 auto}
+@media(max-height:520px){.halo-choice-pages{margin:2px 0 4px!important;gap:8px}.halo-choice-pages .btn{min-height:26px}}
+/* Compact landscape cards remain fully visible in a two-column viewport;
+   use the native horizontal contents rather than vertically stacked icons. */
+@media(min-height:600px){body:not(.ui-v2) :is(#cards,#pick-cards,#item-cards,#bond-cards).halo-paged{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:520px){:is(#cards,#pick-cards,#item-cards,#bond-cards).halo-paged{grid-template-columns:minmax(0,1fr)!important}}
+:is(#cards,#pick-cards,#item-cards,#bond-cards).halo-paged > .card{
+  display:flex;flex-direction:row;align-items:center;gap:8px;padding:8px;
+  min-height:0;transform:none
+}
+:is(#cards,#pick-cards,#item-cards,#bond-cards).halo-paged > .card.halo-page-hidden{display:none!important}
+.halo-paged>.card .ico{flex:0 0 32px;height:32px;width:32px}
+.halo-paged>.card>.key{margin-right:0;padding:2px 5px}
+.halo-paged>.card[data-halo-page-dir]::after{position:static;flex:none;padding:2px 5px;align-self:center}
+@media(max-height:520px){
+  :is(#cards,#pick-cards,#item-cards,#bond-cards).halo-paged>.card{padding:6px;gap:5px}
+  .halo-paged>.card .ico{flex-basis:28px;height:28px;width:28px}
+  .halo-paged>.card .nm{font-size:13px;gap:4px;line-height:1.15}
+  .halo-paged>.card .ds,.halo-paged>.card .delta{font-size:11px;line-height:1.15}
+  .halo-paged>.card .tag-chip{font-size:9px;padding:1px 4px}
+  .halo-paged .card-details{min-width:28px!important;width:28px!important;min-height:28px!important;height:28px!important;padding:4px!important}
+}
+body.touch :is(#cards,#pick-cards,#item-cards,#bond-cards).halo-paged > .card > .key{display:block!important}

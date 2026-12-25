@@ -154,7 +154,7 @@ G.RunUI = (() => {
     $('cards').classList.toggle('banning', banMode);
     const box = $('cards');
     const hint=document.querySelector('#scr-levelup .box > p.sub');
-    if(hint){hint.querySelectorAll('kbd').forEach(x=>x.remove());for(let i=1;i<=Math.min(list.length,9);i++){const k=document.createElement('kbd');k.textContent=i;hint.append(' ',k);}}
+    if(hint){hint.querySelectorAll('kbd').forEach(x=>x.remove());for(let i=1;i<=Math.min(list.length,4);i++){const k=document.createElement('kbd');k.textContent=i;hint.append(' ',k);}}
     box.innerHTML = '';
     list.forEach((c, i) => {
       const el = document.createElement('div');

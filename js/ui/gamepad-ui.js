@@ -190,6 +190,10 @@ G.GamepadUI = (() => {
     if (!r) return action !== 'back' && action !== 'pause' && action !== 'map' && action !== 'confirm' ? true : false;
     if (r.id === 'tap-start') { if (action === 'confirm' || action === 'back') r.click(); return true; }
     const { el, list } = current(r);
+    if(action==='pageFooter'){
+      const foot=list.filter(e=>!e.classList.contains('card')&&!e.closest('.halo-choice-pages'));
+      if(foot.length)setFocus(foot[(foot.indexOf(cur)+1)%foot.length]);return true;
+    }
     if (action.startsWith('nav')) {
       if (!el) return true;
       if (cur !== el) { setFocus(el); return true; }
@@ -282,7 +286,7 @@ G.GamepadUI = (() => {
       + '<p class="sub" id="gp-help-status">' + esc(remap ? t('gamepad.help.press', actionName(remap)) : t('gamepad.help.sub', GP.label(GP.START), GP.label(GP.SELECT))) + '</p>'
       + '<div class="row" style="justify-content:center">' + esc(t('gamepad.help.prompts')) + ' ' + ['auto', 'ps', 'xbox'].map(pr).join(' ') + '</div>'
       + '<div class="row" style="justify-content:center"><button type="button" class="btn small ghost" data-gp-dz>' + esc(t('gamepad.help.deadzone', Math.round(c.deadzone * 100) + '%')) + '</button></div>'
-      + '<p class="sub">' + esc(t('gamepad.help.move')) + '</p>'
+      + '<p class="sub">' + esc(t('gamepad.help.move')) + '</p>' + '<p class="sub">' + esc(t('halo.release.0317.pages')) + '</p>'
       + sect('game') + sect('spectate') + sect('ui')
       + '<div class="row" style="justify-content:center"><button type="button" class="btn small" data-gp-reset>' + esc(t('gamepad.help.reset')) + '</button>'
       + '<button type="button" class="btn gold" id="gp-help-close">' + esc(t('gamepad.help.close')) + '</button></div>';

@@ -9,8 +9,8 @@ const errors=[],findings=[],coverage=[];
 const rawKey=/\b(?:halo\.patch\.[a-z0-9.-]+|halo\.release\.[a-z0-9.-]+|(?:html|text|ui|attr)\.[0-9a-f]{8,})\b/i;
 const franchise=/(?:pok[ée]mon|pok[ée]dex|pok[ée]ball|pok[ée]tide|shiny|gacha|mega evolution|mega forms|hatch(?:ed|ing)?\s+(?:a|an|your|the|[0-9]+)?\s*(?:egg|partner)|\b(?:Bulbasaur|Pikachu|Charmander|Charizard|Squirtle|Gengar|Eevee|Mewtwo)\b)/i;
 const permitted=/PokéTide by Mnilax|Original PokéTide|original source|engine reference|SpriteCollab|Upstream engine/i;
-async function fixture(viewport,locale='en',v2=false,init=null){
- const c=await browser.newContext({viewport,serviceWorkers:'block'});
+async function fixture(viewport,locale='en',v2=false,init=null,touch=false){
+ const c=await browser.newContext({viewport,hasTouch:touch,isMobile:touch,serviceWorkers:'block'});
  await c.addInitScript(({locale,v2,init})=>{localStorage.setItem('ps.lang',locale);if(v2)localStorage.setItem('pt.uiV2','1');if(init&&!localStorage.getItem(init.key))localStorage.setItem(init.key,init.value);},{locale,v2,init});
  await c.route('**/*',async r=>{const u=new URL(r.request().url()),p=u.pathname;if(u.origin!==origin)return r.abort();
  const json=(body,status=200)=>r.fulfill({status,contentType:'application/json',body:JSON.stringify(body)});
@@ -127,7 +127,7 @@ async function play(p,name,v2){
  // Native item cache retains its distinct detail affordance, and numpad works.
  let id=await modal(p,'cache');await assertLayout(p,id,name+' cache');assert.ok(await p.locator('#pick-cards .card-details').count()>0);await snap(p,name+'-cache');
  await p.keyboard.press('Numpad2');await p.waitForFunction(()=>G.Game.state==='playing');assert.ok(await p.evaluate(()=>!!window.__result));
- await modal(p,'nine');assert.equal(await p.locator('#pick-cards .card').count(),9);const ninth=await p.evaluate(()=>Object.keys(G.Items.BY)[8]);await key(p,9);await p.waitForFunction(()=>G.Game.state==='playing');assert.equal(await p.evaluate(()=>window.__result),ninth);
+ await modal(p,'nine');assert.equal(await p.locator('#pick-cards .card').count(),9);const ninth=await p.evaluate(()=>Object.keys(G.Items.BY)[8]);await key(p,'e');await key(p,'e');await key(p,1);await p.waitForFunction(()=>G.Game.state==='playing');assert.equal(await p.evaluate(()=>window.__result),ninth);
  // Merchant unavailable card must not shift numbering or trigger a purchase.
  await modal(p,'merchant');await key(p,1);assert.ok(await p.locator('#scr-pick').isVisible());assert.equal(await p.evaluate(()=>window.__result),null);
  await shortcut(p,'#pick-foot button[data-halo-action-key=KeyR]');assert.equal(await p.evaluate(()=>window.__result),'refresh');
