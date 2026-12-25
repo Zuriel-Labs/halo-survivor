@@ -26,7 +26,12 @@ for(const locale of locales){
   const drawing=await p.evaluate(()=>({drawn:[...new Set(window.drawn)],notice:G.HUD.layout().notices,weather:G.Weather.current?.kind,dim:G.Weather.vignette,w:innerWidth,h:innerHeight}));
   assert.equal(drawing.weather,kind);assert.ok(drawing.notice?.length);assert.ok(drawing.notice.every(r=>r.x>=0&&r.y>=0&&r.x+r.w<=drawing.w+1&&r.y+r.h<=drawing.h+1),JSON.stringify(drawing.notice));
   if(process.env.BASELINE){if(kind==='fog')assert.match(raw.banner,/Ghost, Fairy and Psychic/);}
-  else {for(const label of raw.labels){assert.ok(raw.banner.includes(label),locale+': '+raw.banner);assert.ok(drawing.drawn.some(l=>l.includes(label)),locale+' actual draw '+label+' '+JSON.stringify(drawing.drawn));}if(locale==='en')assert.doesNotMatch(raw.banner,/\b(Ghost|Fairy|Psychic|Fire|Water|Electric|Rock|Ground|Steel|Ice)\b/);}
+  else {const notice=drawing.notice[0];assert.ok(notice.x>=drawing.w/2,locale+' tactical right lane');
+   const full=notice.allRows.join(' ');
+   for(const label of raw.labels){assert.ok(raw.banner.includes(label),locale+': '+raw.banner);assert.ok(full.includes(label),locale+' wrapped '+label+' '+full);}
+   // Native reports may paginate in narrow lanes. Observe all actual drawn lines during the original event window.
+   await p.waitForFunction(rows=>rows.every(line=>window.drawn.includes(line)),notice.allRows,{timeout:4500});
+   if(locale==='en')assert.doesNotMatch(raw.banner,/\b(Ghost|Fairy|Psychic|Fire|Water|Electric|Rock|Ground|Steel|Ice)\b/);}
   if(kind==='fog')assert.ok(drawing.dim>0);
   if(process.env.SCREENSHOT_DIR&&kind==='fog'){await mkdir(process.env.SCREENSHOT_DIR,{recursive:true});await p.screenshot({path:process.env.SCREENSHOT_DIR+'/'+locale+'-fog.png'});}
   console.log(locale,kind,raw.banner);
