@@ -323,6 +323,7 @@ G.UI = (() => {
       ctx.save();if(s.opts.silhouette)ctx.globalAlpha=.55;
       ctx.drawImage(img,display.sx,display.sy,display.w,display.h,x,y,display.w*k,display.h*k);ctx.restore();
       const pixelScale=String(k);if(cv.dataset.pixelScale!==pixelScale)cv.dataset.pixelScale=pixelScale;
+      if(s.opts.reportFit)cv.dataset.fitFoot=String((y+(b.y+b.h)*k)/height);
       return true;
     }
     const row = Math.min(a.dir, m.r - 1), ib = bounds(idle, idleMeta, Math.min(a.dir, idleMeta.r - 1), 0);
@@ -346,6 +347,7 @@ G.UI = (() => {
     if (s.opts.silhouette) ctx.restore();
     const pixelScale = String(k);
     if (cv.dataset.pixelScale !== pixelScale) cv.dataset.pixelScale = pixelScale;
+    if(s.opts.reportFit)cv.dataset.fitFoot=String((y+(b.y+b.h)*k)/height);
     return true;
   }
 

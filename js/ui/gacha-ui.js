@@ -326,7 +326,7 @@ G.GachaUI = (() => {
       const name=document.createElement('span');name.className='req-rarity';name.textContent=r.shiny?G.L('scToggle.shiny'):G.Gacha.RARITY_NAME[r.rarity];
       const rarityBadge=c.querySelector('.stars'),glyph=document.createElement('img');glyph.src=G.Slots.symbolAsset(r);glyph.alt='';glyph.width=24;glyph.height=24;glyph.className='req-result-glyph';rarityBadge.replaceChildren(glyph,name);
       const stage=document.createElement('div');stage.className='req-result-art';
-      stage.appendChild(G.UI.spriteCanvas(r.dex,132,120,{lively:r.rarity>=4||r.shiny,shiny:r.shiny,fitContent:true,fitAliasInk:true,targetHeight:96,steady:true}));
+      stage.appendChild(G.UI.spriteCanvas(r.dex,132,120,{lively:r.rarity>=4||r.shiny,shiny:r.shiny,fitContent:true,fitAliasInk:true,targetHeight:96,steady:true,reportFit:true}));
       c.appendChild(stage);
     }else c.appendChild(G.UI.spriteCanvas(r.dex, 132, 120, { lively: r.rarity >= 4 || r.shiny, scale: 2, shiny: r.shiny }));
     const tag = r.isNew
@@ -355,7 +355,7 @@ G.GachaUI = (() => {
     box.className = 'pbeam'; box.setAttribute('aria-hidden', 'true');
     box.style.cssText = 'position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;z-index:0';
     cv.width = d.w; cv.height = d.h;
-    cv.style.cssText = 'position:absolute;image-rendering:pixelated';
+    cv.style.cssText = 'position:absolute;image-rendering:pixelated;max-width:none;max-height:none';
     box.appendChild(cv);
     const stage=sprite.closest('.req-result-art'),host=stage||card;
     host.style.position = 'relative';
@@ -364,15 +364,26 @@ G.GachaUI = (() => {
     // beam never washes out the readable rarity/name/copy labels.
     host.insertBefore(box, host.firstChild);
     const ctx = cv.getContext('2d'), start = performance.now();
-    let placed = false;
+    let layout = "";
     const tick = now => {
       if (!box.isConnected || !box.offsetParent) return;
-      if (!placed) {
-        // Same scale as the sprite canvas (art pixels to CSS pixels), the pillar's foot under the sprite's feet.
-        const k = sprite.offsetWidth / sprite.width * 2, feet = sprite.offsetTop + sprite.offsetHeight * 0.86;
+      // Stage width can change while the other result cards fill, and a
+      // fitted canvas changes its backing dimensions after artwork loads.
+      // Always center the baked beam origin in the stage, never a transient
+      // sprite offset from the first animation frame. Keep the floor rim in
+      // the art stage (the long pillar above is deliberately clipped there).
+      const k = Math.min(2, host.clientWidth / d.w), h = host.clientHeight;
+      const foot = h * (Number(sprite.dataset.fitFoot) || 0.86);
+      // All 72 frames of each baked beam have substantive ring ink only
+      // through row 167 (six pixels below the origin); the remaining
+      // rows are transparent or faint additive light.
+      const feet = Math.min(foot, h - 6 * k);
+      const key = k + ":" + h + ":" + feet;
+      if (key !== layout) {
         cv.style.width = d.w * k + 'px'; cv.style.height = d.h * k + 'px';
-        cv.style.left = sprite.offsetLeft + sprite.offsetWidth / 2 - d.ox * k + 'px'; cv.style.top = feet - d.oy * k + 'px';
-        placed = true;
+        cv.style.left = 'calc(50% - ' + d.ox * k + 'px)';
+        cv.style.top = feet - d.oy * k + 'px';
+        layout = key;
       }
       ctx.clearRect(0, 0, cv.width, cv.height);
       G.FXSheets.draw(ctx, name, G.FXSheets.frameAt(name, (now - start) / 1000), d.ox, d.oy, { scale: 1, light: 1 });
