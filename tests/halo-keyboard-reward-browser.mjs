@@ -205,7 +205,7 @@ async function longCards(locale,v2){
   const rows=await p.locator('#cards .card').evaluateAll(nodes=>nodes.map(n=>({desc:n.querySelector('.ds').textContent,rows:n.querySelectorAll('.delta').length})));
   for(let i=0;i<cards.length;i++){assert.equal(rows[i].desc,cards[i].desc);assert.ok(rows[i].rows>=cards[i].details);}
   await snap(p,locale+'-long-cards-'+(v2?'new':'classic'));
-  await key(p,6);assert.equal(await p.evaluate(()=>window.__stressPicked),cards[5].key);
+  await key(p,'e');await p.waitForFunction(()=>document.querySelector('.halo-choice-page-count')?.textContent==='2 / 2');await key(p,2);assert.equal(await p.evaluate(()=>window.__stressPicked),cards[5].key);
   console.log('PASS long text and all four reward types',locale,v2,cards.map(x=>x.type));
  }finally{await c.close();}
 }
