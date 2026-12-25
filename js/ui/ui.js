@@ -14,6 +14,7 @@ G.UI = (() => {
     if (id !== 'scr-atlas' && G.AtlasUI?.active) G.AtlasUI.close();
     for (const s of SCREENS) if (s !== id && !(keepMenu && s === 'scr-menu')) { closeSprites($(s)); $(s).classList.add('hidden'); }
     $(id).classList.remove('hidden');
+    if(['scr-pick','scr-levelup','scr-bond','scr-item'].includes(id))G.HudEco?.hideChoiceHints?.();
     G.SelectionKeys?.schedule();
     if (id === 'scr-menu') G.FXStage3?.warm?.();
   }

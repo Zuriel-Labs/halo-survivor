@@ -294,7 +294,6 @@ html:not(.ui-v2) #scr-menu .mg-play-row>.menu-item.mg-random {
   .halo-paged>.card .nm{font-size:13px;gap:4px;line-height:1.15}
   .halo-paged>.card .ds,.halo-paged>.card .delta{font-size:11px;line-height:1.15}
   .halo-paged>.card .tag-chip{font-size:9px;padding:1px 4px}
-  .halo-paged .card-details{min-width:28px!important;width:28px!important;min-height:28px!important;height:28px!important;padding:4px!important}
 }
 body.touch :is(#cards,#pick-cards,#item-cards,#bond-cards).halo-paged > .card > .key{display:block!important}
 

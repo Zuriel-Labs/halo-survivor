@@ -63,6 +63,7 @@ G.HudEco = (() => {
     if (hintEl) { hintEl.remove(); hintEl = null; }
     if (remember) { try { localStorage.setItem(HINT_KEY, '1'); } catch (e) { /* Ignored: the session hint still hides. */ } }
   }
+  function hideChoiceHints(){clearPress();hideTip();hideHint(false);}
   function showHint(x, y, m) {
     if (hintEl || !touchDevice() || hintDismissed() || !bound || !G.Items || typeof document === 'undefined') return;
     const el = document.createElement('div');
@@ -258,7 +259,8 @@ G.HudEco = (() => {
     // Buffs drawn by the 1.0.1 HUD continue after the items.
     if (L) L.row.x = x0 + Math.min(ids.length, room) * (S + gap) + 6;
     ctx.restore();
-    showHint(x0, y0, m);
+    if(G.Game.state==='playing'&&!['scr-pick','scr-levelup','scr-bond','scr-item'].some(id=>G.UI.isOpen(id)))showHint(x0,y0,m);
+    else hideChoiceHints();
   }
 
   function arrow(ctx, w, h, cam, a, F) {
@@ -333,5 +335,5 @@ G.HudEco = (() => {
     return best;
   }
 
-  return { draw, top, price, items, arrows, boss };
+  return {hideChoiceHints, draw, top, price, items, arrows, boss };
 })();

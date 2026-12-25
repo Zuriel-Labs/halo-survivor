@@ -35,7 +35,9 @@ G.PickUI = (() => {
         el.onclick = c.onClick;
         el.onkeydown = e => { if (['Enter', 'NumpadEnter', 'Space'].includes(e.code)) { e.preventDefault(); c.onClick(); } };
       }
-      if (c.itemId) G.CardTip?.attach(el, G.Items.name(c.itemId), [G.Items.desc(c.itemId), G.L('eco.stacks', c.have, G.Items.BY[c.itemId].max)]);
+      // Item cards already show the exact full name, effect, rarity and stack
+      // count inline (including merchant prices). A second info button offered
+      // only those same fields and interfered with choice navigation.
       box.appendChild(el);
     });
     const f = $('pick-foot');

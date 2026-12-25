@@ -125,7 +125,7 @@ async function play(p,name,v2){
  await p.evaluate(()=>G.Game.debugLevelUp());await visible(p,'#scr-levelup');
  const oldSkip=await p.evaluate(()=>G.Game.player.skipsUsed||0);await shortcut(p,'#lvl-skip');await p.waitForFunction(()=>G.Game.state==='playing');assert.equal(await p.evaluate(()=>G.Game.player.skipsUsed),oldSkip+1);
  // Native item cache retains its distinct detail affordance, and numpad works.
- let id=await modal(p,'cache');await assertLayout(p,id,name+' cache');assert.ok(await p.locator('#pick-cards .card-details').count()>0);await snap(p,name+'-cache');
+ let id=await modal(p,'cache');await assertLayout(p,id,name+' cache');assert.equal(await p.locator('#pick-cards .card-details').count(),0);assert.ok(await p.locator('#pick-cards .card .ds').count()>0);await snap(p,name+'-cache');
  await p.keyboard.press('Numpad2');await p.waitForFunction(()=>G.Game.state==='playing');assert.ok(await p.evaluate(()=>!!window.__result));
  await modal(p,'nine');assert.equal(await p.locator('#pick-cards .card').count(),9);const ninth=await p.evaluate(()=>Object.keys(G.Items.BY)[8]);await key(p,'e');await key(p,'e');await key(p,1);await p.waitForFunction(()=>G.Game.state==='playing');assert.equal(await p.evaluate(()=>window.__result),ninth);
  // Merchant unavailable card must not shift numbering or trigger a purchase.
