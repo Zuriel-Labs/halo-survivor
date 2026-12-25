@@ -1,7 +1,6 @@
-/* Native private co-op test using two real isolated authenticated contexts,
- * actual Node HTTP/WS server with a test-only localhost TLS reverse proxy,
- * normal user entry points, no simulated client game state or production accounts. */
+/* Native UNSC armory console: isolated guest and authenticated synthetic account, original odds/debits/awards, responsive scan and receipts. */
 import assert from 'node:assert/strict';
+import {runInNewContext} from 'node:vm';
 import { createRequire } from 'node:module';
 import { spawn,execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, mkdirSync, rmSync } from 'node:fs';
@@ -11,6 +10,11 @@ import { randomBytes,createHash } from 'node:crypto';
 import http from 'node:http'; import https from 'node:https'; import net from 'node:net';
 import { openStore } from '../server/halo-store.mjs';
 import { seal,googleIdentity } from '../server/halo-google.mjs';
+const locales={};
+runInNewContext(readFileSync('js/data/halo-locales.js','utf8'),{G:{I18n:{lang:'en',register:(lang,v)=>Object.assign(locales[lang]||={},v)},L:k=>k}});
+const consoleKeys=['armory','scanHeader','checklist','scan','match','authorize','issueStep','scanning','matching','authorizing','issued'];
+for(const lang of ['en','es','pt-BR','fr','de','it','tr','vi','ru','zh','zh-Hant','ja'])for(const key of consoleKeys){const text=locales[lang]?.['halo.requisition.'+key];assert.ok(text&&!/halo\.requisition|pok[eé]mon|gacha|slot machine/i.test(text),lang+' '+key);}
+console.log('PASS all 12 locale armory strings');
 const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE||'playwright');
 const temp=mkdtempSync(join(tmpdir(),'halo-coop-browser-')),out=resolve(process.env.SCREENSHOT_DIR||join(temp,'shots'));mkdirSync(out,{recursive:true});
 const pause=ms=>new Promise(r=>setTimeout(r,ms)),listen=s=>new Promise(r=>s.listen(0,'127.0.0.1',()=>r(s.address().port)));
@@ -36,8 +40,9 @@ try{for(const sub of ['native-host-fixture','native-guest-fixture','third-fixtur
 }}finally{st.close()}
 const proc=spawn(process.execPath,['server/halo-server.mjs'],{env,stdio:['ignore','pipe','pipe']});proc.stdout.on('data',d=>process.stdout.write(d));proc.stderr.on('data',d=>process.stderr.write(d));
 let browser;const seen=[],errors=[],failed=[];
-async function pageFor(user,viewport,url=origin){
+async function pageFor(user,viewport,lang,mode,url=origin){
  const ctx=await browser.newContext({viewport,ignoreHTTPSErrors:true,serviceWorkers:'allow',...(viewport.height<viewport.width&&viewport.width<1000?{isMobile:true,hasTouch:true,deviceScaleFactor:1}:{})});
+ await ctx.addInitScript(({lang,mode})=>{localStorage.setItem('ps.lang',lang);localStorage.setItem('pt.uiV2',mode?'1':'0');},{lang,mode});
  if(user)await ctx.addCookies([{name:'__Host-halo_session',value:user.cookie,url:origin,httpOnly:true,secure:true,sameSite:'Lax'}]);
  const p=await ctx.newPage();p.on('pageerror',e=>{errors.push(e.message);console.log('PAGE ERROR',e.message)});p.on('response',async r=>{const u=new URL(r.url());if(u.pathname.startsWith('/api/coop/')){let err;try{err=(await r.json()).error}catch{};console.log('COOP HTTP',u.pathname.replace(/[a-f0-9]{32}/g,'<room>'),r.status(),err||'')}});p.on('request',r=>{const u=new URL(r.url());if(!['blob:','data:'].includes(u.protocol)&&u.origin!==origin)failed.push(u.origin)});p.on('websocket',ws=>seen.push(ws.url().replace(/\?.*/,'')));
  await p.goto(url,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>window.haloReady,{},{timeout:60000});
@@ -50,9 +55,9 @@ async function pageFor(user,viewport,url=origin){
 try{
  for(let i=0;i<100;i++){try{if((await fetch('http://127.0.0.1:'+port+'/healthz')).ok)break;}catch{}await pause(100);}
  browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
- const cases=[['desktop-guest',{width:1280,height:800},null],['mobile-account',{width:844,height:390},users[0]],['compact-guest',{width:568,height:320},null]];
- for(const [label,viewport,user] of cases.filter(c=>!process.env.CASE||c[0]===process.env.CASE)){
-  const {ctx,p}=await pageFor(user,viewport);await p.evaluate(async()=>{
+ const cases=[['desktop-guest',{width:1280,height:800},null,'en',true,'high'],['mobile-account',{width:844,height:390},users[0],'es',false,'low'],['compact-guest',{width:568,height:320},null,'ja',true,'low']];
+ for(const [label,viewport,user,lang,mode,quality] of cases.filter(c=>!process.env.CASE||c[0]===process.env.CASE)){
+  const {ctx,p}=await pageFor(user,viewport,lang,mode);await p.evaluate(({quality,lang})=>{G.Settings.set('quality',quality);if(G.I18n.lang!==lang)throw Error('locale '+G.I18n.lang+' expected '+lang);},{quality,lang});await p.evaluate(async()=>{
    // Earned tickets and pity are synthetic fixture setup only: actual native
    // click, random draw, cost, commit and presentation still execute normally.
    G.DB.save.tickets={t1:25,t10:2};G.DB.save.pity[1]=69;G.DB.commit(true);if(G.HaloAccount.signedIn)await G.HaloAccount.flush();
@@ -62,7 +67,7 @@ try{
    G.Gacha.pull=function(save,n,gen,use){const before=snapshot(save),result=original.apply(this,arguments),after=snapshot(save);window.pulls.push({n,gen,use,before,result,after});return result;};
    const txt=CanvasRenderingContext2D.prototype.fillText,img=CanvasRenderingContext2D.prototype.drawImage,clear=CanvasRenderingContext2D.prototype.clearRect;
    window.reelFrames=[];window.reelFrame={text:[],images:[]};
-   CanvasRenderingContext2D.prototype.clearRect=function(...a){if(this.canvas.id==='slot'){if(window.reelFrame.text.length)window.reelFrames.push(window.reelFrame);if(window.reelFrames.length>500)window.reelFrames.shift();window.reelFrame={text:[],images:[]};}return clear.apply(this,a)};
+   CanvasRenderingContext2D.prototype.clearRect=function(...a){if(this.canvas.id==='slot'){if(window.reelFrame.text.length)window.reelFrames.push(window.reelFrame);if(window.reelFrames.length>2500)window.reelFrames.shift();window.reelFrame={text:[],images:[]};}return clear.apply(this,a)};
    CanvasRenderingContext2D.prototype.fillText=function(t,x,y,...a){if(this.canvas.id==='slot')window.reelFrame.text.push({t:String(t),x,y});return txt.call(this,t,x,y,...a)};
    CanvasRenderingContext2D.prototype.drawImage=function(im,...a){if(this.canvas.id==='slot')window.reelFrame.images.push({name:(im.src||'').split('/').at(-1),natural:[im.naturalWidth,im.naturalHeight],args:a});return img.call(this,im,...a)};
   });
@@ -77,7 +82,7 @@ try{
    const c=document.querySelector('#slot'),cards=[...document.querySelectorAll('#pull-results .pcard')],frame=window.reelFrame;
    const st=window.reqSnapshot();
    const imgs=frame.images.filter(x=>x.args.length===4);
-   return {count:c.getAttribute('aria-label'),size:[c.width,c.height],frame,draws:window.pulls,st,symbols:[...new Set(window.reelFrames.flatMap(f=>f.images.map(i=>i.name)))],
+   return {count:c.getAttribute('aria-label'),size:[c.width,c.height],frame,phaseTexts:['scanning','matching','authorizing'].map(k=>G.L('halo.requisition.'+k)),allTexts:[...new Set(window.reelFrames.flatMap(f=>f.text.map(t=>t.t)))],scanCounts:window.reelFrames.map(f=>f.images.filter(i=>i.args[2]===82||i.args[2]===67).length),draws:window.pulls,st,symbols:[...new Set(window.reelFrames.flatMap(f=>f.images.map(i=>i.name)))],
     cards:cards.map(x=>({name:x.querySelector('b')?.textContent,label:x.querySelector('.req-rarity')?.textContent,tag:x.querySelector('.tag')?.textContent,rect:x.getBoundingClientRect().toJSON(),art:x.querySelector('.req-result-art > canvas')?.dataset.pixelScale,glyph:x.querySelector('.req-result-glyph')?.getAttribute('src')})),expected:window.pulls[0].result.map(r=>({name:G.DEX_BY[r.dex].name,label:r.shiny?G.L('scToggle.shiny'):G.Gacha.RARITY_NAME[r.rarity],glyph:G.Slots.symbolAsset(r)})),imgs};
   });
   assert.match(proof.count,/10 \/ 10$/);assert.equal(proof.draws.length,1);const draw=proof.draws[0];assert.equal(draw.n,10);assert.equal(draw.before.tickets.t1-draw.after.tickets.t1,10);assert.equal(draw.after.tickets.t10,draw.before.tickets.t10);
@@ -85,7 +90,13 @@ try{
   assert.equal(proof.cards.length,10);assert.ok(proof.cards.every(c=>c.name&&c.label&&c.tag&&c.art),JSON.stringify(proof.cards));assert.deepEqual(proof.cards.map(c=>({name:c.name.trim(),label:c.label,glyph:c.glyph})),proof.expected);
   const slotNumbers=proof.frame.text.filter(t=>/^\d\d$/.test(t.t));assert.equal(slotNumbers.length,10);assert.equal(new Set(slotNumbers.map(t=>t.t)).size,10);
   const tray=proof.imgs.filter(x=>x.args[2]===38||x.args[2]===40);assert.equal(tray.length,10);
-  assert.ok(proof.imgs.every(x=>x.natural[0]===64&&x.natural[1]===64));assert.ok(proof.imgs.every(x=>!x.name.includes('pokemon')));assert.deepEqual(proof.symbols.filter(Boolean).sort(),['backpack.png','battery.png','capsule.png','helmet.png','shield.png','upgrade.png']);
+  assert.ok(proof.imgs.every(x=>x.natural[0]===64&&x.natural[1]===64));assert.ok(proof.imgs.every(x=>!x.name.includes('pokemon')));assert.deepEqual(proof.symbols.filter(Boolean).sort(),[...new Set(proof.expected.map(r=>r.glyph.split('/').at(-1)))].sort());
+  assert.equal(proof.imgs.length,11,'10 issued compartments and precisely 1 real resolved scanner symbol');
+  const scanner=proof.imgs.filter(i=>i.args[2]===82||i.args[2]===67);
+  assert.equal(scanner.length,1);assert.equal(scanner[0].name,proof.expected.at(-1).glyph.split('/').at(-1));
+  assert.ok(proof.scanCounts.every(n=>n<=1),'never show multiple rolling rarity symbols');
+  assert.ok(proof.phaseTexts.every(t=>proof.allTexts.includes(t)),'all three localized scanning stages rendered');
+  assert.ok(proof.allTexts.every(t=>!/halo\.requisition\.|pok[eé]mon|gacha|slot machine/i.test(t)),'raw key/franchise leak');
   for(let i=0;i<tray.length;i++)for(let j=i+1;j<tray.length;j++){const [x,y,w,h]=tray[i].args,[u,v,uw,uh]=tray[j].args;assert.ok(x+w<=u||u+uw<=x||y+h<=v||v+uh<=y,'overlapping tray icons')}
   assert.equal(new Set(tray.map(x=>x.args[1])).size,viewport.width<760?2:1);
   if(viewport.width<760)assert.equal(proof.size[0],400);else assert.equal(proof.size[0],600);
@@ -96,18 +107,21 @@ try{
   // Continue never debits/re-awards. Native single pull, then skip its animation,
   // must still render one complete receipt and keep exactly its committed result.
   await p.click('#pull-close');assert.deepEqual(await p.evaluate(()=>window.reqSnapshot()),proof.st);
+  await p.click('#pull-1');await p.locator('#pull-fx').waitFor({state:'visible'});const normalSingle=await p.evaluate(()=>window.reqSnapshot());await p.locator('#pull-close').waitFor({state:'visible',timeout:20000});
+  const normal=await p.evaluate(()=>({count:document.querySelector('#slot').getAttribute('aria-label'),cards:document.querySelectorAll('#pull-results .pcard:not(.wait)').length,draws:window.pulls,st:window.reqSnapshot()}));
+  assert.match(normal.count,/01 \/ 01$/);assert.equal(normal.cards,1);assert.equal(normal.draws.length,2);assert.equal(normal.draws[1].before.tickets.t1-normal.draws[1].after.tickets.t1,1);assert.deepEqual(normal.st,normalSingle);await p.click('#pull-close');
   await p.click('#pull-1');await p.locator('#pull-fx').waitFor({state:'visible'});
   const committedSingle=await p.evaluate(()=>window.reqSnapshot());await p.click("#pull-skip");await p.locator('#pull-close').waitFor({state:'visible'});
   await p.waitForTimeout(500);
   const one=await p.evaluate(()=>({count:document.querySelector('#slot').getAttribute('aria-label'),cards:document.querySelectorAll('#pull-results .pcard:not(.wait)').length,draws:window.pulls,st:window.reqSnapshot()}));
-  assert.match(one.count,/01 \/ 01$/);assert.equal(one.cards,1);assert.equal(one.draws.length,2);assert.equal(one.draws[1].before.tickets.t1-one.draws[1].after.tickets.t1,1);for(const k of ['owned','shiny','pity','fresh','target'])assert.deepEqual(one.st[k],one.draws[1].after[k]);assert.deepEqual(one.st,committedSingle);
+  assert.match(one.count,/01 \/ 01$/);assert.equal(one.cards,1);assert.equal(one.draws.length,3);assert.equal(one.draws[2].before.tickets.t1-one.draws[2].after.tickets.t1,1);for(const k of ['owned','shiny','pity','fresh','target'])assert.deepEqual(one.st[k],one.draws[2].after[k]);assert.deepEqual(one.st,committedSingle);
   await p.locator('#pull-close').scrollIntoViewIfNeeded();await p.screenshot({path:join(out,label+'-single-final.png')});
   await p.click('#pull-close');if(user)await p.evaluate(()=>G.HaloAccount.flush());
   const saved=await p.evaluate(()=>window.reqSnapshot());assert.deepEqual(saved,one.st);
   await p.reload();await p.waitForFunction(()=>window.haloReady,{},{timeout:60000});if(await p.locator('#tap-start').isVisible())await p.click('#tap-start');if(await p.locator('#btn-guest').isVisible())await p.click('#btn-guest');await p.locator('#scr-menu').waitFor({state:'visible'});
   const loaded=await p.evaluate(()=>JSON.parse(JSON.stringify({owned:G.DB.save.owned,shiny:G.DB.save.shiny,tickets:G.DB.save.tickets,coins:G.DB.save.coins,pity:G.DB.save.pity,fresh:G.DB.save.fresh,target:G.DB.save.target})));
   assert.deepEqual(loaded,saved);assert.equal(await p.locator('#pull-fx').isVisible(),false);
-  console.log('PASS native requisition',label,proof.size,proof.cards.map(c=>[c.name,c.label,c.art]),'10 numbered slots, original debit, single skip, reload no duplicate');
+  console.log('PASS native requisition',label,proof.size,proof.cards.map(c=>[c.name,c.label,c.art]),'10 original awards, one normal plus one skipped draw, all three scan phases, reload no duplicate',lang,mode?'modern':'classic',quality);
   await ctx.close();
  }
  assert.deepEqual(errors,[]);assert.deepEqual(failed,[]);
