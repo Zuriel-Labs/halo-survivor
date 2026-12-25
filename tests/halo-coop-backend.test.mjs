@@ -1,0 +1,117 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import http from 'node:http';
+import {generateKeyPairSync,sign} from 'node:crypto';
+import {createRequire} from 'node:module';
+import {openStore} from '../server/halo-store.mjs';
+import {haloConfig,GOOGLE_ENDPOINTS} from '../server/halo-google.mjs';
+import {createApi} from '../server/halo-api.mjs';
+import {createHaloCoop,HALO_COOP_BUILD} from '../server/halo-coop.mjs';
+const {WebSocket}=createRequire(new URL('../server/package.json',import.meta.url))('ws');
+const origin='https://halo-test.invalid';
+const cfg=haloConfig({PUBLIC_ORIGIN:origin,GOOGLE_LOGIN:'true',GOOGLE_CLIENT_ID:'synthetic-client',GOOGLE_CLIENT_SECRET:'synthetic-secret',GOOGLE_ID_SECRET:'fixture-id-key-'.repeat(4),SESSION_SECRET:'fixture-session-key-'.repeat(4)});
+const {privateKey,publicKey}=generateKeyPairSync('rsa',{modulusLength:2048});
+const jwk={...publicKey.export({format:'jwk'}),kid:'fixture',alg:'RS256'};
+const encode=v=>Buffer.from(JSON.stringify(v)).toString('base64url');
+function jar(response,base=''){
+ const m=new Map(base.split(/; */).filter(Boolean).map(x=>[x.split('=')[0],x.substring(x.indexOf('=')+1)]));
+ for(const line of response.headers.getSetCookie()){const [nv]=line.split(';'),i=nv.indexOf('=');if(/Max-Age=0(?:;|$)/.test(line))m.delete(nv.slice(0,i));else m.set(nv.slice(0,i),nv.slice(i+1));}
+ return [...m].map(([k,v])=>k+'='+v).join('; ');
+}
+test('authenticated private rooms, original run fences, same-origin relay, session revocation and no writes to other saves',async()=>{
+ const store=openStore(':memory:'),tokens=new Map();
+ const fetchImpl=async(url,opts)=>{
+  if(url===GOOGLE_ENDPOINTS.jwks)return Response.json({keys:[jwk]});
+  if(url===GOOGLE_ENDPOINTS.token){const b=new URLSearchParams(opts.body),t=tokens.get(b.get('code'));if(!t)throw Error('unknown fixture');tokens.delete(b.get('code'));return Response.json({id_token:t});}
+  throw Error('No real Google network');
+ };
+ const auth=createApi(cfg,store,{fetchImpl});
+ const apiGet=(path,cookie='')=>auth(new Request(origin+path,{headers:{Cookie:cookie}}));
+ async function login(sub){
+  const start=await apiGet('/api/auth/google/start'),target=new URL(start.headers.get('location'));
+  const now=Math.floor(Date.now()/1000),h=encode({alg:'RS256',kid:'fixture'}),b=encode({iss:'https://accounts.google.com',aud:cfg.clientId,iat:now,exp:now+3600,sub,nonce:target.searchParams.get('nonce')});
+  tokens.set(sub,h+'.'+b+'.'+sign('RSA-SHA256',Buffer.from(h+'.'+b),privateKey).toString('base64url'));
+  const end=await apiGet('/api/auth/google/callback?code='+sub+'&state='+target.searchParams.get('state'),jar(start));
+  assert.match(end.headers.get('location'),/status=ok/);
+  const cookie=jar(end,jar(start)),scope=(await (await apiGet('/api/save',cookie)).json()).scope;
+  return {cookie,scope};
+ }
+ const service=createHaloCoop(cfg,store,{enabled:true});
+ const server=http.createServer((q,s)=>s.end('fixture'));service.attach(server);
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const port=server.address().port;
+ const peers=[];
+ async function call(ac,path,body,override={}){
+  const headers={Origin:origin, ...(ac?{Cookie:ac.cookie,'X-Halo-Account':ac.scope}:{}),...override};
+  const r=await service.api(new Request(origin+'/api/coop/'+path,{method:body===undefined?'GET':'POST',headers,...(body===undefined?{}:{body:JSON.stringify(body)})}));
+  return {status:r.status,body:await r.json()};
+ }
+ function connect(ac,room,uid=ac.uid){
+  return new Promise((resolve,reject)=>{
+   const ws=new WebSocket('ws://127.0.0.1:'+port+'/api/coop/room/'+room+'?v='+HALO_COOP_BUILD+'&p=1&uid='+uid,{origin,headers:{Host:new URL(origin).host,Cookie:ac.cookie}});
+   const messages=[],waiters=new Set();
+   ws.on('message',raw=>{const msg=JSON.parse(raw);messages.push(msg);for(const f of waiters)f(msg);});
+   const p={ws,messages,wait(match){const old=messages.find(match);if(old)return Promise.resolve(old);return new Promise((ok,bad)=>{const fn=m=>{if(match(m)){waiters.delete(fn);clearTimeout(t);ok(m);}};const t=setTimeout(()=>{waiters.delete(fn);bad(Error('Timed out waiting for message'));},5000);waiters.add(fn);});},send:m=>ws.send(JSON.stringify(m))};
+   ws.once('open',()=>{peers.push(p);resolve(p);});
+   ws.once('error',reject);
+  });
+ }
+ const v={v:HALO_COOP_BUILD,p:1};
+ try{
+  const a=await login('fake-a'),b=await login('fake-b'),c=await login('fake-c'),outsider=await login('fake-d');
+  for(const x of [a,b,c,outsider]){
+   const config=await call(x,'config');assert.equal(config.status,200);assert.equal(config.body.relaySocket,true);
+   x.uid=config.body.self.uid;assert.match(x.uid,/^[a-f0-9]{64}$/);assert.notEqual(x.uid,x.scope);assert.equal(config.body.privateOnly,true);
+  }
+  assert.notEqual(a.uid,b.uid);
+  assert.equal((await call(null,'config')).status,401);
+  assert.equal((await call(a,'rooms',{...v},{Origin:'https://foreign.invalid'})).status,403);
+  assert.equal((await call(a,'rooms',{...v},{'X-Halo-Account':b.scope})).status,409);
+  assert.equal((await call(a,'rooms',{...v,v:'wrong'})).status,409);
+  const create=await call(a,'rooms',{...v,dex:4,mode:'normal',uid:outsider.uid});
+  assert.equal(create.status,201,JSON.stringify(create));const room=create.body.room;
+  assert.equal(create.body.host,a.uid);assert.match(create.body.code,/^[A-F0-9]{12}$/);assert.equal(create.body.public,false);
+  assert.equal((await call(outsider,'room/'+room)).status,403);
+  assert.equal((await call(outsider,'join',{...v,code:'AAAAAAAAAAAA'})).status,403);
+  assert.equal((await call(b,'join',{...v,code:create.body.code,dex:7})).status,200);
+  assert.equal((await call(c,'join',{...v,code:create.body.code,dex:25})).status,200);
+  assert.equal((await call(a,'rooms',{...v})).status,409);
+  const pa=await connect(a,room),pb=await connect(b,room),pc=await connect(c,room);
+  for(const [x,p] of [[a,pa],[b,pb],[c,pc]])assert.equal((await p.wait(m=>m.t==='hello')).uid,x.uid);
+  await pa.wait(m=>m.t==='members'&&m.m.length===3&&m.m.every(q=>q.on));
+  await assert.rejects(connect(outsider,room));
+  await assert.rejects(connect(b,room,a.uid));
+  pa.send({t:'sig',to:b.uid,d:{vr:'offer',cid:'test-cid'}});
+  assert.equal((await pb.wait(m=>m.t==='sig'&&m.d.vr==='offer')).f,a.uid);
+  pb.send({t:'sig',to:a.uid,d:{vr:'ack',cid:'test-cid'}});
+  assert.equal((await pa.wait(m=>m.t==='sig'&&m.d.vr==='ack')).f,b.uid);
+  const ctl=JSON.stringify({k:'~hello',fixture:1});
+  pa.send({t:'relay',to:b.uid,channel:'ctl',d:ctl});
+  assert.deepEqual(await pb.wait(m=>m.t==='relay'),{t:'relay',f:a.uid,channel:'ctl',d:ctl});
+  pb.send({t:'relay',to:c.uid,channel:'ctl',d:ctl});
+  assert.equal((await pb.wait(m=>m.t==='error'&&m.why==='bad-target')).why,'bad-target');
+  const t=await call(a,'turn?room='+room,{});assert.equal(t.status,200);assert.deepEqual(t.body.iceServers,[]);
+  const view=await call(a,'room/'+room);const revision=view.body.revision;
+  assert.equal((await call(b,'room/'+room+'/lobby',{...v,revision,public:true})).status,403);
+  assert.equal((await call(a,'room/'+room+'/lobby',{...v,revision:revision-1,ready:true})).status,409);
+  for(const x of [a,b,c])assert.equal((await call(x,'room/'+room+'/lobby',{...v,revision,ready:true})).status,200);
+  const cfgReply=(await call(a,'config')).body,roomPath='room/'+room+'/mega',prep={...v,mv:'coop-mega/1',op:'prepare',key:'ord-'+ 'a'.repeat(32),revision,configVersion:cfgReply.version};
+  assert.equal((await call(b,roomPath,prep)).status,403);
+  const prepared=await call(a,roomPath,prep);assert.equal(prepared.status,200,JSON.stringify(prepared));const runId=prepared.body.run.id;
+  const committed=await call(a,roomPath,{...v,mv:'coop-mega/1',op:'commit-run',runId});
+  assert.equal(committed.status,200,JSON.stringify(committed));assert.equal(committed.body.run.id,runId);assert.equal(committed.body.members.length,3);
+  const state=JSON.stringify({k:'f',ev:[],fixture:'x'.repeat(100000)});
+  pa.send({t:'relay',to:b.uid,channel:'state',d:state});assert.equal((await pb.wait(m=>m.t==='relay'&&m.channel==='state')).d,state);
+  assert.equal((await call(a,roomPath,{...v,mv:'coop-mega/1',op:'finish-run',runId})).status,200);
+  assert.equal((await call(b,'room/'+room+'/leave',{})).status,200);
+  assert.equal((await call(b,'room/'+room)).status,403);
+  const logout=await auth(new Request(origin+'/api/auth/logout',{method:'POST',headers:{Cookie:c.cookie,Origin:origin,'X-Halo-Account':c.scope}}));
+  assert.equal(logout.status,200);
+  const closed=new Promise(ok=>pc.ws.once('close',ok));pc.send({t:'ping',at:10});assert.equal(await closed,4003);
+  assert.equal((await call(c,'config')).status,401);
+  assert.equal((await call(a,'room/'+room+'/leave',{})).status,200);
+  assert.equal((await call(a,'room/'+room)).status,404);
+  for(const x of [a,b,outsider])assert.equal((await (await apiGet('/api/save',x.cookie)).json()).rev,0);
+ }finally{
+  service.close();for(const p of peers)p.ws.terminate();await new Promise(r=>server.close(r));store.close();
+ }
+});

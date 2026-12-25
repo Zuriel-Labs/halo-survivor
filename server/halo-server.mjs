@@ -6,9 +6,10 @@ import {statSync,createReadStream,realpathSync} from 'node:fs';
 import {haloConfig,MAX_SAVE_BYTES} from './halo-google.mjs';
 import {openStore} from './halo-store.mjs';
 import {createApi} from './halo-api.mjs';
+import {createHaloCoop} from './halo-coop.mjs';
 const cfg=haloConfig(process.env), root=realpathSync(process.env.STATIC_ROOT||process.cwd());
 const store=openStore(process.env.SQLITE_PATH||'/data/halo.sqlite');
-const api=createApi(cfg,store), port=Number(process.env.PORT||8080);
+const api=createApi(cfg,store), coop=createHaloCoop(cfg,store,{enabled:process.env.HALO_COOP_ENABLED==='true'}), port=Number(process.env.PORT||8080);
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.woff2':'font/woff2','.woff':'font/woff','.ttf':'font/ttf','.mp3':'audio/mpeg','.ogg':'audio/ogg','.wav':'audio/wav','.ico':'image/x-icon','.webmanifest':'application/manifest+json','.txt':'text/plain; charset=utf-8'};
 const allowRoots=new Set(['assets','css','js','tiles-r2','art','artist','balloon-battle','balloon-r3','wiki']);
 const allowFiles=new Set(['index.html','manifest.webmanifest','sw.js','favicon.ico','version.json','public-flags.json','privacy.html','LICENSE','NOTICE','CREDITS.md']);
@@ -29,7 +30,7 @@ const server=http.createServer(async(req,res)=>{
       for(const [k,v] of Object.entries(req.headers)){if(v!==undefined)headers.set(k,Array.isArray(v)?v.join('; '):v);}
       const method=req.method||'GET';
       const request=new Request(origin+u.pathname+u.search,{method,headers,...(['GET','HEAD'].includes(method)?{}:{body:Buffer.concat(parts)})});
-      const response=await api(request);
+      const response=await (u.pathname.startsWith('/api/coop/')?coop.api(request):api(request));
       const out={...security};
       for(const [k,v] of response.headers){if(k!=='set-cookie')out[k]=v;}
       const cookies=response.headers.getSetCookie();if(cookies.length)out['Set-Cookie']=cookies;
@@ -52,5 +53,6 @@ const server=http.createServer(async(req,res)=>{
     if(req.method==='HEAD')res.end();else createReadStream(path).pipe(res);
   }catch{if(!res.headersSent)reply(res,404,'Not found');else res.end();}
 });
+coop.attach(server);
 server.listen(port,'0.0.0.0',()=>console.log('Halo self-hosted server listening; Google sign-in '+(cfg.enabled?'enabled':'disabled')));
-for(const sig of ['SIGINT','SIGTERM'])process.on(sig,()=>server.close(()=>{store.close();process.exit(0);}));
+for(const sig of ['SIGINT','SIGTERM'])process.on(sig,()=>{coop.close();server.close(()=>{store.close();process.exit(0);});});
