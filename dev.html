@@ -136,9 +136,10 @@ if (screen.orientation && screen.orientation.addEventListener) screen.orientatio
 <div id="rotate" class="hidden" role="dialog" aria-modal="true" aria-labelledby="rotate-title"><div class="box center"><div id="rotate-ico">↻</div><h2 id="rotate-title"><span data-i18n="html.f6b66f5f81">Rotate your phone</span></h2><p class="sub"><span data-i18n="html.c99840217c">Play in landscape.</span></p><button type="button" class="btn gold hidden" id="rotate-fullscreen" data-i18n="rotate.fullscreen">Play fullscreen</button></div></div>
 <script>PT_CHECK_ORIENTATION();</script>
 <script>/* This instance never uses the upstream live account/game APIs. */
-const haloFetch=window.fetch.bind(window),haloAccountApi=new Set(['/api/config','/api/save','/api/auth/logout']);
+const haloFetch=window.fetch.bind(window),haloAccountApi=new Set(['/api/config','/api/save','/api/auth/logout','/api/coop/config','/api/coop/rooms','/api/coop/join','/api/coop/turn','/api/coop/hoststats']);
+const haloRoomApi=/^\/api\/coop\/room\/[a-f0-9]{32}(?:\/(?:join|leave|lobby|mega))?$/;
 window.fetch=(input,init)=>{let url;try{url=new URL(typeof input==='string'||input instanceof URL?input:input.url,location.href);}catch{return haloFetch(input,init);}
-if(url.origin!==location.origin||(url.pathname.startsWith('/api/')&&!haloAccountApi.has(url.pathname)))return Promise.resolve(new Response('{"ok":false,"error":"instance-service-unavailable"}',{status:503,headers:{'Content-Type':'application/json'}}));return haloFetch(input,init);};</script>
+if(url.origin!==location.origin||(url.pathname.startsWith('/api/')&&!haloAccountApi.has(url.pathname)&&!haloRoomApi.test(url.pathname)))return Promise.resolve(new Response('{"ok":false,"error":"instance-service-unavailable"}',{status:503,headers:{'Content-Type':'application/json'}}));return haloFetch(input,init);};</script>
 <script src="js/core/lang-boot.js"></script>
 <script>
 (function () {
