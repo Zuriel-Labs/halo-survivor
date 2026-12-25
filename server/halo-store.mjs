@@ -1,6 +1,7 @@
 // Minimal halo-specific SQLite adapter. Revision compare-and-swap is atomic;
 // no user-supplied identity is used, only verified OAuth-session account IDs.
 import { DatabaseSync } from 'node:sqlite';
+import { MAX_SAVE_BYTES } from './halo-google.mjs';
 // Preserve the account-wide field when a same-profile pre-0.3.18 client
 // writes a freshly revisioned save. Reset/new profile identity is not merged.
 const ARMOR_CAPS={hp:10,atk:10,spd:8,cd:8,def:8,regen:5,magnet:6,xp:8,coins:8,crit:10};
@@ -38,7 +39,9 @@ export function openStore(path) {
     write(account,save,expected,now) {
       const prior=expected>0?read.get(account):null;
       const next=prior?.rev===expected?preserveArmor(save,JSON.parse(prior.save)):save;
-      const result=expected===0?insert.run(account,JSON.stringify(next),now):update.run(JSON.stringify(next),now,account,expected);
+      const serialized=JSON.stringify(next);
+      if(Buffer.byteLength(serialized)>MAX_SAVE_BYTES)return false; // Keep the existing saved-data cap after compatibility merge.
+      const result=expected===0?insert.run(account,serialized,now):update.run(serialized,now,account,expected);
       return result.changes===1;
     },
     createSession(hash,account,expires,now) {
