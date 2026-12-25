@@ -2448,7 +2448,7 @@ G.CoopUIProvider = (() => {
   /* Open the co-op lobby after the config gate and build check. Returns a status code the caller can act on.
      This is the product consumer of the gate, of the update-required modal and of G.CoopUI.attach. */
   async function openLobby(host) {
-    const cfg = await loadConfig();
+    const cfg = await loadConfig(true);
     const gate = configGate(cfg);
     if (!gate.enabled || !gate.allowed) return { status: 'beta-closed' };
     if (gate.build === 'mismatch') { showUpdateRequired(); return { status: 'build-mismatch' }; }

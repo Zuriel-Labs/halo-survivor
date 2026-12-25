@@ -5,7 +5,7 @@
    the combined integration loads this file (reports/HOOK-UI-entry.md) and nothing else is needed. */
 G.CoopUIEntry = (() => {
   const L = key => G.L('coop.ui.' + key);
-  let button = null, host = null, busy = false, status = 'idle', gate = null, session = null, subscribed = false;
+  let button = null, host = null, busy = false, status = 'idle', gate = null, session = null, subscribed = null;
 
   function provider() { return G.CoopUIProvider && typeof G.CoopUIProvider.openLobby === 'function' ? G.CoopUIProvider : null; }
 
@@ -77,8 +77,8 @@ G.CoopUIEntry = (() => {
       status = result.status;
       if (result.status === 'ok') {
         session = result.session || null;
-        if (session && !subscribed) {
-          subscribed = true;
+        if (session && subscribed !== session) {
+          subscribed = session;
           session.on('members', syncRoom);
           session.on('end', syncRoom);
         }
