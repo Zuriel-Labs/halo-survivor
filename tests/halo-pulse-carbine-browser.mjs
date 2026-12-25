@@ -90,4 +90,3 @@ try{for(const [viewport,touch] of [[{width:1280,height:800},false],[{width:1024,
  assert.deepEqual(issues,[]);reports.push({viewport,touch,report});await c.close();
 }await writeFile(resolve(out,'report.json'),JSON.stringify(reports,null,2));console.log('PASS native two-viewport cast, progression, preserved damage/range, straight shots, ghost cleanup, Atlas icon/stat and actual burst screenshots');
 }finally{await browser.close();}
-
