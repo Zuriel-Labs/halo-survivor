@@ -247,3 +247,9 @@ html:not(.ui-v2) #scr-menu .mg-play-row>.menu-item.mg-random {
    result. Short landscape retains a fully usable scroll when needed. */
 #pull-fx #pull-close,#pull-fx #pull-skip{position:static;flex-shrink:0;align-self:center;}
 #pull-fx::before,#pull-fx::after{flex-shrink:0;}
+@media(max-height:520px) and (max-width:759px){
+  #pull-fx{padding:12px 6px 6px;gap:6px;}
+  /* All ten numbered tray compartments remain visible together at 568×320;
+     the result cards and Continue remain below in normal scroll flow. */
+  #pull-fx #slot{width:min(400px,calc(100vw - 16px),calc(114vh - 28px));}
+}
