@@ -1122,7 +1122,7 @@ G.CoopUIProvider = (() => {
        */
     let intentInflight = null;
     function runIntent(work, { mayReconcile = false } = {}) {
-      if (G.Server?.on !== true) return Promise.resolve(fail('signed-out'));
+      if (!(configCache?.privateOnly === true && configCache?.beta?.allowed === true && G.HaloAccount?.signedIn === true) && G.Server?.on !== true) return Promise.resolve(fail('signed-out'));
       if (intentInflight) return intentInflight;
       const intentEpoch = hydrationEpoch;
       const run = (async () => {
