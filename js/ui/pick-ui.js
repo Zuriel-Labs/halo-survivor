@@ -121,8 +121,8 @@ G.PickUI = (() => {
         html: itemCard(o.id, pl, i, `<div class="price ${pl.coins >= o.price ? 'ok' : 'no'}">${o.sold ? G.L('obj.sold') : G.L('eco.goldN', o.price)}</div>`),
         onClick: () => h.buy(i)
       })),
-      [{ label: G.L('obj.refresh', refresh) + ' · <kbd>R</kbd>', key: 'KeyR', disabled: pl.coins < refresh, onClick: h.refresh },
-       { label: G.L('obj.leave') + ' · <kbd>Esc</kbd>', key: 'Escape', gold: true, onClick: () => { close(); h.leave(); } }]);
+      [{ label: G.L('obj.refresh', refresh) + '<span class="halo-key-guide"> · <kbd>R</kbd></span>', key: 'KeyR', disabled: pl.coins < refresh, onClick: h.refresh },
+       { label: G.L('obj.leave') + '<span class="halo-key-guide"> · <kbd>Esc</kbd></span>', key: 'Escape', gold: true, onClick: () => { close(); h.leave(); } }]);
   }
 
   /* Ditto: copy one owned item (not at its max). */

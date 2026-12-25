@@ -23,7 +23,7 @@ G.CastUI = (() => {
     ctx.font = F(800, 9);
     ctx.textAlign = 'left';
     ctx.fillStyle = col;
-    ctx.fillText(String(i + 1), x + 4, y + 10);
+    const key=G.InputHints?.label('toggle'+(i+1),String(i+1),'')??String(i+1);if(key)ctx.fillText(key,x+4,y+10,Math.max(15,S/2-4));
     // Badge in the top-right corner: A when firing, OFF when switched off, 10 for a dash waiting for 10:00.
     if (m.kind !== 'orbit') {
       const label = G.L('cast.badge.' + st);
@@ -43,7 +43,7 @@ G.CastUI = (() => {
     if (!el) return;
     const slots = pl ? pl.slots.map((g, i) => ({ g, i })).filter(x => x.g.length && x.g[0].kind !== 'orbit') : [];
     if (!slots.length) { el.innerHTML = ''; return; }
-    el.innerHTML = `<h3 class="cast-title">${esc(G.L('cast.title'))}</h3><p class="note">${esc(G.L('cast.help'))}</p>` +
+    el.innerHTML = `<h3 class="cast-title">${esc(G.L('cast.title'))}</h3><p class="note" data-halo-guide-text="cast">${esc(G.InputHints?.text('cast')||G.L('cast.help'))}</p>` +
       slots.map(({ g, i }) => {
         const on = G.CastMode.state(g[0]) === 'auto';
         return `<div class="cast-row"><span class="cast-name">${i + 1} · ${esc(g.map(m => (G.MegaSignatures?.view(pl, m) || m).name).join(' + '))}</span><div class="chips">` +

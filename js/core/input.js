@@ -2,6 +2,57 @@
  * Semantic actions (contract v1): action(name) is true during the frame the action was triggered by any device.
  * Gamepad presses never become keyboard events: tap(code) also reports the semantic gamepad action that the
  * existing game loop reads through that code, so current callers keep working until they move to action(). */
+/* Guide presentation follows the last intentional input, independently of
+ * touch hit geometry or connected device count. Never synthesizes actions. */
+G.InputHints=(()=>{
+  let mode='keyboard',lastNonController='keyboard',lastTouch=-Infinity,lastMouse=null;
+  const key=(action)=>G.Gamepad?.labelFor(action)||'—';
+  function text(kind){
+    if(kind==='run')return mode==='controller'
+      ?G.L('halo.input.run.pad',key('dash'),key('interact'),key('map'),key('pause'))
+      :mode==='touch'?G.L('ui.21a49ae8d6'):G.L('ui.06b76b6c82');
+    if(kind==='map')return mode==='controller'?G.L('halo.input.map.pad',key('map'),key('back')):mode==='touch'?G.L('halo.input.map.touch'):G.L('life.map.hint');
+    if(kind==='cast')return mode==='controller'?G.L('halo.input.cast.pad',[1,2,3,4].map(i=>key('toggle'+i)).join(' / ')):mode==='touch'?G.L('halo.input.cast.touch'):G.L('cast.help');
+    if(kind==='choice')return G.L('halo.input.choice.pad',key('confirm'),key('back'));
+    return '';
+  }
+  function sync(){
+    if(!document.body)return;
+    document.body.dataset.inputGuide=mode;
+    if(mode!=='controller')document.body.classList.remove('gp-active');
+    if(!G.HaloLocales?.has('halo.input.map.touch'))return;
+    for(const el of document.querySelectorAll('[data-halo-guide-text]')){
+      const value=text(el.dataset.haloGuideText);
+      if(el.textContent!==value)el.textContent=value;
+    }
+    G.SelectionKeys?.schedule();
+  }
+  function note(next){
+    if(next!=='controller')lastNonController=next;
+    if(mode===next)return;
+    mode=next;sync();
+    dispatchEvent(new CustomEvent('halo-input-guide',{detail:{mode}}));
+  }
+  function disconnect(){if(mode==='controller')note(lastNonController);}
+  function pointer(e){
+    if(!e.isTrusted)return;
+    if(e.pointerType==='touch'||e.pointerType==='pen'){
+      if(e.type==='pointerdown'){lastTouch=performance.now();lastMouse=null;note('touch');}
+      return;
+    }
+    if(e.pointerType!=='mouse'||e.sourceCapabilities?.firesTouchEvents)return;
+    if(e.sourceCapabilities==null&&performance.now()-lastTouch<700)return;
+    if(e.type==='pointerdown'){lastMouse=[e.clientX,e.clientY];note('keyboard');return;}
+    if(!lastMouse){lastMouse=[e.clientX,e.clientY];return;}
+    if(Math.hypot(e.clientX-lastMouse[0],e.clientY-lastMouse[1])>=12){lastMouse=[e.clientX,e.clientY];note('keyboard');}
+  }
+  addEventListener('keydown',e=>{if(e.isTrusted&&!e.repeat&&!e.isComposing&&!['Shift','Alt','Control','Meta'].includes(e.key))note('keyboard');},true);
+  addEventListener('pointerdown',pointer,{capture:true,passive:true});
+  addEventListener('pointermove',pointer,{capture:true,passive:true});
+  addEventListener('touchstart',e=>{if(e.isTrusted){lastTouch=performance.now();lastMouse=null;note('touch');}},{capture:true,passive:true});
+  document.addEventListener('DOMContentLoaded',sync,{once:true});
+  return {get mode(){return mode;},note,disconnect,sync,text,label:(action,keyboard,touch='')=>mode==='controller'?key(action):mode==='touch'?touch:keyboard,padButton:i=>G.Gamepad?.label(i)||'—'};
+})();
 G.Input = (() => {
   const down = new Set(), suppressed = new Set();
   const pressed = new Set();   // Clear every frame.

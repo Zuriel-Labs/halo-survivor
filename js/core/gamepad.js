@@ -58,6 +58,7 @@ G.Gamepad = (() => {
   let owner = null;           // { index, id, family }
   let held = new Array(BUTTONS).fill(false);
   let latched = new Set();    // Buttons that must be released before they may fire again.
+  let hintAxis=false;
   let axisV = [0, 0], lastPoll = -1e9, lastCtx = 'game', ownerIdleSince = 0;
   let nav = { dir: '', next: 0 }, stickDir = '', lastScroll = -1e9;
   let capture = null;         // Remap capture callback for the next button press.
@@ -108,16 +109,16 @@ G.Gamepad = (() => {
     }
     b[action] = [button];
     if (!consistent(b)) { cfg.bindings = clone(DEFAULTS); save(); return false; }
-    save();
+    save();G.InputHints?.sync();
     return true;
   }
   function resetBindings() {
     cfg.bindings = clone(DEFAULTS);
     save();
     latchAll();
-    emit('reset', {});
+    G.InputHints?.sync();emit('reset', {});
   }
-  function setPrompts(p) { if (['auto', 'ps', 'xbox'].includes(p)) { cfg.prompts = p; save(); } }
+  function setPrompts(p) { if (['auto', 'ps', 'xbox'].includes(p)) { cfg.prompts = p; save();G.InputHints?.sync(); } }
   function setDeadzone(z) { if (DEADZONES.includes(z)) { cfg.deadzone = z; save(); } }
 
   // Device identification.
@@ -186,7 +187,7 @@ G.Gamepad = (() => {
     axisV = [0, 0];
     nav = { dir: '', next: 0 };
     stickDir = '';
-    resetSince = 0;
+    resetSince = 0; hintAxis=false;
   }
   function release(reason) {
     if (!owner) return;
@@ -194,6 +195,7 @@ G.Gamepad = (() => {
     owner = null;
     clearState();
     if (G.Input && G.Input.releaseGamepad) G.Input.releaseGamepad();
+    G.InputHints?.disconnect();
     emit('owner', { owner: null, was, reason });
   }
 
@@ -203,6 +205,8 @@ G.Gamepad = (() => {
     // The claiming press is consumed: hold every currently pressed button until it is released.
     for (let i = 0; i < BUTTONS; i++) if (isDown(s, i, false)) { held[i] = true; latched.add(i); }
     ownerIdleSince = now;
+    // Claim itself requires a physical button or firm stick push.
+    hintAxis=Math.hypot(s.x,s.y)>Math.max(.45,cfg.deadzone+.12);G.InputHints?.note('controller');
     if (G.Input && G.Input.releaseGamepad) G.Input.releaseGamepad();
     emit('owner', { owner: Object.assign({}, owner) });
   }
@@ -265,6 +269,11 @@ G.Gamepad = (() => {
     const dx = (dpadDown(DPAD.right) ? 1 : 0) - (dpadDown(DPAD.left) ? 1 : 0), dy = (dpadDown(DPAD.down) ? 1 : 0) - (dpadDown(DPAD.up) ? 1 : 0);
     const st = stick(s.x, s.y);
     const menu = ctx === 'ui' || ctx === 'overlay';
+    const movement=menu?Math.hypot(s.rx,s.ry):Math.hypot(s.x,s.y);
+    const intentional=movement>Math.max(.45,cfg.deadzone+.12);
+    if(edges.length>0||(intentional&&!hintAxis))G.InputHints?.note('controller');
+    if(intentional)hintAxis=true;
+    else if(movement<Math.max(.25,cfg.deadzone+.04))hintAxis=false;
     if (menu) axisV = [0, 0];
     else if (dx || dy) { const m = Math.hypot(dx, dy); axisV = [dx / m, dy / m]; }
     else axisV = st;

@@ -535,12 +535,14 @@ G.MapObj = (() => {
 
   /* Small key cap "E" above the object in reach. */
   function keyCap(ctx, x, y, now) {
-    const s = 14, yy = Math.round(y + Math.sin(now * 5) * 1.5);
+    if(G.InputHints?.mode==='touch')return;
+    const hint=G.InputHints?.label('interact','E')||'E';ctx.font='700 10px Pixelify, monospace';
+    const s = Math.max(14,Math.ceil(ctx.measureText(hint).width+6)), yy = Math.round(y + Math.sin(now * 5) * 1.5);
     ctx.globalAlpha = 1;
     ctx.fillStyle = 'rgba(16,24,42,.9)'; ctx.fillRect(Math.round(x - s / 2), yy - s, s, s);
     ctx.strokeStyle = '#ffd23f'; ctx.lineWidth = 1.5; ctx.strokeRect(Math.round(x - s / 2) + 0.5, yy - s + 0.5, s - 1, s - 1);
     ctx.font = '700 10px Pixelify, monospace'; ctx.textAlign = 'center'; ctx.fillStyle = '#ffd23f';
-    ctx.fillText('E', x, yy - 3);
+    ctx.fillText(hint, x, yy - 3);
   }
 
   /* Screen layer after the HUD: the difficulty badge under the clock and, on touch screens, the E button. */
@@ -568,7 +570,7 @@ G.MapObj = (() => {
     ctx.fillStyle = 'rgba(10,16,28,.72)'; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill();
     ctx.lineWidth = 3; ctx.strokeStyle = '#ffd23f'; ctx.stroke();
     ctx.font = '800 18px Pixelify, monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#ffd23f';
-    ctx.fillText('E', x, y + 1);
+    ctx.fillText(G.InputHints?.label('interact','E','◎')||'◎',x,y+1,36);
     ctx.restore();
     G.Touch.addButton(x - r, y - r, r * 2, r * 2, pressE, 6);
   }

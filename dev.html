@@ -127,7 +127,7 @@ if (screen.orientation && screen.orientation.addEventListener) screen.orientatio
 <link rel="preload" as="image" href="assets/clan-emblems/emblem-06-crown.png">
 <link rel="stylesheet" href="css/mega-pack2.css">
 <link rel="stylesheet" href="css/ui-v2.css">
-<link rel="stylesheet" href="css/halo-alpha.css?v=halo-0317-1">
+<link rel="stylesheet" href="css/halo-alpha.css?v=halo-0319-1">
 </head>
 <body>
 
@@ -581,9 +581,9 @@ if(url.origin!==location.origin||(url.pathname.startsWith('/api/')&&!haloAccount
     <div id="cards" class="cards"></div>
     <p id="lvl-ban-note" class="note hidden"></p>
     <div class="row lvl-tools">
-    <button id="lvl-reroll" class="btn small ghost hidden" data-sfx="none" style="margin-top:10px"><span data-i18n="html.65a36d54e2"></span><span id="lvl-rr-n">1</span>) · <kbd><span data-i18n="html.06576556d1"></span></kbd></button>
-    <button id="lvl-skip" class="btn small ghost hidden" data-sfx="none" style="margin-top:10px"><span data-i18n="eco.skip"></span> +<span id="lvl-skip-g">0</span> <span class="gold-ic"></span> (<span id="lvl-skip-n">0</span>) · <kbd>S</kbd></button>
-    <button id="lvl-ban" class="btn small ghost hidden" data-sfx="none" style="margin-top:10px"><span data-i18n="eco.ban"></span> (<span id="lvl-ban-n">0</span>) · <kbd>B</kbd></button>
+    <button id="lvl-reroll" class="btn small ghost hidden" data-sfx="none" style="margin-top:10px"><span data-i18n="html.65a36d54e2"></span><span id="lvl-rr-n">1</span>)<span class="halo-key-guide"> · <kbd><span data-i18n="html.06576556d1"></span></kbd></span></button>
+    <button id="lvl-skip" class="btn small ghost hidden" data-sfx="none" style="margin-top:10px"><span data-i18n="eco.skip"></span> +<span id="lvl-skip-g">0</span> <span class="gold-ic"></span> (<span id="lvl-skip-n">0</span>)<span class="halo-key-guide"> · <kbd>S</kbd></span></button>
+    <button id="lvl-ban" class="btn small ghost hidden" data-sfx="none" style="margin-top:10px"><span data-i18n="eco.ban"></span> (<span id="lvl-ban-n">0</span>)<span class="halo-key-guide"> · <kbd>B</kbd></span></button>
     </div>
     <p id="lvl-wait" class="note hidden"></p>
   </div>
@@ -627,7 +627,7 @@ if(url.origin!==location.origin||(url.pathname.startsWith('/api/')&&!haloAccount
 <section id="scr-pause" class="scr dim hidden">
   <div class="box center" style="width:min(580px,100%)">
     <h2><span data-i18n="html.77b70c3e48"></span></h2>
-    <p class="sub kbd-hint"><span data-i18n="html.06b76b6c82"></span></p>
+    <p class="sub"><span data-halo-guide-text="run"></span></p>
     <p class="sub touch-hint"><span data-i18n="html.eb3f519c10"></span></p>
     <p id="pause-coop" class="note hidden"><span data-i18n="html.bb252ebea2"></span></p>
     <div id="pause-stats"></div>
@@ -652,8 +652,8 @@ if(url.origin!==location.origin||(url.pathname.startsWith('/api/')&&!haloAccount
     <div id="over-eco" class="over-eco"></div>
     <div id="over-rank" class="over-rank"></div>
     </div>
-    <div class="row over-btns"><button id="btn-over-menu" class="btn ghost"><span data-i18n="end.menu"></span> · <kbd>Esc</kbd></button>
-    <button id="btn-again" class="btn gold"><span data-i18n="end.again"></span> · <kbd>Enter</kbd></button><button id="btn-share" class="btn hidden" type="button" data-i18n="tg.share"></button></div>
+    <div class="row over-btns"><button id="btn-over-menu" class="btn ghost"><span data-i18n="end.menu"></span><span class="halo-key-guide"> · <kbd>Esc</kbd></span></button>
+    <button id="btn-again" class="btn gold"><span data-i18n="end.again"></span><span class="halo-key-guide"> · <kbd>Enter</kbd></span></button><button id="btn-share" class="btn hidden" type="button" data-i18n="tg.share"></button></div>
   </div>
 </section>
 
@@ -709,7 +709,7 @@ if(url.origin!==location.origin||(url.pathname.startsWith('/api/')&&!haloAccount
   <div class="box map-box pt-frame">
     <div class="row between"><h2 id="map-title" data-i18n="life.map.title"></h2><button id="map-close" class="btn small" type="button" data-i18n="life.close"></button></div>
     <div class="map-wrap"><div class="map-stage"><canvas id="map-canvas" width="300" height="300"></canvas></div><ul id="map-legend" class="map-legend"></ul></div>
-    <p class="sub map-hint" data-i18n="life.map.hint"></p>
+    <p class="sub map-hint" data-halo-guide-text="map"></p>
     <p class="sub map-pick" data-i18n="life.map.pick"></p>
   </div>
 </section>
@@ -717,7 +717,7 @@ if(url.origin!==location.origin||(url.pathname.startsWith('/api/')&&!haloAccount
 <script defer src="js/core/util.js"></script>
 <script defer src="js/core/proto-config.js?v=halo-0.3.1-alpha-1"></script>
 <script defer src="js/core/i18n.js"></script>
-<script defer src="js/data/halo-locales.js?v=halo-0318-1"></script>
+<script defer src="js/data/halo-locales.js?v=halo-0319-1"></script>
 <script defer src="js/data/halo-combat-locales.js?v=halo-039-1"></script>
 <script defer src="js/data/lang-en.js"></script>
 <script defer src="js/data/lang-desktop-download.js"></script>
@@ -815,8 +815,8 @@ if(url.origin!==location.origin||(url.pathname.startsWith('/api/')&&!haloAccount
 <script defer src="js/ui/discord-link-ui.js"></script>
 <script defer src="js/ui/social-follow-ui.js"></script>
 <script defer src="js/data/halo-audio.js?v=pristine-02"></script>
-<script defer src="js/core/input.js?v=halo-034-1"></script>
-<script defer src="js/core/gamepad.js?v=halo-0317-1"></script>
+<script defer src="js/core/input.js?v=halo-0319-1"></script>
+<script defer src="js/core/gamepad.js?v=halo-0319-1"></script>
 <script defer src="js/core/touch.js"></script>
 <script defer src="js/core/sprites.js?v=halo-0.3.0-final-4"></script>
 <script defer src="js/core/camera.js"></script>
@@ -1058,7 +1058,7 @@ if(url.origin!==location.origin||(url.pathname.startsWith('/api/')&&!haloAccount
 <script defer src="js/data/lang-en-dex-mega.js"></script>
 <script defer src="js/ui/mega-menu-ui.js"></script>
 <script defer src="js/systems/balls.js"></script>
-<script defer src="js/systems/map-objects.js?v=halo-032-1"></script>
+<script defer src="js/systems/map-objects.js?v=halo-0319-1"></script>
 <script defer src="js/systems/rift.js?v=halo-039-1"></script>
 <script defer src="js/data/boss-final.js"></script>
 <script defer src="js/systems/boss-encounter.js"></script>
@@ -1095,18 +1095,18 @@ if(url.origin!==location.origin||(url.pathname.startsWith('/api/')&&!haloAccount
 <script defer src="js/ui/sc-fusion-tab.js?v=halo-035-1"></script>
 <!-- Interface. -->
 <script defer src="js/ui/icons.js"></script>
-<script defer src="js/ui/ui.js?v=halo-0317-1"></script>
+<script defer src="js/ui/ui.js?v=halo-0319-1"></script>
 <script defer src="js/ui/top3-badge.js"></script>
-<script defer src="js/ui/cast-ui.js"></script>
+<script defer src="js/ui/cast-ui.js?v=halo-0319-1"></script>
 <script defer src="js/ui/hud-band.js"></script>
-<script defer src="js/ui/hud.js?v=halo-0310-1"></script>
-<script defer src="js/ui/hud-map.js?v=halo-035-1"></script>
+<script defer src="js/ui/hud.js?v=halo-0319-1"></script>
+<script defer src="js/ui/hud-map.js?v=halo-0319-1"></script>
 <script defer src="js/ui/ko-mega-ui.js"></script>
 <script defer src="js/ui/ko-mega-fx.js"></script>
 <script defer src="js/ui/map-legend.js"></script>
-<script defer src="js/ui/hud-eco.js"></script>
+<script defer src="js/ui/hud-eco.js?v=halo-0319-1"></script>
 <script defer src="js/ui/item-icons.js"></script>
-<script defer src="js/ui/pick-ui.js?v=halo-032-1"></script>
+<script defer src="js/ui/pick-ui.js?v=halo-0319-1"></script>
 <script defer src="js/systems/evo-branch.js"></script>
 <script defer src="js/ui/lab-ui.js?v=halo-0318-1"></script>
 <script defer src="js/ui/start-move-ui.js"></script>
@@ -1221,7 +1221,7 @@ if(url.origin!==location.origin||(url.pathname.startsWith('/api/')&&!haloAccount
 <script defer src="js/data/halo-arsenal-icons.js?v=halo-0312-1"></script>
 <script defer src="js/data/halo-item-descriptions.js?v=description-01"></script>
 <script defer src="js/data/halo-weapon-descriptions.js?v=halo-0312-1"></script>
-<script defer src="js/data/halo-release.js?v=halo-0318-1"></script>
+<script defer src="js/data/halo-release.js?v=halo-0319-1"></script>
 <script defer src="js/entities/halo-attack-art.js?v=halo-0312-1"></script>
 <script defer src="js/entities/halo-turret-art.js?v=halo-0.3.1-alpha-1"></script>
 <script defer src="js/ui/halo-support-art.js?v=support-02"></script>
@@ -1229,7 +1229,7 @@ if(url.origin!==location.origin||(url.pathname.startsWith('/api/')&&!haloAccount
 <script defer src="js/systems/solo-run-codec.js"></script>
 <script defer src="js/systems/solo-run.js"></script>
 <script defer src="js/halo-account.js?v=halo-038-1"></script>
-<script defer src="js/main.js?v=halo-0318-1"></script>
+<script defer src="js/main.js?v=halo-0319-1"></script>
 <!-- scripts:end -->
 </body>
 </html>

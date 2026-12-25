@@ -297,3 +297,23 @@ html:not(.ui-v2) #scr-menu .mg-play-row>.menu-item.mg-random {
   .halo-paged .card-details{min-width:28px!important;width:28px!important;min-height:28px!important;height:28px!important;padding:4px!important}
 }
 body.touch :is(#cards,#pick-cards,#item-cards,#bond-cards).halo-paged > .card > .key{display:block!important}
+
+/* Input mode changes guide labels only, never the body.touch layout or native hit regions. */
+body[data-input-guide="controller"] kbd,
+body[data-input-guide="touch"] kbd,
+body[data-input-guide="controller"] .kbd-hint,
+body[data-input-guide="touch"] .kbd-hint,
+body[data-input-guide="controller"] :is(#cards,#pick-cards,#item-cards,#bond-cards)>.card>.key,
+body[data-input-guide="touch"] :is(#cards,#pick-cards,#item-cards,#bond-cards)>.card>.key{display:none!important}
+body[data-input-guide="keyboard"] :is(#cards,#pick-cards,#item-cards,#bond-cards)>.card>.key,
+body.touch[data-input-guide="keyboard"] kbd,
+body.touch[data-input-guide="keyboard"] .halo-choice-kbd,
+body.touch[data-input-guide="keyboard"] .kbd-hint{display:initial!important}
+body[data-input-guide="keyboard"] .halo-paged>.card[data-halo-page-dir]::after,
+body[data-input-guide="touch"] .halo-paged>.card[data-halo-page-dir]::after{display:none!important}
+body[data-input-guide="controller"] .halo-paged>.card[data-halo-page-dir]::after{font-size:16px}
+.halo-input-choice-guide{margin:3px 0 6px!important;font-size:12px;flex:none}
+
+body[data-input-guide="controller"] .halo-key-guide,body[data-input-guide="touch"] .halo-key-guide{display:none!important}
+body[data-input-guide="controller"] :is(#cards,#pick-cards,#item-cards,#bond-cards).halo-paged>.card>.key,
+body[data-input-guide="touch"] :is(#cards,#pick-cards,#item-cards,#bond-cards).halo-paged>.card>.key{display:none!important}

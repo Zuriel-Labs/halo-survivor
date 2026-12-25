@@ -906,7 +906,7 @@ G.HUD = (() => {
       ctx.strokeStyle = C.yellow; ctx.lineWidth = 4; ctx.stroke();
       ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.font = F(800, 27);
       ctx.fillText(ready ? '»' : pl.dashCd.toFixed(1), x, y + 1);
-      ctx.font = F(700, 12); ctx.fillText(G.L('hud.space'), x, y + 23);
+      ctx.font = F(700, 12); ctx.fillText(G.InputHints?.label('dash',G.L('hud.space'),G.L('ui.68592184c0'))||G.L('hud.space'), x, y + 23);
       ctx.restore();
       G.Touch.addButton(x - r, y - r, r * 2, r * 2, () => pl.dash());
       return;
@@ -921,7 +921,7 @@ G.HUD = (() => {
     ctx.strokeStyle=C.yellow;ctx.lineWidth=4;ctx.stroke();
     ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font=F(800,23);
     ctx.fillText(pl.dashCd>0?pl.dashCd.toFixed(1):'»',dashX,dashY+8);
-    ctx.font=F(700,12);ctx.fillText(touch?G.L('ui.68592184c0'):G.L('hud.space'),dashX,dashY+dashR+16);
+    ctx.font=F(700,12);ctx.fillText(G.InputHints?.label('dash',G.L('hud.space'),G.L('ui.68592184c0'))||(touch?G.L('ui.68592184c0'):G.L('hud.space')),dashX,dashY+dashR+16);
     G.Touch.addButton(dashX-dashR,dashY-dashR,dashR*2,dashR*2,()=>pl.dash());
 
   }
@@ -1062,6 +1062,7 @@ G.HUD = (() => {
       ctx.lineWidth = G.UI_V2_ENABLED === true ? 1 : 2; ctx.strokeStyle = 'rgba(244,248,255,.8)'; ctx.stroke();
       ctx.fillStyle = '#f4f8ff';
       ctx.fillRect(bx + 13, by + 11, 5, 18); ctx.fillRect(bx + 22, by + 11, 5, 18);
+      if(G.InputHints?.mode==='controller'){ctx.font=F(700,10);ctx.textAlign='center';ctx.fillText(G.InputHints.label('pause','Esc'),bx+bs/2,by+bs-2);}
       G.Touch.addButton(bx, by, bs, bs, () => G.Game.togglePause(), 8);
     }
 
@@ -1072,7 +1073,8 @@ G.HUD = (() => {
     if (st.time < 14) {
       ctx.font = F(600, 10);
       ctx.textAlign = 'center';
-      const hint = touch ? G.L('ui.21a49ae8d6') : G.L('ui.06b76b6c82');
+      const hint = G.InputHints?.text('run')||(touch ? G.L('ui.21a49ae8d6') : G.L('ui.06b76b6c82'));
+      if(ctx.measureText(hint).width>w-16)ctx.font=F(600,Math.max(7,Math.floor(10*(w-16)/ctx.measureText(hint).width)));
       ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(20,16,40,.85)'; ctx.lineJoin = 'round';   // the dark label stroke the other HUD labels use
       const y = G.UI_V2_ENABLED === true && touch && pl ? slotRow(w, h, pl, touch).y - 14 : h - 4;
       ctx.strokeText(hint, w / 2, y);

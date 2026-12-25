@@ -654,8 +654,14 @@ G.SelectionKeys=(()=>{
       }else{el.setAttribute('aria-hidden','true');el.removeAttribute('data-halo-page-dir');el.removeAttribute('aria-keyshortcuts');}
     });
     p.prev.disabled=p.index===0;p.next.disabled=p.index===p.count-1;
-    p.counter.textContent=String(p.index+1)+' / '+String(p.count);
+    p.counter.textContent=String(p.index+1)+' / '+String(p.count);syncPageLabels(p);
     p.list.scrollTop=0;
+  }
+  function syncPageLabels(p){
+    if(!p)return;
+    const mode=G.InputHints?.mode||'keyboard',prev=mode==='controller'?G.InputHints.padButton(4):mode==='keyboard'?'Q':'',next=mode==='controller'?G.InputHints.padButton(6):mode==='keyboard'?'E':'';
+    p.prev.textContent='←'+(prev?' '+prev:'');p.next.textContent='→'+(next?' '+next:'');
+    const hint=p.bar.querySelector('.halo-page-footer-hint');if(hint){hint.hidden=mode!=='controller';if(mode==='controller')hint.textContent=G.L('halo.pages.footer').replace(/^X/,G.InputHints.padButton(2));}
   }
   function pageState(r){
     const list=activeRun()&&r&&cardLists[r.id]?r.querySelector(cardLists[r.id]):null;
@@ -719,6 +725,16 @@ G.SelectionKeys=(()=>{
   function refresh(){
     scheduled=false;
     const r=root(), next=new Set(targets(r));
+    syncPageLabels(paging);
+    // No new menu buttons. Only the existing mission choice gets a concise
+    // controller focus/confirm hint; paginated cards have their own glyphs.
+    for(const el of document.querySelectorAll('.halo-input-choice-guide'))if(!r||!r.contains(el)||paging)el.remove();
+    if(missionOptions(r)&&!paging&&G.InputHints?.mode==='controller'){
+      const list=r.querySelector(cardLists[r.id]||'.cards');
+      if(list&&!r.querySelector('.halo-input-choice-guide')){
+        const el=document.createElement('p');el.className='sub halo-input-choice-guide';el.dataset.haloGuideText='choice';el.textContent=G.InputHints.text('choice');list.before(el);
+      }
+    }else if(r)r.querySelector('.halo-input-choice-guide')?.remove();
     for(const el of marked)if(!next.has(el)){
       el.removeAttribute('data-halo-choice-key');
       if(el.dataset.haloShortcutOwned==='1'){el.removeAttribute('aria-keyshortcuts');delete el.dataset.haloShortcutOwned;}

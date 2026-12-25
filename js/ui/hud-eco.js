@@ -55,7 +55,8 @@ G.HudEco = (() => {
   // goes away on its own tap, on the first opened tooltip or after HINT_MS, and stays dismissed across sessions.
   const HINT_KEY = 'ps.itemsHint', HINT_MS = 9000;
   let hintEl = null, hintTimer = null;
-  const touchDevice = () => typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+  const touchDevice = () => G.InputHints?.mode === 'touch';
+  addEventListener('halo-input-guide',e=>{if(e.detail.mode!=='touch')hideHint(false);});
   function hintDismissed() { try { return localStorage.getItem(HINT_KEY) === '1'; } catch (e) { return true; } }
   function hideHint(remember) {
     if (hintTimer) { clearTimeout(hintTimer); hintTimer = null; }

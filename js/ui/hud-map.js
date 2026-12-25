@@ -438,10 +438,10 @@ G.HudMap = (() => {
     paint(ctx, x, y, size, RADIUS, pl, pl, { round: true, glyph: size / 96, compass: size / 96 });
     // The nearby F key hint on desktop (M remains supported); on touch screens a small "open" badge (the whole circle is the button).
     ctx.save();
-    if (!touch) {
+    if (G.InputHints?.mode!=='touch') {
       ctx.font = `700 9px ${FONT}`; ctx.textAlign = 'right';
       ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(20,16,40,.85)'; ctx.fillStyle = '#b9cbf0';
-      ctx.strokeText('F', x + size - 2, y + size - 2); ctx.fillText('F', x + size - 2, y + size - 2);
+      const hint=G.InputHints?.label('map','F')||'F';ctx.strokeText(hint, x + size - 2, y + size - 2); ctx.fillText(hint, x + size - 2, y + size - 2);
     } else {
       const bx = x + size - 9, by = y + size - 9;
       ctx.fillStyle = '#141028'; ctx.beginPath(); ctx.arc(bx, by, 8, 0, 6.2832); ctx.fill();
