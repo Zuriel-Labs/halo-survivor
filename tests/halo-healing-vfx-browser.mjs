@@ -54,13 +54,15 @@ try{
   verify(pl.hp-before,rate+rg2*dt,'queued amount');verify(queued-pl.bellHeal,rate,'queued spending');verify(sum()-h0,rate+rg2*dt,'queued stat');if(F.count<5)throw Error('queued stream missing');
   // Exact native spring interaction, temporary test-only special returned by map query.
   F.clear();pl.bellHeal=0;pl.hp=pl.maxHp*.25;before=pl.hp;h0=sum();const spring={type:'spring',x:pl.x,y:pl.y+8,charge:1};const near=G.World.specialsNear;G.World.specialsNear=()=>[spring];
-  try{G.Interact.update(.25,pl)}finally{G.World.specialsNear=near}
+  const originalRandom=Math.random;let springRngDraws=0;Math.random=()=>{springRngDraws++;return .1;};
+  try{G.Interact.update(.25,pl)}finally{G.World.specialsNear=near;Math.random=originalRandom}
+  verify(springRngDraws,3,'legacy spring RNG draw count');
   verify(pl.hp-before,pl.maxHp*.14*.25,'spring amount');verify(sum()-h0,pl.hp-before,'spring stat');verify(spring.charge,1-.25*.09,'spring charge');if(F.count<5)throw Error('spring stream missing');
   // Native rescue reward handler: clean, local guest fixture, no grants.
   F.clear();pl.hp=pl.maxHp*.2;before=pl.hp;h0=sum();G.Events.onNet(['ev','rw',pl.dex,0]);
   verify(pl.hp-before,Math.min(pl.maxHp-before,pl.maxHp*.5*pl.S.heal),'rescue amount');verify(sum()-h0,pl.hp-before,'rescue stat');
   if(F.count<5)throw Error('rescue stream missing');if(JSON.stringify(G.DB.save)!==oldSave)throw Error('visual test changed save');
-  pl.hp=oldhp;pl.regenFlat=oldRegen;pl.bellHeal=oldBell;F.clear();return {timeline,saturation:5,springCharge:spring.charge,saveUnchanged:true,touch:G.Touch.active};
+  pl.hp=oldhp;pl.regenFlat=oldRegen;pl.bellHeal=oldBell;F.clear();return {timeline,saturation:5,springCharge:spring.charge,springRngDraws,saveUnchanged:true,touch:G.Touch.active};
  });
  assert.equal(parity.touch,true);console.log('PASS direct heal/regen/queue/spring/rescue exact amounts + actual statistics; rising/fading 5-cross bound',parity);
  // Busy actual landscape battlefield at normal wall-clock game speed. The
