@@ -1391,8 +1391,7 @@ G.Game = (() => {
 
   // Rendering.
 
-  function drawScene(cam, extra) {
-    const t = performance.now() / 1000;
+  function drawScene(cam, extra, t = performance.now() / 1000) {
     G.World.drawGround(ctx, cam);
     G.World.drawLiquid(ctx, cam, t);
     if(extractionLocal)extractionLocal.drawFx("ground",ctx,cam);
@@ -1507,6 +1506,8 @@ G.Game = (() => {
   /* Render the actual world with wandering wild creatures and a drifting camera, giving the menu the same visual style as gameplay. */
   const Backdrop = (() => {
     let wanderers = [], t = 0, ready = false, biomeT = 0, bi = 0;
+    const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
+    const landing = document.getElementById("tap-start");
     const CAST = G.DEX.filter(p => G.SPRITE_META[p.dex]).map(p => p.dex);
     // Ghost Night (G.EventTheme): only ghost and dark species walk the backdrop while the event window is live.
     const cast = () => (G.EventTheme && G.EventTheme.on && G.EventTheme.backdropCast && G.EventTheme.backdropCast()) || CAST;
@@ -1583,7 +1584,13 @@ G.Game = (() => {
 
     function render(ctx, w, h, dpr, dt) {
       if (!ready) return;
-      step(dt);
+      const titleVisible = landing && !landing.classList.contains('hidden');
+      const still = titleVisible && (motionPreference.matches || G.Settings.get('reduceMotion'));
+      if (titleVisible) landing.classList.toggle('halo-landing-still', !!still);
+      // Same single native renderer and existing resize/visibility clock.
+      // Only the newly exposed title scene is static when motion is reduced.
+      if (still) G.World.update(0, G.Camera);
+      else step(dt);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.imageSmoothingEnabled = false;
       ctx.save();
@@ -1591,7 +1598,7 @@ G.Game = (() => {
       G.Camera.apply(ctx);
       // Ghost Night darkens the menu ground; of the runs only an event run sets the tint (render below).
       G.World.groundTint = G.EventTheme && G.EventTheme.on && G.EventTheme.GROUND;
-      drawScene(G.Camera, wanderers);
+      drawScene(G.Camera, wanderers, still ? t : undefined);
       G.World.groundTint = null;
       ctx.restore();
       G.World.drawVignette(ctx, w, h);

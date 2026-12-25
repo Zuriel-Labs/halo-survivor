@@ -24,7 +24,13 @@ body{background:#091518}
 .first-egg.selected .first-egg-sub{color:#f3d985}
 .first-art img{image-rendering:pixelated;width:80px;height:94px;object-fit:contain}
 .regions-box .region-card{--edge:#a1b6a0}
-#tap-start{background:radial-gradient(ellipse at center,#233c39,#071517)}
+/* The original running world canvas is already behind this overlay. Keep
+   the title readable without hiding its native menu scenery. */
+#tap-start{background:radial-gradient(ellipse at center,rgba(7,21,23,.54),rgba(7,21,23,.30) 52%,rgba(7,21,23,.64))}
+#tap-start .tap-blink{animation-name:halo-landing-blink}
+@keyframes halo-landing-blink{50%{opacity:.65}}
+#tap-start.halo-landing-still,#tap-start.halo-landing-still .tap-blink{animation:none}
+@media(prefers-reduced-motion:reduce){#tap-start,#tap-start .tap-blink{animation:none}}
 #scr-menu{--mg-ink:#dcebdc;--mg-muted:#b7c6b4;--mg-tab:#416453;--mg-hover:#3f5b4c}
 #scr-menu .menu-item.mg-unavail{background:#31493f;color:#c7d1c0}
 #scr-menu .menu-item.mg-unavail small{color:#a1b4a4}
