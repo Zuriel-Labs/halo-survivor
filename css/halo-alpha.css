@@ -243,3 +243,7 @@ html:not(.ui-v2) #scr-menu .mg-play-row>.menu-item.mg-random {
     padding:5px 8px;font-size:11px;
   }
 }
+/* Keep Continue/Skip in the scrollable flow, never on top of an armor
+   result. Short landscape retains a fully usable scroll when needed. */
+#pull-fx #pull-close,#pull-fx #pull-skip{position:static;flex-shrink:0;align-self:center;}
+#pull-fx::before,#pull-fx::after{flex-shrink:0;}

@@ -89,8 +89,10 @@ try{
   for(let i=0;i<tray.length;i++)for(let j=i+1;j<tray.length;j++){const [x,y,w,h]=tray[i].args,[u,v,uw,uh]=tray[j].args;assert.ok(x+w<=u||u+uw<=x||y+h<=v||v+uh<=y,'overlapping tray icons')}
   assert.equal(new Set(tray.map(x=>x.args[1])).size,viewport.width<760?2:1);
   if(viewport.width<760)assert.equal(proof.size[0],400);else assert.equal(proof.size[0],600);
-  await p.screenshot({path:join(out,label+'-ten-final.png')});
-  if(viewport.width<760){await p.locator('#pull-results').scrollIntoViewIfNeeded();await p.screenshot({path:join(out,label+'-ten-results.png')});}
+  await p.evaluate(()=>document.querySelector('#pull-fx').scrollTop=0);await p.screenshot({path:join(out,label+'-ten-final.png')});
+  await p.locator('#pull-close').scrollIntoViewIfNeeded();
+  const noOverlap=await p.evaluate(()=>{const a=document.querySelector('#pull-close').getBoundingClientRect();return [...document.querySelectorAll('#pull-results .pcard')].every(c=>{const b=c.getBoundingClientRect();return a.bottom<=b.top+1||a.top>=b.bottom-1||a.right<=b.left+1||a.left>=b.right-1})});
+  assert.ok(noOverlap,'Continue overlaps armor results');await p.screenshot({path:join(out,label+'-ten-results.png')});
   // Continue never debits/re-awards. Native single pull, then skip its animation,
   // must still render one complete receipt and keep exactly its committed result.
   await p.click('#pull-close');assert.deepEqual(await p.evaluate(()=>window.reqSnapshot()),proof.st);
@@ -99,7 +101,7 @@ try{
   await p.waitForTimeout(500);
   const one=await p.evaluate(()=>({count:document.querySelector('#slot').getAttribute('aria-label'),cards:document.querySelectorAll('#pull-results .pcard:not(.wait)').length,draws:window.pulls,st:window.reqSnapshot()}));
   assert.match(one.count,/01 \/ 01$/);assert.equal(one.cards,1);assert.equal(one.draws.length,2);assert.equal(one.draws[1].before.tickets.t1-one.draws[1].after.tickets.t1,1);for(const k of ['owned','shiny','pity','fresh','target'])assert.deepEqual(one.st[k],one.draws[1].after[k]);assert.deepEqual(one.st,committedSingle);
-  await p.screenshot({path:join(out,label+'-single-final.png')});
+  await p.locator('#pull-close').scrollIntoViewIfNeeded();await p.screenshot({path:join(out,label+'-single-final.png')});
   await p.click('#pull-close');if(user)await p.evaluate(()=>G.HaloAccount.flush());
   const saved=await p.evaluate(()=>window.reqSnapshot());assert.deepEqual(saved,one.st);
   await p.reload();await p.waitForFunction(()=>window.haloReady,{},{timeout:60000});if(await p.locator('#tap-start').isVisible())await p.click('#tap-start');if(await p.locator('#btn-guest').isVisible())await p.click('#btn-guest');await p.locator('#scr-menu').waitFor({state:'visible'});

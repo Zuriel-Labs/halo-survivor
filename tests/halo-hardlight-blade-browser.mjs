@@ -67,4 +67,3 @@ try{for(const [viewport,touch] of [[{width:1280,height:800},false],[{width:1024,
  }}
  await writeFile(resolve(out,'report.json'),JSON.stringify(rows,null,2));console.log('PASS native cast, identical trajectory and payload, exact selection art, continuous spinning, return cleanup, desktop and mobile');
 }finally{await browser.close();}
-
