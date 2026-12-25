@@ -275,6 +275,7 @@ G.HUD = (() => {
     lay.scale = 1;
     lay.mode = null;
     lay.status = null;
+    lay.boss = null;
     lay.effects = [];
     lay.clock = null;
     ctx.save();
@@ -344,7 +345,10 @@ G.HUD = (() => {
         ctx.textAlign = 'center';
         ctx.font = F(800, 12);
         ctx.fillStyle = '#d9c2ff';
-        ctx.fillText(G.L('ui.959f688746') + G.U.mmss(G.Rift.timeLeft), w / 2, rowY);
+        const text=G.L('ui.959f688746') + G.U.mmss(G.Rift.timeLeft);
+        const tw=Math.ceil(ctx.measureText(text).width)+8;
+        lay.status={x:(w-tw)/2,y:rowY-13,w:tw,h:18};
+        ctx.fillText(text, w / 2, rowY);
       }
     } else if (unified && coopDownCount()) drawStatusRow(ctx, w, rowAt());   // no arena: the row exists only while co-op has downed mates
     // Event countdowns and arrows point to lost creatures, markers and thieves.
@@ -754,47 +758,125 @@ G.HUD = (() => {
     if(row)lines.push(row);
     return lines.length?lines:[''];
   }
-  function noticePanel(ctx,w,h,parts,y,col) {
-    const safe=G.Touch.safeArea(), center=(safe.left+w-safe.right)/2;
-    let width=Math.min(560,w-24-safe.left-safe.right);
-    // Use the center lane between radar and the left edge when enough room remains; otherwise start below radar.
-    for(const r of [G.HudMap.rect&&{x:G.HudMap.rect.x,y:G.HudMap.rect.y,w:G.HudMap.rect.size,h:G.HudMap.rect.size},G.KoMegaUI?.rect]){
-      if (!r || y>=r.y+r.h+6 || r.x>=center+width/2+6) continue;
-      const lane=2*(r.x-center-8);
-      if(lane>=Math.min(150,width))width=Math.min(width,lane);
-      else y=Math.max(y,r.y+r.h+8);
-    }
-    const rows=[];
-    let height=0;
-    for(let reduction=0;reduction<=4;reduction++){
-      rows.length=0;
-      for(const part of parts){
-        const fs=Math.max(10,part.size-reduction);ctx.font=F(800,fs);
-        for(const line of wrapNotice(ctx,part.text,width-20))rows.push({line,fs});
+  // H2 Tactical Comms: a stable right-side lane. Notices never own the boss
+  // strip, center play area, minimap, or action buttons. Very short landscape
+  // viewports may use the adjacent-right pocket beside radar, or the lower
+  // right pocket below DASH, without moving any of the fixed HUD elements.
+  let commsPaging = null, commsWrap = null;
+  function commsLane(w,h,boss) {
+    const pl=G.Game.player,touch=G.Touch.active,safe=G.Touch.safeArea(),map=G.HudMap.rect,ko=G.KoMegaUI?.rect;
+    const left=10+safe.left,right=w-10-safe.right,center=(safe.left+w-safe.right)/2;
+    const px=pl?(pl.x-G.Camera.left())*G.Camera.scale:center;
+    const playerRight=Math.max(center,Number.isFinite(px)?px:center)+Math.min(44,Math.max(28,w*.04));
+    const dash=dashShape(w,h,touch),slots=pl?slotRow(w,h,pl,touch):null;
+    const bossRect=boss&&lay.boss?{x:lay.boss.x,y:lay.boss.y,w:lay.boss.right-lay.boss.x,h:lay.boss.bottom-lay.boss.y}:null;
+    const radar=map?{x:map.x,y:map.y,w:map.size,h:map.size}:null;
+    const pause=touch?{x:w-60-Math.min(44,safe.right),y:4+Math.min(20,safe.top),w:56,h:56}:null;
+    const eventRow=G.Events.current&&G.Events.current!=='lost'?{x:w*.25,y:100,w:w*.5,h:24}:null;
+    const occupied=[lay.panel,lay.row,lay.clock,...(lay.effects||[]).map(e=>e.rect),lay.status,bossRect,radar,ko,pause,eventRow].filter(r=>r&&Number.isFinite(r.x)&&Number.isFinite(r.y)&&Number.isFinite(r.h));
+    const hitsX=(r,x,width)=>r.x<x+width+5&&(r.right??(r.x+(r.w||0)))>x-5;
+    const centerZoneRight= Math.max(left,playerRight);
+    function pocket(edge,anchor,underDash=false){
+      const width=Math.floor(Math.min(300,Math.max(112,w*.30),edge-centerZoneRight));
+      if(width<98)return null;
+      const x=Math.round(edge-width);
+      let y=Math.ceil(Math.max(safe.top+6,anchor));
+      let bottom=Math.floor(underDash?h-safe.bottom-8:dash.y-dash.r-10);
+      // If the lower-right pocket happens to meet the centered move slots,
+      // reserve their label and hit area as well.
+      if(slots&&hitsX(slots,x,width)){
+        if(slots.y>=y)bottom=Math.min(bottom,slots.y-12);
+        else if(y<slots.y+slots.h+8)y=Math.ceil(slots.y+slots.h+8);
       }
-      height=rows.reduce((n,r)=>n+r.fs+4,0)+12;
-      if(y+height<=h-safe.bottom-12)break;
+      for(let pass=0;pass<occupied.length;pass++){
+        let moved=false;
+        for(const r of occupied){
+          if(!hitsX(r,x,width)||r.y+r.h+6<=y||r.y>=bottom)continue;
+          // HUD boxes above the lane move its start; lower ones cap it.
+          if(r.y<=y+24){y=Math.ceil(r.y+r.h+7);moved=true;}
+          else bottom=Math.min(bottom,Math.floor(r.y-6));
+        }
+        if(!moved)break;
+      }
+      if(bottom-y<30)return null;
+      return {x,y,w:width,h:bottom-y,kind:underDash?'lower':edge===right?'below-radar':'radar-side'};
     }
-    lay.notices.push({x:center-width/2,y,w:width,h:height});
+    const base=Math.max(safe.top+60,lay.top.y+3);
+    const preferred=pocket(right,Math.max(base,radar?radar.y+radar.h+9:base));
+    if(preferred&&preferred.h>=45)return preferred;
+    const side=radar?pocket(radar.x-9,base):null;
+    const lower=pocket(right,Math.max(base,dash.y+dash.r+25),true);
+    // Choose the side pocket for the shortest landscape view before using
+    // the absolute lower corner. A small but valid preferred lane is last.
+    return (side&&side.h>=36?side:null)||(lower&&lower.h>=36?lower:null)||preferred||side||lower;
+  }
 
-    let cy=y+6;
-    roundRect(ctx,center-width/2,y,width,height,8);
-    ctx.fillStyle='rgba(12,24,37,.94)';ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=1.5;ctx.stroke();
-    ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=col;
-    for(const row of rows){ctx.font=F(800,row.fs);ctx.fillText(row.line,center,cy+(row.fs+4)/2);cy+=row.fs+4;}
-    return y+height+5;
+  function commsHeader(ctx,width) {
+    const full=G.L('halo.hud.comms'),short=G.L('halo.hud.commsShort');
+    let fs=11;
+    while(fs>9){ctx.font=F(800,fs);if(ctx.measureText(full).width<=width-30)return {text:full,fs};fs--;}
+    ctx.font=F(800,9);
+    let label=ctx.measureText(full).width<=width-30?full:short;
+    if(ctx.measureText(label).width>width-30){
+      while(label.length>1&&ctx.measureText(label+'…').width>width-30)label=label.slice(0,-1);
+      label+='…';
+    }
+    return {text:label,fs:9};
   }
   function drawNotices(ctx,w,h,boss) {
-    lay.notices=[];
+    lay.notices=[];lay.noticeLane=null;
     G.UI.adoptRunToast?.(); G.Progress.adoptRunNotice?.();
-    const safe=G.Touch.safeArea(),rift=G.Rift.rift,ban=G.Spawner.banner();
-    if(!ban&&!(rift&&rift.t<4.5))return;
-    // Place notices in a dedicated lane under the top HUD; avoid the boss bar, map and status row.
-    let y=Math.max(safe.top+68,lay.top.y+6,lay.row.y+lay.row.h+6,boss?(lay.boss?.bottom||0)+6:0,lay.status?lay.status.y+lay.status.h+6:0);
-    if(G.Events.current&&G.Events.current!=='lost')y=Math.max(y,126);
+    const rift=G.Rift.rift,ban=G.Spawner.banner(),showRift=!!(rift&&rift.t<4.5);
+    if(!ban&&!showRift){commsPaging=null;commsWrap=null;return;}
+    const lane=commsLane(w,h,boss);
+    if(!lane)return; // No safe rectangle on an abnormally small viewport.
+    lay.noticeLane=lane;
+    const parts=[];
+    if(showRift){
+      parts.push({text:G.L('ui.985237ee1f'),color:'#d4c0ff'},{text:G.L('ui.2a0c885c08'),color:'#d4c0ff'});
+    }
+    if(ban)parts.push({text:ban.text,color:'#eff6fb'});
+    const col=boss?'#f4d36f':showRift?'#d4c0ff':'#86e2ff';
+    const signature=parts.map(p=>p.text).join('\n'),pad=lane.w<170?8:12,headerH=lane.h<58?15:23,baseFs=w>=1024?15:13;
+    const wrapKey=signature+'|'+lane.w+'|'+lane.h+'|'+baseFs;
+    if(!commsWrap||commsWrap.key!==wrapKey){
+      const header=commsHeader(ctx,lane.w);
+      let rows=[],fs=baseFs,lineH=fs+4,capacity=0;
+      // Keep readable native font sizes when space permits. Only shrink after
+      // wrapping within the fixed lane; never stretch across the battlefield.
+      for(let size=baseFs;size>=10;size--){
+        fs=size;lineH=fs+4;ctx.font=F(800,fs);
+        rows=parts.flatMap(part=>wrapNotice(ctx,part.text,lane.w-pad*2).map(text=>({text,color:part.color})));
+        capacity=Math.max(1,Math.floor((lane.h-headerH-5)/lineH));
+        if(rows.length<=capacity)break;
+      }
+      commsWrap={key:wrapKey,header,rows,fs,lineH,capacity};
+    }
+    const {header,rows,fs,lineH,capacity}=commsWrap;
+    const pages=Math.max(1,Math.ceil(rows.length/capacity));
+    const remaining=Math.min(ban?ban.t:Infinity,showRift?Math.max(.01,4.5-rift.t):Infinity);
+    if(!commsPaging||commsPaging.signature!==signature||remaining>commsPaging.remaining+.08)
+      commsPaging={signature,initial:remaining,remaining,at:performance.now()};
+    commsPaging.remaining=remaining;
+    const fraction=remaining>=60?((performance.now()-commsPaging.at)/1800)%pages/pages:
+      Math.max(0,Math.min(.999,1-remaining/Math.max(.01,commsPaging.initial)));
+    const page=Math.min(pages-1,Math.floor(fraction*pages)),shown=rows.slice(page*capacity,(page+1)*capacity);
+    const height=Math.min(lane.h,headerH+Math.min(capacity,rows.length)*lineH+5);
+    const x=lane.x,y=lane.y,width=lane.w;
+    lay.notices.push({x,y,w:width,h:height,text:signature,page:page+1,pages,rows:shown.map(r=>r.text),allRows:rows.map(r=>r.text)});
     ctx.save();
-    if(rift&&rift.t<4.5)y=noticePanel(ctx,w,h,[{text:G.L('ui.985237ee1f'),size:15},{text:G.L('ui.2a0c885c08'),size:12}],y,'#d4c0ff');
-    if(ban)noticePanel(ctx,w,h,[{text:ban.text,size:14}],y,C.yellow);
+    roundRect(ctx,x,y,width,height,5);
+    ctx.fillStyle='rgba(11,24,34,.94)';ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=1;ctx.stroke();
+    // Preserve the H2 presentation: a right-aligned signal motif and small
+    // header, with white body copy, purple rift copy, and amber boss accents.
+    ctx.fillStyle=col;ctx.fillRect(x+width-28,y+4,22,2);ctx.fillRect(x+width-16,y+8,10,2);
+    ctx.textBaseline='middle';ctx.textAlign='left';ctx.font=F(800,header.fs);
+    ctx.fillText(header.text,x+pad,y+(headerH<20?8:11));
+    if(pages>1){
+      ctx.font=F(700,9);ctx.textAlign='right';ctx.fillText((page+1)+'/'+pages,x+width-7,y+headerH-5);
+    }
+    ctx.font=F(800,fs);ctx.textAlign='left';
+    shown.forEach((r,i)=>{ctx.fillStyle=r.color;ctx.fillText(r.text,x+pad,y+headerH+lineH/2+i*lineH);});
     ctx.restore();
   }
 

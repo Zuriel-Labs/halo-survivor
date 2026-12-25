@@ -9043,6 +9043,8 @@
   }
 };
   for(const [language,values] of Object.entries(contentCopy))Object.assign(authored[language],values);
+  const commsHeaders={"en":["TACTICAL COMMS","COMMS"],"es":["COMUNICACIONES TÁCTICAS","RADIO"],"pt-BR":["COMUNICAÇÕES TÁTICAS","RÁDIO"],"fr":["COMMS TACTIQUES","COMMS"],"de":["TAKTISCHE FUNKSPRÜCHE","FUNK"],"it":["COMUNICAZIONI TATTICHE","RADIO"],"tr":["TAKTİK İLETİŞİM","İLETİŞİM"],"vi":["LIÊN LẠC CHIẾN THUẬT","LIÊN LẠC"],"ru":["ТАКТИЧЕСКАЯ СВЯЗЬ","СВЯЗЬ"],"zh":["战术通信","通信"],"zh-Hant":["戰術通訊","通訊"],"ja":["戦術通信","通信"]};
+  for(const [language,[full,short]] of Object.entries(commsHeaders))Object.assign(authored[language],{"halo.hud.comms":full,"halo.hud.commsShort":short});
   const register = G.I18n.register.bind(G.I18n);
   for (const [language, values] of Object.entries(authored)) register(language, values);
   G.I18n.register = function(language, values) {
