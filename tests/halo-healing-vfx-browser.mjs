@@ -56,12 +56,24 @@ try{
   F.clear();pl.bellHeal=0;pl.hp=pl.maxHp*.25;before=pl.hp;h0=sum();const spring={type:'spring',x:pl.x,y:pl.y+8,charge:1};const near=G.World.specialsNear;G.World.specialsNear=()=>[spring];
   const originalRandom=Math.random;let springRngDraws=0;Math.random=()=>{springRngDraws++;return .1;};
   try{G.Interact.update(.25,pl)}finally{G.World.specialsNear=near;Math.random=originalRandom}
-  verify(springRngDraws,3,'legacy spring RNG draw count');
+  verify(springRngDraws,G.MEGA_FLAGS?.megaPresentationRng145===true ? 3 : 4,'legacy spring RNG draw count (including existing heal-text jitter)');
   verify(pl.hp-before,pl.maxHp*.14*.25,'spring amount');verify(sum()-h0,pl.hp-before,'spring stat');verify(spring.charge,1-.25*.09,'spring charge');if(F.count<5)throw Error('spring stream missing');
   // Native rescue reward handler: clean, local guest fixture, no grants.
   F.clear();pl.hp=pl.maxHp*.2;before=pl.hp;h0=sum();G.Events.onNet(['ev','rw',pl.dex,0]);
   verify(pl.hp-before,Math.min(pl.maxHp-before,pl.maxHp*.5*pl.S.heal),'rescue amount');verify(sum()-h0,pl.hp-before,'rescue stat');
   if(F.count<5)throw Error('rescue stream missing');if(JSON.stringify(G.DB.save)!==oldSave)throw Error('visual test changed save');
+  F.clear();G.EnemyMgr.clear();
+  const baseDef=G.Enemies.pickCrowd(),a=new G.Enemy({...baseDef,behavior:'healer'},pl.x+40,pl.y,{hp:1,spd:1,dmg:1}),target=new G.Enemy({...baseDef,behavior:'chase'},pl.x+55,pl.y,{hp:1,spd:1,dmg:1});
+  G.EnemyMgr.add(a);G.EnemyMgr.add(target);target.hp=target.maxHp*.2;G.EnemyMgr.rebuildGrid();
+  let burstRng=0,healRng=0;const oldFx=G.U.fxRandom;G.U.fxRandom=()=>{burstRng++;return .3;};
+  F.burst(target.x,target.y,'#7dffb0',5,60);
+  // Count all underlying shared RNG calls in the legacy mode separately below; compare complete RNG action count.
+  G.U.fxRandom=oldFx;F.clear();const oldMath=Math.random;Math.random=()=>{healRng++;return .3;};
+  try{a.healAround();}finally{Math.random=oldMath;}
+  verify(target.hp,target.maxHp*(.2+G.ENEMY_HEAL.fraction),'enemy healing amount');verify(target.healLockT,G.ENEMY_HEAL.receiveCooldown,'enemy heal lock');
+  if(G.MEGA_FLAGS?.megaPresentationRng145!==true)verify(healRng,burstRng*2,'legacy enemy-heal RNG draw count');
+  if(F.count<5)throw Error('enemy healing crosses missing');
+  G.EnemyMgr.clear();
   pl.hp=oldhp;pl.regenFlat=oldRegen;pl.bellHeal=oldBell;F.clear();return {timeline,saturation:5,springCharge:spring.charge,springRngDraws,saveUnchanged:true,touch:G.Touch.active};
  });
  assert.equal(parity.touch,true);console.log('PASS direct heal/regen/queue/spring/rescue exact amounts + actual statistics; rising/fading 5-cross bound',parity);

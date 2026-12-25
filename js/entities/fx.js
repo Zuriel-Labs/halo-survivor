@@ -77,7 +77,9 @@ G.FX = (() => {
       heals.push({x:x+dx,y:y+dy,t:-delay,life:.46,alpha,size});
     }
   }
-  function healing(entity) {
+  function healing(entity, legacyBurst = 0) {
+    // Preserve the former healer-burst RNG draws, including the legacy shared-stream setting.
+    if (legacyBurst > 0) for(let i=0;i<Math.max(1,Math.round(legacyBurst*DENS[q()]))*4;i++) G.U.fxRandom();
     // One complete 0.69 s stream per entity, even for per-frame regeneration.
     if (!entity || entity.dead || healClock-(lastHeal.get(entity) ?? -Infinity)<.7) return;
     lastHeal.set(entity,healClock);

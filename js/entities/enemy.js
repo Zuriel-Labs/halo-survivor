@@ -737,7 +737,7 @@
       for (const e of targets) {
         e.hp = Math.min(e.maxHp, e.hp + e.maxHp * c.fraction);
         e.healLockT=c.receiveCooldown;
-        G.FX.healing(e);
+        G.FX.healing(e, 5);
         if (G.Coop.isHost) G.Coop.broadcast(['fxr', Math.round(e.x), Math.round(e.y-e.bodyH*.55), 0, '#5fe08a']);
         n++;
       }
