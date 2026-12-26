@@ -151,6 +151,7 @@ scale-shot|Hardlight Armor Shard Volley`.split('\n').map(s=>s.split('|')));
  const image=name=>imgs[name]||(imgs[name]=Object.assign(new Image(),{src:asset(name)}));
  const html=(name,size,cls='')=>'<img class="pix '+cls+'" src="'+asset(name)+'" width="'+size+'" height="'+size+'" alt="" draggable="false">';
  const iconHtml=G.Icons.html,iconDraw=G.Icons.draw;
+ G.Icons.haloPicture=id=>art[id]?image(art[id]):null;
  G.Icons.html=function(id,size=16,cls=''){return art[id]?html(art[id],size,cls):iconHtml.apply(this,arguments);};
  if(iconDraw)G.Icons.draw=function(ctx,id,x,y,size){if(art[id]){const pic=image(art[id]);if(pic.complete&&pic.naturalWidth){ctx.drawImage(pic,x,y,size,size);return;}}return iconDraw.apply(this,arguments);};
  const itemHtml=G.ItemIcons.html,itemDraw=G.ItemIcons.draw,object=G.ItemIcons.object;

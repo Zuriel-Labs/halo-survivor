@@ -1,4 +1,88 @@
 /* XP orbs and pickups. Orbs rest until inside magnet range, then accelerate toward a player. Merge older XP pickups above the limit. The cooperative host creates authoritative IDs and decides collection; replicas move toward the nearest living player. */
+/* Pickup-only Luminous Bloom (P2). Cache the sprite-centred light and
+ * silhouette keyline; never blur or read sprite pixels per animation frame.
+ * Draw native sprites after all blooms so crowded loot remains legible. */
+G.PickupGlow = (() => {
+  const colors = Object.freeze({
+    xp:'#67eaff', xpBig:'#ffe39a', coin:'#ffbd68', heal:'#7bffae', magnet:'#ff9bdf',
+    bomb:'#ff9b69', ticket:'#e8d077', ticket10:'#d5adff', item:'#ffe27b', egg:'#bcb6ff', vault:'#ffe27b'
+  });
+  const atlas = new WeakMap(), placeholder = new Map(), PAD = 14;
+
+  function stamp(kind, w, h, source, paint, intensity) {
+    let cache = placeholder;
+    if (source) { if (!atlas.has(source)) atlas.set(source,new Map()); cache=atlas.get(source); }
+    const key = kind + ':' + w + ':' + h;
+    let entry=cache.get(key);
+    if(!entry){entry={levels:new Map(),mask:null};cache.set(key,entry);}
+    if(entry.levels.has(intensity))return entry.levels.get(intensity);
+    const W = w + PAD * 2, H = h + PAD * 2;
+    const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d'), cx = PAD + w / 2, cy = PAD + h / 2, col = colors[kind];
+    const radius = Math.max(w, h) / 2 + 12;
+    const gradient = ctx.createRadialGradient(cx, cy, 1, cx, cy, radius);
+    const tone=a=>col+Math.round(a*intensity/10).toString(16).padStart(2,'0');
+    gradient.addColorStop(0,tone(230)); gradient.addColorStop(.35,tone(187));
+    gradient.addColorStop(.7,tone(85)); gradient.addColorStop(1,tone(0));
+    ctx.fillStyle = gradient; ctx.fillRect(0, 0, W, H);
+    if (paint&&!entry.mask) {
+      const mask = document.createElement('canvas'); mask.width = W; mask.height = H;
+      const m = mask.getContext('2d', { willReadFrequently: true }); m.imageSmoothingEnabled = false;
+      paint(m, PAD, PAD);
+      const pixels = m.getImageData(0, 0, W, H).data, outline = m.createImageData(W, H);
+      // Exact three-world-pixel dark silhouette from the approved concept.
+      for (let y = PAD; y < PAD + h; y++) for (let x = PAD; x < PAD + w; x++) {
+        if (pixels[(y * W + x) * 4 + 3] < 96) continue;
+        for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) {
+          if (dx * dx + dy * dy > 9) continue;
+          const i = ((y + dy) * W + x + dx) * 4;
+          outline.data[i] = 9; outline.data[i + 1] = 19;
+          outline.data[i + 2] = 25; outline.data[i + 3] = 235;
+        }
+      }
+      m.putImageData(outline, 0, 0);entry.mask=mask;
+    }
+    if(entry.mask)ctx.drawImage(entry.mask,0,0);
+    entry.levels.set(intensity,canvas);return canvas;
+  }
+
+  // Crop light against native solid-wall tiles, without changing pickup
+  // geometry. Native sorted props still occlude the pickup layer normally.
+  function blit(ctx, img, x, y, px, py, walls) {
+    const world = G.World, ts = world?.TS;
+    if (!ts || !world.isWall) { ctx.drawImage(img, x, y); return; }
+    const x0 = Math.floor(x / ts), x1 = Math.floor((x + img.width - 1) / ts);
+    const y0 = Math.floor(y / ts), y1 = Math.floor((y + img.height - 1) / ts);
+    const fx = Math.floor(px / ts), fy = Math.floor(py / ts);
+    const wall = (tx, ty) => {
+      const key = tx + ',' + ty;
+      if (!walls.has(key)) walls.set(key, world.isWall(tx * ts + ts / 2, ty * ts + ts / 2));
+      return walls.get(key);
+    };
+    // An existing pickup in a wall keeps its native cue on its own tile;
+    // never spill the added glow through an adjoining wall.
+    const inWall = wall(fx, fy);
+    const allowed = (tx, ty) => inWall ? tx === fx && ty === fy : !wall(tx, ty);
+    let blocked = false;
+    for (let ty = y0; ty <= y1 && !blocked; ty++) for (let tx = x0; tx <= x1; tx++) {
+      if (!allowed(tx, ty)) { blocked = true; break; }
+    }
+    if (!blocked) { ctx.drawImage(img, x, y); return; }
+    for (let ty = y0; ty <= y1; ty++) for (let tx = x0; tx <= x1; tx++) {
+      if (!allowed(tx, ty)) continue;
+      const left = Math.max(x, tx * ts), top = Math.max(y, ty * ts);
+      const w = Math.min(x + img.width, (tx + 1) * ts) - left;
+      const h = Math.min(y + img.height, (ty + 1) * ts) - top;
+      if (w > 0 && h > 0) ctx.drawImage(img, left - x, top - y, w, h, left, top, w, h);
+    }
+  }
+  function draw(ctx, kind, x, y, w, h, px, py, source = null, paint = null, walls = new Map(), intensity = 10) {
+    if (typeof document === 'undefined' || !colors[kind]) return;
+    blit(ctx,stamp(kind,w,h,source,paint,intensity),Math.round(x)-PAD,Math.round(y)-PAD,px,py,walls);
+  }
+  return Object.freeze({ draw, colors });
+})();
+
 G.Pickups = (() => {
   let list = [];
   const MAX = 420;
@@ -170,7 +254,7 @@ G.Pickups = (() => {
   }
 
   // VFX stage 2: XP crystals and coins as outlined pixel sprites (art pixel rows: o outline, d dark, m mid, l light,
-  // w white), drawn from canvases built once, with a soft additive glow. Small enough to read at 20+ at once.
+  // w white), drawn from canvases built once. Bloom is a separate presentation layer.
   const GEM = ['..o..', '.olo.', 'olwmo', 'olmdo', '.omd.', '..o..'];
   const GEM_BIG = ['...o...', '..olo..', '.olwmo.', 'olwmmdo', '.olmdo.', '..omd..', '...o...'];
   const COIN = [['.ooo.', 'olllo', 'olwlo', 'olmlo', 'ommdo', '.ooo.'], ['..o..', '.olo.', '.owo.', '.olo.', '.omo.', '..o..'],
@@ -191,36 +275,67 @@ G.Pickups = (() => {
         rows.forEach((row, j) => [...row].forEach((ch, i) => { if (ch !== '.') { x.fillStyle = a.pal[ch]; x.fillRect(i * PX, j * PX, PX, PX); } }));
         return c;
       });
-      const g = document.createElement('canvas'); g.width = g.height = 24;
-      const gx = g.getContext('2d'), grad = gx.createRadialGradient(12, 12, 0, 12, 12, 12);
-      grad.addColorStop(0, KIND[kind].glow + '88'); grad.addColorStop(1, KIND[kind].glow + '00');
-      gx.fillStyle = grad; gx.fillRect(0, 0, 24, 24);
-      out[kind].glow = g;
     }
     return out;
   }
-  function drawArt(ctx, p) {
+  function artPose(p) {
     const PX = G.Sprites.PX, frames = art[p.kind], y = p.y - 6 - Math.abs(Math.sin(p.t * 0.8)) * 3;
     const img = frames[p.kind === 'coin' ? Math.floor(p.t * 1.2) % frames.length : 0];
     const support=G.HaloSupportArt?.pickup(p.kind);
     const x0 = Math.round(p.x / PX) * PX - Math.floor(img.width / PX / 2) * PX, y0 = Math.round((y + 2) / PX) * PX - img.height;
+    return { PX, img, support, x0, y0 };
+  }
+  function drawArt(ctx, p) {
+    const {PX, img, support, x0, y0}=artPose(p);
     ctx.globalAlpha = 0.28; ctx.fillStyle = '#000';
     ctx.fillRect(Math.round(p.x / PX - 2) * PX, Math.round(p.y / PX) * PX, 5 * PX, PX);
     ctx.globalAlpha = 1;
-    if (G.Settings.fx > 0) {
-      ctx.globalCompositeOperation = 'lighter';
-      ctx.drawImage(frames.glow, p.x - 12, y - 14);
-      ctx.globalCompositeOperation = 'source-over';
-    }
     if(support){ctx.imageSmoothingEnabled=false;ctx.drawImage(support,x0,y0,img.width,img.height);}else ctx.drawImage(img,x0,y0);
     // A one-pixel glint now and then on crystals.
     if (p.kind !== 'coin' && Math.floor(p.t * 2) % 7 === 0) { ctx.fillStyle = '#ffffff'; ctx.fillRect(x0 + img.width - PX, y0 + PX, PX, PX); }
   }
 
+  const ICON = { heal: 'berry', magnet: 'magnet', bomb: 'bomb', ticket: 'ticket', ticket10: 'ticket10', item:'ball' };
+  const iconSize = kind => kind === 'ticket10' || kind === 'item' ? 24 : 18;
+  function drawBloom(ctx, p, walls, intensity) {
+    const k = KIND[p.kind]; if (!k) return;
+    if (art && art[p.kind]) {
+      const {img, support, x0, y0}=artPose(p), image=support || img;
+      G.PickupGlow.draw(ctx,p.kind,x0,y0,img.width,img.height,p.x,p.y,image,
+        (m,a,b)=>m.drawImage(image,a,b,img.width,img.height),walls,intensity);
+      return;
+    }
+    const y = p.y - 6 - Math.abs(Math.sin(p.t * 0.8)) * 3, r = k.r;
+    if (p.kind === 'egg') {
+      const x0=Math.round(p.x-r*.78), y0=Math.round(y-r*1.16), w=Math.round(r*1.56), h=Math.round(r*2.32);
+      const im=recoveryPod?.complete&&recoveryPod.naturalWidth?recoveryPod:null;
+      G.PickupGlow.draw(ctx,p.kind,x0,y0,w,h,p.x,p.y,im,im?(m,a,b)=>m.drawImage(im,a,b,w,h):null,walls,intensity);
+      return;
+    }
+    const icon=ICON[p.kind];
+    if (icon) {
+      const sz=iconSize(p.kind), x0=p.x-sz/2, y0=y-sz/2-1;
+      const pic=G.Icons.haloPicture?.(icon);
+      const source=pic?.complete&&pic.naturalWidth?pic:G.Icons.canvas(icon);
+      G.PickupGlow.draw(ctx,p.kind,x0,y0,sz,sz,p.x,p.y,source,
+        (m,a,b)=>G.Icons.draw(m,icon,a,b,sz),walls,intensity);
+      return;
+    }
+    const sz=Math.ceil(r*2);
+    G.PickupGlow.draw(ctx,p.kind,Math.round(p.x-sz/2),Math.round(y-sz/2),sz,sz,p.x,p.y,null,null,walls,intensity);
+  }
   function draw(ctx) {
     if (!art) art = buildArt();
-    for (const p of list) {
-      if (!G.Camera.sees(p.x, p.y, 30)) continue;
+    // Source-over instead of additive blending limits dense-field brightness.
+    // Tile cache lasts for this draw only, never across terrain/scene changes.
+    const walls = new Map(),visible=list.filter(p=>G.Camera.sees(p.x,p.y,30));
+    // Preserve exact P2 on ordinary fields; avoid a luminous carpet at the
+    // 420-drop limit. Only the halo dims; the cached sprite keyline is fixed.
+    const intensity=Math.max(4,10-Math.round(Math.max(0,visible.length-80)/56));
+    ctx.save(); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    for (const p of visible) drawBloom(ctx,p,walls,intensity);
+    ctx.restore();
+    for (const p of visible) {
       if (art && art[p.kind]) { drawArt(ctx, p); continue; }
       const k = KIND[p.kind];
       const bounce = Math.abs(Math.sin(p.t * 0.8)) * 3;
@@ -230,10 +345,6 @@ G.Pickups = (() => {
       ctx.globalAlpha = 0.28;
       ctx.fillStyle = '#000';
       ctx.beginPath(); ctx.ellipse(p.x, p.y, r * 0.9, r * 0.35, 0, 0, 6.2832); ctx.fill();
-
-      ctx.globalAlpha = 0.3;
-      ctx.fillStyle = k.glow;
-      ctx.beginPath(); ctx.arc(p.x, y, r * 2, 0, 6.2832); ctx.fill();
 
       ctx.globalAlpha = 1;
       ctx.fillStyle = k.color;
@@ -255,17 +366,9 @@ G.Pickups = (() => {
         ctx.fillStyle = '#b8860b';
         ctx.beginPath(); ctx.ellipse(p.x, y, r * sx * 0.5, r * 0.5, 0, 0, 6.2832); ctx.fill();
       } else {
-        // Use pixel icons for berries, magnets and bombs.
-        const ICON = { heal: 'berry', magnet: 'magnet', bomb: 'bomb', ticket: 'ticket', ticket10: 'ticket10' };
-        const sz = p.kind === 'ticket10' || p.kind === 'item' ? 24 : 18;
-        if (p.kind === 'item') {
-          // A pulsing golden item highlight remains visible at a distance.
-          ctx.globalAlpha = 0.35 + Math.sin(p.t * 1.5) * 0.15;
-          ctx.fillStyle = '#ffe14d';
-          ctx.beginPath(); ctx.arc(p.x, y, 18, 0, 6.2832); ctx.fill();
-          ctx.globalAlpha = 1;
-        }
-        G.Icons.draw(ctx, p.kind === 'item' ? 'ball' : ICON[p.kind], p.x - sz / 2, y - sz / 2 - 1, sz);
+        // Native icon, size, position and collection geometry are untouched.
+        const sz = iconSize(p.kind);
+        G.Icons.draw(ctx, ICON[p.kind], p.x - sz / 2, y - sz / 2 - 1, sz);
         continue;
       }
       ctx.fillStyle = 'rgba(255,255,255,.8)';

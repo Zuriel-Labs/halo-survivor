@@ -21,6 +21,10 @@ export async function createScene({G,run,readGeometry,readPickups=()=>[],shore=f
   ctx.save();
   try{
    ctx.imageSmoothingEnabled=false;
+   // Same pickup-only bloom below the original boxed server reward marker.
+   G.PickupGlow?.draw(ctx,'vault',x-18,y,36,36,prop.x,prop.y,riftRewardIcon,(m,a,b)=>{
+    m.fillStyle='#141b2e';m.fillRect(a,b,36,36);
+   });
    ctx.fillStyle='#141b2e';ctx.strokeStyle='#ffd23f';ctx.lineWidth=2;
    ctx.fillRect(x-18,y,36,36);ctx.strokeRect(x-18,y,36,36);
    ctx.drawImage(riftRewardIcon,x-16,y+2,32,32);
