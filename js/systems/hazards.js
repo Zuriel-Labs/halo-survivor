@@ -63,35 +63,45 @@ G.Hazards = (() => {
     }
   }
 
-  /* Draw ground telegraphs below creatures. */
-  function draw(ctx) {
+  /* Draw ground telegraphs below creatures. In a loot field the game
+     draws the exact warning edge once above pickups, after its fill. */
+  function draw(ctx, layer = 'all') {
+    const fill = layer !== 'edge', edge = layer !== 'fill';
     const blink = Math.sin(performance.now() / 60) > 0;
     for (const h of list) {
       if (h.hit) continue;
       const k = Math.min(1, h.t / h.delay);
       ctx.save();
       if (h.kind === 'zone') {
-        ctx.globalAlpha = 0.16;
-        ctx.fillStyle = h.color;
-        ctx.beginPath(); ctx.ellipse(h.x, h.y, h.r, h.r * 0.75, 0, 0, 6.2832); ctx.fill();
-        ctx.globalAlpha = 0.32;
-        ctx.beginPath(); ctx.ellipse(h.x, h.y, h.r * k, h.r * 0.75 * k, 0, 0, 6.2832); ctx.fill();
-        ctx.globalAlpha = k > 0.75 && blink ? 0.95 : 0.6;
-        ctx.strokeStyle = h.color; ctx.lineWidth = 2;
-        ctx.setLineDash([4, 4]);
-        ctx.beginPath(); ctx.ellipse(h.x, h.y, h.r, h.r * 0.75, 0, 0, 6.2832); ctx.stroke();
+        if (fill) {
+          ctx.globalAlpha = 0.16;
+          ctx.fillStyle = h.color;
+          ctx.beginPath(); ctx.ellipse(h.x, h.y, h.r, h.r * 0.75, 0, 0, 6.2832); ctx.fill();
+          ctx.globalAlpha = 0.32;
+          ctx.beginPath(); ctx.ellipse(h.x, h.y, h.r * k, h.r * 0.75 * k, 0, 0, 6.2832); ctx.fill();
+        }
+        if (edge) {
+          ctx.globalAlpha = k > 0.75 && blink ? 0.95 : 0.6;
+          ctx.strokeStyle = h.color; ctx.lineWidth = 2;
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath(); ctx.ellipse(h.x, h.y, h.r, h.r * 0.75, 0, 0, 6.2832); ctx.stroke();
+        }
       } else {
         ctx.translate(h.x, h.y);
         ctx.rotate(h.angle);
-        ctx.globalAlpha = 0.14;
-        ctx.fillStyle = h.color;
-        ctx.fillRect(0, -h.w / 2, h.len, h.w);
-        ctx.globalAlpha = 0.34;
-        ctx.fillRect(0, -h.w / 2 * k, h.len, h.w * k);
-        ctx.globalAlpha = k > 0.75 && blink ? 0.95 : 0.55;
-        ctx.strokeStyle = h.color; ctx.lineWidth = 2;
-        ctx.setLineDash([6, 4]);
-        ctx.strokeRect(0, -h.w / 2, h.len, h.w);
+        if (fill) {
+          ctx.globalAlpha = 0.14;
+          ctx.fillStyle = h.color;
+          ctx.fillRect(0, -h.w / 2, h.len, h.w);
+          ctx.globalAlpha = 0.34;
+          ctx.fillRect(0, -h.w / 2 * k, h.len, h.w * k);
+        }
+        if (edge) {
+          ctx.globalAlpha = k > 0.75 && blink ? 0.95 : 0.55;
+          ctx.strokeStyle = h.color; ctx.lineWidth = 2;
+          ctx.setLineDash([6, 4]);
+          ctx.strokeRect(0, -h.w / 2, h.len, h.w);
+        }
       }
       ctx.restore();
     }

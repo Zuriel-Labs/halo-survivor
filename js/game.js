@@ -1397,10 +1397,12 @@ G.Game = (() => {
     if(extractionLocal)extractionLocal.drawFx("ground",ctx,cam);
     const showAttacks=!G.Settings.get('hideAttacks');
     if (showAttacks) G.Combat.drawScorchedFields(ctx);
-    G.Hazards.draw(ctx);
+    const lootWarning = G.Pickups.count > 0 && G.Hazards.count > 0;
+    G.Hazards.draw(ctx, lootWarning ? 'fill' : 'all');
     if (showAttacks) G.Combat.drawGroundFields(ctx,true);
     G.FX.drawUnder(ctx);
     G.Pickups.draw(ctx);
+    if (lootWarning) G.Hazards.draw(ctx, 'edge');
 
     // Sort props, enemies and players by their foot Y coordinate.
     const items = [];
