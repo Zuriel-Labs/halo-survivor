@@ -19,15 +19,15 @@
     },
     "AAP": {
       "name": "Armory & Account Progression",
-      "next": 193
+      "next": 236
     },
     "RT": {
       "name": "Requisition Terminal",
-      "next": 143
+      "next": 188
     },
     "SIR": {
       "name": "Settings, Intel & Records",
-      "next": 167
+      "next": 193
     },
     "CO": {
       "name": "Co-op",
@@ -313,7 +313,8 @@
         "AAP073",
         "AAP092",
         "AAP105",
-        "AAP114"
+        "AAP114",
+        "AAP193"
       ]
     },
     {
@@ -327,7 +328,8 @@
         "RT041",
         "RT052",
         "RT059",
-        "RT067"
+        "RT067",
+        "RT143"
       ]
     },
     {
@@ -345,7 +347,8 @@
         "SIR089",
         "SIR096",
         "SIR107",
-        "SIR113"
+        "SIR113",
+        "SIR167"
       ]
     },
     {
@@ -1254,7 +1257,11 @@
         "AAP029",
         "AAP030",
         "AAP031",
-        "AAP032"
+        "AAP032",
+        "AAP212",
+        "AAP213",
+        "AAP214",
+        "AAP215"
       ]
     },
     "AAP033": {
@@ -1276,7 +1283,13 @@
         "AAP041",
         "AAP042",
         "AAP043",
-        "AAP044"
+        "AAP044",
+        "AAP216",
+        "AAP217",
+        "AAP218",
+        "AAP219",
+        "AAP220",
+        "AAP221"
       ]
     },
     "AAP045": {
@@ -1305,7 +1318,14 @@
         "AAP060",
         "AAP061",
         "AAP062",
-        "AAP063"
+        "AAP063",
+        "AAP222",
+        "AAP223",
+        "AAP224",
+        "AAP225",
+        "AAP226",
+        "AAP227",
+        "AAP228"
       ]
     },
     "AAP064": {
@@ -1448,7 +1468,21 @@
         "RT013",
         "RT014",
         "RT015",
-        "RT016"
+        "RT016",
+        "RT160",
+        "RT161",
+        "RT162",
+        "RT163",
+        "RT164",
+        "RT165",
+        "RT166",
+        "RT167",
+        "RT168",
+        "RT169",
+        "RT170",
+        "RT171",
+        "RT172",
+        "RT173"
       ]
     },
     "RT017": {
@@ -1657,7 +1691,13 @@
         "SIR047",
         "SIR048",
         "SIR049",
-        "SIR050"
+        "SIR050",
+        "SIR181",
+        "SIR182",
+        "SIR183",
+        "SIR184",
+        "SIR185",
+        "SIR186"
       ]
     },
     "SIR051": {
@@ -3609,6 +3649,110 @@
       "indexLabel": "Overview",
       "legacyKey": "menus",
       "references": []
+    },
+    "AAP193": {
+      "category": "AAP",
+      "chapter": "armory-0323",
+      "name": "Armory Lab · account-wide",
+      "id": "AAP193",
+      "variant": "Mobile Landscape",
+      "indexLabel": "Armory Lab · account-wide · Mobile Landscape",
+      "references": [
+        "AAP194",
+        "AAP195",
+        "AAP196",
+        "AAP197",
+        "AAP198",
+        "AAP199",
+        "AAP200",
+        "AAP201",
+        "AAP202",
+        "AAP203",
+        "AAP204",
+        "AAP205",
+        "AAP206",
+        "AAP207",
+        "AAP208",
+        "AAP209",
+        "AAP210",
+        "AAP211",
+        "AAP229",
+        "AAP230",
+        "AAP231",
+        "AAP232",
+        "AAP233",
+        "AAP234",
+        "AAP235"
+      ]
+    },
+    "RT143": {
+      "category": "RT",
+      "chapter": "requisition-0323",
+      "name": "Requisition banner and redemption",
+      "id": "RT143",
+      "variant": "Mobile Landscape",
+      "indexLabel": "Requisition banner and redemption · Mobile Landscape",
+      "references": [
+        "RT144",
+        "RT145",
+        "RT146",
+        "RT147",
+        "RT148",
+        "RT149",
+        "RT150",
+        "RT151",
+        "RT152",
+        "RT153",
+        "RT154",
+        "RT155",
+        "RT156",
+        "RT157",
+        "RT158",
+        "RT159",
+        "RT174",
+        "RT175",
+        "RT176",
+        "RT177",
+        "RT178",
+        "RT179",
+        "RT180",
+        "RT181",
+        "RT182",
+        "RT183",
+        "RT184",
+        "RT185",
+        "RT186",
+        "RT187"
+      ]
+    },
+    "SIR167": {
+      "category": "SIR",
+      "chapter": "settings-0323",
+      "name": "Settings · Controls",
+      "id": "SIR167",
+      "variant": "Mobile Landscape",
+      "indexLabel": "Settings · Controls · Mobile Landscape",
+      "references": [
+        "SIR168",
+        "SIR169",
+        "SIR170",
+        "SIR171",
+        "SIR172",
+        "SIR173",
+        "SIR174",
+        "SIR175",
+        "SIR176",
+        "SIR177",
+        "SIR178",
+        "SIR179",
+        "SIR180",
+        "SIR187",
+        "SIR188",
+        "SIR189",
+        "SIR190",
+        "SIR191",
+        "SIR192"
+      ]
     }
   },
   "references": {
@@ -19365,6 +19509,918 @@
       "screen": "CD229",
       "kind": "element",
       "title": "In-run armor upgrade hint (E)",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP193": {
+      "id": "AAP193",
+      "screen": "AAP193",
+      "kind": "screen",
+      "title": "Whole screen",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP194": {
+      "id": "AAP194",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Lab Panel",
+      "desc": "Entire screen panel.",
+      "aliases": []
+    },
+    "AAP195": {
+      "id": "AAP195",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Lab heading",
+      "desc": "Lab heading",
+      "aliases": []
+    },
+    "AAP196": {
+      "id": "AAP196",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Back",
+      "desc": "Back",
+      "aliases": []
+    },
+    "AAP197": {
+      "id": "AAP197",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Upgrades and Items tabs",
+      "desc": "Upgrades and Items tabs",
+      "aliases": []
+    },
+    "AAP198": {
+      "id": "AAP198",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Global Lab scope note",
+      "desc": "Global Lab scope note",
+      "aliases": []
+    },
+    "AAP199": {
+      "id": "AAP199",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Currency balance",
+      "desc": "Currency balance",
+      "aliases": []
+    },
+    "AAP200": {
+      "id": "AAP200",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Vitality card",
+      "desc": "Vitality card",
+      "aliases": []
+    },
+    "AAP201": {
+      "id": "AAP201",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Weapon damage card",
+      "desc": "Weapon damage card",
+      "aliases": []
+    },
+    "AAP202": {
+      "id": "AAP202",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Thrusters card",
+      "desc": "Thrusters card",
+      "aliases": []
+    },
+    "AAP203": {
+      "id": "AAP203",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Reload cycle card",
+      "desc": "Reload cycle card",
+      "aliases": []
+    },
+    "AAP204": {
+      "id": "AAP204",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Armor plating card",
+      "desc": "Armor plating card",
+      "aliases": []
+    },
+    "AAP205": {
+      "id": "AAP205",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Biofoam Regeneration",
+      "desc": "Biofoam Regeneration",
+      "aliases": []
+    },
+    "AAP206": {
+      "id": "AAP206",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Salvage Magnet",
+      "desc": "Salvage Magnet",
+      "aliases": []
+    },
+    "AAP207": {
+      "id": "AAP207",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Combat telemetry",
+      "desc": "Combat telemetry",
+      "aliases": []
+    },
+    "AAP208": {
+      "id": "AAP208",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Salvage yield",
+      "desc": "Salvage yield",
+      "aliases": []
+    },
+    "AAP209": {
+      "id": "AAP209",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Weapon mount",
+      "desc": "Weapon mount",
+      "aliases": []
+    },
+    "AAP210": {
+      "id": "AAP210",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Targeting calibration",
+      "desc": "Targeting calibration",
+      "aliases": []
+    },
+    "AAP211": {
+      "id": "AAP211",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Purchase cost",
+      "desc": "Purchase cost",
+      "aliases": []
+    },
+    "RT143": {
+      "id": "RT143",
+      "screen": "RT143",
+      "kind": "screen",
+      "title": "Whole screen",
+      "desc": "",
+      "aliases": []
+    },
+    "RT144": {
+      "id": "RT144",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Requisition Panel",
+      "desc": "Entire screen panel.",
+      "aliases": []
+    },
+    "RT145": {
+      "id": "RT145",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Requisition heading",
+      "desc": "Requisition heading",
+      "aliases": []
+    },
+    "RT146": {
+      "id": "RT146",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Back",
+      "desc": "Back",
+      "aliases": []
+    },
+    "RT147": {
+      "id": "RT147",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Mission acquisition tabs",
+      "desc": "Mission acquisition tabs",
+      "aliases": []
+    },
+    "RT148": {
+      "id": "RT148",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Banner and featured unit pool",
+      "desc": "Banner and featured unit pool",
+      "aliases": []
+    },
+    "RT149": {
+      "id": "RT149",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Mission collection count",
+      "desc": "Mission collection count",
+      "aliases": []
+    },
+    "RT150": {
+      "id": "RT150",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Odds tab",
+      "desc": "Odds tab",
+      "aliases": []
+    },
+    "RT151": {
+      "id": "RT151",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "History tab",
+      "desc": "History tab",
+      "aliases": []
+    },
+    "RT152": {
+      "id": "RT152",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Rarity probabilities and guarantees",
+      "desc": "Rarity probabilities and guarantees",
+      "aliases": []
+    },
+    "RT153": {
+      "id": "RT153",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Single-pull voucher button",
+      "desc": "Single-pull voucher button",
+      "aliases": []
+    },
+    "RT154": {
+      "id": "RT154",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Ten single-ticket pulls",
+      "desc": "Ten single-ticket pulls",
+      "aliases": []
+    },
+    "RT155": {
+      "id": "RT155",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Purple ten-pull voucher",
+      "desc": "One purple daily voucher redeems ten pulls.",
+      "aliases": []
+    },
+    "RT156": {
+      "id": "RT156",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Hundred pulls using single tickets",
+      "desc": "Hundred pulls using single tickets",
+      "aliases": []
+    },
+    "RT157": {
+      "id": "RT157",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Hundred pulls using purple tickets",
+      "desc": "Ten purple vouchers redeem 100 pulls.",
+      "aliases": []
+    },
+    "RT158": {
+      "id": "RT158",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Current ticket count",
+      "desc": "Current ticket count",
+      "aliases": []
+    },
+    "RT159": {
+      "id": "RT159",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Pity and new-unit guarantee",
+      "desc": "Pity and new-unit guarantee",
+      "aliases": []
+    },
+    "SIR167": {
+      "id": "SIR167",
+      "screen": "SIR167",
+      "kind": "screen",
+      "title": "Whole screen",
+      "desc": "",
+      "aliases": []
+    },
+    "SIR168": {
+      "id": "SIR168",
+      "screen": "SIR167",
+      "kind": "element",
+      "title": "Settings Panel",
+      "desc": "Settings Panel",
+      "aliases": []
+    },
+    "SIR169": {
+      "id": "SIR169",
+      "screen": "SIR167",
+      "kind": "element",
+      "title": "Settings heading",
+      "desc": "Settings heading",
+      "aliases": []
+    },
+    "SIR170": {
+      "id": "SIR170",
+      "screen": "SIR167",
+      "kind": "element",
+      "title": "Sound tab",
+      "desc": "Sound tab",
+      "aliases": []
+    },
+    "SIR171": {
+      "id": "SIR171",
+      "screen": "SIR167",
+      "kind": "element",
+      "title": "Graphics tab",
+      "desc": "Graphics tab",
+      "aliases": []
+    },
+    "SIR172": {
+      "id": "SIR172",
+      "screen": "SIR167",
+      "kind": "element",
+      "title": "Controls tab",
+      "desc": "Controls tab",
+      "aliases": []
+    },
+    "SIR173": {
+      "id": "SIR173",
+      "screen": "SIR167",
+      "kind": "element",
+      "title": "Account tab",
+      "desc": "Account tab",
+      "aliases": []
+    },
+    "SIR174": {
+      "id": "SIR174",
+      "screen": "SIR167",
+      "kind": "element",
+      "title": "About tab",
+      "desc": "About tab",
+      "aliases": []
+    },
+    "SIR175": {
+      "id": "SIR175",
+      "screen": "SIR167",
+      "kind": "element",
+      "title": "Phone / tablet controls",
+      "desc": "Phone / tablet controls",
+      "aliases": []
+    },
+    "SIR176": {
+      "id": "SIR176",
+      "screen": "SIR167",
+      "kind": "element",
+      "title": "Keyboard movement and actions",
+      "desc": "Keyboard movement and actions",
+      "aliases": []
+    },
+    "SIR177": {
+      "id": "SIR177",
+      "screen": "SIR167",
+      "kind": "element",
+      "title": "Controller controls",
+      "desc": "Controller controls",
+      "aliases": []
+    },
+    "SIR178": {
+      "id": "SIR178",
+      "screen": "SIR167",
+      "kind": "element",
+      "title": "Paginated reward controls",
+      "desc": "Paginated reward controls",
+      "aliases": []
+    },
+    "SIR179": {
+      "id": "SIR179",
+      "screen": "SIR167",
+      "kind": "element",
+      "title": "Interact key explanation",
+      "desc": "Interact key explanation",
+      "aliases": []
+    },
+    "SIR180": {
+      "id": "SIR180",
+      "screen": "SIR167",
+      "kind": "element",
+      "title": "Close",
+      "desc": "Close",
+      "aliases": []
+    },
+    "AAP212": {
+      "id": "AAP212",
+      "screen": "AAP017",
+      "kind": "element",
+      "title": "Salvage Magnet card",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP213": {
+      "id": "AAP213",
+      "screen": "AAP017",
+      "kind": "element",
+      "title": "Combat telemetry card",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP214": {
+      "id": "AAP214",
+      "screen": "AAP017",
+      "kind": "element",
+      "title": "Salvage yield card",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP215": {
+      "id": "AAP215",
+      "screen": "AAP017",
+      "kind": "element",
+      "title": "Targeting calibration card",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP216": {
+      "id": "AAP216",
+      "screen": "AAP033",
+      "kind": "element",
+      "title": "Armor plating card",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP217": {
+      "id": "AAP217",
+      "screen": "AAP033",
+      "kind": "element",
+      "title": "Biofoam Regeneration card",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP218": {
+      "id": "AAP218",
+      "screen": "AAP033",
+      "kind": "element",
+      "title": "Salvage Magnet card",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP219": {
+      "id": "AAP219",
+      "screen": "AAP033",
+      "kind": "element",
+      "title": "Combat telemetry card",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP220": {
+      "id": "AAP220",
+      "screen": "AAP033",
+      "kind": "element",
+      "title": "Salvage yield card",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP221": {
+      "id": "AAP221",
+      "screen": "AAP033",
+      "kind": "element",
+      "title": "Targeting calibration card",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP222": {
+      "id": "AAP222",
+      "screen": "AAP045",
+      "kind": "element",
+      "title": "Requisition reroll card",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP223": {
+      "id": "AAP223",
+      "screen": "AAP045",
+      "kind": "element",
+      "title": "Loadout ban card",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP224": {
+      "id": "AAP224",
+      "screen": "AAP045",
+      "kind": "element",
+      "title": "Salvage scanner card",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP225": {
+      "id": "AAP225",
+      "screen": "AAP045",
+      "kind": "element",
+      "title": "Loadout skip card",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP226": {
+      "id": "AAP226",
+      "screen": "AAP045",
+      "kind": "element",
+      "title": "Expanded requisition card",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP227": {
+      "id": "AAP227",
+      "screen": "AAP045",
+      "kind": "element",
+      "title": "Emergency revival card",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP228": {
+      "id": "AAP228",
+      "screen": "AAP045",
+      "kind": "element",
+      "title": "Equipment archive card",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP229": {
+      "id": "AAP229",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Requisition reroll card",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP230": {
+      "id": "AAP230",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Loadout ban card",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP231": {
+      "id": "AAP231",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Salvage scanner card",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP232": {
+      "id": "AAP232",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Loadout skip card",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP233": {
+      "id": "AAP233",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Expanded requisition card",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP234": {
+      "id": "AAP234",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Emergency revival card",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP235": {
+      "id": "AAP235",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Equipment archive card",
+      "desc": "",
+      "aliases": []
+    },
+    "RT160": {
+      "id": "RT160",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "New unit guarantee",
+      "desc": "",
+      "aliases": []
+    },
+    "RT161": {
+      "id": "RT161",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "Target selector",
+      "desc": "",
+      "aliases": []
+    },
+    "RT162": {
+      "id": "RT162",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "Target guarantee explanation",
+      "desc": "",
+      "aliases": []
+    },
+    "RT163": {
+      "id": "RT163",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "Set target",
+      "desc": "",
+      "aliases": []
+    },
+    "RT164": {
+      "id": "RT164",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "Prototype probability",
+      "desc": "",
+      "aliases": []
+    },
+    "RT165": {
+      "id": "RT165",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "Elite probability",
+      "desc": "",
+      "aliases": []
+    },
+    "RT166": {
+      "id": "RT166",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "Specialist probability",
+      "desc": "",
+      "aliases": []
+    },
+    "RT167": {
+      "id": "RT167",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "Field probability",
+      "desc": "",
+      "aliases": []
+    },
+    "RT168": {
+      "id": "RT168",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "Standard probability",
+      "desc": "",
+      "aliases": []
+    },
+    "RT169": {
+      "id": "RT169",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "Prototype guarantee",
+      "desc": "",
+      "aliases": []
+    },
+    "RT170": {
+      "id": "RT170",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "New unit guarantee rule",
+      "desc": "",
+      "aliases": []
+    },
+    "RT171": {
+      "id": "RT171",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "Target guarantee rule",
+      "desc": "",
+      "aliases": []
+    },
+    "RT172": {
+      "id": "RT172",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "Service variant chance",
+      "desc": "",
+      "aliases": []
+    },
+    "RT173": {
+      "id": "RT173",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "Guarantee order",
+      "desc": "",
+      "aliases": []
+    },
+    "RT174": {
+      "id": "RT174",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "New unit guarantee",
+      "desc": "",
+      "aliases": []
+    },
+    "RT175": {
+      "id": "RT175",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Target selector",
+      "desc": "",
+      "aliases": []
+    },
+    "RT176": {
+      "id": "RT176",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Target guarantee explanation",
+      "desc": "",
+      "aliases": []
+    },
+    "RT177": {
+      "id": "RT177",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Set target",
+      "desc": "",
+      "aliases": []
+    },
+    "RT178": {
+      "id": "RT178",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Prototype probability",
+      "desc": "",
+      "aliases": []
+    },
+    "RT179": {
+      "id": "RT179",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Elite probability",
+      "desc": "",
+      "aliases": []
+    },
+    "RT180": {
+      "id": "RT180",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Specialist probability",
+      "desc": "",
+      "aliases": []
+    },
+    "RT181": {
+      "id": "RT181",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Field probability",
+      "desc": "",
+      "aliases": []
+    },
+    "RT182": {
+      "id": "RT182",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Standard probability",
+      "desc": "",
+      "aliases": []
+    },
+    "RT183": {
+      "id": "RT183",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Prototype guarantee",
+      "desc": "",
+      "aliases": []
+    },
+    "RT184": {
+      "id": "RT184",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "New unit guarantee rule",
+      "desc": "",
+      "aliases": []
+    },
+    "RT185": {
+      "id": "RT185",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Target guarantee rule",
+      "desc": "",
+      "aliases": []
+    },
+    "RT186": {
+      "id": "RT186",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Service variant chance",
+      "desc": "",
+      "aliases": []
+    },
+    "RT187": {
+      "id": "RT187",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Guarantee order",
+      "desc": "",
+      "aliases": []
+    },
+    "SIR181": {
+      "id": "SIR181",
+      "screen": "SIR037",
+      "kind": "element",
+      "title": "Map controls",
+      "desc": "",
+      "aliases": []
+    },
+    "SIR182": {
+      "id": "SIR182",
+      "screen": "SIR037",
+      "kind": "element",
+      "title": "Dash in place",
+      "desc": "",
+      "aliases": []
+    },
+    "SIR183": {
+      "id": "SIR183",
+      "screen": "SIR037",
+      "kind": "element",
+      "title": "Skip cinematics",
+      "desc": "",
+      "aliases": []
+    },
+    "SIR184": {
+      "id": "SIR184",
+      "screen": "SIR037",
+      "kind": "element",
+      "title": "Controller configuration",
+      "desc": "",
+      "aliases": []
+    },
+    "SIR185": {
+      "id": "SIR185",
+      "screen": "SIR037",
+      "kind": "element",
+      "title": "Recycle copies above 5",
+      "desc": "",
+      "aliases": []
+    },
+    "SIR186": {
+      "id": "SIR186",
+      "screen": "SIR037",
+      "kind": "element",
+      "title": "Collection heading",
+      "desc": "",
+      "aliases": []
+    },
+    "SIR187": {
+      "id": "SIR187",
+      "screen": "SIR167",
+      "kind": "element",
+      "title": "Map controls",
+      "desc": "",
+      "aliases": []
+    },
+    "SIR188": {
+      "id": "SIR188",
+      "screen": "SIR167",
+      "kind": "element",
+      "title": "Dash in place",
+      "desc": "",
+      "aliases": []
+    },
+    "SIR189": {
+      "id": "SIR189",
+      "screen": "SIR167",
+      "kind": "element",
+      "title": "Skip cinematics",
+      "desc": "",
+      "aliases": []
+    },
+    "SIR190": {
+      "id": "SIR190",
+      "screen": "SIR167",
+      "kind": "element",
+      "title": "Controller configuration",
+      "desc": "",
+      "aliases": []
+    },
+    "SIR191": {
+      "id": "SIR191",
+      "screen": "SIR167",
+      "kind": "element",
+      "title": "Recycle copies above 5",
+      "desc": "",
+      "aliases": []
+    },
+    "SIR192": {
+      "id": "SIR192",
+      "screen": "SIR167",
+      "kind": "element",
+      "title": "Collection heading",
       "desc": "",
       "aliases": []
     }
