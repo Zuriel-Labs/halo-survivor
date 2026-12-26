@@ -19,9 +19,9 @@ Halo Survivor is an unofficial, noncommercial, Halo-inspired browser survival ga
 - **Pick your mission:** fight through mission regions or choose Endless survival.
 - **Grow between runs:** collect armor variants and equipment, and spend persistent upgrades in the Armory and Lab.
 
-![Animated gameplay: the Spartan moves around obstacles, attacks approaching enemies, collects drops and continues fighting.](docs/readme-media/combat.gif)
+<p align="center"><img src="docs/readme-media/combat-open-field.gif" alt="Animated gameplay: the Spartan runs through open terrain in multiple directions and attacks pursuing enemies." width="640"></p>
 
-*Native gameplay recording, 6.5 seconds at normal game speed, captured from an isolated guest run. Setup was advanced before recording; no audio.*
+*Native gameplay recording, 7.7 seconds at normal game speed in an isolated guest run.*
 
 ## Command Deck and missions
 
@@ -35,7 +35,7 @@ The Command Deck brings together your equipped Spartan, mission selection, Armor
 
 Select rewards during a run to improve your offensive and defensive capabilities. The Armory lets you review your armor collection and passive characteristics; account-wide upgrades and the Lab improve future runs.
 
-![Animated level-up: select an earned weapon reward, return to combat, and see the level-up effect.](docs/readme-media/level-up.gif)
+<p align="center"><img src="docs/readme-media/level-up.gif" alt="Animated level-up: select an earned weapon reward, return to combat, and see the level-up effect." width="640"></p>
 
 *An actual earned level-up and return to combat, 4.8 seconds at normal speed.*
 
