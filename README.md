@@ -8,9 +8,9 @@ PokéTide by Mnilax (https://x.com/Mnilax). Original repository: https://github.
 
 Halo Survivor is an unofficial, noncommercial, Halo-inspired browser survival game. Equip your Spartan, deploy to the battlefield, dodge enemy waves, and strengthen your armor and weapons as the fight intensifies.
 
-![A Spartan fighting on the Forerunner Outpost battlefield, with health, experience, timer, radar, weapon and dash indicators.](https://zuriel-labs.github.io/halo-survivor/assets/Halo-0323-Production-desktop-solo.png)
+![A Spartan on a fully rendered Forerunner Outpost battlefield with enemies, glowing pickups, radar, weapon slots, and dash control.](docs/readme-media/battlefield.png)
 
-*Battlefield gameplay, desktop. Production 0.3.23-alpha, isolated guest.*
+*Actual native 0.3.23-alpha desktop guest gameplay, with the entire visible terrain settled.*
 
 ## Survive the field
 
@@ -19,9 +19,9 @@ Halo Survivor is an unofficial, noncommercial, Halo-inspired browser survival ga
 - **Pick your mission:** fight through mission regions or choose Endless survival.
 - **Grow between runs:** collect armor variants and equipment, and spend persistent upgrades in the Armory and Lab.
 
-![Landscape touch gameplay with Spartan, radar, mission timer, and dash control.](https://zuriel-labs.github.io/halo-survivor/assets/Halo-0323-Production-android-landscape-solo.png)
+![Animated gameplay: the Spartan moves around obstacles, attacks approaching enemies, collects drops and continues fighting.](docs/readme-media/combat.gif)
 
-*Landscape mobile gameplay, representative 844 × 390 viewport, isolated guest.*
+*Native gameplay recording, 6.5 seconds at normal game speed, captured from an isolated guest run. Setup was advanced before recording; no audio.*
 
 ## Command Deck and missions
 
@@ -34,6 +34,10 @@ The Command Deck brings together your equipped Spartan, mission selection, Armor
 ## Build your loadout
 
 Select rewards during a run to improve your offensive and defensive capabilities. The Armory lets you review your armor collection and passive characteristics; account-wide upgrades and the Lab improve future runs.
+
+![Animated level-up: select an earned weapon reward, return to combat, and see the level-up effect.](docs/readme-media/level-up.gif)
+
+*An actual earned level-up and return to combat, 4.8 seconds at normal speed.*
 
 ![Level-up choice cards showing weapon names, effects and selection controls.](https://zuriel-labs.github.io/halo-survivor/assets/current-0323/choices/desktop-levelup.png)
 
