@@ -101,7 +101,7 @@ function termCard(t,s,screen,screenId,number){
 }
 function legendFor(list,s,screen,screenId){
  const legend=node('div','legend');legend.setAttribute('aria-label',screen?screen+' reference terms':'Reference terms');if(!list.length)legend.append(node('div','empty','No matching term. Try an interface name, weapon, effect, or reference ID.'));
- list.forEach((t,i)=>{const source=t.sectionId?sectionsById.get(t.sectionId):s;legend.append(termCard(t,source,screen,t.group||screenId,screen?i+1:undefined))});return legend
+ list.forEach((t,i)=>{const source=t.sectionId?sectionsById.get(t.sectionId):s;legend.append(termCard(t,source,screen,screenId??t.group,screen?i+1:undefined))});return legend
 }
 const NS='http://www.w3.org/2000/svg';
 function registerCard(wrap,asset,terms,s,screen,screenId){
