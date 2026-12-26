@@ -113,3 +113,7 @@ header h1{margin:10px 0 0}
 .capture-column .visual{width:100%;align-self:stretch}.capture-column .image-frame{width:100%}
 
 .build-badges{display:flex;align-items:center;flex-wrap:wrap;gap:7px}.guide-badge{background:#513475;border-color:#ba99ee;color:#fff}
+
+.term.unavailable-target:disabled{cursor:default;opacity:.7;border-color:var(--line);box-shadow:none;background:#172b30}.term.unavailable-target:disabled:hover{border-color:var(--line)}
+
+.view-modes{display:flex;gap:6px;margin:10px 0 12px;flex-wrap:wrap}.view-mode[aria-pressed=true]{border-color:var(--aqua);background:#193f48;color:var(--aqua)}.capture-page-select{max-width:105px}.capture-page-arrow:disabled{opacity:.4;cursor:default}

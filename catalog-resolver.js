@@ -18,7 +18,7 @@ export function adaptCatalog(catalog,index){
   const s=catalog.screens[id];return{id,name:[s.name,s.variant].filter(Boolean).join(' · '),short:s.indexLabel,screen:s,terms:s.references.map(r=>catalog.references[r])};
  })}));
  const sets=index.sets.map(raw=>{
-  const b=resolveRelease(index,raw.id),menuImages={},captureViews={};
+  const b=resolveRelease(index,raw.id),menuImages={},captureViews={},fullViews={};
   for(const [id,cid] of Object.entries(b.captures)){
    const screen=catalog.screens[id];
    const make=(captureId,label='')=>{const capture=index.captures[captureId];if(!capture||capture.screen!==id||!screen)throw Error('Capture/screen mismatch '+id);
@@ -28,13 +28,16 @@ export function adaptCatalog(catalog,index){
    if(variants.length){const ids=new Set(captureViews[id].flatMap(a=>Object.keys(a.termOverrides)));for(const a of captureViews[id]){a.hideTerms=screen.references.filter(r=>!ids.has(r));a.termOverrides={...a.termOverrides};for(const r of ids)if(!(r in a.termOverrides))a.termOverrides[r]={verified:false,bounds:null,point:null,geometryEvidence:'Measured in another actual capture view only.'};if(a.order)a.order=[...a.order,...[...ids].filter(r=>!a.order.includes(r))];}}
    if(captureViews[id][0].captureId!==cid)throw Error('Default capture must be first '+id);
    menuImages[id]=captureViews[id][0];
+   const full=b.fullViews?.[id]||[];fullViews[id]=full.length?full.map(v=>make(v.id,v.label)):[...captureViews[id]];
   }
-  return {...b,images:{},menuImages,captureViews};
+  return {...b,images:{},menuImages,captureViews,fullViews};
  });
  return {...index,sections,sets};
 }
 export function pickReference(terms,x,y){
  if(x<0||y<0||x>100||y>100)return null;
- return terms.filter(t=>!t.whole&&t.hitTarget!==false&&t.verified===true&&t.bounds&&x>=t.bounds[0]&&y>=t.bounds[1]&&x<=t.bounds[0]+t.bounds[2]&&y<=t.bounds[1]+t.bounds[3])
- .sort((a,b)=>a.bounds[2]*a.bounds[3]-b.bounds[2]*b.bounds[3]||a.id.localeCompare(b.id,undefined,{numeric:true}))[0]||null;
+ const boxes=t=>t.segments?.length?t.segments:[t.bounds];
+ const area=t=>boxes(t).reduce((a,b)=>a+b[2]*b[3],0);
+ return terms.filter(t=>!t.whole&&t.hitTarget!==false&&t.verified===true&&t.bounds&&boxes(t).some(b=>x>=b[0]&&y>=b[1]&&x<=b[0]+b[2]&&y<=b[1]+b[3]))
+ .sort((a,b)=>area(a)-area(b)||a.id.localeCompare(b.id,undefined,{numeric:true}))[0]||null;
 }
