@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id);
 import {adaptCatalog,pickReference} from './catalog-resolver.js?v=63427bc51d42';
-const [catalog,index]=await Promise.all(['reference-catalog.json?v=9ea524bd9fa9','guide.json?v=7ec5452cd18e'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error(r.status);return r.json()})));
+const [catalog,index]=await Promise.all(['reference-catalog.json?v=9ea524bd9fa9','guide.json?v=0003cade06c0'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error(r.status);return r.json()})));
 const data=adaptCatalog(catalog,index);
 document.getElementById('guideBadge').textContent='Guide '+index.guideVersion;
 const buildSelect=$('build'),legacySelect=$('legacy'),nav=$('navigation'),search=$('search'),chapter=$('chapter');
@@ -118,6 +118,7 @@ function termCard(t,s,screen,screenId,number){
  const ident=node('span','term-ident');if(t.whole||number!==undefined)ident.append(node('span','callout-num',String(t.whole?0:number)));ident.append(node('span','id',t.id));r.append(ident);
  const copy=node('span','term-copy');if(t.screen&&!screen)copy.append(node('span','screen-label',t.screen));copy.append(node('span','term-title',t.title));if(hasDistinctDescription(t.title,t.desc))copy.append(node('span','term-desc',t.desc));r.append(copy);
  if(t.bounds||t.point)r.classList.add('has-target');if(!t.whole&&!targetAvailable(t.id,screenId)){r.classList.add('unavailable-target');r.title=t.unavailableReason||'No fully visible measured target in this release';r.setAttribute('aria-label','Reference '+t.title+' (unavailable: position not measured)');copy.append(node('span','target-view',t.unavailableReason||'Unavailable · position not measured'));if(currentIds.has(build.id))r.disabled=true;}
+ if(t.hitRole&&t.hitReason){r.title=t.hitReason;r.setAttribute('aria-description',t.hitReason)}
  bindReferenceHover(r,state,t.id,s,screenId,screen);return r
 }
 function legendFor(list,s,screen,screenId){
