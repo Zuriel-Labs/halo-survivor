@@ -22,9 +22,10 @@ export function adaptCatalog(catalog,index){
   for(const [id,cid] of Object.entries(b.captures)){
    const screen=catalog.screens[id];
    const make=(captureId,label='')=>{const capture=index.captures[captureId];if(!capture||capture.screen!==id||!screen)throw Error('Capture/screen mismatch '+id);
-    const reused=b.inheritedScreens?.includes(id);return {...capture.asset,caption:capture.asset.caption+(reused?' · Revalidated for '+b.version+': '+b.revalidationNote:''),captureId,screen,captureLabel:label,order:capture.order||null,geometryAudit:capture.geometryAudit||null,termOverrides:capture.placements,hideTerms:screen.references.filter(r=>!(r in capture.placements))};};
+    const reused=b.inheritedScreens?.includes(id);return {...capture.asset,nativeSize:index.assetSizes?.[capture.asset.file]||capture.asset.nativeSize,caption:capture.asset.caption+(reused?' · Revalidated for '+b.version+': '+b.revalidationNote:''),captureId,screen,captureLabel:label,order:capture.order||null,geometryAudit:capture.geometryAudit||null,termOverrides:capture.placements,hideTerms:screen.references.filter(r=>!(r in capture.placements))};};
    const variants=b.captureViews?.[id]||[];
    captureViews[id]=variants.length?variants.map(v=>make(v.id,v.label)):[make(cid)];
+   if(variants.length){const ids=new Set(captureViews[id].flatMap(a=>Object.keys(a.termOverrides)));for(const a of captureViews[id]){a.hideTerms=screen.references.filter(r=>!ids.has(r));a.termOverrides={...a.termOverrides};for(const r of ids)if(!(r in a.termOverrides))a.termOverrides[r]={verified:false,bounds:null,point:null,geometryEvidence:'Measured in another actual capture view only.'};if(a.order)a.order=[...a.order,...[...ids].filter(r=>!a.order.includes(r))];}}
    if(captureViews[id][0].captureId!==cid)throw Error('Default capture must be first '+id);
    menuImages[id]=captureViews[id][0];
   }
@@ -34,6 +35,6 @@ export function adaptCatalog(catalog,index){
 }
 export function pickReference(terms,x,y){
  if(x<0||y<0||x>100||y>100)return null;
- return terms.filter(t=>!t.whole&&t.verified===true&&t.bounds&&x>=t.bounds[0]&&y>=t.bounds[1]&&x<=t.bounds[0]+t.bounds[2]&&y<=t.bounds[1]+t.bounds[3])
+ return terms.filter(t=>!t.whole&&t.hitTarget!==false&&t.verified===true&&t.bounds&&x>=t.bounds[0]&&y>=t.bounds[1]&&x<=t.bounds[0]+t.bounds[2]&&y<=t.bounds[1]+t.bounds[3])
  .sort((a,b)=>a.bounds[2]*a.bounds[3]-b.bounds[2]*b.bounds[3]||a.id.localeCompare(b.id,undefined,{numeric:true}))[0]||null;
 }

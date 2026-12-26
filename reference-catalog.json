@@ -19,15 +19,15 @@
     },
     "AAP": {
       "name": "Armory & Account Progression",
-      "next": 236
+      "next": 473
     },
     "RT": {
       "name": "Requisition Terminal",
-      "next": 188
+      "next": 208
     },
     "SIR": {
       "name": "Settings, Intel & Records",
-      "next": 193
+      "next": 273
     },
     "CO": {
       "name": "Co-op",
@@ -314,7 +314,11 @@
         "AAP092",
         "AAP105",
         "AAP114",
-        "AAP193"
+        "AAP193",
+        "AAP236",
+        "AAP253",
+        "AAP272",
+        "AAP281"
       ]
     },
     {
@@ -348,7 +352,11 @@
         "SIR096",
         "SIR107",
         "SIR113",
-        "SIR167"
+        "SIR167",
+        "SIR193",
+        "SIR206",
+        "SIR224",
+        "SIR238"
       ]
     },
     {
@@ -1231,7 +1239,34 @@
         "AAP013",
         "AAP014",
         "AAP015",
-        "AAP016"
+        "AAP016",
+        "AAP297",
+        "AAP298",
+        "AAP299",
+        "AAP300",
+        "AAP301",
+        "AAP302",
+        "AAP303",
+        "AAP304",
+        "AAP305",
+        "AAP306",
+        "AAP307",
+        "AAP308",
+        "AAP309",
+        "AAP310",
+        "AAP311",
+        "AAP312",
+        "AAP313",
+        "AAP314",
+        "AAP315",
+        "AAP316",
+        "AAP317",
+        "AAP318",
+        "AAP319",
+        "AAP320",
+        "AAP321",
+        "AAP322",
+        "AAP323"
       ]
     },
     "AAP017": {
@@ -1373,7 +1408,29 @@
         "AAP088",
         "AAP089",
         "AAP090",
-        "AAP091"
+        "AAP091",
+        "AAP351",
+        "AAP352",
+        "AAP353",
+        "AAP354",
+        "AAP355",
+        "AAP356",
+        "AAP357",
+        "AAP358",
+        "AAP359",
+        "AAP360",
+        "AAP361",
+        "AAP362",
+        "AAP363",
+        "AAP364",
+        "AAP365",
+        "AAP366",
+        "AAP367",
+        "AAP368",
+        "AAP369",
+        "AAP370",
+        "AAP371",
+        "AAP372"
       ]
     },
     "AAP092": {
@@ -1415,7 +1472,27 @@
         "AAP110",
         "AAP111",
         "AAP112",
-        "AAP113"
+        "AAP113",
+        "AAP395",
+        "AAP396",
+        "AAP397",
+        "AAP398",
+        "AAP399",
+        "AAP400",
+        "AAP401",
+        "AAP402",
+        "AAP403",
+        "AAP404",
+        "AAP405",
+        "AAP406",
+        "AAP407",
+        "AAP408",
+        "AAP409",
+        "AAP410",
+        "AAP411",
+        "AAP412",
+        "AAP413",
+        "AAP414"
       ]
     },
     "AAP114": {
@@ -1441,7 +1518,26 @@
         "AAP126",
         "AAP127",
         "AAP128",
-        "AAP129"
+        "AAP129",
+        "AAP435",
+        "AAP436",
+        "AAP437",
+        "AAP438",
+        "AAP439",
+        "AAP440",
+        "AAP441",
+        "AAP442",
+        "AAP443",
+        "AAP444",
+        "AAP445",
+        "AAP446",
+        "AAP447",
+        "AAP448",
+        "AAP449",
+        "AAP450",
+        "AAP451",
+        "AAP452",
+        "AAP453"
       ]
     },
     "RT000": {
@@ -1482,7 +1578,17 @@
         "RT170",
         "RT171",
         "RT172",
-        "RT173"
+        "RT173",
+        "RT188",
+        "RT189",
+        "RT190",
+        "RT191",
+        "RT192",
+        "RT193",
+        "RT194",
+        "RT195",
+        "RT196",
+        "RT197"
       ]
     },
     "RT017": {
@@ -1644,7 +1750,17 @@
         "SIR020",
         "SIR021",
         "SIR022",
-        "SIR023"
+        "SIR023",
+        "SIR249",
+        "SIR250",
+        "SIR251",
+        "SIR252",
+        "SIR253",
+        "SIR254",
+        "SIR255",
+        "SIR256",
+        "SIR257",
+        "SIR258"
       ]
     },
     "SIR024": {
@@ -1725,7 +1841,8 @@
         "SIR065",
         "SIR066",
         "SIR067",
-        "SIR068"
+        "SIR068",
+        "SIR269"
       ]
     },
     "SIR069": {
@@ -1803,7 +1920,8 @@
         "SIR103",
         "SIR104",
         "SIR105",
-        "SIR106"
+        "SIR106",
+        "SIR271"
       ]
     },
     "SIR107": {
@@ -3722,7 +3840,17 @@
         "RT184",
         "RT185",
         "RT186",
-        "RT187"
+        "RT187",
+        "RT198",
+        "RT199",
+        "RT200",
+        "RT201",
+        "RT202",
+        "RT203",
+        "RT204",
+        "RT205",
+        "RT206",
+        "RT207"
       ]
     },
     "SIR167": {
@@ -3752,6 +3880,295 @@
         "SIR190",
         "SIR191",
         "SIR192"
+      ]
+    },
+    "AAP236": {
+      "category": "AAP",
+      "chapter": "armory-0323",
+      "name": "Armory collection",
+      "id": "AAP236",
+      "variant": "Mobile Landscape",
+      "indexLabel": "Armory collection · Mobile Landscape",
+      "references": [
+        "AAP237",
+        "AAP238",
+        "AAP239",
+        "AAP240",
+        "AAP241",
+        "AAP242",
+        "AAP243",
+        "AAP244",
+        "AAP245",
+        "AAP246",
+        "AAP247",
+        "AAP248",
+        "AAP249",
+        "AAP250",
+        "AAP251",
+        "AAP252",
+        "AAP324",
+        "AAP325",
+        "AAP326",
+        "AAP327",
+        "AAP328",
+        "AAP329",
+        "AAP330",
+        "AAP331",
+        "AAP332",
+        "AAP333",
+        "AAP334",
+        "AAP335",
+        "AAP336",
+        "AAP337",
+        "AAP338",
+        "AAP339",
+        "AAP340",
+        "AAP341",
+        "AAP342",
+        "AAP343",
+        "AAP344",
+        "AAP345",
+        "AAP346",
+        "AAP347",
+        "AAP348",
+        "AAP349",
+        "AAP350"
+      ]
+    },
+    "AAP253": {
+      "category": "AAP",
+      "chapter": "armory-0323",
+      "name": "Equipment storage",
+      "id": "AAP253",
+      "variant": "Mobile Landscape",
+      "indexLabel": "Equipment storage · Mobile Landscape",
+      "references": [
+        "AAP254",
+        "AAP255",
+        "AAP256",
+        "AAP257",
+        "AAP258",
+        "AAP259",
+        "AAP260",
+        "AAP261",
+        "AAP262",
+        "AAP263",
+        "AAP264",
+        "AAP265",
+        "AAP266",
+        "AAP267",
+        "AAP268",
+        "AAP269",
+        "AAP270",
+        "AAP271",
+        "AAP373",
+        "AAP374",
+        "AAP375",
+        "AAP376",
+        "AAP377",
+        "AAP378",
+        "AAP379",
+        "AAP380",
+        "AAP381",
+        "AAP382",
+        "AAP383",
+        "AAP384",
+        "AAP385",
+        "AAP386",
+        "AAP387",
+        "AAP388",
+        "AAP389",
+        "AAP390",
+        "AAP391",
+        "AAP392",
+        "AAP393",
+        "AAP394"
+      ]
+    },
+    "AAP272": {
+      "category": "AAP",
+      "chapter": "armory-0323",
+      "name": "Field collection",
+      "id": "AAP272",
+      "variant": "Mobile Landscape",
+      "indexLabel": "Field collection · Mobile Landscape",
+      "references": [
+        "AAP273",
+        "AAP274",
+        "AAP275",
+        "AAP276",
+        "AAP277",
+        "AAP278",
+        "AAP279",
+        "AAP280",
+        "AAP415",
+        "AAP416",
+        "AAP417",
+        "AAP418",
+        "AAP419",
+        "AAP420",
+        "AAP421",
+        "AAP422",
+        "AAP423",
+        "AAP424",
+        "AAP425",
+        "AAP426",
+        "AAP427",
+        "AAP428",
+        "AAP429",
+        "AAP430",
+        "AAP431",
+        "AAP432",
+        "AAP433",
+        "AAP434"
+      ]
+    },
+    "AAP281": {
+      "category": "AAP",
+      "chapter": "armory-0323",
+      "name": "MJOLNIR Overcharge",
+      "id": "AAP281",
+      "variant": "Mobile Landscape",
+      "indexLabel": "MJOLNIR Overcharge · Mobile Landscape",
+      "references": [
+        "AAP282",
+        "AAP283",
+        "AAP284",
+        "AAP285",
+        "AAP286",
+        "AAP287",
+        "AAP288",
+        "AAP289",
+        "AAP290",
+        "AAP291",
+        "AAP292",
+        "AAP293",
+        "AAP294",
+        "AAP295",
+        "AAP296",
+        "AAP454",
+        "AAP455",
+        "AAP456",
+        "AAP457",
+        "AAP458",
+        "AAP459",
+        "AAP460",
+        "AAP461",
+        "AAP462",
+        "AAP463",
+        "AAP464",
+        "AAP465",
+        "AAP466",
+        "AAP467",
+        "AAP468",
+        "AAP469",
+        "AAP470",
+        "AAP471",
+        "AAP472"
+      ]
+    },
+    "SIR193": {
+      "category": "SIR",
+      "chapter": "settings-0323",
+      "name": "Missions and achievements",
+      "id": "SIR193",
+      "variant": "Mobile Landscape",
+      "indexLabel": "Missions and achievements · Mobile Landscape",
+      "references": [
+        "SIR194",
+        "SIR195",
+        "SIR196",
+        "SIR197",
+        "SIR198",
+        "SIR199",
+        "SIR200",
+        "SIR201",
+        "SIR202",
+        "SIR203",
+        "SIR204",
+        "SIR205",
+        "SIR259",
+        "SIR260",
+        "SIR261",
+        "SIR262",
+        "SIR263",
+        "SIR264",
+        "SIR265",
+        "SIR266",
+        "SIR267",
+        "SIR268"
+      ]
+    },
+    "SIR206": {
+      "category": "SIR",
+      "chapter": "settings-0323",
+      "name": "Field atlas · Weapons",
+      "id": "SIR206",
+      "variant": "Mobile Landscape",
+      "indexLabel": "Field atlas · Weapons · Mobile Landscape",
+      "references": [
+        "SIR207",
+        "SIR208",
+        "SIR209",
+        "SIR210",
+        "SIR211",
+        "SIR212",
+        "SIR213",
+        "SIR214",
+        "SIR215",
+        "SIR216",
+        "SIR217",
+        "SIR218",
+        "SIR219",
+        "SIR220",
+        "SIR221",
+        "SIR222",
+        "SIR223",
+        "SIR270"
+      ]
+    },
+    "SIR224": {
+      "category": "SIR",
+      "chapter": "settings-0323",
+      "name": "Field atlas · Items",
+      "id": "SIR224",
+      "variant": "Mobile Landscape",
+      "indexLabel": "Field atlas · Items · Mobile Landscape",
+      "references": [
+        "SIR225",
+        "SIR226",
+        "SIR227",
+        "SIR228",
+        "SIR229",
+        "SIR230",
+        "SIR231",
+        "SIR232",
+        "SIR233",
+        "SIR234",
+        "SIR235",
+        "SIR236",
+        "SIR237"
+      ]
+    },
+    "SIR238": {
+      "category": "SIR",
+      "chapter": "settings-0323",
+      "name": "What's new · patch notes",
+      "id": "SIR238",
+      "variant": "Mobile Landscape",
+      "indexLabel": "What's new · patch notes · Mobile Landscape",
+      "references": [
+        "SIR239",
+        "SIR240",
+        "SIR241",
+        "SIR242",
+        "SIR243",
+        "SIR244",
+        "SIR245",
+        "SIR246",
+        "SIR247",
+        "SIR248",
+        "SIR272"
       ]
     }
   },
@@ -20421,6 +20838,2702 @@
       "screen": "SIR167",
       "kind": "element",
       "title": "Collection heading",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP236": {
+      "id": "AAP236",
+      "screen": "AAP236",
+      "kind": "screen",
+      "title": "Whole screen",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP237": {
+      "id": "AAP237",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Units Panel",
+      "desc": "Entire screen panel.",
+      "aliases": []
+    },
+    "AAP238": {
+      "id": "AAP238",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Units heading",
+      "desc": "Units heading",
+      "aliases": []
+    },
+    "AAP239": {
+      "id": "AAP239",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Back",
+      "desc": "Back",
+      "aliases": []
+    },
+    "AAP240": {
+      "id": "AAP240",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Collection, Research, Mastery tabs",
+      "desc": "Collection, Research, Mastery tabs",
+      "aliases": []
+    },
+    "AAP241": {
+      "id": "AAP241",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Region/missions filter",
+      "desc": "Region/missions filter",
+      "aliases": []
+    },
+    "AAP242": {
+      "id": "AAP242",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Ownership and variant filters",
+      "desc": "Ownership and variant filters",
+      "aliases": []
+    },
+    "AAP243": {
+      "id": "AAP243",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Rarity chip filters",
+      "desc": "Rarity chip filters",
+      "aliases": []
+    },
+    "AAP244": {
+      "id": "AAP244",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Discovered-unit filter",
+      "desc": "Discovered-unit filter",
+      "aliases": []
+    },
+    "AAP245": {
+      "id": "AAP245",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Armor collection grid",
+      "desc": "Armor collection grid",
+      "aliases": []
+    },
+    "AAP246": {
+      "id": "AAP246",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Selected armor card",
+      "desc": "Selected armor card",
+      "aliases": []
+    },
+    "AAP247": {
+      "id": "AAP247",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Armor detail Panel",
+      "desc": "Armor detail Panel",
+      "aliases": []
+    },
+    "AAP248": {
+      "id": "AAP248",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Armor sprite",
+      "desc": "Armor sprite",
+      "aliases": []
+    },
+    "AAP249": {
+      "id": "AAP249",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Armor model name",
+      "desc": "Armor model name",
+      "aliases": []
+    },
+    "AAP250": {
+      "id": "AAP250",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Rarity and Combat Types",
+      "desc": "Rarity and Combat Types",
+      "aliases": []
+    },
+    "AAP251": {
+      "id": "AAP251",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Intrinsic stat bars",
+      "desc": "Intrinsic stat bars",
+      "aliases": []
+    },
+    "AAP252": {
+      "id": "AAP252",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Starting weapon",
+      "desc": "Starting weapon",
+      "aliases": []
+    },
+    "AAP253": {
+      "id": "AAP253",
+      "screen": "AAP253",
+      "kind": "screen",
+      "title": "Whole screen",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP254": {
+      "id": "AAP254",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Equipment storage Panel",
+      "desc": "Entire screen panel.",
+      "aliases": []
+    },
+    "AAP255": {
+      "id": "AAP255",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Equipment storage heading",
+      "desc": "Equipment storage heading",
+      "aliases": []
+    },
+    "AAP256": {
+      "id": "AAP256",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Back",
+      "desc": "Back",
+      "aliases": []
+    },
+    "AAP257": {
+      "id": "AAP257",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Owned-unit count",
+      "desc": "Owned-unit count",
+      "aliases": []
+    },
+    "AAP258": {
+      "id": "AAP258",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Search units",
+      "desc": "Search units",
+      "aliases": []
+    },
+    "AAP259": {
+      "id": "AAP259",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Filter controls",
+      "desc": "Filter controls",
+      "aliases": []
+    },
+    "AAP260": {
+      "id": "AAP260",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Owned and service-variant filters",
+      "desc": "Owned and service-variant filters",
+      "aliases": []
+    },
+    "AAP261": {
+      "id": "AAP261",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Collection checkboxes",
+      "desc": "Collection checkboxes",
+      "aliases": []
+    },
+    "AAP262": {
+      "id": "AAP262",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Recycle rarity filter",
+      "desc": "Recycle rarity filter",
+      "aliases": []
+    },
+    "AAP263": {
+      "id": "AAP263",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Recycle version guard",
+      "desc": "Recycle version guard",
+      "aliases": []
+    },
+    "AAP264": {
+      "id": "AAP264",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Owned armor card 1",
+      "desc": "Owned armor card 1",
+      "aliases": []
+    },
+    "AAP265": {
+      "id": "AAP265",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Owned armor card 2",
+      "desc": "Owned armor card 2",
+      "aliases": []
+    },
+    "AAP266": {
+      "id": "AAP266",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Selected unit details",
+      "desc": "Selected unit details",
+      "aliases": []
+    },
+    "AAP267": {
+      "id": "AAP267",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Armor sprite, name, Combat Types",
+      "desc": "Armor sprite, name, Combat Types",
+      "aliases": []
+    },
+    "AAP268": {
+      "id": "AAP268",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Favorite and trade controls",
+      "desc": "Favorite and trade controls",
+      "aliases": []
+    },
+    "AAP269": {
+      "id": "AAP269",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Recycle and Choose as loadout",
+      "desc": "Recycle and Choose as loadout",
+      "aliases": []
+    },
+    "AAP270": {
+      "id": "AAP270",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Rank up all",
+      "desc": "Rank up all",
+      "aliases": []
+    },
+    "AAP271": {
+      "id": "AAP271",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "All extras, Clear, Recycle",
+      "desc": "All extras, Clear, Recycle",
+      "aliases": []
+    },
+    "AAP272": {
+      "id": "AAP272",
+      "screen": "AAP272",
+      "kind": "screen",
+      "title": "Whole screen",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP273": {
+      "id": "AAP273",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Field collection Panel",
+      "desc": "Field collection Panel",
+      "aliases": []
+    },
+    "AAP274": {
+      "id": "AAP274",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Field collection heading",
+      "desc": "Field collection heading",
+      "aliases": []
+    },
+    "AAP275": {
+      "id": "AAP275",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Next frame progress",
+      "desc": "Next frame progress",
+      "aliases": []
+    },
+    "AAP276": {
+      "id": "AAP276",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Combat Type collection grid",
+      "desc": "Combat Type collection grid",
+      "aliases": []
+    },
+    "AAP277": {
+      "id": "AAP277",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Collected and defeated counters",
+      "desc": "Collected and defeated counters",
+      "aliases": []
+    },
+    "AAP278": {
+      "id": "AAP278",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Frames heading",
+      "desc": "Frames heading",
+      "aliases": []
+    },
+    "AAP279": {
+      "id": "AAP279",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Frame unlock cards",
+      "desc": "Frame unlock cards",
+      "aliases": []
+    },
+    "AAP280": {
+      "id": "AAP280",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Close",
+      "desc": "Close",
+      "aliases": []
+    },
+    "AAP281": {
+      "id": "AAP281",
+      "screen": "AAP281",
+      "kind": "screen",
+      "title": "Whole screen",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP282": {
+      "id": "AAP282",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "MJOLNIR Overcharge Panel",
+      "desc": "MJOLNIR Overcharge Panel",
+      "aliases": []
+    },
+    "AAP283": {
+      "id": "AAP283",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "MJOLNIR Overcharge heading",
+      "desc": "MJOLNIR Overcharge heading",
+      "aliases": []
+    },
+    "AAP284": {
+      "id": "AAP284",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "Collection progress",
+      "desc": "Collection progress",
+      "aliases": []
+    },
+    "AAP285": {
+      "id": "AAP285",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "Module and mission chips",
+      "desc": "Module and mission chips",
+      "aliases": []
+    },
+    "AAP286": {
+      "id": "AAP286",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "Refresh",
+      "desc": "Refresh",
+      "aliases": []
+    },
+    "AAP287": {
+      "id": "AAP287",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "Special configurations tab",
+      "desc": "Special configurations tab",
+      "aliases": []
+    },
+    "AAP288": {
+      "id": "AAP288",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "By mission tab",
+      "desc": "By mission tab",
+      "aliases": []
+    },
+    "AAP289": {
+      "id": "AAP289",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "Mission filter",
+      "desc": "Mission filter",
+      "aliases": []
+    },
+    "AAP290": {
+      "id": "AAP290",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "Collection state",
+      "desc": "Collection state",
+      "aliases": []
+    },
+    "AAP291": {
+      "id": "AAP291",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "Variant list",
+      "desc": "Variant list",
+      "aliases": []
+    },
+    "AAP292": {
+      "id": "AAP292",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "Selected configuration card",
+      "desc": "Selected configuration card",
+      "aliases": []
+    },
+    "AAP293": {
+      "id": "AAP293",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "Variant detail panel",
+      "desc": "Variant detail panel",
+      "aliases": []
+    },
+    "AAP294": {
+      "id": "AAP294",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "Locked armor sprite",
+      "desc": "Locked armor sprite",
+      "aliases": []
+    },
+    "AAP295": {
+      "id": "AAP295",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "Limited Overcharge",
+      "desc": "Limited Overcharge",
+      "aliases": []
+    },
+    "AAP296": {
+      "id": "AAP296",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "Back",
+      "desc": "Back",
+      "aliases": []
+    },
+    "SIR193": {
+      "id": "SIR193",
+      "screen": "SIR193",
+      "kind": "screen",
+      "title": "Whole screen",
+      "desc": "",
+      "aliases": []
+    },
+    "SIR194": {
+      "id": "SIR194",
+      "screen": "SIR193",
+      "kind": "element",
+      "title": "Missions Panel",
+      "desc": "Entire screen panel.",
+      "aliases": []
+    },
+    "SIR195": {
+      "id": "SIR195",
+      "screen": "SIR193",
+      "kind": "element",
+      "title": "Missions heading",
+      "desc": "Missions heading",
+      "aliases": []
+    },
+    "SIR196": {
+      "id": "SIR196",
+      "screen": "SIR193",
+      "kind": "element",
+      "title": "Back",
+      "desc": "Back",
+      "aliases": []
+    },
+    "SIR197": {
+      "id": "SIR197",
+      "screen": "SIR193",
+      "kind": "element",
+      "title": "Missions tab",
+      "desc": "Missions tab",
+      "aliases": []
+    },
+    "SIR198": {
+      "id": "SIR198",
+      "screen": "SIR193",
+      "kind": "element",
+      "title": "Achievements tab",
+      "desc": "Achievements tab",
+      "aliases": []
+    },
+    "SIR199": {
+      "id": "SIR199",
+      "screen": "SIR193",
+      "kind": "element",
+      "title": "Profile tab",
+      "desc": "Profile tab",
+      "aliases": []
+    },
+    "SIR200": {
+      "id": "SIR200",
+      "screen": "SIR193",
+      "kind": "element",
+      "title": "Daily missions count",
+      "desc": "Daily missions count",
+      "aliases": []
+    },
+    "SIR201": {
+      "id": "SIR201",
+      "screen": "SIR193",
+      "kind": "element",
+      "title": "Refresh timer",
+      "desc": "Refresh timer",
+      "aliases": []
+    },
+    "SIR202": {
+      "id": "SIR202",
+      "screen": "SIR193",
+      "kind": "element",
+      "title": "Mission task and progress row",
+      "desc": "Mission task and progress row",
+      "aliases": []
+    },
+    "SIR203": {
+      "id": "SIR203",
+      "screen": "SIR193",
+      "kind": "element",
+      "title": "Reward preview",
+      "desc": "Reward preview",
+      "aliases": []
+    },
+    "SIR204": {
+      "id": "SIR204",
+      "screen": "SIR193",
+      "kind": "element",
+      "title": "Swap task",
+      "desc": "Swap task",
+      "aliases": []
+    },
+    "SIR205": {
+      "id": "SIR205",
+      "screen": "SIR193",
+      "kind": "element",
+      "title": "Remaining mission rows",
+      "desc": "Remaining mission rows",
+      "aliases": []
+    },
+    "SIR206": {
+      "id": "SIR206",
+      "screen": "SIR206",
+      "kind": "screen",
+      "title": "Whole screen",
+      "desc": "",
+      "aliases": []
+    },
+    "SIR207": {
+      "id": "SIR207",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Field atlas Panel",
+      "desc": "Field atlas Panel",
+      "aliases": []
+    },
+    "SIR208": {
+      "id": "SIR208",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Field atlas heading",
+      "desc": "Field atlas heading",
+      "aliases": []
+    },
+    "SIR209": {
+      "id": "SIR209",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Weapons tab",
+      "desc": "Weapons tab",
+      "aliases": []
+    },
+    "SIR210": {
+      "id": "SIR210",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Items tab",
+      "desc": "Items tab",
+      "aliases": []
+    },
+    "SIR211": {
+      "id": "SIR211",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Classes tab",
+      "desc": "Classes tab",
+      "aliases": []
+    },
+    "SIR212": {
+      "id": "SIR212",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Combat Type filter column",
+      "desc": "Combat Type filter column",
+      "aliases": []
+    },
+    "SIR213": {
+      "id": "SIR213",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Weapon search",
+      "desc": "Weapon search",
+      "aliases": []
+    },
+    "SIR214": {
+      "id": "SIR214",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Weapon kind filter",
+      "desc": "Weapon kind filter",
+      "aliases": []
+    },
+    "SIR215": {
+      "id": "SIR215",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "My loadout filter",
+      "desc": "My loadout filter",
+      "aliases": []
+    },
+    "SIR216": {
+      "id": "SIR216",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Has upgrade filter",
+      "desc": "Has upgrade filter",
+      "aliases": []
+    },
+    "SIR217": {
+      "id": "SIR217",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Catalog sort selector",
+      "desc": "Catalog sort selector",
+      "aliases": []
+    },
+    "SIR218": {
+      "id": "SIR218",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Reset filters",
+      "desc": "Reset filters",
+      "aliases": []
+    },
+    "SIR219": {
+      "id": "SIR219",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Weapon result count",
+      "desc": "Weapon result count",
+      "aliases": []
+    },
+    "SIR220": {
+      "id": "SIR220",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Weapon grid",
+      "desc": "Weapon grid",
+      "aliases": []
+    },
+    "SIR221": {
+      "id": "SIR221",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Weapon icon and name",
+      "desc": "Weapon icon and name",
+      "aliases": []
+    },
+    "SIR222": {
+      "id": "SIR222",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Weapon detail / preview Panel",
+      "desc": "Weapon detail / preview Panel",
+      "aliases": []
+    },
+    "SIR223": {
+      "id": "SIR223",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Back to menu",
+      "desc": "Back to menu",
+      "aliases": []
+    },
+    "SIR224": {
+      "id": "SIR224",
+      "screen": "SIR224",
+      "kind": "screen",
+      "title": "Whole screen",
+      "desc": "",
+      "aliases": []
+    },
+    "SIR225": {
+      "id": "SIR225",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Field atlas Panel",
+      "desc": "Field atlas Panel",
+      "aliases": []
+    },
+    "SIR226": {
+      "id": "SIR226",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Field atlas heading",
+      "desc": "Field atlas heading",
+      "aliases": []
+    },
+    "SIR227": {
+      "id": "SIR227",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Weapons tab",
+      "desc": "Weapons tab",
+      "aliases": []
+    },
+    "SIR228": {
+      "id": "SIR228",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Items tab",
+      "desc": "Items tab",
+      "aliases": []
+    },
+    "SIR229": {
+      "id": "SIR229",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Classes tab",
+      "desc": "Classes tab",
+      "aliases": []
+    },
+    "SIR230": {
+      "id": "SIR230",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Search found items",
+      "desc": "Search found items",
+      "aliases": []
+    },
+    "SIR231": {
+      "id": "SIR231",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Catalog order selector",
+      "desc": "Catalog order selector",
+      "aliases": []
+    },
+    "SIR232": {
+      "id": "SIR232",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Reset",
+      "desc": "Reset",
+      "aliases": []
+    },
+    "SIR233": {
+      "id": "SIR233",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Discovered item count",
+      "desc": "Discovered item count",
+      "aliases": []
+    },
+    "SIR234": {
+      "id": "SIR234",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Item grid",
+      "desc": "Item grid",
+      "aliases": []
+    },
+    "SIR235": {
+      "id": "SIR235",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Not found item card",
+      "desc": "Not found item card",
+      "aliases": []
+    },
+    "SIR236": {
+      "id": "SIR236",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Item detail / preview Panel",
+      "desc": "Item detail / preview Panel",
+      "aliases": []
+    },
+    "SIR237": {
+      "id": "SIR237",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Back to menu",
+      "desc": "Back to menu",
+      "aliases": []
+    },
+    "SIR238": {
+      "id": "SIR238",
+      "screen": "SIR238",
+      "kind": "screen",
+      "title": "Whole screen",
+      "desc": "",
+      "aliases": []
+    },
+    "SIR239": {
+      "id": "SIR239",
+      "screen": "SIR238",
+      "kind": "element",
+      "title": "What's new Panel",
+      "desc": "What's new Panel",
+      "aliases": []
+    },
+    "SIR240": {
+      "id": "SIR240",
+      "screen": "SIR238",
+      "kind": "element",
+      "title": "What's new heading",
+      "desc": "What's new heading",
+      "aliases": []
+    },
+    "SIR241": {
+      "id": "SIR241",
+      "screen": "SIR238",
+      "kind": "element",
+      "title": "Patch notes tab",
+      "desc": "Patch notes tab",
+      "aliases": []
+    },
+    "SIR242": {
+      "id": "SIR242",
+      "screen": "SIR238",
+      "kind": "element",
+      "title": "Close",
+      "desc": "Close",
+      "aliases": []
+    },
+    "SIR243": {
+      "id": "SIR243",
+      "screen": "SIR238",
+      "kind": "element",
+      "title": "Patch notes list",
+      "desc": "Patch notes list",
+      "aliases": []
+    },
+    "SIR244": {
+      "id": "SIR244",
+      "screen": "SIR238",
+      "kind": "element",
+      "title": "Selected patch entry",
+      "desc": "Selected patch entry",
+      "aliases": []
+    },
+    "SIR245": {
+      "id": "SIR245",
+      "screen": "SIR238",
+      "kind": "element",
+      "title": "Unread patch indicator",
+      "desc": "Unread patch indicator",
+      "aliases": []
+    },
+    "SIR246": {
+      "id": "SIR246",
+      "screen": "SIR238",
+      "kind": "element",
+      "title": "Patch note detail Panel",
+      "desc": "Patch note detail Panel",
+      "aliases": []
+    },
+    "SIR247": {
+      "id": "SIR247",
+      "screen": "SIR238",
+      "kind": "element",
+      "title": "Selected patch date and title",
+      "desc": "Selected patch date and title",
+      "aliases": []
+    },
+    "SIR248": {
+      "id": "SIR248",
+      "screen": "SIR238",
+      "kind": "element",
+      "title": "Selected release note body",
+      "desc": "Selected release note body",
+      "aliases": []
+    },
+    "AAP297": {
+      "id": "AAP297",
+      "screen": "AAP000",
+      "kind": "element",
+      "title": "Collection tab",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP298": {
+      "id": "AAP298",
+      "screen": "AAP000",
+      "kind": "element",
+      "title": "Research tab",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP299": {
+      "id": "AAP299",
+      "screen": "AAP000",
+      "kind": "element",
+      "title": "Mastery tab",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP300": {
+      "id": "AAP300",
+      "screen": "AAP000",
+      "kind": "element",
+      "title": "Forerunner Outpost collection mission tab",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP301": {
+      "id": "AAP301",
+      "screen": "AAP000",
+      "kind": "element",
+      "title": "Installation 04 collection mission tab",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP302": {
+      "id": "AAP302",
+      "screen": "AAP000",
+      "kind": "element",
+      "title": "Reach collection mission tab",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP303": {
+      "id": "AAP303",
+      "screen": "AAP000",
+      "kind": "element",
+      "title": "Silent Cartographer collection mission tab",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP304": {
+      "id": "AAP304",
+      "screen": "AAP000",
+      "kind": "element",
+      "title": "New Mombasa collection mission tab",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP305": {
+      "id": "AAP305",
+      "screen": "AAP000",
+      "kind": "element",
+      "title": "High Charity collection mission tab",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP306": {
+      "id": "AAP306",
+      "screen": "AAP000",
+      "kind": "element",
+      "title": "Delta Halo collection mission tab",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP307": {
+      "id": "AAP307",
+      "screen": "AAP000",
+      "kind": "element",
+      "title": "The Ark collection mission tab",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP308": {
+      "id": "AAP308",
+      "screen": "AAP000",
+      "kind": "element",
+      "title": "Requiem collection mission tab",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP309": {
+      "id": "AAP309",
+      "screen": "AAP000",
+      "kind": "element",
+      "title": "Event collection mission tab",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP310": {
+      "id": "AAP310",
+      "screen": "AAP000",
+      "kind": "element",
+      "title": "All armor filter",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP311": {
+      "id": "AAP311",
+      "screen": "AAP000",
+      "kind": "element",
+      "title": "Owned armor filter",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP312": {
+      "id": "AAP312",
+      "screen": "AAP000",
+      "kind": "element",
+      "title": "Service variant armor filter",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP313": {
+      "id": "AAP313",
+      "screen": "AAP000",
+      "kind": "element",
+      "title": "Tradable armor filter",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP314": {
+      "id": "AAP314",
+      "screen": "AAP000",
+      "kind": "element",
+      "title": "Overcharge armor armor filter",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP315": {
+      "id": "AAP315",
+      "screen": "AAP000",
+      "kind": "element",
+      "title": "Prototype armor filter",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP316": {
+      "id": "AAP316",
+      "screen": "AAP000",
+      "kind": "element",
+      "title": "Elite armor filter",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP317": {
+      "id": "AAP317",
+      "screen": "AAP000",
+      "kind": "element",
+      "title": "Specialist armor filter",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP318": {
+      "id": "AAP318",
+      "screen": "AAP000",
+      "kind": "element",
+      "title": "Field armor filter",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP319": {
+      "id": "AAP319",
+      "screen": "AAP000",
+      "kind": "element",
+      "title": "Standard armor filter",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP320": {
+      "id": "AAP320",
+      "screen": "AAP000",
+      "kind": "element",
+      "title": "Mission collection reward progress",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP321": {
+      "id": "AAP321",
+      "screen": "AAP000",
+      "kind": "element",
+      "title": "Combat Type badges",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP322": {
+      "id": "AAP322",
+      "screen": "AAP000",
+      "kind": "element",
+      "title": "Collection card example",
+      "desc": "A visible representative card in the currently selected mission, not every armor.",
+      "aliases": []
+    },
+    "AAP323": {
+      "id": "AAP323",
+      "screen": "AAP000",
+      "kind": "element",
+      "title": "Armor detail action example",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP324": {
+      "id": "AAP324",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Collection tab",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP325": {
+      "id": "AAP325",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Research tab",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP326": {
+      "id": "AAP326",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Mastery tab",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP327": {
+      "id": "AAP327",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Forerunner Outpost collection mission tab",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP328": {
+      "id": "AAP328",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Installation 04 collection mission tab",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP329": {
+      "id": "AAP329",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Reach collection mission tab",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP330": {
+      "id": "AAP330",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Silent Cartographer collection mission tab",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP331": {
+      "id": "AAP331",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "New Mombasa collection mission tab",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP332": {
+      "id": "AAP332",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "High Charity collection mission tab",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP333": {
+      "id": "AAP333",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Delta Halo collection mission tab",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP334": {
+      "id": "AAP334",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "The Ark collection mission tab",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP335": {
+      "id": "AAP335",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Requiem collection mission tab",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP336": {
+      "id": "AAP336",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Event collection mission tab",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP337": {
+      "id": "AAP337",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "All armor filter",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP338": {
+      "id": "AAP338",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Owned armor filter",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP339": {
+      "id": "AAP339",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Service variant armor filter",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP340": {
+      "id": "AAP340",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Tradable armor filter",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP341": {
+      "id": "AAP341",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Overcharge armor armor filter",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP342": {
+      "id": "AAP342",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Prototype armor filter",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP343": {
+      "id": "AAP343",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Elite armor filter",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP344": {
+      "id": "AAP344",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Specialist armor filter",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP345": {
+      "id": "AAP345",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Field armor filter",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP346": {
+      "id": "AAP346",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Standard armor filter",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP347": {
+      "id": "AAP347",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Mission collection reward progress",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP348": {
+      "id": "AAP348",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Combat Type badges",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP349": {
+      "id": "AAP349",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Collection card example",
+      "desc": "A visible representative card in the currently selected mission, not every armor.",
+      "aliases": []
+    },
+    "AAP350": {
+      "id": "AAP350",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Armor detail action example",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP351": {
+      "id": "AAP351",
+      "screen": "AAP073",
+      "kind": "element",
+      "title": "Owned armor grid",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP352": {
+      "id": "AAP352",
+      "screen": "AAP073",
+      "kind": "element",
+      "title": "Select all extras",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP353": {
+      "id": "AAP353",
+      "screen": "AAP073",
+      "kind": "element",
+      "title": "Clear selected extras",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP354": {
+      "id": "AAP354",
+      "screen": "AAP073",
+      "kind": "element",
+      "title": "Recycle selected copies",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP355": {
+      "id": "AAP355",
+      "screen": "AAP073",
+      "kind": "element",
+      "title": "Owned armor name",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP356": {
+      "id": "AAP356",
+      "screen": "AAP073",
+      "kind": "element",
+      "title": "Owned armor action buttons",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP357": {
+      "id": "AAP357",
+      "screen": "AAP073",
+      "kind": "element",
+      "title": "Favorite control",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP358": {
+      "id": "AAP358",
+      "screen": "AAP073",
+      "kind": "element",
+      "title": "Trade control",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP359": {
+      "id": "AAP359",
+      "screen": "AAP073",
+      "kind": "element",
+      "title": "Mission filter",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP360": {
+      "id": "AAP360",
+      "screen": "AAP073",
+      "kind": "element",
+      "title": "Combat Type filter",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP361": {
+      "id": "AAP361",
+      "screen": "AAP073",
+      "kind": "element",
+      "title": "Rarity filter",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP362": {
+      "id": "AAP362",
+      "screen": "AAP073",
+      "kind": "element",
+      "title": "Mastery rank filter",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP363": {
+      "id": "AAP363",
+      "screen": "AAP073",
+      "kind": "element",
+      "title": "Storage sort",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP364": {
+      "id": "AAP364",
+      "screen": "AAP073",
+      "kind": "element",
+      "title": "Owned filter",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP365": {
+      "id": "AAP365",
+      "screen": "AAP073",
+      "kind": "element",
+      "title": "Service variant filter",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP366": {
+      "id": "AAP366",
+      "screen": "AAP073",
+      "kind": "element",
+      "title": "Favorites first checkbox",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP367": {
+      "id": "AAP367",
+      "screen": "AAP073",
+      "kind": "element",
+      "title": "Extra copies checkbox",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP368": {
+      "id": "AAP368",
+      "screen": "AAP073",
+      "kind": "element",
+      "title": "Service variants checkbox",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP369": {
+      "id": "AAP369",
+      "screen": "AAP073",
+      "kind": "element",
+      "title": "Favorites checkbox",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP370": {
+      "id": "AAP370",
+      "screen": "AAP073",
+      "kind": "element",
+      "title": "Legendary checkbox",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP371": {
+      "id": "AAP371",
+      "screen": "AAP073",
+      "kind": "element",
+      "title": "Can rank up checkbox",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP372": {
+      "id": "AAP372",
+      "screen": "AAP073",
+      "kind": "element",
+      "title": "Ranked up checkbox",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP373": {
+      "id": "AAP373",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Owned armor grid",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP374": {
+      "id": "AAP374",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Select all extras",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP375": {
+      "id": "AAP375",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Clear selected extras",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP376": {
+      "id": "AAP376",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Recycle selected copies",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP377": {
+      "id": "AAP377",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Owned armor name",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP378": {
+      "id": "AAP378",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Owned armor action buttons",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP379": {
+      "id": "AAP379",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Favorite control",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP380": {
+      "id": "AAP380",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Trade control",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP381": {
+      "id": "AAP381",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Mission filter",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP382": {
+      "id": "AAP382",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Combat Type filter",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP383": {
+      "id": "AAP383",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Rarity filter",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP384": {
+      "id": "AAP384",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Mastery rank filter",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP385": {
+      "id": "AAP385",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Storage sort",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP386": {
+      "id": "AAP386",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Owned filter",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP387": {
+      "id": "AAP387",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Service variant filter",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP388": {
+      "id": "AAP388",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Favorites first checkbox",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP389": {
+      "id": "AAP389",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Extra copies checkbox",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP390": {
+      "id": "AAP390",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Service variants checkbox",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP391": {
+      "id": "AAP391",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Favorites checkbox",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP392": {
+      "id": "AAP392",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Legendary checkbox",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP393": {
+      "id": "AAP393",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Can rank up checkbox",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP394": {
+      "id": "AAP394",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Ranked up checkbox",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP395": {
+      "id": "AAP395",
+      "screen": "AAP105",
+      "kind": "element",
+      "title": "Frame selection sign-in notice",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP396": {
+      "id": "AAP396",
+      "screen": "AAP105",
+      "kind": "element",
+      "title": "General-purpose collection count",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP397": {
+      "id": "AAP397",
+      "screen": "AAP105",
+      "kind": "element",
+      "title": "Plasma collection count",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP398": {
+      "id": "AAP398",
+      "screen": "AAP105",
+      "kind": "element",
+      "title": "Kinetic collection count",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP399": {
+      "id": "AAP399",
+      "screen": "AAP105",
+      "kind": "element",
+      "title": "Recon collection count",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP400": {
+      "id": "AAP400",
+      "screen": "AAP105",
+      "kind": "element",
+      "title": "Arc collection count",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP401": {
+      "id": "AAP401",
+      "screen": "AAP105",
+      "kind": "element",
+      "title": "Signal collection count",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP402": {
+      "id": "AAP402",
+      "screen": "AAP105",
+      "kind": "element",
+      "title": "Cryogenic collection count",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP403": {
+      "id": "AAP403",
+      "screen": "AAP105",
+      "kind": "element",
+      "title": "CQB collection count",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP404": {
+      "id": "AAP404",
+      "screen": "AAP105",
+      "kind": "element",
+      "title": "Biohazard collection count",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP405": {
+      "id": "AAP405",
+      "screen": "AAP105",
+      "kind": "element",
+      "title": "Demolition collection count",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP406": {
+      "id": "AAP406",
+      "screen": "AAP105",
+      "kind": "element",
+      "title": "Air support collection count",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP407": {
+      "id": "AAP407",
+      "screen": "AAP105",
+      "kind": "element",
+      "title": "Swarm collection count",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP408": {
+      "id": "AAP408",
+      "screen": "AAP105",
+      "kind": "element",
+      "title": "Heavy ordnance collection count",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP409": {
+      "id": "AAP409",
+      "screen": "AAP105",
+      "kind": "element",
+      "title": "Stealth collection count",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP410": {
+      "id": "AAP410",
+      "screen": "AAP105",
+      "kind": "element",
+      "title": "Siege collection count",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP411": {
+      "id": "AAP411",
+      "screen": "AAP105",
+      "kind": "element",
+      "title": "Covert collection count",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP412": {
+      "id": "AAP412",
+      "screen": "AAP105",
+      "kind": "element",
+      "title": "Armored collection count",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP413": {
+      "id": "AAP413",
+      "screen": "AAP105",
+      "kind": "element",
+      "title": "Support collection count",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP414": {
+      "id": "AAP414",
+      "screen": "AAP105",
+      "kind": "element",
+      "title": "Frame unlock card example",
+      "desc": "Representative visible frame card; list contains repeated unlock items.",
+      "aliases": []
+    },
+    "AAP415": {
+      "id": "AAP415",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Frame selection sign-in notice",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP416": {
+      "id": "AAP416",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "General-purpose collection count",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP417": {
+      "id": "AAP417",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Plasma collection count",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP418": {
+      "id": "AAP418",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Kinetic collection count",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP419": {
+      "id": "AAP419",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Recon collection count",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP420": {
+      "id": "AAP420",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Arc collection count",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP421": {
+      "id": "AAP421",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Signal collection count",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP422": {
+      "id": "AAP422",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Cryogenic collection count",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP423": {
+      "id": "AAP423",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "CQB collection count",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP424": {
+      "id": "AAP424",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Biohazard collection count",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP425": {
+      "id": "AAP425",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Demolition collection count",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP426": {
+      "id": "AAP426",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Air support collection count",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP427": {
+      "id": "AAP427",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Swarm collection count",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP428": {
+      "id": "AAP428",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Heavy ordnance collection count",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP429": {
+      "id": "AAP429",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Stealth collection count",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP430": {
+      "id": "AAP430",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Siege collection count",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP431": {
+      "id": "AAP431",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Covert collection count",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP432": {
+      "id": "AAP432",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Armored collection count",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP433": {
+      "id": "AAP433",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Support collection count",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP434": {
+      "id": "AAP434",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Frame unlock card example",
+      "desc": "Representative visible frame card; list contains repeated unlock items.",
+      "aliases": []
+    },
+    "AAP435": {
+      "id": "AAP435",
+      "screen": "AAP114",
+      "kind": "element",
+      "title": "Selected configuration name",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP436": {
+      "id": "AAP436",
+      "screen": "AAP114",
+      "kind": "element",
+      "title": "Overcharge module choice",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP437": {
+      "id": "AAP437",
+      "screen": "AAP114",
+      "kind": "element",
+      "title": "Overcharge unlock control",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP438": {
+      "id": "AAP438",
+      "screen": "AAP114",
+      "kind": "element",
+      "title": "Footer controls",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP439": {
+      "id": "AAP439",
+      "screen": "AAP114",
+      "kind": "element",
+      "title": "Universal Overcharge module balance",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP440": {
+      "id": "AAP440",
+      "screen": "AAP114",
+      "kind": "element",
+      "title": "Forerunner Outpost Overcharge module balance",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP441": {
+      "id": "AAP441",
+      "screen": "AAP114",
+      "kind": "element",
+      "title": "Installation 04 Overcharge module balance",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP442": {
+      "id": "AAP442",
+      "screen": "AAP114",
+      "kind": "element",
+      "title": "Reach Overcharge module balance",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP443": {
+      "id": "AAP443",
+      "screen": "AAP114",
+      "kind": "element",
+      "title": "Silent Cartographer Overcharge module balance",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP444": {
+      "id": "AAP444",
+      "screen": "AAP114",
+      "kind": "element",
+      "title": "New Mombasa Overcharge module balance",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP445": {
+      "id": "AAP445",
+      "screen": "AAP114",
+      "kind": "element",
+      "title": "High Charity Overcharge module balance",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP446": {
+      "id": "AAP446",
+      "screen": "AAP114",
+      "kind": "element",
+      "title": "Delta Halo Overcharge module balance",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP447": {
+      "id": "AAP447",
+      "screen": "AAP114",
+      "kind": "element",
+      "title": "Requiem Overcharge module balance",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP448": {
+      "id": "AAP448",
+      "screen": "AAP114",
+      "kind": "element",
+      "title": "Regional module option",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP449": {
+      "id": "AAP449",
+      "screen": "AAP114",
+      "kind": "element",
+      "title": "Universal module option",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP450": {
+      "id": "AAP450",
+      "screen": "AAP114",
+      "kind": "element",
+      "title": "Variant row example",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP451": {
+      "id": "AAP451",
+      "screen": "AAP114",
+      "kind": "element",
+      "title": "Activation information",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP452": {
+      "id": "AAP452",
+      "screen": "AAP114",
+      "kind": "element",
+      "title": "Base armor availability",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP453": {
+      "id": "AAP453",
+      "screen": "AAP114",
+      "kind": "element",
+      "title": "Unlock instructions",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP454": {
+      "id": "AAP454",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "Selected configuration name",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP455": {
+      "id": "AAP455",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "Overcharge module choice",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP456": {
+      "id": "AAP456",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "Overcharge unlock control",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP457": {
+      "id": "AAP457",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "Footer controls",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP458": {
+      "id": "AAP458",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "Universal Overcharge module balance",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP459": {
+      "id": "AAP459",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "Forerunner Outpost Overcharge module balance",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP460": {
+      "id": "AAP460",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "Installation 04 Overcharge module balance",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP461": {
+      "id": "AAP461",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "Reach Overcharge module balance",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP462": {
+      "id": "AAP462",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "Silent Cartographer Overcharge module balance",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP463": {
+      "id": "AAP463",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "New Mombasa Overcharge module balance",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP464": {
+      "id": "AAP464",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "High Charity Overcharge module balance",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP465": {
+      "id": "AAP465",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "Delta Halo Overcharge module balance",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP466": {
+      "id": "AAP466",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "Requiem Overcharge module balance",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP467": {
+      "id": "AAP467",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "Regional module option",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP468": {
+      "id": "AAP468",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "Universal module option",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP469": {
+      "id": "AAP469",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "Variant row example",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP470": {
+      "id": "AAP470",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "Activation information",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP471": {
+      "id": "AAP471",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "Base armor availability",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP472": {
+      "id": "AAP472",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "Unlock instructions",
+      "desc": "",
+      "aliases": []
+    },
+    "SIR249": {
+      "id": "SIR249",
+      "screen": "SIR011",
+      "kind": "element",
+      "title": "Mission list",
+      "desc": "",
+      "aliases": []
+    },
+    "SIR250": {
+      "id": "SIR250",
+      "screen": "SIR011",
+      "kind": "element",
+      "title": "Weekly missions heading",
+      "desc": "",
+      "aliases": []
+    },
+    "SIR251": {
+      "id": "SIR251",
+      "screen": "SIR011",
+      "kind": "element",
+      "title": "Weekly refresh timer",
+      "desc": "",
+      "aliases": []
+    },
+    "SIR252": {
+      "id": "SIR252",
+      "screen": "SIR011",
+      "kind": "element",
+      "title": "Daily mission 1",
+      "desc": "",
+      "aliases": []
+    },
+    "SIR253": {
+      "id": "SIR253",
+      "screen": "SIR011",
+      "kind": "element",
+      "title": "Daily mission 2",
+      "desc": "",
+      "aliases": []
+    },
+    "SIR254": {
+      "id": "SIR254",
+      "screen": "SIR011",
+      "kind": "element",
+      "title": "Daily mission 3",
+      "desc": "",
+      "aliases": []
+    },
+    "SIR255": {
+      "id": "SIR255",
+      "screen": "SIR011",
+      "kind": "element",
+      "title": "Daily mission 4",
+      "desc": "",
+      "aliases": []
+    },
+    "SIR256": {
+      "id": "SIR256",
+      "screen": "SIR011",
+      "kind": "element",
+      "title": "Daily mission 5",
+      "desc": "",
+      "aliases": []
+    },
+    "SIR257": {
+      "id": "SIR257",
+      "screen": "SIR011",
+      "kind": "element",
+      "title": "Weekly mission 1",
+      "desc": "",
+      "aliases": []
+    },
+    "SIR258": {
+      "id": "SIR258",
+      "screen": "SIR011",
+      "kind": "element",
+      "title": "Weekly mission 2",
+      "desc": "",
+      "aliases": []
+    },
+    "SIR259": {
+      "id": "SIR259",
+      "screen": "SIR193",
+      "kind": "element",
+      "title": "Mission list",
+      "desc": "",
+      "aliases": []
+    },
+    "SIR260": {
+      "id": "SIR260",
+      "screen": "SIR193",
+      "kind": "element",
+      "title": "Weekly missions heading",
+      "desc": "",
+      "aliases": []
+    },
+    "SIR261": {
+      "id": "SIR261",
+      "screen": "SIR193",
+      "kind": "element",
+      "title": "Weekly refresh timer",
+      "desc": "",
+      "aliases": []
+    },
+    "SIR262": {
+      "id": "SIR262",
+      "screen": "SIR193",
+      "kind": "element",
+      "title": "Daily mission 1",
+      "desc": "",
+      "aliases": []
+    },
+    "SIR263": {
+      "id": "SIR263",
+      "screen": "SIR193",
+      "kind": "element",
+      "title": "Daily mission 2",
+      "desc": "",
+      "aliases": []
+    },
+    "SIR264": {
+      "id": "SIR264",
+      "screen": "SIR193",
+      "kind": "element",
+      "title": "Daily mission 3",
+      "desc": "",
+      "aliases": []
+    },
+    "SIR265": {
+      "id": "SIR265",
+      "screen": "SIR193",
+      "kind": "element",
+      "title": "Daily mission 4",
+      "desc": "",
+      "aliases": []
+    },
+    "SIR266": {
+      "id": "SIR266",
+      "screen": "SIR193",
+      "kind": "element",
+      "title": "Daily mission 5",
+      "desc": "",
+      "aliases": []
+    },
+    "SIR267": {
+      "id": "SIR267",
+      "screen": "SIR193",
+      "kind": "element",
+      "title": "Weekly mission 1",
+      "desc": "",
+      "aliases": []
+    },
+    "SIR268": {
+      "id": "SIR268",
+      "screen": "SIR193",
+      "kind": "element",
+      "title": "Weekly mission 2",
+      "desc": "",
+      "aliases": []
+    },
+    "SIR269": {
+      "id": "SIR269",
+      "screen": "SIR051",
+      "kind": "element",
+      "title": "Weapon card example",
+      "desc": "",
+      "aliases": []
+    },
+    "SIR270": {
+      "id": "SIR270",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Weapon card example",
+      "desc": "",
+      "aliases": []
+    },
+    "SIR271": {
+      "id": "SIR271",
+      "screen": "SIR096",
+      "kind": "element",
+      "title": "Patch note row example",
+      "desc": "",
+      "aliases": []
+    },
+    "SIR272": {
+      "id": "SIR272",
+      "screen": "SIR238",
+      "kind": "element",
+      "title": "Patch note row example",
+      "desc": "",
+      "aliases": []
+    },
+    "RT188": {
+      "id": "RT188",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "Forerunner Outpost requisition tab",
+      "desc": "",
+      "aliases": []
+    },
+    "RT189": {
+      "id": "RT189",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "Installation 04 requisition tab",
+      "desc": "",
+      "aliases": []
+    },
+    "RT190": {
+      "id": "RT190",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "Reach requisition tab",
+      "desc": "",
+      "aliases": []
+    },
+    "RT191": {
+      "id": "RT191",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "Silent Cartographer requisition tab",
+      "desc": "",
+      "aliases": []
+    },
+    "RT192": {
+      "id": "RT192",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "New Mombasa requisition tab",
+      "desc": "",
+      "aliases": []
+    },
+    "RT193": {
+      "id": "RT193",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "High Charity requisition tab",
+      "desc": "",
+      "aliases": []
+    },
+    "RT194": {
+      "id": "RT194",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "Delta Halo requisition tab",
+      "desc": "",
+      "aliases": []
+    },
+    "RT195": {
+      "id": "RT195",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "The Ark requisition tab",
+      "desc": "",
+      "aliases": []
+    },
+    "RT196": {
+      "id": "RT196",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "Requiem requisition tab",
+      "desc": "",
+      "aliases": []
+    },
+    "RT197": {
+      "id": "RT197",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "Limited requisition tab",
+      "desc": "",
+      "aliases": []
+    },
+    "RT198": {
+      "id": "RT198",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Forerunner Outpost requisition tab",
+      "desc": "",
+      "aliases": []
+    },
+    "RT199": {
+      "id": "RT199",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Installation 04 requisition tab",
+      "desc": "",
+      "aliases": []
+    },
+    "RT200": {
+      "id": "RT200",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Reach requisition tab",
+      "desc": "",
+      "aliases": []
+    },
+    "RT201": {
+      "id": "RT201",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Silent Cartographer requisition tab",
+      "desc": "",
+      "aliases": []
+    },
+    "RT202": {
+      "id": "RT202",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "New Mombasa requisition tab",
+      "desc": "",
+      "aliases": []
+    },
+    "RT203": {
+      "id": "RT203",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "High Charity requisition tab",
+      "desc": "",
+      "aliases": []
+    },
+    "RT204": {
+      "id": "RT204",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Delta Halo requisition tab",
+      "desc": "",
+      "aliases": []
+    },
+    "RT205": {
+      "id": "RT205",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "The Ark requisition tab",
+      "desc": "",
+      "aliases": []
+    },
+    "RT206": {
+      "id": "RT206",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Requiem requisition tab",
+      "desc": "",
+      "aliases": []
+    },
+    "RT207": {
+      "id": "RT207",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Limited requisition tab",
       "desc": "",
       "aliases": []
     }
