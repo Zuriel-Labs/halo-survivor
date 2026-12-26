@@ -10,12 +10,12 @@ Run from the application directory with Node 24:
 node server/halo-server.mjs
 ```
 
-Configure the application's own Google Web OAuth client with authorized exact redirect `https://halo-canary.eaglepass.io/api/auth/google/callback`. Configure your Google consent settings and test users separately. Provide environment values through the deployment secret mechanism, never commit credentials or include them in the image.
+Replace example.invalid with your own self-hosted HTTPS domain. Configure the application's own Google Web OAuth client with authorized exact redirect `https://example.invalid/api/auth/google/callback`. Configure your Google consent settings and test users separately. Provide environment values through the deployment secret mechanism, never commit credentials or include them in the image.
 
 | Variable | Value |
 | --- | --- |
 | PORT | 8080 |
-| PUBLIC_ORIGIN | https://halo-canary.eaglepass.io |
+| PUBLIC_ORIGIN | https://example.invalid |
 | SQLITE_PATH | /data/halo.sqlite |
 | GOOGLE_LOGIN | true to explicitly enable |
 | GOOGLE_CLIENT_ID | independent Google OAuth client ID |
