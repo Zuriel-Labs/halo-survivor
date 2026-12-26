@@ -10,19 +10,25 @@ export function resolveRelease(index,id,seen=new Set()){
  // Reuse only explicitly revalidated unchanged assets, not blind inheritance.
  const verified=new Set(source.revalidatedScreens||[]);
  for(const id of Object.keys(inherited))if(!(id in changed)&&!verified.has(id))throw Error('Unverified capture reuse '+id);
- return {...base,...source,sourceCommit:source.sourceCommit,commitTime:source.commitTime,captures:{...inherited,...changed},inheritedScreens:Object.keys(inherited).filter(id=>!(id in changed))};
+ const captureViews={};for(const [id,views] of Object.entries(base.captureViews||{}))if(id in inherited&&!(id in changed))captureViews[id]=views;
+ return {...base,...source,sourceCommit:source.sourceCommit,commitTime:source.commitTime,captures:{...inherited,...changed},captureViews:{...captureViews,...source.captureViews},inheritedScreens:Object.keys(inherited).filter(id=>!(id in changed))};
 }
 export function adaptCatalog(catalog,index){
  const sections=catalog.chapters.map(ch=>({...ch,groups:ch.screens.map(id=>{
   const s=catalog.screens[id];return{id,name:[s.name,s.variant].filter(Boolean).join(' · '),short:s.indexLabel,screen:s,terms:s.references.map(r=>catalog.references[r])};
  })}));
  const sets=index.sets.map(raw=>{
-  const b=resolveRelease(index,raw.id),menuImages={};
+  const b=resolveRelease(index,raw.id),menuImages={},captureViews={};
   for(const [id,cid] of Object.entries(b.captures)){
-   const capture=index.captures[cid],screen=catalog.screens[id];if(!capture||capture.screen!==id||!screen)throw Error('Capture/screen mismatch '+id);
-   const reused=b.inheritedScreens?.includes(id);menuImages[id]={...capture.asset,caption:capture.asset.caption+(reused?' · Revalidated for '+b.version+': '+b.revalidationNote:''),captureId:cid,screen,order:capture.order||null,geometryAudit:capture.geometryAudit||null,termOverrides:capture.placements,hideTerms:screen.references.filter(r=>!(r in capture.placements))};
+   const screen=catalog.screens[id];
+   const make=(captureId,label='')=>{const capture=index.captures[captureId];if(!capture||capture.screen!==id||!screen)throw Error('Capture/screen mismatch '+id);
+    const reused=b.inheritedScreens?.includes(id);return {...capture.asset,caption:capture.asset.caption+(reused?' · Revalidated for '+b.version+': '+b.revalidationNote:''),captureId,screen,captureLabel:label,order:capture.order||null,geometryAudit:capture.geometryAudit||null,termOverrides:capture.placements,hideTerms:screen.references.filter(r=>!(r in capture.placements))};};
+   const variants=b.captureViews?.[id]||[];
+   captureViews[id]=variants.length?variants.map(v=>make(v.id,v.label)):[make(cid)];
+   if(captureViews[id][0].captureId!==cid)throw Error('Default capture must be first '+id);
+   menuImages[id]=captureViews[id][0];
   }
-  return {...b,images:{},menuImages};
+  return {...b,images:{},menuImages,captureViews};
  });
  return {...index,sections,sets};
 }

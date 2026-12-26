@@ -103,7 +103,9 @@ header h1{margin:10px 0 0}
 
 .term.reference-hover:not(.selected){border-color:var(--aqua);color:#f4fcf9;background:#1e3b3f;box-shadow:inset 3px 0 var(--aqua)}
 
-.estimated-outline{stroke-dasharray:4 3}
+
 .geometry-note{font-size:.8rem;line-height:1.25;margin:2px 3px;color:var(--muted)}
 
 #release-provenance{font-size:.86rem;max-width:650px;color:var(--muted)}#buildDetail{cursor:pointer;line-height:1.5}#buildProvenance{display:block;padding:6px 0;overflow-wrap:anywhere}
+
+.capture-views{display:flex;gap:5px;flex-wrap:wrap}.capture-view{font-size:.82rem;padding:6px 10px}.capture-view[aria-pressed=true]{color:#14262a;background:var(--gold);border-color:var(--gold)}.target-view{display:block;margin-top:3px;color:var(--muted);font-size:.78rem}

@@ -1,11 +1,11 @@
 const $=id=>document.getElementById(id);
-import {adaptCatalog,pickReference} from './catalog-resolver.js';
+import {adaptCatalog,pickReference} from './catalog-resolver.js?v=2acc64da87ae';
 const [catalog,index]=await Promise.all(['reference-catalog.json','guide.json'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error(r.status);return r.json()})));
 const data=adaptCatalog(catalog,index);
 const buildSelect=$('build'),legacySelect=$('legacy'),nav=$('navigation'),search=$('search'),chapter=$('chapter');
 let build=data.sets.find(s=>s.id===data.defaultSet)||data.sets[0],section=build.sections?.[0]||data.sections[0].id,screenFilter='',hover=null,showLabels=true,leaderFrame=0;
 const sectionsById=new Map(data.sections.map(s=>[s.id,s]));
-const cards=new Map();
+const cards=new Map(),captureSelection=new Map();
 const observer=new ResizeObserver(()=>requestLeaders());
 const currentIds=new Set(data.currentSets||[data.defaultSet]);
 function addOption(select,id,label){const o=document.createElement('option');o.value=id;o.textContent=label;select.append(o)}
@@ -19,7 +19,10 @@ syncSelectors();
 function node(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
 function button(label,action,cls=''){const b=node('button',cls,label);b.type='button';b.onclick=action;return b}
 function visibleSections(){return (build.sections||data.sections.map(s=>s.id)).map(id=>sectionsById.get(id)).filter(Boolean)}
-function groupTerms(g){const settings=build.menuImages?.[g.id]||{};const terms=g.terms.filter(t=>!settings.hideTerms?.includes(t.id)).map(t=>({...t,...settings.termOverrides?.[t.id]}));if(settings.order){const order=new Map(settings.order.map((id,i)=>[id,i]));terms.sort((a,b)=>(order.get(a.id)??1e9)-(order.get(b.id)??1e9))}return terms}
+function captureKey(id){return build.id+'|'+id}
+function captureOptions(id){return build.captureViews?.[id]||[build.menuImages?.[id]].filter(Boolean)}
+function activeAsset(id){const views=captureOptions(id);return views.find(v=>v.captureId===captureSelection.get(captureKey(id)))||views[0]}
+function groupTerms(g){const settings=activeAsset(g.id)||{};const terms=g.terms.filter(t=>!settings.hideTerms?.includes(t.id)).map(t=>({...t,...settings.termOverrides?.[t.id]}));if(settings.order){const order=new Map(settings.order.map((id,i)=>[id,i]));terms.sort((a,b)=>(order.get(a.id)??1e9)-(order.get(b.id)??1e9))}return terms}
 export function wholeScreenId(setId,screenId){
  return screenId;
 }
@@ -63,8 +66,9 @@ function toggleTerm(t,s,screenId){
  const state=stateFor(s,screenId);toggleReference(state,t.id);for(const c of cards.values())if(c.state===state)updateCard(c);
 }
 function chooseReference(t,s,screenId){
- if(search.value.trim()&&t.sectionId){section=t.sectionId;screenFilter=t.group;search.value='';const target=sectionsById.get(section);toggleTerm(t,target,t.group);layout();return}
- toggleTerm(t,s,screenId);
+ const redirect=()=>{if(t.whole||t.verified===true)return false;const alternate=captureOptions(screenId).find(v=>v.termOverrides?.[t.id]?.verified===true);if(!alternate||alternate.captureId===activeAsset(screenId)?.captureId)return false;captureSelection.set(captureKey(screenId),alternate.captureId);return true};
+ if(search.value.trim()&&t.sectionId){section=t.sectionId;screenFilter=t.group;search.value='';const target=sectionsById.get(section);redirect();toggleTerm(t,target,t.group);layout();return}
+ const changed=redirect();toggleTerm(t,s,screenId);if(changed)layout();
 }
 function chooseScreen(id){screenFilter=id;search.value='';layout()}
 function visualFrame(asset,zoom=false){
@@ -96,7 +100,7 @@ function termCard(t,s,screen,screenId,number){
  const r=button('',()=>chooseReference(t,s,screenId),'term'+(chosen?' selected':''));r.id='term-'+t.id;r.dataset.term=t.id;r.setAttribute('aria-pressed',String(chosen));r.setAttribute('aria-label',t.whole?'Whole screen':'Reference '+t.title);if(t.whole)r.classList.add('whole-screen');
  const ident=node('span','term-ident');if(t.whole||number!==undefined)ident.append(node('span','callout-num',String(t.whole?0:number)));ident.append(node('span','id',t.id));r.append(ident);
  const copy=node('span','term-copy');if(t.screen&&!screen)copy.append(node('span','screen-label',t.screen));copy.append(node('span','term-title',t.title));if(hasDistinctDescription(t.title,t.desc))copy.append(node('span','term-desc',t.desc));r.append(copy);
- if(t.bounds||t.point)r.classList.add('has-target');if(!t.whole&&t.verified!==true){r.classList.add('approximate-target');r.setAttribute('aria-label','Reference '+t.title+' (position unverified)');r.title='Position unverified; select from the legend.'}
+ if(t.bounds||t.point)r.classList.add('has-target');if(!t.whole&&t.verified!==true){const alternate=captureOptions(screenId).find(v=>v.termOverrides?.[t.id]?.verified===true);r.classList.add('approximate-target');if(alternate){r.title='Shown in '+alternate.captureLabel;r.setAttribute('aria-label','Reference '+t.title+' (shown in '+alternate.captureLabel+')');copy.append(node('span','target-view',alternate.captureLabel));}else{r.title='Position not measured; legend only';r.setAttribute('aria-label','Reference '+t.title+' (position unverified)')}}
  bindReferenceHover(r,state,t.id);return r
 }
 function legendFor(list,s,screen,screenId){
@@ -107,7 +111,7 @@ const NS='http://www.w3.org/2000/svg';
 function registerCard(wrap,asset,terms,s,screen,screenId){
  terms=terms.filter(t=>!t.whole);const state=stateFor(s,screenId),fig=figure(asset),legend=legendFor(terms,s,screen,screenId),svg=document.createElementNS(NS,'svg');svg.classList.add('leader-layer');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');
  const paths=document.createElementNS(NS,'g'),outlines=document.createElementNS(NS,'g');svg.append(paths,outlines);
- const column=node('div','legend-column'),wholeTerm=wholeReference(screenId),whole=termCard(wholeTerm,s,screen,screenId,0);legend.prepend(whole);if(terms.some(t=>t.verified!==true))column.append(node('p','geometry-note',terms.some(t=>t.verified===true)?'Dashed outlines: unverified positions; use legend.':'Positions not independently verified. Legend selection only.'));column.append(legend);
+ const column=node('div','legend-column'),wholeTerm=wholeReference(screenId),whole=termCard(wholeTerm,s,screen,screenId,0);legend.prepend(whole);if(terms.some(t=>t.verified!==true))column.append(node('p','geometry-note',terms.some(t=>t.verified===true)?'Only measured, visible targets have outlines.':'Positions not independently measured. Legend selection only.'));column.append(legend);
 
  const left=node('div','capture-column');left.append(fig);wrap.append(left,column,svg);
  const form=node('div','screen-feedback'),heading=node('h4','','Feedback template'),output=node('pre','feedback-output'),status=node('p','feedback-status'),fallback=node('pre','feedback-output');
@@ -152,15 +156,14 @@ function drawLeaders(){
   const horizontal=l.left>=f.right-2;
   c.svg.setAttribute('viewBox','0 0 '+w.width+' '+w.height);c.svg.hidden=false;
   for(const id of targets){
-   const t=c.terms.get(id);if(!t||(!t.bounds&&!t.point))continue;
+   const t=c.terms.get(id);if(!t||t.verified!==true||!t.bounds)continue;
    let tx,ty;
    if(t.bounds){
     const boundary=outlineBoundary(f,w,t.bounds,horizontal),outline=document.createElementNS(NS,'rect');
-    outline.classList.add('target-outline');if(t.verified!==true)outline.classList.add('estimated-outline');if(!c.state.selected.has(id))outline.classList.add('active-outline');
+    outline.classList.add('target-outline');outline.dataset.reference=id;if(!c.state.selected.has(id))outline.classList.add('active-outline');
     for(const [key,val] of Object.entries(boundary.rect))outline.setAttribute(key,val);
     c.outlines.append(outline);[tx,ty]=boundary.endpoint;
-   }else{tx=f.left-w.left+f.width*t.point[0]/100;ty=f.top-w.top+f.height*t.point[1]/100;
-    if(c.state.selected.has(id)){const ring=document.createElementNS(NS,'circle');ring.classList.add('target-outline','estimated-outline');ring.setAttribute('cx',tx);ring.setAttribute('cy',ty);ring.setAttribute('r',4);c.outlines.append(ring)}}
+   }
    const row=c.legend.querySelector('[data-term="'+id+'"]');if(!row)continue;const r=row.getBoundingClientRect();if(r.bottom<l.top||r.top>l.bottom)continue;
    let d;
    if(horizontal){
@@ -170,7 +173,7 @@ function drawLeaders(){
     const sx=r.right-w.left,sy=(Math.max(l.top,r.top)+Math.min(l.bottom,r.bottom))/2-w.top,edge=f.bottom-w.top,lane=Math.min(w.width-2,(f.right-w.left)+5);
     if(sy<edge)continue;d='M '+sx+' '+sy+' H '+lane+' V '+(edge+4)+' H '+tx+' L '+tx+' '+ty;
    }
-   const path=document.createElementNS(NS,'path');path.classList.add('leader-line');if(c.state.selected.has(id))path.classList.add('selected-line');if(t.verified!==true)path.classList.add('estimated-outline');path.dataset.reference=id;path.setAttribute('d',d);c.paths.append(path);
+   const path=document.createElementNS(NS,'path');path.classList.add('leader-line');if(c.state.selected.has(id))path.classList.add('selected-line');path.dataset.reference=id;path.setAttribute('d',d);c.paths.append(path);
   }
  }
 }
@@ -181,10 +184,12 @@ function menuScreens(s) {
  const toggle=node('label','labels-toggle'),cb=node('input');cb.type='checkbox';cb.checked=showLabels;cb.onchange=()=>{showLabels=cb.checked;requestLeaders()};toggle.append(cb,node('span','','Show target outline & line'));selector.append(toggle,node('p','callout-note',"Select a verified screenshot target or legend reference, then Add."));chapter.append(selector);
  for(const g of groups){
   if(screenFilter&&screenFilter!==g.id)continue;
-  const asset=build.menuImages[g.id],group=node('section','screen-group');group.id='screen-'+g.id;
+  const asset=activeAsset(g.id),group=node('section','screen-group');group.id='screen-'+g.id;
   const h=node('div','screen-heading'),meta=node('div','screen-actions'),terms=groupTerms(g);meta.append(node('span','screen-count',terms.length+' reference terms'));
-  h.append(node('h3','',g.name),meta);group.append(h);
-  const wrap=node('div','layout screen-layout callout-card');registerCard(wrap,asset,terms,s,g.name,g.id);group.append(wrap);chapter.append(group)
+  h.append(node('h3','',g.name),meta);
+  const views=captureOptions(g.id);if(views.length>1){const picker=node('div','capture-views');picker.setAttribute('aria-label','Capture view');for(const view of views){const item=button(view.captureLabel,()=>{captureSelection.set(captureKey(g.id),view.captureId);layout()},'capture-view');item.setAttribute('aria-pressed',String(view.captureId===asset.captureId));picker.append(item)}meta.append(picker);}
+  group.append(h);
+  const wrap=node('div','layout screen-layout callout-card');registerCard(wrap,asset,terms,s,g.name+(asset.captureLabel?' · '+asset.captureLabel:''),g.id);group.append(wrap);chapter.append(group)
  }
  return true
 }

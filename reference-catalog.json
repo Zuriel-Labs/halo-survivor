@@ -3,7 +3,7 @@
   "categories": {
     "CD": {
       "name": "Command Deck",
-      "next": 308
+      "next": 313
     },
     "TFA": {
       "name": "Title & First-time Activation",
@@ -470,7 +470,8 @@
         "CD088",
         "CD089",
         "CD090",
-        "CD305"
+        "CD305",
+        "CD308"
       ]
     },
     "TFA000": {
@@ -1849,7 +1850,9 @@
         "CD133",
         "CD134",
         "CD135",
-        "CD136"
+        "CD136",
+        "CD309",
+        "CD310"
       ]
     },
     "CD137": {
@@ -1904,7 +1907,8 @@
         "CD178",
         "CD179",
         "CD180",
-        "CD306"
+        "CD306",
+        "CD311"
       ]
     },
     "CD181": {
@@ -2016,7 +2020,8 @@
         "CD269",
         "CD270",
         "CD271",
-        "CD307"
+        "CD307",
+        "CD312"
       ]
     },
     "BH089": {
@@ -19320,6 +19325,46 @@
       "screen": "CD229",
       "kind": "element",
       "title": "Armor rarity stars",
+      "desc": "",
+      "aliases": []
+    },
+    "CD308": {
+      "id": "CD308",
+      "screen": "CD048",
+      "kind": "element",
+      "title": "In-run armor upgrade hint (E)",
+      "desc": "",
+      "aliases": []
+    },
+    "CD309": {
+      "id": "CD309",
+      "screen": "CD091",
+      "kind": "element",
+      "title": "Requisition",
+      "desc": "",
+      "aliases": []
+    },
+    "CD310": {
+      "id": "CD310",
+      "screen": "CD091",
+      "kind": "element",
+      "title": "Field atlas",
+      "desc": "",
+      "aliases": []
+    },
+    "CD311": {
+      "id": "CD311",
+      "screen": "CD137",
+      "kind": "element",
+      "title": "Armor rarity stars",
+      "desc": "",
+      "aliases": []
+    },
+    "CD312": {
+      "id": "CD312",
+      "screen": "CD229",
+      "kind": "element",
+      "title": "In-run armor upgrade hint (E)",
       "desc": "",
       "aliases": []
     }
