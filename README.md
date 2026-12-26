@@ -1,19 +1,24 @@
 # Halo Survivor
 
-**[Play Halo Survivor](https://halo.eaglepass.io)** · **[Development Field Guide](https://zuriel-labs.github.io/halo-survivor/)**
+**[Development Field Guide](https://zuriel-labs.github.io/halo-survivor/)**
 
 PokéTide by Mnilax (https://x.com/Mnilax). Original repository: https://github.com/Mnilax/poketide
 
-Halo Survivor is an unofficial, noncommercial, Halo-inspired browser survival game built on a modified PokéTide engine. Choose your Spartan armor, survive enemy waves, automatically attack nearby threats, collect upgrades and equipment, and build stronger loadouts between runs.
+Halo Survivor is an unofficial, noncommercial, Halo-inspired browser survival game built on a modified PokéTide engine. Choose your Spartan armor, survive enemy waves, automatically attack nearby threats, and collect equipment and upgrades between runs.
 
-## Play
+## Try the source locally
 
-- Solo missions and Endless mode are available in public Production.
-- Move with keyboard or touch controls and dodge incoming attacks while weapons fire automatically.
-- Guest progress is stored locally in the browser. Optional Google sign-in supports separate account saves that sync across devices.
-- Co-op is in private Canary testing; it is not enabled in public Production. PvP is disabled.
+The Halo Survivor client is plain JavaScript, HTML and CSS. The documented alpha source supports anonymous play from a local static server without a hosted account service. To try the current public reskin source, use Git and Python 3:
 
-The Development Field Guide identifies the current Production and Canary builds separately, with actual screenshots, searchable references, and copyable feedback context. The public game is the source of truth for play availability; the project is still in alpha.
+```sh
+git clone --branch alpha/pristine-reskin --single-branch https://github.com/Zuriel-Labs/halo-survivor.git
+cd halo-survivor
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Open **http://127.0.0.1:8000/** on your own computer. This is the source snapshot, not a guarantee of the latest deployed release. Guest progress is stored locally in your browser. For self-hosted account sync, the independent same-origin Node 24 service is optional and needs your own Google OAuth client, separate secrets and persistent storage. No shared deployment or OAuth credentials are provided.
+
+The [Development Field Guide](https://zuriel-labs.github.io/halo-survivor/) is documentation only: verified screenshots, release-specific terminology, searchable references and copyable feedback context. Features and availability vary by build; co-op is experimental, and PvP is disabled.
 
 ## Source and development
 
@@ -26,7 +31,7 @@ This repository is a fork of PokéTide, with downstream Halo Survivor changes tr
 | [alpha/halo-survivor](https://github.com/Zuriel-Labs/halo-survivor/tree/alpha/halo-survivor) | Earlier prototype. |
 | [gh-pages](https://github.com/Zuriel-Labs/halo-survivor/tree/gh-pages) | Static Development Field Guide. |
 
-The hosted game has its own release and deployment process; a public source branch's version file is not a guarantee of a matching live release. See the [Halo source documentation](https://github.com/Zuriel-Labs/halo-survivor/tree/alpha/pristine-reskin/docs) for branch-specific implementation and account-service notes. The [original engine documentation](docs/MAKE-YOUR-OWN-GAME.md) describes the upstream baseline, not current Halo Survivor gameplay.
+The [original engine documentation](docs/MAKE-YOUR-OWN-GAME.md) describes the upstream baseline, not current Halo Survivor gameplay.
 
 ## Attribution and licensing
 
