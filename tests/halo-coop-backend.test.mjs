@@ -84,12 +84,12 @@ test('authenticated private rooms, original run fences, same-origin relay, sessi
  }
  const v={v:HALO_COOP_BUILD,p:1};
  try{
-  const a=await login('fake-a'),b=await login('fake-b'),c=await login('fake-c'),outsider=await login('fake-d');
-  for(const x of [a,b,c,outsider]){
+  const a=await login('fake-a'),b=await login('fake-b'),c=await login('fake-c'),outsider=await login('fake-d'),a2=await login('fake-a'),b2=await login('fake-b');
+  for(const x of [a,b,c,outsider,a2,b2]){
    const config=await call(x,'config');assert.equal(config.status,200);assert.equal(config.body.relaySocket,true);
    x.uid=config.body.self.uid;assert.match(x.uid,/^[a-f0-9]{64}$/);assert.notEqual(x.uid,x.scope);assert.equal(config.body.privateOnly,true);
   }
-  assert.notEqual(a.uid,b.uid);
+  assert.notEqual(a.uid,b.uid);assert.equal(a.uid,a2.uid);assert.equal(b.uid,b2.uid);assert.notEqual(a.cookie,a2.cookie);assert.notEqual(b.cookie,b2.cookie);
   assert.equal((await call(null,'config')).status,401);
   assert.equal((await call(a,'rooms',{...v},{Origin:'https://foreign.invalid'})).status,403);
   assert.equal((await call(a,'rooms',{...v},{'X-Halo-Account':b.scope})).status,409);
@@ -99,12 +99,47 @@ test('authenticated private rooms, original run fences, same-origin relay, sessi
   assert.equal(create.body.host,a.uid);assert.match(create.body.code,/^[A-F0-9]{12}$/);assert.equal(create.body.public,false);
   assert.equal((await call(outsider,'room/'+room)).status,403);
   assert.equal((await call(outsider,'join',{...v,code:'AAAAAAAAAAAA'})).status,403);
+  const duplicateHost=await call(a2,'join',{...v,code:create.body.code,dex:4});
+  assert.deepEqual(duplicateHost,{status:409,body:{error:'distinct-account-required'}});
+  assert.equal((await call(a,'room/'+room)).body.m.length,1);
   assert.equal((await call(b,'join',{...v,code:create.body.code,dex:7})).status,200);
+  // Lost-response retry before a socket joins, including another legitimate session.
+  const retry=await call(b2,'join',{...v,code:create.body.code,dex:7});
+  assert.equal(retry.status,200);assert.equal(retry.body.m.length,2);
   assert.equal((await call(c,'join',{...v,code:create.body.code,dex:25})).status,200);
   assert.equal((await call(a,'rooms',{...v})).status,409);
-  const pa=await connect(a,room),pb=await connect(b,room),pc=await connect(c,room);
+  let pa=await connect(a,room),pb=await connect(b,room);const pc=await connect(c,room);
   for(const [x,p] of [[a,pa],[b,pb],[c,pc]])assert.equal((await p.wait(m=>m.t==='hello')).uid,x.uid);
   await pa.wait(m=>m.t==='members'&&m.m.length===3&&m.m.every(q=>q.on));
+  // Explicit invite duplicates must not replace a connected host or guest.
+  for(const duplicate of [a2,b2]){
+    const refused=await call(duplicate,'join',{...v,code:create.body.code});
+    assert.deepEqual(refused,{status:409,body:{error:'distinct-account-required'}});
+  }
+  assert.equal(pa.ws.readyState,WebSocket.OPEN);assert.equal(pb.ws.readyState,WebSocket.OPEN);
+  // Host's existing create recovery and direct authenticated room join are unchanged.
+  const recovered=await call(a2,'rooms',{...v});
+  assert.equal(recovered.status,409);assert.equal(recovered.body.error,'already-in-room');assert.equal(recovered.body.room.room,room);
+  assert.equal((await call(a2,'room/'+room+'/join',{...v})).status,200);
+  // Refresh race: new same-account signaling is admitted, stale socket close
+  // may not mark the new connection offline or permanently prevent recovery.
+  const oldHost=pa,oldClosed=new Promise(ok=>oldHost.ws.once('close',ok));
+  pa=await connect(a2,room);await pa.wait(m=>m.t==='hello');assert.equal(await oldClosed,4001);
+  await pa.wait(m=>m.t==='members'&&m.m.length===3&&m.m.every(q=>q.on));
+  const oldGuest=pb,guestClosed=new Promise(ok=>oldGuest.ws.once('close',ok));oldGuest.ws.close();await guestClosed;
+  let offline=false;for(let i=0;i<30;i++){const view=await call(b2,'room/'+room);if(view.body.m.some(x=>x.uid===b.uid&&!x.on)){offline=true;break;}await new Promise(r=>setTimeout(r,20));}
+  assert.ok(offline,'guest must become offline after transport close');
+  const guestRejoin=await call(b2,'join',{...v,code:create.body.code,dex:7});
+  assert.equal(guestRejoin.status,200);assert.equal(guestRejoin.body.m.length,3);
+  pb=await connect(b2,room);await pb.wait(m=>m.t==='hello');
+  await pb.wait(m=>m.t==='members'&&m.m.length===3&&m.m.every(q=>q.on));
+  // Even when a guest has a stale live socket, explicit invite is denied but
+  // the existing same-account room recovery endpoint and socket remain valid.
+  assert.equal((await call(b,'join',{...v,code:create.body.code})).body.error,'distinct-account-required');
+  assert.equal((await call(b,'room/'+room+'/join',{...v})).status,200);
+  const oldAgain=pb,againClosed=new Promise(ok=>oldAgain.ws.once('close',ok));pb=await connect(b,room);await pb.wait(m=>m.t==='hello');assert.equal(await againClosed,4001);
+  await pb.wait(m=>m.t==='members'&&m.m.length===3&&m.m.every(q=>q.on));
+
   await assert.rejects(connect(outsider,room));
   await assert.rejects(connect(b,room,a.uid));
   pa.send({t:'sig',to:b.uid,d:{vr:'offer',cid:'test-cid'}});

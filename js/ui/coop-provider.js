@@ -1221,6 +1221,10 @@ G.CoopUIProvider = (() => {
       const s = G.DB && G.DB.save;
       const r = await coopFetch('/api/coop/join', 'POST', { v: clientBuild(), p: 1, code, dex: s ? s.partner : 25, shiny: !!(s && s.partnerShiny && G.DB.ownsShiny && G.DB.ownsShiny(s.partner)) });
       if (r.status !== 200) return ownRoomRefusal(r) || toError(r.status, r.body);
+      // A still-older server can return 200 for an explicit invite to one's
+      // own hosted lobby. Do not bootstrap a second socket for that account.
+      if (cfg.privateOnly === true && cfg.self?.uid && r.body?.host === cfg.self.uid &&
+          r.body.phase === 'lobby') return fail('distinct-account-required');
       applyRoom(r.body, false); return { ok: true, body: room };
     }
 

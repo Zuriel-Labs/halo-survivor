@@ -244,7 +244,9 @@ export function createHaloCoop(cfg,store,{enabled=false,build=HALO_COOP_BUILD}={
       if(route==='join'&&method==='POST'){
         checkVersion(b);const code=typeof b.code==='string'?b.code.trim().toUpperCase():'';
         const {room}=await dir('lookup',{code});
-        return reply(200,{...await dir('join',memberBody({...b,code},me,room)),self:{uid:me.uid,name:me.name}});
+        // Explicit code entry is not the membership recovery route. The directory
+        // may refuse a second connection for this authenticated account atomically.
+        return reply(200,{...await dir('join',{...memberBody({...b,code},me,room),explicitHaloInvite:true}),self:{uid:me.uid,name:me.name}});
       }
       if(route==='turn'&&['GET','POST'].includes(method)){
         const room=u.searchParams.get('room');if(!validId(room))bad('no-room',404);

@@ -189,6 +189,11 @@ export class CoopDirectory {
         if ((action === 'join' || action === 'quick-join') && member?.released === true) member = null;
         if (action === 'join' || action === 'quick-join') {
           if (b.v !== room.v || b.p !== room.p) bad('version', 409);
+          // Private Halo's explicit invite path only: an existing online member
+          // is not a second player. Keep the normal reconnect/recovery route and
+          // a guest's pre-socket retry (or retry after disconnect) idempotent.
+          if (action === 'join' && b.explicitHaloInvite === true && room.phase === 'lobby' &&
+              (room.host === b.uid || member?.until === null)) bad('distinct-account-required', 409);
           if (!member) {
             if (room.phase !== 'lobby') bad('run-in-progress', 409);
             if (action === 'quick-join') { if (room.public !== true) bad('not-public', 403); }

@@ -30,7 +30,7 @@ const httpsPort=await listen(proxy),origin='https://127.0.0.1:'+httpsPort,dbPath
 const idSecret='fixture-id-key-'.repeat(4),sessionSecret='fixture-session-key-'.repeat(4);
 const env={...process.env,HOST:'127.0.0.1',PORT:String(port),STATIC_ROOT:process.cwd(),SQLITE_PATH:dbPath,PUBLIC_ORIGIN:origin,GOOGLE_LOGIN:'true',GOOGLE_CLIENT_ID:'fixture-client',GOOGLE_CLIENT_SECRET:'fixture-client-only',GOOGLE_ID_SECRET:idSecret,SESSION_SECRET:sessionSecret,HALO_COOP_ENABLED:'true',HALO_COOP_BUILD:'halo-0.3.8-alpha-coop-1'};
 const users=[];const st=openStore(dbPath);
-try{for(const sub of ['native-host-fixture','native-guest-fixture','third-fixture']){
+try{for(const sub of ['native-host-fixture','native-guest-fixture','third-fixture','native-host-fixture','native-guest-fixture']){
  const account=await googleIdentity(sub,idSecret),sid=randomBytes(32).toString('hex'),now=Date.now(),e=now+3600_000;
  st.createSession(createHash('sha256').update(sid).digest('hex'),account,e,now);
  users.push({account,cookie:await seal(sessionSecret,'session',{a:account,sid,e})});
@@ -100,12 +100,41 @@ try{
  await h.locator('.pt-coop [data-focus=copy]').click();assert.equal(await h.evaluate(()=>navigator.clipboard.readText()),code);
  await h.locator('.pt-coop [data-focus=share]').click();
  const invite=await h.evaluate(()=>navigator.clipboard.readText());assert.equal(new URL(invite).origin,origin);assert.equal(new URL(invite).searchParams.get('coop'),code);
+ // A second browser with a separately issued session for the host's Google
+ // identity must get a useful explanation before it can open a second socket.
+ async function duplicateAccount(user){
+   const d=await pageFor(user,{width:844,height:390},invite),p=d.p;
+   assert.ok(await p.getByText('Each co-op player needs a different Google account.').isVisible());
+   assert.equal(await p.locator('.pt-coop [data-focus=code]').inputValue(),code);
+   await p.click('.pt-coop [data-focus=join]');
+   await p.getByText('This Google account is already in this room.',{exact:false}).waitFor({state:'visible'});
+   const report=await p.evaluate(()=>G.CoopUIDiag.collect());
+   assert.match(report,/role=none/);assert.match(report,/http.join=409\/distinct-account-required\//);assert.match(report,/action.join=rejected\/distinct-account-required\//);
+   assert.equal(await p.evaluate(()=>!!G.CoopUIEntry.session.snapshot().room||G.Net.open_),false);
+   await d.ctx.close();
+ }
+ await duplicateAccount(users[3]);
+ assert.equal(await h.evaluate(()=>G.CoopUIEntry.session.lobby().players.length),1);assert.ok(await h.evaluate(()=>G.Signal.online));
+ // Normal host page refresh: no storage clearing and no second account seat.
+ const hostRoomBefore=await h.evaluate(()=>G.CoopUIEntry.session.snapshot().room.id);
+ await h.reload({waitUntil:'domcontentloaded'});await h.waitForFunction(()=>window.haloReady&&G.HaloAccount.signedIn,{},{timeout:60000});
+ if(await h.locator('#tap-start').isVisible())await h.click('#tap-start');
+ await h.locator('#scr-menu').waitFor({state:'visible'});if(await h.locator('#cl-close').isVisible())await h.click('#cl-close');
+ await h.locator('#pt-coop-entry').waitFor({state:'visible',timeout:30000});await h.click('#pt-coop-entry');
+ await h.locator('.pt-coop [data-focus=create]').waitFor({state:'visible'});await h.click('.pt-coop [data-focus=create]');
+ await waitRoom(h);assert.equal(await h.evaluate(()=>G.CoopUIEntry.session.snapshot().room.id),hostRoomBefore);assert.equal(await h.evaluate(()=>G.CoopUIEntry.session.lobby().players.length),1);
+ console.log('PASS actual host browser refresh/create recovery retains one seat and original room');
  const guest=await pageFor(users[1],{width:844,height:390},invite),g=guest.p;await g.evaluate(async()=>{G.DB.save.eggs={slots:[{tier:'common',kills:0},null,null],waiting:[],ready:[],hatched:[]};G.Eggs.ensure(G.DB.save);G.DB.commit(true);await G.HaloAccount.flush()});const initialG=await getOwn(g);
  assert.notEqual(initialH.scope,initialG.scope);assert.ok(initialG.save);
  assert.equal(await g.locator('.pt-coop [data-focus=code]').inputValue(),code);
  await g.click('.pt-coop [data-focus=join]');await waitRoom(g);
  await Promise.all([h,g].map(p=>p.waitForFunction(()=>{const net=G.Net.peers();return net.length===1&&G.Net.info(net[0])?.mode==='direct'&&!!G.Net.generation(net[0]);},{},{timeout:30000})));
  assert.equal(await h.evaluate(()=>G.Net.isHost),true);assert.equal(await g.evaluate(()=>G.Net.isHost),false);
+ await duplicateAccount(users[4]);
+ assert.equal(await h.evaluate(()=>G.CoopUIEntry.session.lobby().players.length),2);assert.equal(await g.evaluate(()=>G.Net.peers().length),1);
+ assert.ok(await h.evaluate(()=>G.Signal.online));assert.ok(await g.evaluate(()=>G.Signal.online));
+ console.log('PASS second isolated session for host and connected guest both refused with localized distinct-account guidance; original sockets intact');
+
  const joinDiag=await g.evaluate(()=>G.CoopUIDiag.collect());assert.match(joinDiag,/role=guest/);assert.match(joinDiag,/signedIn=true/);assert.match(joinDiag,/http.join=200\/ok\//);assert.match(joinDiag,/action.join=ok\//);assert.ok(!joinDiag.includes(code));
  assert.equal(await g.locator('[data-focus^="v1:startRun:"]').count(),0);
  const room=await h.evaluate(()=>G.CoopUIEntry.session.snapshot().room.id);

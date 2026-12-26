@@ -78,6 +78,7 @@ G.CoopUIV1 = (() => {
   function errorKey(error, action) {
     if (['signed-out', 'identity', 'profile-required'].includes(error?.code)) return 'coop.ui.signIn';
     if (error?.code === 'room-in-run') return 'coop.ui.roomInRun';
+    if (error?.code === 'distinct-account-required') return 'coop.ui.distinctAccount';
     if (error?.reloadRequired === true || knownErrors.has(error?.code)) return 'coop.updateRequired';
     return (action === 'startRun' && START_ERRORS[error?.code]) || 'coop.ui.error';
   }

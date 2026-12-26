@@ -78,7 +78,7 @@ G.CoopUI = (() => {
         }
         if (!destroyed && done) done(result);
       } catch (e) {
-        if (!destroyed) notice = e.reloadRequired && v1 ? G.L('coop.updateRequired') : L(method === 'inviteFriend' && e.code === 'invite-target-stale' ? 'inviteStale' : e.code === 'direct-unavailable' ? 'directUnavailable' : 'error');
+        if (!destroyed) notice = e.reloadRequired && v1 ? G.L('coop.updateRequired') : L(method === 'inviteFriend' && e.code === 'invite-target-stale' ? 'inviteStale' : e.code === 'direct-unavailable' ? 'directUnavailable' : e.code === 'distinct-account-required' ? 'distinctAccount' : 'error');
       }
       finally { if (!destroyed) { busy = false; render(); } }
     }
@@ -164,7 +164,7 @@ G.CoopUI = (() => {
       else { const close = element('button', 'pt-coop-button pt-coop-close', G.L('link.close')); close.type = 'button'; close.dataset.focus = 'close'; close.onclick = destroy; head.append(close); }
       root.append(head);
       if (!signedIn) root.append(element('p', 'pt-coop-note', L('signIn')));
-      if (signedIn && s.privateOnly) root.append(element('p','pt-coop-note',L('haloPrivate')));
+      if (signedIn && s.privateOnly) root.append(element('p','pt-coop-note',L('haloPrivate')),element('p','pt-coop-sub',L('distinctAccountHint')));
       if (signedIn && s.turnAvailable === false) root.append(element('p', 'pt-coop-note', L('turnUnavailable')));
       const grid = element('div', 'pt-coop-grid');
       const team = element('div', 'pt-coop-panel');
