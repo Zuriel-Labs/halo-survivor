@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id);
 import {adaptCatalog,pickReference} from './catalog-resolver.js?v=09ff23efea6a';
-const [catalog,index]=await Promise.all(['reference-catalog.json?v=eb6f6baf0d57','guide.json?v=694c3e04b460'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error(r.status);return r.json()})));
+const [catalog,index]=await Promise.all(['reference-catalog.json?v=eb6f6baf0d57','guide.json?v=2678e5531d73'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error(r.status);return r.json()})));
 const data=adaptCatalog(catalog,index);
 document.getElementById('guideBadge').textContent='Guide '+index.guideVersion;
 const buildSelect=$('build'),legacySelect=$('legacy'),nav=$('navigation'),search=$('search'),chapter=$('chapter');
