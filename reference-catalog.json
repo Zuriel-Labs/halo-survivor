@@ -3,7 +3,7 @@
   "categories": {
     "CD": {
       "name": "Command Deck",
-      "next": 313
+      "next": 316
     },
     "TFA": {
       "name": "Title & First-time Activation",
@@ -11,7 +11,7 @@
     },
     "BH": {
       "name": "Battlefield & HUD",
-      "next": 298
+      "next": 300
     },
     "SR": {
       "name": "Selections & Rewards",
@@ -952,7 +952,8 @@
         "BH085",
         "BH086",
         "BH087",
-        "BH088"
+        "BH088",
+        "BH298"
       ]
     },
     "SR000": {
@@ -3935,7 +3936,8 @@
         "CD225",
         "CD226",
         "CD227",
-        "CD228"
+        "CD228",
+        "CD313"
       ]
     },
     "CD229": {
@@ -3990,7 +3992,9 @@
         "CD270",
         "CD271",
         "CD307",
-        "CD312"
+        "CD312",
+        "CD314",
+        "CD315"
       ]
     },
     "BH089": {
@@ -7163,7 +7167,8 @@
         "BH291",
         "BH292",
         "BH293",
-        "BH294"
+        "BH294",
+        "BH299"
       ]
     },
     "SR279": {
@@ -52748,6 +52753,46 @@
       "desc": "",
       "aliases": [],
       "semanticKey": "armor-slot:Silent Cartographer:21"
+    },
+    "BH298": {
+      "id": "BH298",
+      "screen": "BH070",
+      "kind": "element",
+      "title": "Holo Vouchers earned",
+      "desc": "Actual aggregate run reward: one and ten voucher pickups total eleven vouchers.",
+      "aliases": []
+    },
+    "BH299": {
+      "id": "BH299",
+      "screen": "BH285",
+      "kind": "element",
+      "title": "Holo Vouchers earned",
+      "desc": "Actual aggregate run reward: one and ten voucher pickups total eleven vouchers.",
+      "aliases": []
+    },
+    "CD313": {
+      "id": "CD313",
+      "screen": "CD181",
+      "kind": "element",
+      "title": "Data Chips wallet",
+      "desc": "The Data Chips counter is independent of Holo Vouchers.",
+      "aliases": []
+    },
+    "CD314": {
+      "id": "CD314",
+      "screen": "CD229",
+      "kind": "element",
+      "title": "Data Chips wallet",
+      "desc": "The Data Chips counter is independent of Holo Vouchers.",
+      "aliases": []
+    },
+    "CD315": {
+      "id": "CD315",
+      "screen": "CD229",
+      "kind": "element",
+      "title": "More controls",
+      "desc": "Compact touch top bar opens additional controls.",
+      "aliases": []
     }
   }
 }

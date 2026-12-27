@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id);
 import {adaptCatalog,pickReference} from './catalog-resolver.js?v=a9001200cefb';
-const [catalog,index]=await Promise.all(['reference-catalog.json?v=f028e2684ec2','guide.json?v=c4de00a8b9bd'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error(r.status);return r.json()})));
+const [catalog,index]=await Promise.all(['reference-catalog.json?v=0cdf602d0623','guide.json?v=7138062d0f29'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error(r.status);return r.json()})));
 const data=adaptCatalog(catalog,index);
 document.getElementById('guideBadge').textContent='Guide '+index.guideVersion;
 const buildSelect=$('build'),legacySelect=$('legacy'),nav=$('navigation'),search=$('search'),chapter=$('chapter');
@@ -24,7 +24,7 @@ function orientationChoices(mode){return ['landscape','portrait'].filter(o=>Obje
 function activeOrientation(mode){const choices=orientationChoices(mode);return choices.includes(orientationByMode[mode])?orientationByMode[mode]:(choices[0]||'')}
 function profilesFor(mode){const o=activeOrientation(mode);return o?build.profileOrientationViews[mode][o]:build.profileViews?.[mode]}
 function captureKey(id){return build.id+'|'+viewMode+'|'+activeOrientation(viewMode)+'|'+id}
-function captureOptions(id){if(currentIds.has(build.id)){if(viewMode==="Full")return build.fullViews?.[id]||[build.menuImages?.[id]].filter(Boolean);const profile=profilesFor(viewMode)?.[id];return profile?.pages||[profile].filter(Boolean)}return build.captureViews?.[id]||[build.menuImages?.[id]].filter(Boolean)}
+function captureOptions(id){if(currentIds.has(build.id)){if(viewMode==="Full")return build.fullViews?.[id]||[build.menuImages?.[id]].filter(Boolean);const profile=profilesFor(viewMode)?.[id];return profile?.pages||[profile].filter(Boolean)}return build.fullViews?.[id]||build.captureViews?.[id]||[build.menuImages?.[id]].filter(Boolean)}
 function acceptedGroup(g){return !currentIds.has(build.id)||(viewMode==="Full"?(!/mobile/i.test(g.screen.variant)||screenFilter===g.id||build.fullStandaloneScreens?.includes(g.id)||build.fullSupplementScreens?.includes(g.id)):Boolean(profilesFor(viewMode)?.[g.id]))}
 function allCurrentViews(id){return [...(build.fullViews?.[id]||[]),...(build.captureViews?.[id]||[]),...Object.values(build.profileViews||{}).flatMap(p=>p[id]?.pages||[p[id]].filter(Boolean)),...Object.values(build.profileOrientationViews||{}).flatMap(m=>Object.values(m).flatMap(p=>p[id]?.pages||[p[id]].filter(Boolean)))]}
 function fullCounterpart(id){return Object.entries(build.profilePairs||{}).find(([,touch])=>touch===id)?.[0]||id}
@@ -71,11 +71,14 @@ function feedbackContext(c){
  const refs=c.state.added.map(t=>t.id+' — '+t.title+(t.source?' ['+t.source.label+' · '+t.source.id+']':''));
  return ['Halo Survivor · '+build.version+' · '+build.environment+' · Guide '+index.guideVersion,c.baseScreen||c.screen,'Screen ID: '+c.screenId,refs.length?'References: '+refs.join('; '):'References: none added'].join('\n')
 }
-function feedbackText(c){return [feedbackContext(c),'What Happened: '+c.state.happened,'Expected Behavior: '+c.state.expected].join('\n')}
+function syncDraft(c){c.state.happened=c.happened.value;c.state.expected=c.expected.value}
+function feedbackText(c){syncDraft(c);return [feedbackContext(c),'What Happened: '+c.state.happened,'Expected Behavior: '+c.state.expected].join('\n')}
+function bindDraftField(c,key){const field=c[key];field.addEventListener('input',()=>{c.state[key]=field.value;renderFeedback(c)})}
+function ensureDraftField(c,key,ready){const field=c[key];if(ready&&field.disabled){const replacement=document.createElement('textarea');for(const a of field.attributes)if(a.name!=='disabled')replacement.setAttribute(a.name,a.value);replacement.value=c.state[key];field.replaceWith(replacement);c[key]=replacement;bindDraftField(c,key)}else field.disabled=!ready}
 function renderFeedback(c){
  c.output.textContent=feedbackContext(c);
  const ready=c.state.added.length>0;
- c.copy.disabled=!ready;c.happened.disabled=!ready;c.expected.disabled=!ready;
+ c.copy.disabled=!ready;ensureDraftField(c,'happened',ready);ensureDraftField(c,'expected',ready);
  if(!c.fallback.hidden)c.fallback.textContent=feedbackText(c);
 }
 function updateCard(c){
@@ -143,14 +146,14 @@ function registerCard(wrap,asset,terms,s,screen,screenId){
  const happenedLabel=node('label','feedback-label','What Happened'),expectedLabel=node('label','feedback-label','Expected Behavior');
  happenedLabel.append(happened);expectedLabel.append(expected);happened.setAttribute('aria-label','What Happened: '+screen);expected.setAttribute('aria-label','Expected Behavior: '+screen);
  status.setAttribute('role','status');output.setAttribute('aria-label','Feedback References');fallback.hidden=true;
- const actions=node('div','feedback-actions'),add=button('Add',()=>{addReferences(state,c.allTerms||c.terms);renderFeedback(c);status.textContent='References updated.'},'add-feedback');
+ const actions=node('div','feedback-actions'),add=button('Add',()=>{syncDraft(c);addReferences(state,c.allTerms||c.terms);renderFeedback(c);status.textContent='References updated.'},'add-feedback');
  const copy=button('Copy',async()=>{try{await navigator.clipboard.writeText(feedbackText(c));status.textContent='Copied.';fallback.hidden=true}catch{fallback.textContent=feedbackText(c);fallback.hidden=false;status.textContent='Clipboard unavailable. Select the formatted text manually.'}},'copy-feedback');
  add.setAttribute('aria-label','Add Selected References To Feedback');copy.setAttribute('aria-label','Copy Screen Feedback');actions.append(add,copy);
  const formHeader=node('div','feedback-header');formHeader.append(heading,actions);form.append(formHeader,output,happenedLabel,expectedLabel,status,fallback);left.append(form);
  const frame=fig.querySelector('[data-reference-frame]'),c={fig,legend,svg,paths,outlines,frame,section:s,screen,baseScreen:s.groups?.find(g=>g.id===screenId)?.screen?.name||screen,screenId,state,add,happened,expected,output,copy,fallback,terms:new Map([wholeTerm,...terms].map(t=>[t.id,t]))};
  const group=s.groups?.find(v=>v.id===screenId);if(currentIds.has(build.id)&&group)c.allTerms=new Map([wholeTerm,...allTermsFor(group)].map(t=>[t.id,t]));
  bindCaptureTargets(c);
- happened.addEventListener('input',()=>{state.happened=happened.value;renderFeedback(c)});expected.addEventListener('input',()=>{state.expected=expected.value;renderFeedback(c)});cards.set(wrap,c);observer.observe(wrap);observer.observe(frame);legend.addEventListener('scroll',requestLeaders,{passive:true});updateCard(c);renderFeedback(c)
+ bindDraftField(c,'happened');bindDraftField(c,'expected');cards.set(wrap,c);observer.observe(wrap);observer.observe(frame);legend.addEventListener('scroll',requestLeaders,{passive:true});updateCard(c);renderFeedback(c)
 }
 // Resolve measured targets in capture-local coordinates. Select through the same state path as the legend.
 function bindCaptureTargets(c){
