@@ -13,26 +13,28 @@ export function resolveRelease(index,id,seen=new Set()){
  const captureViews={};for(const [id,views] of Object.entries(base.captureViews||{}))if(id in inherited&&!(id in changed))captureViews[id]=views;
  const fullViews={};for(const [id,views] of Object.entries(base.fullViews||{}))if(id in inherited&&!(id in changed))fullViews[id]=views;
  const profileViews={};for(const [mode,views] of Object.entries(base.profileViews||{}))for(const [id,view] of Object.entries(views))if(id in inherited&&!(id in changed))(profileViews[mode]??={})[id]=view;for(const [mode,views] of Object.entries(source.profileViews||{}))profileViews[mode]={...profileViews[mode],...views};
- return {...base,...source,sourceCommit:source.sourceCommit,commitTime:source.commitTime,captures:{...inherited,...changed},captureViews:{...captureViews,...source.captureViews},fullViews:{...fullViews,...source.fullViews},profileViews,inheritedScreens:Object.keys(inherited).filter(id=>!(id in changed))};
+ const profileOrientationViews={};for(const [mode,orientations] of Object.entries(base.profileOrientationViews||{}))for(const [orientation,views] of Object.entries(orientations))for(const [id,view] of Object.entries(views))if(id in inherited&&!(id in changed))((profileOrientationViews[mode]??={})[orientation]??={})[id]=view;for(const [mode,orientations] of Object.entries(source.profileOrientationViews||{}))for(const [orientation,views] of Object.entries(orientations))(profileOrientationViews[mode]??={})[orientation]={...profileOrientationViews[mode]?.[orientation],...views};
+ return {...base,...source,sourceCommit:source.sourceCommit,commitTime:source.commitTime,captures:{...inherited,...changed},captureViews:{...captureViews,...source.captureViews},fullViews:{...fullViews,...source.fullViews},profileViews,profileOrientationViews,inheritedScreens:Object.keys(inherited).filter(id=>!(id in changed))};
 }
 export function adaptCatalog(catalog,index){
  const sections=catalog.chapters.map(ch=>({...ch,groups:ch.screens.map(id=>{
   const s=catalog.screens[id];return{id,name:[s.name,s.variant].filter(Boolean).join(' · '),short:s.indexLabel,screen:s,terms:s.references.map(r=>catalog.references[r])};
  })}));
  const sets=index.sets.map(raw=>{
-  const b=resolveRelease(index,raw.id),menuImages={},captureViews={},fullViews={},profileViews={};
+  const b=resolveRelease(index,raw.id),menuImages={},captureViews={},fullViews={},profileViews={},profileOrientationViews={};
   for(const [id,cid] of Object.entries(b.captures)){
    const screen=catalog.screens[id];
    const make=(captureId,label='')=>{const capture=index.captures[captureId];if(!capture||capture.screen!==id||!screen)throw Error('Capture/screen mismatch '+id);
     const reused=b.inheritedScreens?.includes(id);return {...capture.asset,nativeSize:index.assetSizes?.[capture.asset.file]||capture.asset.nativeSize,caption:capture.asset.caption+(reused?' · Revalidated for '+b.version+': '+b.revalidationNote:''),captureId,screen,captureLabel:label,order:capture.order||null,geometryAudit:capture.geometryAudit||null,termOverrides:capture.placements,hideTerms:screen.references.filter(r=>!(r in capture.placements))};};
+   const profileMake=rec=>{const first=make(rec.id,rec.label);if(rec.pages?.length){if(rec.pages[0].id!==rec.id)throw Error('Profile primary capture must be first '+id);first.pages=rec.pages.map(v=>make(v.id,v.label))}return first};
    const variants=b.captureViews?.[id]||[];
    captureViews[id]=variants.length?variants.map(v=>make(v.id,v.label)):[make(cid)];
    if(variants.length){const ids=new Set(captureViews[id].flatMap(a=>Object.keys(a.termOverrides)));for(const a of captureViews[id]){a.hideTerms=screen.references.filter(r=>!ids.has(r));a.termOverrides={...a.termOverrides};for(const r of ids)if(!(r in a.termOverrides))a.termOverrides[r]={verified:false,bounds:null,point:null,geometryEvidence:'Measured in another actual capture view only.'};if(a.order)a.order=[...a.order,...[...ids].filter(r=>!a.order.includes(r))];}}
    if(captureViews[id][0].captureId!==cid)throw Error('Default capture must be first '+id);
    menuImages[id]=captureViews[id][0];
-   const full=b.fullViews?.[id]||[];fullViews[id]=full.length?full.map(v=>make(v.id,v.label)):[...captureViews[id]];for(const [mode,profiles] of Object.entries(b.profileViews||{})){const rec=profiles[id];if(rec)(profileViews[mode]??={})[id]=make(rec.id,rec.label)}
+   const full=b.fullViews?.[id]||[];fullViews[id]=full.length?full.map(v=>make(v.id,v.label)):[...captureViews[id]];for(const [mode,profiles] of Object.entries(b.profileViews||{})){const rec=profiles[id];if(rec)(profileViews[mode]??={})[id]=profileMake(rec)}for(const [mode,orientations] of Object.entries(b.profileOrientationViews||{}))for(const [orientation,profiles] of Object.entries(orientations)){const rec=profiles[id];if(rec)((profileOrientationViews[mode]??={})[orientation]??={})[id]=profileMake(rec)}
   }
-  return {...b,images:{},menuImages,captureViews,fullViews,profileViews};
+  return {...b,images:{},menuImages,captureViews,fullViews,profileViews,profileOrientationViews};
  });
  return {...index,sections,sets};
 }

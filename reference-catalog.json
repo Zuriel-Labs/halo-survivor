@@ -15,23 +15,23 @@
     },
     "SR": {
       "name": "Selections & Rewards",
-      "next": 371
+      "next": 374
     },
     "AAP": {
       "name": "Armory & Account Progression",
-      "next": 1663
+      "next": 1722
     },
     "RT": {
       "name": "Requisition Terminal",
-      "next": 309
+      "next": 461
     },
     "SIR": {
       "name": "Settings, Intel & Records",
-      "next": 1429
+      "next": 1483
     },
     "CO": {
       "name": "Co-op",
-      "next": 119
+      "next": 139
     }
   },
   "chapters": [
@@ -2349,7 +2349,11 @@
         "AAP1563",
         "AAP1564",
         "AAP1565",
-        "AAP1566"
+        "AAP1566",
+        "AAP1663",
+        "AAP1664",
+        "AAP1665",
+        "AAP1666"
       ]
     },
     "AAP045": {
@@ -4089,7 +4093,17 @@
         "CO115",
         "CO116",
         "CO117",
-        "CO118"
+        "CO118",
+        "CO129",
+        "CO130",
+        "CO131",
+        "CO132",
+        "CO133",
+        "CO134",
+        "CO135",
+        "CO136",
+        "CO137",
+        "CO138"
       ]
     },
     "CO025": {
@@ -4163,7 +4177,17 @@
         "CO111",
         "CO112",
         "CO113",
-        "CO114"
+        "CO114",
+        "CO119",
+        "CO120",
+        "CO121",
+        "CO122",
+        "CO123",
+        "CO124",
+        "CO125",
+        "CO126",
+        "CO127",
+        "CO128"
       ]
     },
     "BH111": {
@@ -5661,7 +5685,11 @@
         "AAP1587",
         "AAP1588",
         "AAP1589",
-        "AAP1590"
+        "AAP1590",
+        "AAP1667",
+        "AAP1679",
+        "AAP1680",
+        "AAP1681"
       ]
     },
     "RT143": {
@@ -5727,7 +5755,159 @@
         "RT304",
         "RT305",
         "RT306",
-        "RT307"
+        "RT307",
+        "RT309",
+        "RT310",
+        "RT311",
+        "RT312",
+        "RT313",
+        "RT314",
+        "RT315",
+        "RT316",
+        "RT317",
+        "RT318",
+        "RT319",
+        "RT320",
+        "RT321",
+        "RT322",
+        "RT323",
+        "RT324",
+        "RT325",
+        "RT326",
+        "RT327",
+        "RT328",
+        "RT329",
+        "RT330",
+        "RT331",
+        "RT332",
+        "RT333",
+        "RT334",
+        "RT335",
+        "RT336",
+        "RT337",
+        "RT338",
+        "RT339",
+        "RT340",
+        "RT341",
+        "RT342",
+        "RT343",
+        "RT344",
+        "RT345",
+        "RT346",
+        "RT347",
+        "RT348",
+        "RT349",
+        "RT350",
+        "RT351",
+        "RT352",
+        "RT353",
+        "RT354",
+        "RT355",
+        "RT356",
+        "RT357",
+        "RT358",
+        "RT359",
+        "RT360",
+        "RT361",
+        "RT362",
+        "RT363",
+        "RT364",
+        "RT365",
+        "RT366",
+        "RT367",
+        "RT368",
+        "RT369",
+        "RT370",
+        "RT371",
+        "RT372",
+        "RT373",
+        "RT374",
+        "RT375",
+        "RT376",
+        "RT377",
+        "RT378",
+        "RT379",
+        "RT380",
+        "RT381",
+        "RT382",
+        "RT383",
+        "RT384",
+        "RT385",
+        "RT386",
+        "RT387",
+        "RT388",
+        "RT389",
+        "RT390",
+        "RT391",
+        "RT392",
+        "RT393",
+        "RT394",
+        "RT395",
+        "RT396",
+        "RT397",
+        "RT398",
+        "RT399",
+        "RT400",
+        "RT401",
+        "RT402",
+        "RT403",
+        "RT404",
+        "RT405",
+        "RT406",
+        "RT407",
+        "RT408",
+        "RT409",
+        "RT410",
+        "RT411",
+        "RT412",
+        "RT413",
+        "RT414",
+        "RT415",
+        "RT416",
+        "RT417",
+        "RT418",
+        "RT419",
+        "RT420",
+        "RT421",
+        "RT422",
+        "RT423",
+        "RT424",
+        "RT425",
+        "RT426",
+        "RT427",
+        "RT428",
+        "RT429",
+        "RT430",
+        "RT431",
+        "RT432",
+        "RT433",
+        "RT434",
+        "RT435",
+        "RT436",
+        "RT437",
+        "RT438",
+        "RT439",
+        "RT440",
+        "RT441",
+        "RT442",
+        "RT443",
+        "RT444",
+        "RT445",
+        "RT446",
+        "RT447",
+        "RT448",
+        "RT449",
+        "RT450",
+        "RT451",
+        "RT452",
+        "RT453",
+        "RT454",
+        "RT455",
+        "RT456",
+        "RT457",
+        "RT458",
+        "RT459",
+        "RT460"
       ]
     },
     "SIR167": {
@@ -5756,7 +5936,11 @@
         "SIR189",
         "SIR190",
         "SIR191",
-        "SIR192"
+        "SIR192",
+        "SIR1429",
+        "SIR1430",
+        "SIR1431",
+        "SIR1432"
       ]
     },
     "AAP236": {
@@ -5839,7 +6023,35 @@
         "AAP1659",
         "AAP1660",
         "AAP1661",
-        "AAP1662"
+        "AAP1662",
+        "AAP1668",
+        "AAP1682",
+        "AAP1683",
+        "AAP1684",
+        "AAP1685",
+        "AAP1686",
+        "AAP1687",
+        "AAP1688",
+        "AAP1689",
+        "AAP1690",
+        "AAP1691",
+        "AAP1692",
+        "AAP1693",
+        "AAP1694",
+        "AAP1695",
+        "AAP1696",
+        "AAP1697",
+        "AAP1698",
+        "AAP1699",
+        "AAP1700",
+        "AAP1701",
+        "AAP1702",
+        "AAP1716",
+        "AAP1717",
+        "AAP1718",
+        "AAP1719",
+        "AAP1720",
+        "AAP1721"
       ]
     },
     "AAP253": {
@@ -5947,7 +6159,30 @@
         "AAP1631",
         "AAP1632",
         "AAP1633",
-        "AAP1634"
+        "AAP1634",
+        "AAP1669",
+        "AAP1670",
+        "AAP1671",
+        "AAP1672",
+        "AAP1673",
+        "AAP1674",
+        "AAP1675",
+        "AAP1676",
+        "AAP1677",
+        "AAP1678",
+        "AAP1703",
+        "AAP1704",
+        "AAP1705",
+        "AAP1706",
+        "AAP1707",
+        "AAP1708",
+        "AAP1709",
+        "AAP1710",
+        "AAP1711",
+        "AAP1712",
+        "AAP1713",
+        "AAP1714",
+        "AAP1715"
       ]
     },
     "AAP281": {
@@ -6040,7 +6275,9 @@
         "SIR1107",
         "SIR1108",
         "SIR1109",
-        "SIR1110"
+        "SIR1110",
+        "SIR1433",
+        "SIR1434"
       ]
     },
     "SIR206": {
@@ -6109,7 +6346,25 @@
         "SIR1155",
         "SIR1156",
         "SIR1157",
-        "SIR1158"
+        "SIR1158",
+        "SIR1438",
+        "SIR1439",
+        "SIR1440",
+        "SIR1441",
+        "SIR1442",
+        "SIR1443",
+        "SIR1451",
+        "SIR1452",
+        "SIR1453",
+        "SIR1454",
+        "SIR1455",
+        "SIR1456",
+        "SIR1457",
+        "SIR1458",
+        "SIR1459",
+        "SIR1460",
+        "SIR1461",
+        "SIR1462"
       ]
     },
     "SIR224": {
@@ -6162,7 +6417,29 @@
         "SIR1170",
         "SIR1171",
         "SIR1172",
-        "SIR1173"
+        "SIR1173",
+        "SIR1444",
+        "SIR1445",
+        "SIR1446",
+        "SIR1447",
+        "SIR1448",
+        "SIR1449",
+        "SIR1463",
+        "SIR1464",
+        "SIR1465",
+        "SIR1466",
+        "SIR1467",
+        "SIR1468",
+        "SIR1469",
+        "SIR1470",
+        "SIR1471",
+        "SIR1472",
+        "SIR1473",
+        "SIR1474",
+        "SIR1475",
+        "SIR1476",
+        "SIR1477",
+        "SIR1478"
       ]
     },
     "SIR238": {
@@ -6198,7 +6475,14 @@
         "SIR1122",
         "SIR1123",
         "SIR1124",
-        "SIR1125"
+        "SIR1125",
+        "SIR1435",
+        "SIR1436",
+        "SIR1437",
+        "SIR1479",
+        "SIR1480",
+        "SIR1481",
+        "SIR1482"
       ]
     },
     "SR263": {
@@ -6221,7 +6505,10 @@
         "SR367",
         "SR368",
         "SR369",
-        "SR370"
+        "SR370",
+        "SR371",
+        "SR372",
+        "SR373"
       ]
     },
     "AAP1530": {
@@ -6744,7 +7031,8 @@
         "SIR1425",
         "SIR1426",
         "SIR1427",
-        "SIR1428"
+        "SIR1428",
+        "SIR1450"
       ]
     },
     "SIR569": {
@@ -49868,6 +50156,2598 @@
       "desc": "",
       "aliases": [],
       "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:2/div:1/button:9|Field collection"
+    },
+    "AAP1663": {
+      "id": "AAP1663",
+      "screen": "AAP033",
+      "kind": "element",
+      "title": "Purchase Salvage Magnet",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "purchase:Salvage Magnet"
+    },
+    "AAP1664": {
+      "id": "AAP1664",
+      "screen": "AAP033",
+      "kind": "element",
+      "title": "Purchase Combat telemetry",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "purchase:Combat telemetry"
+    },
+    "AAP1665": {
+      "id": "AAP1665",
+      "screen": "AAP033",
+      "kind": "element",
+      "title": "Purchase Salvage yield",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "purchase:Salvage yield"
+    },
+    "AAP1666": {
+      "id": "AAP1666",
+      "screen": "AAP033",
+      "kind": "element",
+      "title": "Purchase Targeting calibration",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "purchase:Targeting calibration"
+    },
+    "AAP1667": {
+      "id": "AAP1667",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Purchase Loadout skip",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "purchase:Loadout skip"
+    },
+    "AAP1668": {
+      "id": "AAP1668",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Invest a copy",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:st-invest"
+    },
+    "AAP1669": {
+      "id": "AAP1669",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Frame 16 · Covert 0 / 15",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:34"
+    },
+    "AAP1670": {
+      "id": "AAP1670",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Frame 17 · Armored 0 / 15",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:35"
+    },
+    "AAP1671": {
+      "id": "AAP1671",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Frame 18 · Support 0 / 15",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:36"
+    },
+    "AAP1672": {
+      "id": "AAP1672",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Frame 19 · First season Locked",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:37"
+    },
+    "AAP1673": {
+      "id": "AAP1673",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Frame 20 · Top 100 Locked",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:38"
+    },
+    "AAP1674": {
+      "id": "AAP1674",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Frame 21 · Daily challenge Locked",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:39"
+    },
+    "AAP1675": {
+      "id": "AAP1675",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Frame 22 · Service variant hunter 0 / 10",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:40"
+    },
+    "AAP1676": {
+      "id": "AAP1676",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Frame 23 · Explorer 1 / 100",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:41"
+    },
+    "AAP1677": {
+      "id": "AAP1677",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Frame 24 · GH-2026 beacons Frame Locked",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:42"
+    },
+    "AAP1678": {
+      "id": "AAP1678",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Frame 25 · GH-2026 Top 100 Frame Locked",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:43"
+    },
+    "RT309": {
+      "id": "RT309",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "No target",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-none"
+    },
+    "RT310": {
+      "id": "RT310",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-1"
+    },
+    "RT311": {
+      "id": "RT311",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-2"
+    },
+    "RT312": {
+      "id": "RT312",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI MOD · ★★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-3"
+    },
+    "RT313": {
+      "id": "RT313",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark V · ★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-4"
+    },
+    "RT314": {
+      "id": "RT314",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-5"
+    },
+    "RT315": {
+      "id": "RT315",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-6"
+    },
+    "RT316": {
+      "id": "RT316",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI MOD · ★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-7"
+    },
+    "SIR1429": {
+      "id": "SIR1429",
+      "screen": "SIR167",
+      "kind": "element",
+      "title": "No",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:15#scr-settings/div:0/div:2#set-body/div:10/button:1|No"
+    },
+    "SIR1430": {
+      "id": "SIR1430",
+      "screen": "SIR167",
+      "kind": "element",
+      "title": "No",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:15#scr-settings/div:0/div:2#set-body/div:11/button:1|No"
+    },
+    "SIR1431": {
+      "id": "SIR1431",
+      "screen": "SIR167",
+      "kind": "element",
+      "title": "Controller",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:set-gamepad"
+    },
+    "SIR1432": {
+      "id": "SIR1432",
+      "screen": "SIR167",
+      "kind": "element",
+      "title": "Yes",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:set-recycle"
+    },
+    "SIR1433": {
+      "id": "SIR1433",
+      "screen": "SIR193",
+      "kind": "element",
+      "title": "In progress",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:26#scr-goals/div:0/div:2#goals-body/div:7/button:2|In progress"
+    },
+    "SIR1434": {
+      "id": "SIR1434",
+      "screen": "SIR193",
+      "kind": "element",
+      "title": "In progress",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:26#scr-goals/div:0/div:2#goals-body/div:8/button:2|In progress"
+    },
+    "SIR1435": {
+      "id": "SIR1435",
+      "screen": "SIR238",
+      "kind": "element",
+      "title": "Patch December 25, 2026 Operation: Mission choice pages Long mission choice lists now show four card",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "patch-note:halo-0.3.17-alpha"
+    },
+    "SIR1436": {
+      "id": "SIR1436",
+      "screen": "SIR238",
+      "kind": "element",
+      "title": "Patch December 25, 2026 Operation: Active landing The press-to-start screen now shows the same live ",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "patch-note:halo-0.3.16-alpha"
+    },
+    "SIR1437": {
+      "id": "SIR1437",
+      "screen": "SIR238",
+      "kind": "element",
+      "title": "Patch December 25, 2026 Operation: Scorched Carpet Ravager Burn Trail now leaves a scorched ground p",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "patch-note:halo-0.3.15-alpha"
+    },
+    "CO119": {
+      "id": "CO119",
+      "screen": "CO046",
+      "kind": "element",
+      "title": "Daily gift",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:daily-gift"
+    },
+    "CO120": {
+      "id": "CO120",
+      "screen": "CO046",
+      "kind": "element",
+      "title": "What’s new",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-news"
+    },
+    "CO121": {
+      "id": "CO121",
+      "screen": "CO046",
+      "kind": "element",
+      "title": "Sound",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-sound"
+    },
+    "CO122": {
+      "id": "CO122",
+      "screen": "CO046",
+      "kind": "element",
+      "title": "Fullscreen",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-full"
+    },
+    "CO123": {
+      "id": "CO123",
+      "screen": "CO046",
+      "kind": "element",
+      "title": "Community service",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-discord"
+    },
+    "CO124": {
+      "id": "CO124",
+      "screen": "CO046",
+      "kind": "element",
+      "title": "Language",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-globe"
+    },
+    "CO125": {
+      "id": "CO125",
+      "screen": "CO046",
+      "kind": "element",
+      "title": "About & credits",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-contact"
+    },
+    "CO126": {
+      "id": "CO126",
+      "screen": "CO046",
+      "kind": "element",
+      "title": "Settings",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-settings"
+    },
+    "CO127": {
+      "id": "CO127",
+      "screen": "CO046",
+      "kind": "element",
+      "title": "Legal notice",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:a:body:1/div:11#credits-line/a:2|Legal notice"
+    },
+    "CO128": {
+      "id": "CO128",
+      "screen": "CO046",
+      "kind": "element",
+      "title": "Close",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:546/header:0/button:1|Close"
+    },
+    "CO129": {
+      "id": "CO129",
+      "screen": "CO015",
+      "kind": "element",
+      "title": "Daily gift",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:daily-gift"
+    },
+    "CO130": {
+      "id": "CO130",
+      "screen": "CO015",
+      "kind": "element",
+      "title": "What’s new",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-news"
+    },
+    "CO131": {
+      "id": "CO131",
+      "screen": "CO015",
+      "kind": "element",
+      "title": "Sound",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-sound"
+    },
+    "CO132": {
+      "id": "CO132",
+      "screen": "CO015",
+      "kind": "element",
+      "title": "Fullscreen",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-full"
+    },
+    "CO133": {
+      "id": "CO133",
+      "screen": "CO015",
+      "kind": "element",
+      "title": "Community service",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-discord"
+    },
+    "CO134": {
+      "id": "CO134",
+      "screen": "CO015",
+      "kind": "element",
+      "title": "Language",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-globe"
+    },
+    "CO135": {
+      "id": "CO135",
+      "screen": "CO015",
+      "kind": "element",
+      "title": "About & credits",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-contact"
+    },
+    "CO136": {
+      "id": "CO136",
+      "screen": "CO015",
+      "kind": "element",
+      "title": "Settings",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-settings"
+    },
+    "CO137": {
+      "id": "CO137",
+      "screen": "CO015",
+      "kind": "element",
+      "title": "Legal notice",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:a:body:1/div:11#credits-line/a:2|Legal notice"
+    },
+    "CO138": {
+      "id": "CO138",
+      "screen": "CO015",
+      "kind": "element",
+      "title": "Copy diagnostics",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:547/div:6/button:3|Copy diagnostics"
+    },
+    "SIR1438": {
+      "id": "SIR1438",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Wasp Escort",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:121939537d22c5d6adabd04d8d0194137ad37458c45447cebbcfcf4fbd15677f"
+    },
+    "SIR1439": {
+      "id": "SIR1439",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Banshee Strafing Sweep",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:30691f6839938281135cfc8dc343521cb9b4c168b590967b2c40ef41c72c889c"
+    },
+    "SIR1440": {
+      "id": "SIR1440",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Siege 12",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:41#scr-atlas/div:0#atlas-shell/div:2#atlas-panel/nav:0#atlas-types/button:16|Siege 12"
+    },
+    "SIR1441": {
+      "id": "SIR1441",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Covert 10",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:41#scr-atlas/div:0#atlas-shell/div:2#atlas-panel/nav:0#atlas-types/button:17|Covert 10"
+    },
+    "SIR1442": {
+      "id": "SIR1442",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Armored 8",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:41#scr-atlas/div:0#atlas-shell/div:2#atlas-panel/nav:0#atlas-types/button:18|Armored 8"
+    },
+    "SIR1443": {
+      "id": "SIR1443",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Support 6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:41#scr-atlas/div:0#atlas-shell/div:2#atlas-panel/nav:0#atlas-types/button:19|Support 6"
+    },
+    "SIR1444": {
+      "id": "SIR1444",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 31",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:7f7db119818fe47af6e41b24c1628788baeca70fba590763f9040cd252ce09a3"
+    },
+    "SIR1445": {
+      "id": "SIR1445",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 32",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:29857c056db21d2353bae825d3c6f7cf3557ad84df1501e69b5031e86e1153b7"
+    },
+    "SIR1446": {
+      "id": "SIR1446",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 33",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:f4d5b31a021db4d8abe56dd4f7134d6edf4e0b0436c116233384af9ba003721b"
+    },
+    "SIR1447": {
+      "id": "SIR1447",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 34",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:d8e8fce6ab904ca33aad6814bea31f0433a30c4be991eb500f44bd677f7ec3a2"
+    },
+    "SIR1448": {
+      "id": "SIR1448",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 35",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:f9af25491c7880e288a29c82631d0a06d8c128fba6cf3ab50e1e940a4a0a703c"
+    },
+    "SIR1449": {
+      "id": "SIR1449",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 36",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:310310530bf3f9088b294272b5686cc2a0acaa8d7e75dacd3e3f6b90cb584fcf"
+    },
+    "SIR1450": {
+      "id": "SIR1450",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Random loadout",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:0/div:1/div:1/div:0/button:1|Random loadout"
+    },
+    "SR371": {
+      "id": "SR371",
+      "screen": "SR263",
+      "kind": "element",
+      "title": "Delta Halo Mission 7 Ringworld patrol Reach level 28 in High Charity",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:42#scr-regions/div:0/div:2#regions-grid/button:6|Delta Halo Mission 7 Ringworld patrol Reach level 28 in High Charity"
+    },
+    "SR372": {
+      "id": "SR372",
+      "screen": "SR263",
+      "kind": "element",
+      "title": "The Ark Mission 8 Ancient battleground Coming soon",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:42#scr-regions/div:0/div:2#regions-grid/button:7|The Ark Mission 8 Ancient battleground Coming soon"
+    },
+    "SR373": {
+      "id": "SR373",
+      "screen": "SR263",
+      "kind": "element",
+      "title": "Requiem Mission 9 Deep space expedition Coming soon",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:42#scr-regions/div:0/div:2#regions-grid/button:8|Requiem Mission 9 Deep space expedition Coming soon"
+    },
+    "AAP1679": {
+      "id": "AAP1679",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Purchase Expanded requisition",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "purchase:Expanded requisition"
+    },
+    "AAP1680": {
+      "id": "AAP1680",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Purchase Emergency revival",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "purchase:Emergency revival"
+    },
+    "AAP1681": {
+      "id": "AAP1681",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Purchase Equipment archive",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "purchase:Equipment archive"
+    },
+    "AAP1682": {
+      "id": "AAP1682",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Forerunner Outpost 007",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Forerunner Outpost:7"
+    },
+    "AAP1683": {
+      "id": "AAP1683",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Forerunner Outpost 008",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Forerunner Outpost:8"
+    },
+    "AAP1684": {
+      "id": "AAP1684",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Forerunner Outpost 009",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Forerunner Outpost:9"
+    },
+    "AAP1685": {
+      "id": "AAP1685",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Forerunner Outpost 010",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Forerunner Outpost:10"
+    },
+    "AAP1686": {
+      "id": "AAP1686",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Forerunner Outpost 011",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Forerunner Outpost:11"
+    },
+    "AAP1687": {
+      "id": "AAP1687",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Forerunner Outpost 012",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Forerunner Outpost:12"
+    },
+    "AAP1688": {
+      "id": "AAP1688",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Forerunner Outpost 013",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Forerunner Outpost:13"
+    },
+    "AAP1689": {
+      "id": "AAP1689",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Forerunner Outpost 014",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Forerunner Outpost:14"
+    },
+    "AAP1690": {
+      "id": "AAP1690",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Forerunner Outpost 015",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Forerunner Outpost:15"
+    },
+    "AAP1691": {
+      "id": "AAP1691",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Forerunner Outpost 016",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Forerunner Outpost:16"
+    },
+    "AAP1692": {
+      "id": "AAP1692",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Forerunner Outpost 017",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Forerunner Outpost:17"
+    },
+    "AAP1693": {
+      "id": "AAP1693",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Forerunner Outpost 018",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Forerunner Outpost:18"
+    },
+    "AAP1694": {
+      "id": "AAP1694",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Forerunner Outpost 019",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Forerunner Outpost:19"
+    },
+    "AAP1695": {
+      "id": "AAP1695",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Forerunner Outpost 020",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Forerunner Outpost:20"
+    },
+    "AAP1696": {
+      "id": "AAP1696",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Forerunner Outpost 021",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Forerunner Outpost:21"
+    },
+    "AAP1697": {
+      "id": "AAP1697",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Forerunner Outpost 001",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Forerunner Outpost:1"
+    },
+    "AAP1698": {
+      "id": "AAP1698",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Forerunner Outpost 002",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Forerunner Outpost:2"
+    },
+    "AAP1699": {
+      "id": "AAP1699",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Forerunner Outpost 003",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Forerunner Outpost:3"
+    },
+    "AAP1700": {
+      "id": "AAP1700",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Spartan Mark V · Forerunner Outpost 004",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Forerunner Outpost:4"
+    },
+    "AAP1701": {
+      "id": "AAP1701",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Forerunner Outpost 005",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Forerunner Outpost:5"
+    },
+    "AAP1702": {
+      "id": "AAP1702",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Forerunner Outpost 006",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Forerunner Outpost:6"
+    },
+    "AAP1703": {
+      "id": "AAP1703",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Frame 26 · GH-2026 Top 50 Frame Locked",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:44"
+    },
+    "AAP1704": {
+      "id": "AAP1704",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Frame 27 · GH-2026 Bronze Frame Locked",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:45"
+    },
+    "AAP1705": {
+      "id": "AAP1705",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Frame 28 · GH-2026 Silver Frame Locked",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:46"
+    },
+    "AAP1706": {
+      "id": "AAP1706",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Frame 29 · GH-2026 Gold Frame Locked",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:47"
+    },
+    "AAP1707": {
+      "id": "AAP1707",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Frame 30 · Forerunner Outpost frame 0 / 151",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:48"
+    },
+    "AAP1708": {
+      "id": "AAP1708",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Frame 31 · Installation 04 frame 0 / 100",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:49"
+    },
+    "AAP1709": {
+      "id": "AAP1709",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Frame 32 · Reach frame 0 / 135",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:50"
+    },
+    "AAP1710": {
+      "id": "AAP1710",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Frame 33 · Silent Cartographer frame 0 / 107",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:51"
+    },
+    "AAP1711": {
+      "id": "AAP1711",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Frame 34 · New Mombasa frame 1 / 141",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:52"
+    },
+    "AAP1712": {
+      "id": "AAP1712",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Frame 35 · High Charity frame 0 / 70",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:53"
+    },
+    "AAP1713": {
+      "id": "AAP1713",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Frame 36 · Delta Halo frame 0 / 83",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:54"
+    },
+    "AAP1714": {
+      "id": "AAP1714",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Frame 37 · The Ark frame 0 / 87",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:55"
+    },
+    "AAP1715": {
+      "id": "AAP1715",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Frame 38 · Requiem frame 0 / 92",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:56"
+    },
+    "RT317": {
+      "id": "RT317",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark V · ★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-8"
+    },
+    "RT318": {
+      "id": "RT318",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-9"
+    },
+    "RT319": {
+      "id": "RT319",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI MOD · ★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-11"
+    },
+    "SIR1451": {
+      "id": "SIR1451",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Gravity Hammer",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:02a5267870fc35dd98b741f2d1b454957b7d4d9118112f2ad822f49936be107d"
+    },
+    "SIR1452": {
+      "id": "SIR1452",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Concussive Burst",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:14395603b0435591a34494ba6dba5b5e60b957b626c41ff195045b074d9fcd18"
+    },
+    "SIR1453": {
+      "id": "SIR1453",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Spiker",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:be2ff99a44860d25b1cb7ea6aeeee25227524f85e7a353febb596b563355348e"
+    },
+    "SIR1454": {
+      "id": "SIR1454",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Infusion Trail",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:63356d4ae27cecd24a0da4d40bb50fedd3299122bdaeb17c37a7aaf8278ae0d9"
+    },
+    "SIR1455": {
+      "id": "SIR1455",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Scorpion Shockwave",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:e3b00b5e9cfac897b676b6ce010d40f36a38257b10f220151a7a3e31c35d8200"
+    },
+    "SIR1456": {
+      "id": "SIR1456",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Aggressor Sentinel Strike",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:44f9745006e006246fa6c0e280c3c263ec4a1a4058e887fbf23f2aaec646b186"
+    },
+    "SIR1457": {
+      "id": "SIR1457",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Stasis Mine",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:8ff4da53fc9d3ec355768b655a2192ebc931fb1af69dcfaed5790380efd1f802"
+    },
+    "SIR1458": {
+      "id": "SIR1458",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Enforcer Sentinel Field",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:290dbc785a890c7fa73403511266a07e431a897c0beb627e131a235c837ea3cd"
+    },
+    "SIR1459": {
+      "id": "SIR1459",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Brute Shot",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:8a97c29b7ee72161eb8dc3291d0e3c0fdf77b5a0684dc2a59116bc8ef1a7fcde"
+    },
+    "SIR1460": {
+      "id": "SIR1460",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Wraith Mortar",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:ad3f61f8f7e0761565dc4a159b26b8d1b7904438cae43b6bf88d69f937620a8a"
+    },
+    "SIR1461": {
+      "id": "SIR1461",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Cryo Beam",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:dc709b740642ec227d95c802fecf8dc21845c1f166d802c4f2d28d98be4f26eb"
+    },
+    "SIR1462": {
+      "id": "SIR1462",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Cryo Field",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:d9d66f983b6daab572d8f95daf212610dffd2c8208966dcacc51069328b6560c"
+    },
+    "SIR1463": {
+      "id": "SIR1463",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 37",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:6d6ac61800dc285a4c4dacad6f778d2c3bf0ab5de5252545d32a468b8c899481"
+    },
+    "SIR1464": {
+      "id": "SIR1464",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 38",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:ec7c0a670ca9ce61d98f04800dab901f75a7636380c7ebb876cc156434dd8fc9"
+    },
+    "SIR1465": {
+      "id": "SIR1465",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 39",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:157a0ffae295ffc904d00b20f7016c285bb2f1b246f1f4910cbce17067f952b3"
+    },
+    "SIR1466": {
+      "id": "SIR1466",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 40",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:ba9f1a108c8cf17581377e85b6ff79c4d74caa84106aab3b9b5af5be5d1739c6"
+    },
+    "SIR1467": {
+      "id": "SIR1467",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 41",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:ffc2ed3ae0728a1fa2d14f21b1cecf56ce599a3d4060486f45462186787fcd19"
+    },
+    "SIR1468": {
+      "id": "SIR1468",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 42",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:9b91f5f98e0f3f117585574411d1a0287f23d49689207c969f31df866cdb4f06"
+    },
+    "SIR1469": {
+      "id": "SIR1469",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 43",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:32ec6eae0b5239d2b77a3bf634c3889b82e40bcdcc10c4fbddfd4d0fb4d9e205"
+    },
+    "SIR1470": {
+      "id": "SIR1470",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 44",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:d3313781dcd71efbbeb64bc87132d966511b75ed8a495bf8a1414ce38d3d2bfa"
+    },
+    "SIR1471": {
+      "id": "SIR1471",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 45",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:395b4ea43e7cd48b8acead5266bf7f30907565a87825c978cd292c8951fba199"
+    },
+    "SIR1472": {
+      "id": "SIR1472",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 46",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:8a07f0cf347acf1af50fed62c5afb71613f4cbdffc64136d663b095a04d81e24"
+    },
+    "SIR1473": {
+      "id": "SIR1473",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 47",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:88d3b1c16f2bab661ce1d2a09c9e8ab52b97aef16a9c3293860a6b76e7c1af1c"
+    },
+    "SIR1474": {
+      "id": "SIR1474",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 48",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:b0d70c308daff95f0e7ee5a3743b1dbe1d26cf350b69e71a4c71375770fa5084"
+    },
+    "SIR1475": {
+      "id": "SIR1475",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 49",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:98641cbde6dde8d5c8b6047ef659a24454f10de2feee601e7e27d033735a376e"
+    },
+    "SIR1476": {
+      "id": "SIR1476",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 50",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:64424dc64865674e5591a3667e6ed90446356a9f9c204aeef180141927856549"
+    },
+    "SIR1477": {
+      "id": "SIR1477",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 51",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:73a43f19ced28981f497f852acc54141068917183a01af49b0ccfd4fb06c921e"
+    },
+    "SIR1478": {
+      "id": "SIR1478",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 52",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:41e6adba6ebdcad4d3b64c29b50d75e9ae2c0e83917637fd5823737277e6a1ac"
+    },
+    "SIR1479": {
+      "id": "SIR1479",
+      "screen": "SIR238",
+      "kind": "element",
+      "title": "Patch December 25, 2026 Operation: UNSC Armory Terminal Requisition now uses a UNSC equipment scanne",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "patch-note:halo-0.3.14-alpha"
+    },
+    "SIR1480": {
+      "id": "SIR1480",
+      "screen": "SIR238",
+      "kind": "element",
+      "title": "Patch December 25, 2026 Operation: Requisition alignment Higher-rarity armor reveal beams and floor ",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "patch-note:halo-0.3.13-alpha"
+    },
+    "SIR1481": {
+      "id": "SIR1481",
+      "screen": "SIR238",
+      "kind": "element",
+      "title": "Patch December 25, 2026 Operation: Pulse Carbine Pulse Carbine now fires 5–8 rapid, straight electri",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "patch-note:halo-0.3.12-alpha"
+    },
+    "SIR1482": {
+      "id": "SIR1482",
+      "screen": "SIR238",
+      "kind": "element",
+      "title": "Patch December 25, 2026 Operation: Requisition terminal A new UNSC requisition terminal displays cle",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "patch-note:halo-0.3.11-alpha"
+    },
+    "RT320": {
+      "id": "RT320",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark V · ★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-12"
+    },
+    "RT321": {
+      "id": "RT321",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-13"
+    },
+    "RT322": {
+      "id": "RT322",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-14"
+    },
+    "RT323": {
+      "id": "RT323",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI MOD · ★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-15"
+    },
+    "RT324": {
+      "id": "RT324",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-10"
+    },
+    "RT325": {
+      "id": "RT325",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark V · ★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-16"
+    },
+    "RT326": {
+      "id": "RT326",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-17"
+    },
+    "RT327": {
+      "id": "RT327",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-18"
+    },
+    "RT328": {
+      "id": "RT328",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI MOD · ★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-19"
+    },
+    "RT329": {
+      "id": "RT329",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark V · ★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-20"
+    },
+    "RT330": {
+      "id": "RT330",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-21"
+    },
+    "RT331": {
+      "id": "RT331",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-22"
+    },
+    "RT332": {
+      "id": "RT332",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI MOD · ★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-23"
+    },
+    "RT333": {
+      "id": "RT333",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark V · ★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-24"
+    },
+    "RT334": {
+      "id": "RT334",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-25"
+    },
+    "RT335": {
+      "id": "RT335",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-26"
+    },
+    "RT336": {
+      "id": "RT336",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI MOD · ★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-27"
+    },
+    "RT337": {
+      "id": "RT337",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark V · ★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-28"
+    },
+    "RT338": {
+      "id": "RT338",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-29"
+    },
+    "RT339": {
+      "id": "RT339",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-30"
+    },
+    "RT340": {
+      "id": "RT340",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI MOD · ★★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-31"
+    },
+    "RT341": {
+      "id": "RT341",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark V · ★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-32"
+    },
+    "RT342": {
+      "id": "RT342",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-33"
+    },
+    "RT343": {
+      "id": "RT343",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-34"
+    },
+    "RT344": {
+      "id": "RT344",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI MOD · ★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-35"
+    },
+    "RT345": {
+      "id": "RT345",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark V · ★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-36"
+    },
+    "RT346": {
+      "id": "RT346",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-37"
+    },
+    "RT347": {
+      "id": "RT347",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-38"
+    },
+    "RT348": {
+      "id": "RT348",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI MOD · ★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-39"
+    },
+    "RT349": {
+      "id": "RT349",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark V · ★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-40"
+    },
+    "RT350": {
+      "id": "RT350",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-41"
+    },
+    "RT351": {
+      "id": "RT351",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-42"
+    },
+    "RT352": {
+      "id": "RT352",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI MOD · ★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-43"
+    },
+    "RT353": {
+      "id": "RT353",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark V · ★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-44"
+    },
+    "RT354": {
+      "id": "RT354",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-45"
+    },
+    "RT355": {
+      "id": "RT355",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-46"
+    },
+    "RT356": {
+      "id": "RT356",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI MOD · ★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-47"
+    },
+    "RT357": {
+      "id": "RT357",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark V · ★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-48"
+    },
+    "RT358": {
+      "id": "RT358",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-49"
+    },
+    "RT359": {
+      "id": "RT359",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-50"
+    },
+    "RT360": {
+      "id": "RT360",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI MOD · ★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-51"
+    },
+    "RT361": {
+      "id": "RT361",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark V · ★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-52"
+    },
+    "RT362": {
+      "id": "RT362",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-53"
+    },
+    "RT363": {
+      "id": "RT363",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-54"
+    },
+    "RT364": {
+      "id": "RT364",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI MOD · ★★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-55"
+    },
+    "RT365": {
+      "id": "RT365",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark V · ★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-56"
+    },
+    "RT366": {
+      "id": "RT366",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-57"
+    },
+    "RT367": {
+      "id": "RT367",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-58"
+    },
+    "RT368": {
+      "id": "RT368",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI MOD · ★★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-59"
+    },
+    "RT369": {
+      "id": "RT369",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark V · ★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-60"
+    },
+    "RT370": {
+      "id": "RT370",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-61"
+    },
+    "RT371": {
+      "id": "RT371",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-62"
+    },
+    "RT372": {
+      "id": "RT372",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI MOD · ★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-63"
+    },
+    "RT373": {
+      "id": "RT373",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark V · ★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-64"
+    },
+    "RT374": {
+      "id": "RT374",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-65"
+    },
+    "RT375": {
+      "id": "RT375",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-66"
+    },
+    "RT376": {
+      "id": "RT376",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI MOD · ★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-67"
+    },
+    "RT377": {
+      "id": "RT377",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark V · ★★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-68"
+    },
+    "RT378": {
+      "id": "RT378",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-69"
+    },
+    "RT379": {
+      "id": "RT379",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-70"
+    },
+    "RT380": {
+      "id": "RT380",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI MOD · ★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-71"
+    },
+    "RT381": {
+      "id": "RT381",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark V · ★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-72"
+    },
+    "RT382": {
+      "id": "RT382",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-73"
+    },
+    "RT383": {
+      "id": "RT383",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-74"
+    },
+    "RT384": {
+      "id": "RT384",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI MOD · ★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-75"
+    },
+    "RT385": {
+      "id": "RT385",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark V · ★★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-76"
+    },
+    "RT386": {
+      "id": "RT386",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-77"
+    },
+    "RT387": {
+      "id": "RT387",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-78"
+    },
+    "RT388": {
+      "id": "RT388",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI MOD · ★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-79"
+    },
+    "RT389": {
+      "id": "RT389",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark V · ★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-80"
+    },
+    "RT390": {
+      "id": "RT390",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-81"
+    },
+    "RT391": {
+      "id": "RT391",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-82"
+    },
+    "RT392": {
+      "id": "RT392",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI MOD · ★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-83"
+    },
+    "RT393": {
+      "id": "RT393",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark V · ★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-84"
+    },
+    "RT394": {
+      "id": "RT394",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-85"
+    },
+    "RT395": {
+      "id": "RT395",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-86"
+    },
+    "RT396": {
+      "id": "RT396",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI MOD · ★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-87"
+    },
+    "RT397": {
+      "id": "RT397",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark V · ★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-88"
+    },
+    "RT398": {
+      "id": "RT398",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-89"
+    },
+    "RT399": {
+      "id": "RT399",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-90"
+    },
+    "RT400": {
+      "id": "RT400",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI MOD · ★★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-91"
+    },
+    "RT401": {
+      "id": "RT401",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark V · ★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-92"
+    },
+    "RT402": {
+      "id": "RT402",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-93"
+    },
+    "RT403": {
+      "id": "RT403",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-94"
+    },
+    "RT404": {
+      "id": "RT404",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI MOD · ★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-95"
+    },
+    "RT405": {
+      "id": "RT405",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark V · ★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-96"
+    },
+    "RT406": {
+      "id": "RT406",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-97"
+    },
+    "RT407": {
+      "id": "RT407",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-98"
+    },
+    "RT408": {
+      "id": "RT408",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI MOD · ★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-99"
+    },
+    "RT409": {
+      "id": "RT409",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark V · ★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-100"
+    },
+    "RT410": {
+      "id": "RT410",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-101"
+    },
+    "RT411": {
+      "id": "RT411",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-102"
+    },
+    "RT412": {
+      "id": "RT412",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI MOD · ★★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-103"
+    },
+    "RT413": {
+      "id": "RT413",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark V · ★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-104"
+    },
+    "RT414": {
+      "id": "RT414",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-105"
+    },
+    "RT415": {
+      "id": "RT415",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-106"
+    },
+    "RT416": {
+      "id": "RT416",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI MOD · ★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-107"
+    },
+    "RT417": {
+      "id": "RT417",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark V · ★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-108"
+    },
+    "RT418": {
+      "id": "RT418",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-109"
+    },
+    "RT419": {
+      "id": "RT419",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-110"
+    },
+    "RT420": {
+      "id": "RT420",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI MOD · ★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-111"
+    },
+    "RT421": {
+      "id": "RT421",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark V · ★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-112"
+    },
+    "RT422": {
+      "id": "RT422",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-113"
+    },
+    "RT423": {
+      "id": "RT423",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-114"
+    },
+    "RT424": {
+      "id": "RT424",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI MOD · ★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-115"
+    },
+    "RT425": {
+      "id": "RT425",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark V · ★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-116"
+    },
+    "RT426": {
+      "id": "RT426",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-117"
+    },
+    "RT427": {
+      "id": "RT427",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-118"
+    },
+    "RT428": {
+      "id": "RT428",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI MOD · ★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-119"
+    },
+    "RT429": {
+      "id": "RT429",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark V · ★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-120"
+    },
+    "RT430": {
+      "id": "RT430",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-121"
+    },
+    "RT431": {
+      "id": "RT431",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-122"
+    },
+    "RT432": {
+      "id": "RT432",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI MOD · ★★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-123"
+    },
+    "RT433": {
+      "id": "RT433",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark V · ★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-124"
+    },
+    "RT434": {
+      "id": "RT434",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-125"
+    },
+    "RT435": {
+      "id": "RT435",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-126"
+    },
+    "RT436": {
+      "id": "RT436",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI MOD · ★★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-127"
+    },
+    "RT437": {
+      "id": "RT437",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark V · ★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-128"
+    },
+    "RT438": {
+      "id": "RT438",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-129"
+    },
+    "RT439": {
+      "id": "RT439",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-130"
+    },
+    "RT440": {
+      "id": "RT440",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI MOD · ★★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-131"
+    },
+    "RT441": {
+      "id": "RT441",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark V · ★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-132"
+    },
+    "RT442": {
+      "id": "RT442",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-133"
+    },
+    "RT443": {
+      "id": "RT443",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-134"
+    },
+    "RT444": {
+      "id": "RT444",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI MOD · ★★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-135"
+    },
+    "RT445": {
+      "id": "RT445",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark V · ★★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-136"
+    },
+    "RT446": {
+      "id": "RT446",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-137"
+    },
+    "RT447": {
+      "id": "RT447",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-138"
+    },
+    "RT448": {
+      "id": "RT448",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI MOD · ★★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-139"
+    },
+    "RT449": {
+      "id": "RT449",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark V · ★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-140"
+    },
+    "RT450": {
+      "id": "RT450",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-141"
+    },
+    "RT451": {
+      "id": "RT451",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-142"
+    },
+    "RT452": {
+      "id": "RT452",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI MOD · ★★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-143"
+    },
+    "RT453": {
+      "id": "RT453",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark V · ★★★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-144"
+    },
+    "RT454": {
+      "id": "RT454",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-145"
+    },
+    "RT455": {
+      "id": "RT455",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-146"
+    },
+    "RT456": {
+      "id": "RT456",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI MOD · ★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-147"
+    },
+    "RT457": {
+      "id": "RT457",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark V · ★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-148"
+    },
+    "RT458": {
+      "id": "RT458",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-149"
+    },
+    "RT459": {
+      "id": "RT459",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-150"
+    },
+    "RT460": {
+      "id": "RT460",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Spartan Mark VI MOD · ★★★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-151"
+    },
+    "AAP1716": {
+      "id": "AAP1716",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Silent Cartographer 016",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Silent Cartographer:16"
+    },
+    "AAP1717": {
+      "id": "AAP1717",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Silent Cartographer 017",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Silent Cartographer:17"
+    },
+    "AAP1718": {
+      "id": "AAP1718",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Silent Cartographer 018",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Silent Cartographer:18"
+    },
+    "AAP1719": {
+      "id": "AAP1719",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Silent Cartographer 019",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Silent Cartographer:19"
+    },
+    "AAP1720": {
+      "id": "AAP1720",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Silent Cartographer 020",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Silent Cartographer:20"
+    },
+    "AAP1721": {
+      "id": "AAP1721",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Silent Cartographer 021",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Silent Cartographer:21"
     }
   }
 }
