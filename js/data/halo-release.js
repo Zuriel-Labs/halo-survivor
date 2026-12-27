@@ -146,9 +146,149 @@
  for(const [locale,v] of Object.entries(release0322))G.HaloLocales.extend(locale,{'halo.release.0322.title':v[0],'halo.release.0322.glow':v[1]});
  const release0323={"en":["Operation: Distinct fireteam accounts","Co-op players must sign in to different Google accounts. If someone tries to join a room already occupied by their account, the lobby explains how to recover or switch accounts without replacing the active connection."],"es":["Operación: Cuentas distintas","Cada jugador cooperativo debe iniciar sesión con una cuenta de Google diferente. Si su cuenta ya ocupa una plaza, la sala explica cómo recuperar o cambiar de cuenta sin reemplazar la conexión activa."],"pt-BR":["Operação: Contas distintas","Cada jogador cooperativo deve usar uma conta Google diferente. Se a conta já ocupa uma vaga, a sala explica como recuperar ou trocar de conta sem substituir a conexão ativa."],"fr":["Opération : Comptes distincts","Chaque joueur coopératif doit utiliser un compte Google différent. Si le compte occupe déjà une place, le salon explique comment récupérer ou changer de compte sans remplacer la connexion active."],"de":["Operation: Getrennte Konten","Jeder Koop-Spieler benötigt ein eigenes Google-Konto. Ist das Konto bereits im Raum, erklärt die Lobby die Wiederherstellung oder den Kontowechsel, ohne die aktive Verbindung zu ersetzen."],"it":["Operazione: Account distinti","Ogni giocatore co-op deve usare un account Google diverso. Se il suo account occupa già un posto, la lobby spiega come recuperare o cambiare account senza sostituire la connessione attiva."],"tr":["Operasyon: Ayrı hesaplar","Eşli oyundaki her oyuncu farklı bir Google hesabı kullanmalıdır. Hesap odada zaten varsa lobi, etkin bağlantıyı değiştirmeden kurtarma veya hesap değiştirme yolunu açıklar."],"vi":["Chiến dịch: Tài khoản riêng","Mỗi người chơi phối hợp phải dùng tài khoản Google khác nhau. Nếu tài khoản đã có chỗ, sảnh hướng dẫn khôi phục hoặc đổi tài khoản mà không thay thế kết nối đang hoạt động."],"ru":["Операция: отдельные аккаунты","Каждому игроку кооператива нужен отдельный аккаунт Google. Если аккаунт уже в комнате, лобби объяснит восстановление или смену аккаунта без замены активного соединения."],"zh":["行动：独立火力小队账号","合作玩家必须使用不同的 Google 账号。如果账号已在房间内，大厅会提示如何恢复或切换账号，而不会替换现有连接。"],"zh-Hant":["行動：獨立火力小隊帳號","合作玩家必須使用不同的 Google 帳號。如果帳號已在房間內，大廳會提示如何恢復或切換帳號，而不會取代現有連線。"],"ja":["作戦：別々のファイアチームアカウント","協力プレイでは各プレイヤーが別々の Google アカウントを使用します。既にアカウントが部屋にいる場合、接続を置き換えず復帰や切り替えの方法を案内します。"]};
  for(const [locale,v] of Object.entries(release0323))G.HaloLocales.extend(locale,{'halo.release.0323.title':v[0],'halo.release.0323.account':v[1]});
+ const conflictKeys=["halo.save.accountTabPending", "halo.save.conflictChanged", "halo.save.conflictStorage", "halo.save.retryComparison", "halo.save.accountChanged", "halo.save.accountRetry", "halo.release.0325.title", "halo.release.0325.conflict"];
+ const conflictCopy={
+ "en": [
+  "Another tab changed this save. Confirm which progress to keep.",
+  "The compared progress changed. Review the current copies before replacing anything.",
+  "Save resolution could not be completed. Your copies are retained; retry when browser storage is available.",
+  "Retry comparison",
+  "The account or session changed. Sign in to the original account to continue.",
+  "Account synchronization could not be completed. Your selected progress remains on this browser; retry when connected.",
+  "Operation: Save Conflict Recovery",
+  "Fixed the repeated save comparison and safely synchronized the selected account progress without combining saves."
+ ],
+ "es": [
+  "Otra pestaña cambió esta partida. Confirma qué progreso conservar.",
+  "El progreso comparado cambió. Revisa las copias actuales antes de reemplazar nada.",
+  "No se pudo resolver el guardado. Se conservan las copias; vuelve a intentarlo cuando el almacenamiento esté disponible.",
+  "Reintentar comparación",
+  "La cuenta o sesión cambió. Inicia sesión en la cuenta original para continuar.",
+  "No se pudo sincronizar la cuenta. El progreso elegido permanece en este navegador; reinténtalo al conectarte.",
+  "Operación: recuperación de guardado",
+  "Se corrigió la comparación repetida de guardados y la sincronización segura del progreso elegido sin combinar partidas."
+ ],
+ "pt-BR": [
+  "Outra aba alterou este progresso. Confirme qual deseja manter.",
+  "O progresso comparado mudou. Revise as cópias atuais antes de substituir.",
+  "Não foi possível resolver o salvamento. As cópias foram preservadas; tente quando o armazenamento estiver disponível.",
+  "Tentar comparação novamente",
+  "A conta ou sessão mudou. Entre na conta original para continuar.",
+  "Não foi possível sincronizar a conta. O progresso escolhido fica neste navegador; tente quando conectado.",
+  "Operação: recuperação de salvamento",
+  "Corrigida a comparação repetida e a sincronização segura do progresso escolhido, sem fundir salvamentos."
+ ],
+ "fr": [
+  "Un autre onglet a modifié la sauvegarde. Confirmez la progression à conserver.",
+  "La progression comparée a changé. Vérifiez les copies actuelles avant tout remplacement.",
+  "La résolution a échoué. Vos copies sont conservées ; réessayez lorsque le stockage du navigateur est disponible.",
+  "Réessayer la comparaison",
+  "Le compte ou la session a changé. Connectez-vous au compte initial pour continuer.",
+  "Synchronisation impossible. La progression choisie reste dans ce navigateur ; réessayez une fois connecté.",
+  "Opération : récupération de sauvegarde",
+  "Correction de la comparaison répétée et synchronisation sécurisée de la progression choisie sans fusion."
+ ],
+ "de": [
+  "Ein anderer Tab hat den Spielstand geändert. Bestätige, welchen Fortschritt du behalten möchtest.",
+  "Der verglichene Fortschritt hat sich geändert. Prüfe die aktuellen Kopien vor dem Ersetzen.",
+  "Die Spielstandauflösung konnte nicht abgeschlossen werden. Deine Kopien bleiben erhalten; versuche es erneut, wenn der Browserspeicher verfügbar ist.",
+  "Vergleich erneut versuchen",
+  "Konto oder Sitzung wurde geändert. Melde dich beim ursprünglichen Konto an.",
+  "Kontosynchronisierung fehlgeschlagen. Der gewählte Fortschritt bleibt im Browser; versuche es bei Verbindung erneut.",
+  "Operation: Spielstand wiederherstellen",
+  "Wiederholte Spielstandvergleiche behoben und ausgewählter Fortschritt sicher ohne Zusammenführen synchronisiert."
+ ],
+ "it": [
+  "Un’altra scheda ha modificato questo salvataggio. Conferma quale progresso mantenere.",
+  "Il progresso confrontato è cambiato. Verifica le copie attuali prima di sostituirle.",
+  "Impossibile risolvere il salvataggio. Le copie sono conservate; riprova quando lo spazio del browser è disponibile.",
+  "Riprova confronto",
+  "Account o sessione cambiati. Accedi all’account originale per continuare.",
+  "Sincronizzazione non riuscita. Il progresso scelto resta nel browser; riprova quando connesso.",
+  "Operazione: recupero salvataggi",
+  "Corretto il confronto ripetuto e sincronizzato il progresso scelto in modo sicuro senza unire salvataggi."
+ ],
+ "tr": [
+  "Başka bir sekme bu kaydı değiştirdi. Hangi ilerlemeyi tutacağını onayla.",
+  "Karşılaştırılan ilerleme değişti. Değiştirmeden önce güncel kopyaları incele.",
+  "Kayıt sorunu çözülemedi. Kopyalar korunuyor; tarayıcı depolaması kullanılabilir olduğunda tekrar dene.",
+  "Karşılaştırmayı yeniden dene",
+  "Hesap veya oturum değişti. Devam etmek için önceki hesaba giriş yap.",
+  "Hesap eşitlenemedi. Seçtiğin ilerleme tarayıcıda kalır; bağlandığında tekrar dene.",
+  "Operasyon: Kayıt Kurtarma",
+  "Tekrarlanan kayıt karşılaştırması düzeltildi, seçilen ilerleme kayıtlar birleştirilmeden güvenle eşitlendi."
+ ],
+ "vi": [
+  "Tab khác đã thay đổi bản lưu. Xác nhận tiến trình muốn giữ.",
+  "Tiến trình so sánh đã thay đổi. Kiểm tra các bản sao hiện tại trước khi thay thế.",
+  "Không thể giải quyết bản lưu. Các bản sao vẫn được giữ; hãy thử lại khi bộ nhớ trình duyệt khả dụng.",
+  "So sánh lại",
+  "Tài khoản hoặc phiên đã thay đổi. Đăng nhập tài khoản ban đầu để tiếp tục.",
+  "Không thể đồng bộ tài khoản. Tiến trình được chọn vẫn ở trình duyệt; thử lại khi có kết nối.",
+  "Chiến dịch: khôi phục bản lưu",
+  "Sửa lỗi lặp so sánh bản lưu và đồng bộ an toàn tiến trình được chọn mà không hợp nhất bản lưu."
+ ],
+ "ru": [
+  "Другая вкладка изменила сохранение. Подтвердите, какой прогресс оставить.",
+  "Сравниваемый прогресс изменился. Проверьте текущие копии перед заменой.",
+  "Не удалось разрешить конфликт. Копии сохранены; повторите, когда хранилище браузера доступно.",
+  "Повторить сравнение",
+  "Аккаунт или сеанс изменился. Войдите в исходный аккаунт.",
+  "Не удалось синхронизировать аккаунт. Выбранный прогресс сохранён в браузере; повторите при подключении.",
+  "Операция: восстановление сохранения",
+  "Исправлено повторное сравнение сохранений и безопасная синхронизация выбранного прогресса без объединения."
+ ],
+ "zh": [
+  "另一个标签页更改了存档。请确认要保留的进度。",
+  "比较的进度已更改。替换前请检查当前副本。",
+  "无法完成存档冲突处理。副本已保留；浏览器存储可用时重试。",
+  "重新比较",
+  "账号或会话已更改。请登录原账号继续。",
+  "无法完成账号同步。选中的进度保留在此浏览器中；连接后重试。",
+  "行动：存档冲突恢复",
+  "修复重复存档比较，并安全同步所选账号进度，不合并存档。"
+ ],
+ "zh-Hant": [
+  "另一個分頁更改了存檔。請確認要保留的進度。",
+  "比較的進度已變更。取代前請檢查目前的副本。",
+  "無法完成存檔衝突處理。副本已保留；瀏覽器儲存空間可用時重試。",
+  "重新比較",
+  "帳號或工作階段已變更。請登入原帳號繼續。",
+  "無法完成帳號同步。選取的進度保留在此瀏覽器；連線後重試。",
+  "行動：存檔衝突復原",
+  "修正重複存檔比較，並安全同步選取的帳號進度，不合併存檔。"
+ ],
+ "ja": [
+  "別のタブでセーブが変更されました。残す進行状況を確認してください。",
+  "比較した進行状況が変わりました。置き換える前に現在のコピーを確認してください。",
+  "セーブの競合を解決できませんでした。コピーは保持されています。ブラウザーのストレージが利用可能になったら再試行してください。",
+  "比較を再試行",
+  "アカウントまたはセッションが変わりました。元のアカウントにサインインしてください。",
+  "アカウントを同期できませんでした。選択した進行状況はこのブラウザーに残っています。接続後に再試行してください。",
+  "作戦：セーブ競合の復旧",
+  "セーブ比較の繰り返しを修正し、セーブを結合せずに選択した進行状況を安全に同期。"
+ ]
+};
+ for(const [locale,values] of Object.entries(conflictCopy))G.HaloLocales.extend(locale,Object.fromEntries(conflictKeys.map((k,i)=>[k,values[i]])));
+ const lowerRankCopy={
+ "en": "This choice has lower permanent Armor Upgrades or historical armor ranks. The higher ranks in the replaced copy will not be combined; that copy is kept in browser storage.",
+ "es": "Esta elección tiene mejoras permanentes de armadura o rangos históricos inferiores. Los rangos superiores de la copia reemplazada no se combinarán; esa copia se conserva en el navegador.",
+ "pt-BR": "Esta escolha tem melhorias permanentes ou níveis históricos de armadura inferiores. Os níveis superiores da cópia substituída não serão combinados; a cópia fica no navegador.",
+ "fr": "Ce choix contient des améliorations d’armure permanentes ou des rangs historiques inférieurs. Les rangs supérieurs de la copie remplacée ne seront pas fusionnés ; cette copie reste dans le navigateur.",
+ "de": "Diese Wahl enthält niedrigere permanente oder frühere Rüstungsstufen. Höhere Stufen der ersetzten Kopie werden nicht zusammengeführt; die Kopie bleibt im Browser.",
+ "it": "Questa scelta contiene livelli permanenti o storici dell’armatura inferiori. I livelli superiori della copia sostituita non saranno uniti; la copia resta nel browser.",
+ "tr": "Bu seçimde kalıcı veya geçmiş zırh seviyeleri daha düşük. Değiştirilen kopyanın yüksek seviyeleri birleştirilmeyecek; kopya tarayıcıda saklanır.",
+ "vi": "Lựa chọn này có cấp nâng cấp giáp vĩnh viễn hoặc cấp giáp cũ thấp hơn. Cấp cao hơn trong bản sao bị thay thế sẽ không được hợp nhất; bản sao được giữ trong trình duyệt.",
+ "ru": "В выбранной копии ниже постоянные улучшения или исторические ранги брони. Более высокие ранги заменяемой копии не объединяются; копия сохранена в браузере.",
+ "zh": "此选择的永久护甲升级或历史护甲等级较低。被替换副本的较高等级不会合并；该副本保留在浏览器中。",
+ "zh-Hant": "此選擇的永久護甲升級或歷史護甲等級較低。被取代副本的較高等級不會合併；該副本保留在瀏覽器中。",
+ "ja": "この選択には低い永久アーマーアップグレードまたは過去のアーマーランクが含まれます。置換側の高いランクは結合せず、そのコピーをブラウザーに保持します。"
+};
+ for(const [locale,message] of Object.entries(lowerRankCopy))G.HaloLocales.extend(locale,{'halo.save.lowerRanks':message});
  G.HaloWalletLocaleApply?.();
- G.PUBLIC_VERSION='0.3.24-alpha';
- const changelog=[{version:G.PUBLIC_VERSION,date:'2026-12-27',chg:['halo.release.0324.ux']},
+ G.PUBLIC_VERSION='0.3.25-alpha';
+ const changelog=[{version:G.PUBLIC_VERSION,date:'2026-12-27',fix:['halo.release.0325.conflict']},
+  {version:'0.3.24-alpha',date:'2026-12-27',chg:['halo.release.0324.ux']},
   {version:'0.3.23-alpha',date:'2026-12-25',chg:['halo.release.0323.account']},
   {version:'0.3.22-alpha',date:'2026-12-25',chg:['halo.release.0322.glow']},
   {version:'0.3.21-alpha',date:'2026-12-25',chg:['halo.release.0321.diag']},
@@ -177,7 +317,8 @@
   {version:'0.2.0-alpha',date:'2026-12-23',new:['halo.release.new'],chg:['halo.release.change'],fix:['halo.release.fix','halo.release.pending']},
   {version:'0.1-alpha',date:'2026-12-23',new:['halo.release.priorNew'],chg:['halo.release.priorChange'],fix:['halo.release.priorFix']}];
  G.HALO_CHANGELOG=changelog;
- const articles=[{id:'halo-0.3.24-alpha',tag:'patch',date:'2026-12-27',title:'halo.release.0324.title',items:['halo.release.0324.ux']},
+ const articles=[{id:'halo-0.3.25-alpha',tag:'patch',date:'2026-12-27',title:'halo.release.0325.title',items:['halo.release.0325.conflict']},
+  {id:'halo-0.3.24-alpha',tag:'patch',date:'2026-12-27',title:'halo.release.0324.title',items:['halo.release.0324.ux']},
   {id:'halo-0.3.23-alpha',tag:'patch',date:'2026-12-25',title:'halo.release.0323.title',items:['halo.release.0323.account']},
   {id:'halo-0.3.22-alpha',tag:'patch',date:'2026-12-25',title:'halo.release.0322.title',items:['halo.release.0322.glow']},
   {id:'halo-0.3.21-alpha',tag:'patch',date:'2026-12-25',title:'halo.release.0321.title',items:['halo.release.0321.diag']},

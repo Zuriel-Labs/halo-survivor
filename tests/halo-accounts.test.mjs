@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {generateKeyPairSync,sign} from 'node:crypto';
+import {generateKeyPairSync,sign,randomBytes,createHash} from 'node:crypto';
 import {mkdtempSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {openStore} from '../server/halo-store.mjs';
-import {haloConfig,GOOGLE_ENDPOINTS} from '../server/halo-google.mjs';
+import {haloConfig,GOOGLE_ENDPOINTS,googleIdentity,seal} from '../server/halo-google.mjs';
 import {createApi} from '../server/halo-api.mjs';
 const origin='https://halo-test.invalid';
 const config=haloConfig({PUBLIC_ORIGIN:origin,GOOGLE_LOGIN:'true',GOOGLE_CLIENT_ID:'synthetic-client',GOOGLE_CLIENT_SECRET:'synthetic-secret',GOOGLE_ID_SECRET:'fixture-id-key-'.repeat(4),SESSION_SECRET:'fixture-session-key-'.repeat(4)});
@@ -108,4 +108,25 @@ test('SQLite account save survives close/reopen without changing another account
   assert.equal(store.write('fixture-a',{value:9},0,5),false);assert.equal(store.read('fixture-b').rev,1);
   store.close();
  }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+// Explicit conflict resolution compares exact server bytes and revision. Ordinary
+// saves keep the established monotonic paid-rank compatibility rule.
+test('explicit compared conflict CAS is exact and keeps ordinary paid armor protection',async()=>{
+ const store=openStore(':memory:'),api=createApi(config,store),now=Date.now();
+ const session=async label=>{const account=await googleIdentity(label,config.idSecret),sid=randomBytes(32).toString('hex'),e=now+60000;store.createSession(createHash('sha256').update(sid).digest('hex'),account,e,now);const cookie='__Host-halo_session='+await seal(config.sessionSecret,'session',{a:account,sid,e});const state=await(await api(new Request(origin+'/api/save',{headers:{Cookie:cookie}}))).json();return {cookie,scope:state.scope,account}};
+ const put=(u,rev,save,resolution,scope=u.scope,from=origin)=>api(new Request(origin+'/api/save',{method:'PUT',headers:{Cookie:u.cookie,Origin:from,'Content-Type':'application/json','X-Halo-Account':scope},body:JSON.stringify({rev,save,...(resolution===undefined?{}:{resolution})})}));
+ const digest=save=>createHash('sha256').update(JSON.stringify(save)).digest('hex');
+ try{
+  const a=await session('tab-exact-a'),b=await session('tab-exact-b');
+  const high={v:3,created:10,updated:20,armorUpg:{atk:5},speciesUpg:{4:{atk:5}},tickets:{t1:5,t10:1},stats:{runs:4}},low={...high,updated:21,armorUpg:{atk:1},speciesUpg:{4:{atk:1}},tickets:{t1:2,t10:3},stats:{runs:2}};
+  assert.equal((await put(a,0,high)).status,200);assert.equal((await put(b,0,{...high,created:99})).status,200);
+  assert.equal((await put(a,1,low)).status,200);const existing=store.read(a.account);assert.equal(existing.save.armorUpg.atk,5);assert.equal(existing.save.speciesUpg[4].atk,5);
+  assert.equal((await put(a,2,low,{mode:'replace-compared',previous:'0'.repeat(64)})).status,409);
+  const exact={mode:'replace-compared',previous:digest(existing.save)};
+  assert.equal((await put(a,1,low,exact)).status,409);assert.equal((await put(b,1,low,exact,a.scope)).status,409);assert.equal((await put(a,2,low,exact,a.scope,'https://other.invalid')).status,403);assert.equal((await put(a,2,low,{mode:'wrong',previous:exact.previous})).status,400);
+  assert.deepEqual(store.read(a.account),existing);assert.equal((await put(a,2,low,exact)).status,200);
+  const selected=await(await api(new Request(origin+'/api/save',{headers:{Cookie:a.cookie}}))).json();assert.deepEqual(selected.save,low);assert.equal(selected.rev,3);assert.deepEqual(store.read(b.account).save,{...high,created:99});
+  assert.equal((await put(a,3,{...low,updated:22,armorUpg:{atk:0}})).status,200);assert.equal(store.read(a.account).save.armorUpg.atk,1);
+ }finally{store.close()}
 });

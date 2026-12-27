@@ -1,5 +1,6 @@
 // Minimal halo-specific SQLite adapter. Revision compare-and-swap is atomic;
 // no user-supplied identity is used, only verified OAuth-session account IDs.
+import { createHash } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 import { MAX_SAVE_BYTES } from './halo-google.mjs';
 // Preserve the account-wide field when a same-profile pre-0.3.18 client
@@ -36,9 +37,15 @@ export function openStore(path) {
   const update=q('UPDATE saves SET save=?, rev=rev+1, updated_at=? WHERE account_id=? AND rev=?');
   return {
     read(account) { const row=read.get(account); return row ? {save:JSON.parse(row.save),rev:row.rev,updatedAt:row.updated_at} : {save:null,rev:0,updatedAt:0}; },
-    write(account,save,expected,now) {
+    write(account,save,expected,now,comparedDigest=null) {
       const prior=expected>0?read.get(account):null;
-      const next=prior?.rev===expected?preserveArmor(save,JSON.parse(prior.save)):save;
+      // Ordinary writes retain existing monotonic paid armor compatibility. Only an
+      // expressly compared exact replacement may bypass that compatibility merge;
+      // bind it to the exact current bytes and existing atomic revision CAS.
+      if(comparedDigest!==null){
+        if((prior?.rev||0)!==expected||createHash('sha256').update(prior?.save||'null').digest('hex')!==comparedDigest)return false;
+      }
+      const next=comparedDigest===null&&prior?.rev===expected?preserveArmor(save,JSON.parse(prior.save)):save;
       const serialized=JSON.stringify(next);
       if(Buffer.byteLength(serialized)>MAX_SAVE_BYTES)return false; // Keep the existing saved-data cap after compatibility merge.
       const result=expected===0?insert.run(account,serialized,now):update.run(serialized,now,account,expected);

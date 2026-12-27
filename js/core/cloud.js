@@ -1143,7 +1143,7 @@ G.Cloud = (() => {
   /* 1.15a: another tab of this browser wrote the save (js/core/db.js). Same order as a cloud conflict: nothing is
      replaced during a run; in the menu a tab with no changes of its own reloads the other tab's copy, and a tab that
      changed its save meanwhile (a run, as a rule) lets the player choose. Returns once settled or postponed. */
-  let tabPending = false, tabAsks = 0;      // tabAsks: tab comparisons shown (the unsent-progress watcher offers the tabs again after a stale answer)
+  let tabPending = false, tabAsks = 0, haloTabFlowActive = false;      // tabAsks: tab comparisons shown (the unsent-progress watcher offers the tabs again after a stale answer)
   const inRunNow = () => !!(G.Game && G.Game.state && G.Game.state !== 'ui');
   // New interface text falls back to the closest existing key until the catalogs carry it (docs/save-safety/strings.json).
   const say = (k, alt, ...a) => { try { return G.L(k, ...a); } catch (e) { return G.L(alt, ...a); } };
@@ -1157,7 +1157,7 @@ G.Cloud = (() => {
   }
   async function tabSettle() {
     if (uploadBlocked) return;
-    if (choosing) return;
+    if (choosing || haloTabFlowActive) return;
     if (!G.DB.foreign) {
       // D-216: a copy another tab's write replaced is held in a slot (db.js keepReplaced); offer it like a copy held at close.
       if (!G.DB.heldTab) return;
@@ -1171,15 +1171,19 @@ G.Cloud = (() => {
     tabPending = false;
     // D-216: this tab's last commit was replaced without being seen: the player chooses, the copy is not dropped silently.
     if (!G.DB.tabChanged && !G.DB.overwritten) {
-      G.DB.reloadStored();
-      refreshMenu();
-      G.UI.toast(say('cloud.tabUpdated', 'cloud.updatedElsewhere'), 3500);
+      const prior = G.DB.save && JSON.parse(JSON.stringify(G.DB.save));
+      if (G.DB.reloadStored()) {
+        refreshMenu();
+        G.UI.toast(say('cloud.tabUpdated', 'cloud.updatedElsewhere'), 3500);
+        if (G.HaloAccount?.signedIn) await G.HaloAccount.tabResolved({ chosen: JSON.parse(JSON.stringify(G.DB.save)), rejected: prior, explicit: false });
+      }
       return;
     }
     await chooseTab();
     refreshMenu();
   }
   function chooseTab() {
+    if (G.HaloAccount) return haloTabFlow('foreign');
     const mine = JSON.parse(JSON.stringify(G.DB.save)), t0 = Date.now();
     return tabDialog(G.DB.storedCopy, G.DB.save, which => {
       // The other tab already answered for this copy: nothing is applied twice.
@@ -1193,6 +1197,7 @@ G.Cloud = (() => {
      Until the answer the held copy stays as it is; afterwards it is kept, marked settled. */
   async function heldSettle() {
     if (uploadBlocked) return;
+    if (G.HaloAccount) return haloTabFlow('held');
     let b;
     while (!uploadBlocked && !choosing && (b = G.DB.heldTab)) {
       const held = b;
@@ -1205,29 +1210,94 @@ G.Cloud = (() => {
       });
     }
   }
-  function tabDialog(other, mine, apply) {
+  function tabResolutionError(retry) {
+    if (choosing) return;
+    choosing = true;
+    const el = modal(`<h2>${G.L('cloud.choiceTitle')}</h2><p class="sub">${G.L('halo.save.conflictStorage')}</p><div class="row" style="justify-content:center"><button class="btn gold" data-retry>${G.L('halo.save.retryComparison')}</button></div>`);
+    el.classList.add('tab-choice');
+    el.querySelector('[data-retry]').onclick = () => { el.remove(); choosing = false; retry(); };
+  }
+  async function haloTabFlow(kind) {
+    if (haloTabFlowActive || choosing || uploadBlocked || inRunNow()) return;
+    haloTabFlowActive = true;
+    G.HaloAccount?.tabConflictPending?.();
+    try {
+      let mode = kind;
+      while (!uploadBlocked && !inRunNow()) {
+        if (mode === 'foreign' && !G.DB.foreign) mode = 'held';
+        if (mode === 'held' && G.DB.foreign) mode = 'foreign';
+        const cmp = G.DB.tabComparison(mode);
+        if (!cmp) {
+          // No live comparison: leave existing markers alone if storage became unreadable.
+          if (G.DB.foreign || G.DB.heldTab) tabResolutionError(() => tabCheck());
+          break;
+        }
+        const result = G.DB.priorTabChoice(cmp) ? G.DB.applyTabComparison(cmp.token,'other') :
+          await tabDialog(cmp.other, cmp.mine, which => G.DB.applyTabComparison(cmp.token, which), 'tab');
+        if (!result || !result.ok) {
+          if (result?.reason === 'identity') { G.UI.toast(G.L('halo.save.accountChanged'),4500); break; }
+          if (result?.reason === 'changed') {
+            G.UI.toast(G.L('halo.save.conflictChanged'), 4500);
+            // Rebuild from current bytes, never reapply an old decision across a new identity.
+            if (G.DB.foreign || G.DB.heldTab) continue;
+            break;
+          }
+          // A refused storage write cannot spin. Explicit retry is the only continuation.
+          if (result?.applied) {
+            const retryApplied = async () => {
+              const again=G.DB.retryTabSettlement();
+              if (again.ok) {
+                if (G.HaloAccount.signedIn) await G.HaloAccount.tabResolved({ ...again, explicit: true });
+                refreshMenu();tabCheck();
+              } else if (again.reason==='changed') { G.UI.toast(G.L('halo.save.conflictChanged'),4500);tabCheck(); }
+              else tabResolutionError(retryApplied);
+            };
+            tabResolutionError(retryApplied);
+          } else tabResolutionError(() => tabCheck());
+          break;
+        }
+        if (G.HaloAccount.signedIn) await G.HaloAccount.tabResolved({ ...result, explicit: true });
+        refreshMenu();
+        if (!G.DB.foreign && !G.DB.heldTab) break;
+      }
+    } finally { haloTabFlowActive = false; }
+  }
+  // The fresh, independently verified server comparison uses the same native choices,
+  // but labels them Cloud and This Device; its caller owns the scoped CAS.
+  const haloAccountDialog = (other, mine, apply) => tabDialog(other, mine, apply, 'account');
+  function tabDialog(other, mine, apply, managed = null) {
     const tabChoiceGuard = G.DB.snapshotGuard();
     if (uploadBlocked) return Promise.resolve(false);
     choosing = true; tabAsks++;
     return new Promise(answered => {
       const done = v => { answered(v); watchUnsent(); };      // F1: as in choose()
       const ask = () => {
-        const el = modal(`<h2>${G.L('cloud.choiceTitle')}</h2><p class="sub">${say(inRunNow() ? 'cloud.tabText' : 'w3.polish.tabMenu', 'cloud.choiceText')}</p>` +
-          `<div class="cloud-cards">${card(say('cloud.tabOther', 'cloud.cloudCopy'), other)}${card(say('cloud.tabThis', 'cloud.deviceCopy'), mine)}</div>` +
-          `<div class="row" style="justify-content:center"><button class="btn gold" data-c="other">${say('cloud.keepOther', 'cloud.keepCloud')}</button><button class="btn" data-c="this">${say('cloud.useThis', 'cloud.useDevice')}</button></div>`);
+        const account = managed === 'account';
+        const el = modal(`<h2>${G.L('cloud.choiceTitle')}</h2><p class="sub">${account ? G.L('cloud.choiceText') : say(inRunNow() ? 'cloud.tabText' : 'w3.polish.tabMenu', 'cloud.choiceText')}</p>` +
+          `<div class="cloud-cards">${card(account ? G.L('cloud.cloudCopy') : say('cloud.tabOther', 'cloud.cloudCopy'), other)}${card(account ? G.L('cloud.deviceCopy') : say('cloud.tabThis', 'cloud.deviceCopy'), mine)}</div>` +
+          `<div class="row" style="justify-content:center"><button class="btn gold" data-c="other">${account ? G.L('cloud.keepCloud') : say('cloud.keepOther', 'cloud.keepCloud')}</button><button class="btn" data-c="this">${account ? G.L('cloud.useDevice') : say('cloud.useThis', 'cloud.useDevice')}</button></div>`);
         el.classList.add('tab-choice');
         el.querySelectorAll('[data-c]').forEach(b => { b.onclick = () => { el.remove(); confirmPick(b.dataset.c); }; });
       };
       const confirmPick = which => {
         if (uploadBlocked) { choosing = false; done(false); return; }
-        const el = modal(`<h2>${G.L('cloud.confirmTitle')}</h2><p class="sub">${which === 'other' ? say('cloud.confirmOther', 'cloud.confirmCloud') : say('cloud.confirmThis', 'cloud.confirmDevice')}</p>` +
+        const el = modal(`<h2>${G.L('cloud.confirmTitle')}</h2><p class="sub">${managed === 'account' ? G.L(which === 'other' ? 'cloud.confirmCloud' : 'cloud.confirmDevice') : which === 'other' ? say('cloud.confirmOther', 'cloud.confirmCloud') : say('cloud.confirmThis', 'cloud.confirmDevice')}</p>` +
           (which === 'other' ? lessNote(other, mine) : lessNote(mine, other)) +
+          (managed && G.DB.hasHigherArmorRanks(which === 'other' ? other : mine, which === 'other' ? mine : other) ? `<p class="sub cloud-warn">${G.L('halo.save.lowerRanks')}</p>` : '') +
           `<div class="row" style="justify-content:center"><button class="btn gold" data-a="yes">${G.L('cloud.replace')}</button><button class="btn" data-a="no">${G.L('cloud.back')}</button></div>`);
         el.classList.add('tab-choice');
         el.querySelector('[data-a=no]').onclick = () => { el.remove(); ask(); };
         el.querySelector('[data-a=yes]').onclick = () => {
           el.remove(); choosing = false;
           if (uploadBlocked) { done(false); return; }
+          if (managed) {
+            // Scoped application performs its own semantic recheck and fresh exact guard.
+            // Keep the single-dialog latch while any asynchronous CAS is outstanding.
+            choosing = true;
+            Promise.resolve().then(() => apply(which)).then(result => { choosing = false; done(result); },
+              () => { choosing = false; done({ ok: false, reason: 'storage' }); });
+            return;
+          }
           if (!G.DB.validSnapshot(tabChoiceGuard)) { done(false); return; }
           apply(which);
           done(which);
@@ -1680,6 +1750,7 @@ G.Cloud = (() => {
     wakeLate(PULL_GAP);
     if (tabPending || G.DB.foreign) await tabCheck();
     if (G.DB.heldTab && !G.DB.foreign) { await heldCheck(); refreshMenu(); }
+    if (G.HaloAccount?.signedIn) await G.HaloAccount.resumeTabResolution?.();
     if (pendingChoice && signedIn && cloud) { pendingChoice = null; await reconcile(false); if (G.MenuUI) G.MenuUI.open(); }
     coopAtMenu();
     watchUnsent();                                                            // F1: whatever a run postponed is owed again in the menu
@@ -1873,7 +1944,7 @@ G.Cloud = (() => {
     return flush();
   }
 
-  return { init, afterReady, postPasswordAuth, onCommit, signIn, signOut, deleteCloudSave, push, refresh, atMenu, applyCopies, inAppBrowser, hasProgress, errorText,
+  return { init, afterReady, postPasswordAuth, haloAccountDialog, onCommit, signIn, signOut, deleteCloudSave, push, refresh, atMenu, applyCopies, inAppBrowser, hasProgress, errorText,
            requestCoopRewards,
            get coopRewards() { return coopRewardsEnabled && signedIn; },
            get coopRewardOwner() { return signedIn ? coopRewardOwner : null; },
