@@ -1,6 +1,6 @@
 /* Read-only device history. All stored text is rendered as text, never markup. */
 G.RunHistoryUI = (() => {
-  const EN = { unavailable: 'History is unavailable until a stable account key is supplied.', title: 'Run history', local: 'On this device only · last 10 completed runs', empty: 'No completed runs yet.', back: 'Back', details: 'Run details', date: 'Date', region: 'Region', partner: 'Partner', time: 'Time', level: 'Level', kills: 'Knockouts', end: 'End', death: 'Defeated', exit: 'Finished / left', unknown: 'Not recorded', solo: 'Solo', daily: 'Daily', event: 'Event', coop: 'Co-op', truncated: 'Some large details were omitted to fit device storage.', dust: 'Stardust', parts: 'Breakdown', tickets: 'Tickets', caught: 'Caught / shiny', items: 'Items', moves: 'Moves', stats: 'Damage and run statistics', eco: 'Progress', mastery: 'Mastery', judge: 'Final encounter', gold: 'Run gold', coins: 'Stardust earned', bosses: 'Bosses', record: 'New record', t1: 'Yellow tickets', t10: 'Purple tickets' };
+  const EN = { unavailable: 'History is unavailable until a stable account key is supplied.', title: 'Run history', local: 'On this device only · last 10 completed runs', empty: 'No completed runs yet.', back: 'Back', details: 'Run details', date: 'Date', region: 'Region', partner: 'Partner', time: 'Time', level: 'Level', kills: 'Kills', end: 'End', death: 'Defeated', exit: 'Finished / left', unknown: 'Not recorded', solo: 'Solo', daily: 'Daily', event: 'Event', coop: 'Co-op', truncated: 'Some large details were omitted to fit device storage.', dust: 'Data Chips', parts: 'Breakdown', tickets: 'Holo Vouchers', caught: 'Caught / shiny', items: 'Items', moves: 'Moves', stats: 'Damage and run statistics', eco: 'Progress', mastery: 'Mastery', judge: 'Final encounter', gold: 'Run gold', coins: 'Data Chips earned', bosses: 'Bosses', record: 'New record', t1: 'Yellow tickets', t10: 'Purple tickets' };
   let screen, body, saved = [], viewOwner = null, active = false, openRequest = 0;
   const t = key => { try { const v = G.L('history.' + key); if (v && v !== 'history.' + key) return v; } catch (e) { /* English fallback. */ } return EN[key] || key; };
   function el(tag, content, cls) { const e = document.createElement(tag); if (content != null) e.textContent = String(content); if (cls) e.className = cls; return e; }
@@ -50,8 +50,13 @@ G.RunHistoryUI = (() => {
     const r = row.r, summary = el('div', null, 'history-summary');
     for (const [label, value] of [[t('time'), G.U.mmss(r.time)], [t('level'), r.level], [t('kills'), r.kills], [t('end'), r.dead === true ? t('death') : r.dead === false ? t('exit') : t('unknown')]]) { const card = el('div', null, 'panel'); card.append(el('small', label), el('strong', value)); summary.append(card); }
     body.append(summary); const sections = el('div', null, 'history-sections');
-    const fields = ['dust', 't1', 't10', 'tkSrc', 'caught', 'items', 'moves', 'stats', 'eco', 'mastery', 'judge', 'gold', 'coins', 'bosses', 'record'];
-    for (const field of fields) if (r[field] != null) { const section = el('section', null, 'history-section panel'); section.append(el('h3', t(field === 'tkSrc' ? 'tickets' : field)), tree(r[field], 0, field)); sections.append(section); }
+    const fields = ['dust', 'vouchers', 'tkSrc', 'caught', 'items', 'moves', 'stats', 'eco', 'mastery', 'judge', 'gold', 'coins', 'bosses', 'record'];
+    for(const field of fields){
+      const value=field==='vouchers'?(r.t1!=null||r.t10!=null?G.Gacha.voucherCount(r):null):
+        field==='tkSrc'&&r.tkSrc?Object.fromEntries(Object.entries(r.tkSrc).map(([k,v])=>[k,G.Gacha.voucherCount(v)])):r[field];
+      if(value==null)continue;
+      const section=el('section',null,'history-section panel');section.append(el('h3',t(field==='tkSrc'||field==='vouchers'?'tickets':field)),tree(value,0,field));sections.append(section);
+    }
     body.append(sections); screen.querySelector('#history-back').focus();
   }
   if (typeof document !== 'undefined') {

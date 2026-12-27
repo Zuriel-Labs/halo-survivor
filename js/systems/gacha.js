@@ -1,9 +1,26 @@
 /* Generation-specific gacha logic, independent of UI. Nine banners retain separate pity counters. Existing odds are45%,30%,17%,6.5%,1.5%; ten-pulls guarantee at least four stars, and pity guarantees five stars after the configured dry streak. A second counter per banner guarantees a new species after FRESH_PITY pulls without one. Shiny odds and duplicate coin refunds remain unchanged. Pulls spend earned single or ten-pull tickets. */
 G.Gacha = (() => {
+  // Legacy save ledger remains authoritative for old clients and grant/checkpoint protocols.
+  // One t1 = one Holo Voucher, one t10 = ten; no migration marker or repeated conversion.
+  // Debiting a broken t10 returns the unused remainder as t1 in the same save mutation.
+  function voucherCount(t = {}) {
+    const t1 = Number.isSafeInteger(t.t1) && t.t1 >= 0 ? t.t1 : 0;
+    const t10 = Number.isSafeInteger(t.t10) && t.t10 >= 0 ? t.t10 : 0;
+    return t1 + 10 * t10;
+  }
+  function walletHTML(t, size = 18) {
+    return G.Icons.html('voucher', size) + ' ' + voucherCount(t).toLocaleString(G.I18n.locale());
+  }
   /* Ticket cost for n pulls, or null when insufficient. */
   /* @param use Single tickets t1 or one ten-pull ticket t10. */
   function costOf(save, n, use = 't1') {
     const t = save.tickets || { t1: 0, t10: 0 };
+    if (use === 'voucher') {
+      if (![1, 10, 100].includes(n) || !Number.isSafeInteger(t.t1) || t.t1 < 0 ||
+          !Number.isSafeInteger(t.t10) || t.t10 < 0 || !Number.isSafeInteger(voucherCount(t)) || voucherCount(t) < n) return null;
+      const breakTokens = Math.max(0, Math.ceil((n - t.t1) / 10));
+      return { t1: n - 10 * breakTokens, t10: breakTokens };
+    }
     if (n === 10 && use === 't10') return t.t10 >= 1 ? { t1: 0, t10: 1 } : null;
     return t.t1 >= n ? { t1: n, t10: 0 } : null;
   }
@@ -104,6 +121,14 @@ G.Gacha = (() => {
 
   /* Perform n draws on the generation banner, mutating save. Return null for insufficient coins, or results containing dex, rarity, shiny, isNew and refund. */
   function pull(save, n, gen = 1, use = 't1') {
+    if (use !== 'voucher') return pullCore(save,n,gen,use);
+    if (![1,10].includes(n) || !costOf(save,n,use)) return null;
+    const draft=structuredClone(save);
+    const result=pullCore(draft,n,gen,use);
+    if (result) Object.assign(save,draft);
+    return result;
+  }
+  function pullCore(save, n, gen, use) {
     // R16: a banner opens with its region; an old UI cannot pull on a locked one.
     if (G.Regions && !G.Regions.genOpen(gen, save)) return null;
     const cost = costOf(save, n, use);
@@ -162,13 +187,13 @@ G.Gacha = (() => {
 
   /* Ten ordinary ten-pulls form one synchronous, all-or-nothing local batch. */
   function pullBatch(save, gen = 1, use = 't1', steps = 10) {
-    if (steps !== 10 || !['t1', 't10'].includes(use)) return null;
+    if (steps !== 10 || !['t1', 't10', 'voucher'].includes(use)) return null;
     const tickets = save.tickets || {};
-    if (!(tickets[use] >= (use === 't1' ? 100 : 10))) return null;
+    if (use === 'voucher' ? !costOf(save,100,use) : !(tickets[use] >= (use === 't1' ? 100 : 10))) return null;
     const draft = structuredClone(save);
     const batches = [];
     for (let i = 0; i < steps; i++) {
-      const result = pull(draft, 10, gen, use);
+      const result = pullCore(draft, 10, gen, use);
       if (!result) return null;
       batches.push(result);
     }
@@ -185,7 +210,15 @@ G.Gacha = (() => {
 
   /* Limited banner draw: the same roll as pull(), over an explicit pool and its own gate, so the accepted ordinary
    * path above stays byte-identical (tests/gacha-batch-core.node.mjs). The caller owns the guarantee accounting. */
-  function pullBanner(save, n, use, options) {
+  function pullBanner(save,n,use,options) {
+    if(use!=='voucher')return pullBannerCore(save,n,use,options);
+    if(![1,10].includes(n)||!costOf(save,n,use))return null;
+    const draft=structuredClone(save);
+    const result=pullBannerCore(draft,n,use,options);
+    if(result)Object.assign(save,draft);
+    return result;
+  }
+  function pullBannerCore(save, n, use, options) {
     const key = options.key, eligible = options.eligible, gate = options.gate;
     if (!gate()) return null;
     const cost = costOf(save, n, use);
@@ -244,6 +277,6 @@ G.Gacha = (() => {
   }
 
   return { debugForceShiny(n = 1) { forceShiny = n; },
-           costOf, RATES, PITY_5, FRESH_PITY, TARGET_PITY, SHINY_RATE, REFUND, RARITY_NAME, RARITY_COLOR, BANNERS,
+           voucherCount, walletHTML, costOf, RATES, PITY_5, FRESH_PITY, TARGET_PITY, SHINY_RATE, REFUND, RARITY_NAME, RARITY_COLOR, BANNERS,
            pool, featured, pull, pullBatch, missing, freshLeft, targetPool, target, setTarget, pullBanner };
 })();

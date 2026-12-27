@@ -5,7 +5,7 @@ G.HaloAccount = (() => {
   const $=id=>document.getElementById(({ 'halo-account-status':'login-mode','halo-signin':'btn-gsi','halo-signout':'btn-logout','halo-launch':'regions-play' })[id]||id);
   let scope=null,rev=0,ack=null,blocked=false,dirty=false,pushing=null,timer=null,available=false;
   let remote=null,forceLogin=false;
-  let lastStatus='Checking progress…'; const status=text=>{lastStatus=text;$('halo-account-status').textContent=text;$('user-pill').title=text;};
+  let lastStatus='Checking progress…'; const status=text=>{lastStatus=text;const node=$('halo-account-status');const redundant=text==='Local progress · sign in to start your own account save';node.textContent=redundant?'':text;node.classList.toggle('hidden',redundant);$('user-pill').title=redundant?'':text;};
   const visible=(id,show)=>$(id)?.classList.toggle('hidden',!show);
   const metaKey=()=> 'halo.pristine.account.sync.'+scope;
   const cacheKey=()=> 'ps.save.halo-pristine-account-'+scope;
@@ -129,8 +129,8 @@ G.HaloAccount = (() => {
     $('login-cloud').classList.remove('hidden');
     $('btn-gsi').classList.remove('hidden');$('btn-gsi').disabled=!available;
     $('gsi-text').textContent='Sign in with Google';
-    $('login-cloud-note').classList.remove('hidden');
-    $('login-cloud-note').textContent=available?'Keep progress on your own account.':'Google sign-in unavailable. Local play is available.';
+    $('login-cloud-note').classList.toggle('hidden',available);
+    $('login-cloud-note').textContent=available?'':'Google sign-in unavailable. Local play is available.';
     status(lastStatus);
   }
   return {init,canPlay:()=>!blocked,flush,paintLogin,get signedIn(){return !!scope;},get accountScope(){return scope;},get available(){return available;},get forceLogin(){return forceLogin;},get statusText(){return lastStatus;}};

@@ -171,8 +171,7 @@ G.UIV2 = (() => {
   }
 
   function paintWallet(tickets) {
-    $('v2-gacha-wallet').innerHTML = G.L('ui.408d8bcdd2', G.Icons.html('ticket', 18),
-      tickets.t1, G.Icons.html('ticket10', 18), tickets.t10);
+    $('v2-gacha-wallet').innerHTML = G.Gacha.walletHTML(tickets);
   }
 
   function slotsUsed(state) {
@@ -271,8 +270,7 @@ G.UIV2 = (() => {
     const tiles = {
       dex: owned + '/' + total, 'species-upgrades': count(baseOwned),
       upgrades: '<span class="dust-ic"></span> ' + count(save.coins), eggs: slotsUsed(save.eggs),
-      gacha: G.Icons.html('ticket', 14) + ' ' + (save.tickets?.t1 || 0) + ' ' +
-        G.Icons.html('ticket10', 14) + ' ' + (save.tickets?.t10 || 0),
+      gacha: G.Gacha.walletHTML(save.tickets,14),
       atlas: count(G.Atlas.moveCount()), wiki: esc(G.L('uiV2.open')), pc: count(baseOwned),
       goals: count(missions), notebook: esc(G.L('online.frames')),
       social: esc(G.L('uiV2.open')), mega: esc(G.L('uiV2.open'))

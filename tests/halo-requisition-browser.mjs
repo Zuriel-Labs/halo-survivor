@@ -55,14 +55,14 @@ async function pageFor(user,viewport,lang,mode,url=origin){
 try{
  for(let i=0;i<100;i++){try{if((await fetch('http://127.0.0.1:'+port+'/healthz')).ok)break;}catch{}await pause(100);}
  browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
- const cases=[['desktop-guest',{width:1280,height:800},null,'en',true,'high'],['mobile-account',{width:844,height:390},users[0],'es',false,'low'],['compact-guest',{width:568,height:320},null,'ja',true,'low']];
+ const cases=[['desktop-guest',{width:1280,height:800},null,'en',true,'high'],['tablet-guest',{width:820,height:1180},null,'en',true,'high'],['mobile-account',{width:844,height:390},users[0],'es',false,'low'],['compact-guest',{width:568,height:320},null,'ja',true,'low']];
  for(const [label,viewport,user,lang,mode,quality] of cases.filter(c=>!process.env.CASE||c[0]===process.env.CASE)){
   const {ctx,p}=await pageFor(user,viewport,lang,mode);await p.evaluate(({quality,lang})=>{G.Settings.set('quality',quality);if(G.I18n.lang!==lang)throw Error('locale '+G.I18n.lang+' expected '+lang);},{quality,lang});await p.evaluate(async()=>{
    // Earned tickets and pity are synthetic fixture setup only: actual native
    // click, random draw, cost, commit and presentation still execute normally.
-   G.DB.save.tickets={t1:25,t10:2};G.DB.save.pity[1]=69;G.DB.commit(true);if(G.HaloAccount.signedIn)await G.HaloAccount.flush();
+   G.DB.save.tickets={t1:5,t10:1};G.DB.save.pity[1]=69;G.DB.commit(true);if(G.HaloAccount.signedIn)await G.HaloAccount.flush();
    const original=G.Gacha.pull;window.pulls=[];
-   const snapshot=s=>JSON.parse(JSON.stringify({owned:s.owned,shiny:s.shiny,tickets:s.tickets,coins:s.coins,pity:s.pity,fresh:s.fresh,target:s.target}));
+   const snapshot=s=>JSON.parse(JSON.stringify({owned:s.owned,shiny:s.shiny,tickets:s.tickets,coins:s.coins,pity:s.pity,fresh:s.fresh,target:s.target,ach:s.ach}));
    window.reqSnapshot=()=>snapshot(G.DB.save);
    G.Gacha.pull=function(save,n,gen,use){const before=snapshot(save),result=original.apply(this,arguments),after=snapshot(save);window.pulls.push({n,gen,use,before,result,after});return result;};
    const txt=CanvasRenderingContext2D.prototype.fillText,img=CanvasRenderingContext2D.prototype.drawImage,clear=CanvasRenderingContext2D.prototype.clearRect;
@@ -71,7 +71,17 @@ try{
    CanvasRenderingContext2D.prototype.fillText=function(t,x,y,...a){if(this.canvas.id==='slot')window.reelFrame.text.push({t:String(t),x,y});return txt.call(this,t,x,y,...a)};
    CanvasRenderingContext2D.prototype.drawImage=function(im,...a){if(this.canvas.id==='slot')window.reelFrame.images.push({name:(im.src||'').split('/').at(-1),natural:[im.naturalWidth,im.naturalHeight],args:a});return img.call(this,im,...a)};
   });
+  assert.equal(await p.evaluate(()=>G.Gacha.voucherCount(G.DB.save.tickets)),15);
+  assert.equal(await p.locator('#tickets-pill img').count(),1);
+  assert.match(await p.locator('#tickets-pill img').getAttribute('src'),/holo-voucher/);
+  await p.screenshot({path:join(out,label+'-wallet.png')});
   await p.click('[data-go=gacha]');await p.locator('#pull-10').waitFor({state:'visible'});
+  assert.equal(await p.locator('#pull-10b').isVisible(),false);
+  assert.equal(await p.locator('#pull-100b').isVisible(),false);
+  assert.equal(await p.locator('#pull-100').isDisabled(),true);
+  await p.locator('#gacha-info-odds').click();assert.equal(await p.locator('#gacha-info-panel .gacha-info-rate').count(),5);
+  assert.equal(await p.locator('#gacha-info-panel > p:not(.gacha-info-rate)').count(),1);
+  await p.screenshot({path:join(out,label+'-requisition.png')});
   // Native ten-ticket spend. Capture while still spinning and when all ten are issued.
   await p.click('#pull-10');await p.locator('#pull-fx').waitFor({state:'visible'});
   const committedTen=await p.evaluate(()=>window.reqSnapshot());
@@ -85,7 +95,7 @@ try{
    return {count:c.getAttribute('aria-label'),size:[c.width,c.height],frame,phaseTexts:['scanning','matching','authorizing'].map(k=>G.L('halo.requisition.'+k)),allTexts:[...new Set(window.reelFrames.flatMap(f=>f.text.map(t=>t.t)))],scanCounts:window.reelFrames.map(f=>f.images.filter(i=>i.args[2]===82||i.args[2]===67).length),draws:window.pulls,st,symbols:[...new Set(window.reelFrames.flatMap(f=>f.images.map(i=>i.name)))],
     cards:cards.map(x=>({name:x.querySelector('b')?.textContent,label:x.querySelector('.req-rarity')?.textContent,tag:x.querySelector('.tag')?.textContent,rect:x.getBoundingClientRect().toJSON(),art:x.querySelector('.req-result-art > canvas')?.dataset.pixelScale,glyph:x.querySelector('.req-result-glyph')?.getAttribute('src')})),expected:window.pulls[0].result.map(r=>({name:G.DEX_BY[r.dex].name,label:r.shiny?G.L('scToggle.shiny'):G.Gacha.RARITY_NAME[r.rarity],glyph:G.Slots.symbolAsset(r)})),imgs};
   });
-  assert.match(proof.count,/10 \/ 10$/);assert.equal(proof.draws.length,1);const draw=proof.draws[0];assert.equal(draw.n,10);assert.equal(draw.before.tickets.t1-draw.after.tickets.t1,10);assert.equal(draw.after.tickets.t10,draw.before.tickets.t10);
+  assert.match(proof.count,/10 \/ 10$/);assert.equal(proof.draws.length,1);const draw=proof.draws[0];assert.equal(draw.n,10);assert.equal(draw.use,'voucher');assert.equal(draw.before.tickets.t1+10*draw.before.tickets.t10,15);assert.equal(draw.after.tickets.t1+10*draw.after.tickets.t10,5);
   assert.equal(draw.result.length,10);assert.ok(draw.result.some(r=>r.rarity>=4));for(const k of ['owned','shiny','pity','fresh','target'])assert.deepEqual(proof.st[k],draw.after[k]);assert.deepEqual(proof.st,committedTen);
   assert.equal(proof.cards.length,10);assert.ok(proof.cards.every(c=>c.name&&c.label&&c.tag&&c.art),JSON.stringify(proof.cards));assert.deepEqual(proof.cards.map(c=>({name:c.name.trim(),label:c.label,glyph:c.glyph})),proof.expected);
   const slotNumbers=proof.frame.text.filter(t=>/^\d\d$/.test(t.t));assert.equal(slotNumbers.length,10);assert.equal(new Set(slotNumbers.map(t=>t.t)).size,10);
@@ -106,21 +116,40 @@ try{
   assert.ok(noOverlap,'Continue overlaps armor results');await p.screenshot({path:join(out,label+'-ten-results.png')});
   // Continue never debits/re-awards. Native single pull, then skip its animation,
   // must still render one complete receipt and keep exactly its committed result.
-  await p.click('#pull-close');assert.deepEqual(await p.evaluate(()=>window.reqSnapshot()),proof.st);
+  await p.click('#pull-close');assert.deepEqual(await p.evaluate(()=>window.reqSnapshot()),proof.st);assert.equal(await p.locator('#pull-10').isDisabled(),(proof.st.tickets.t1+10*proof.st.tickets.t10)<10);
   await p.click('#pull-1');await p.locator('#pull-fx').waitFor({state:'visible'});const normalSingle=await p.evaluate(()=>window.reqSnapshot());await p.locator('#pull-close').waitFor({state:'visible',timeout:20000});
   const normal=await p.evaluate(()=>({count:document.querySelector('#slot').getAttribute('aria-label'),cards:document.querySelectorAll('#pull-results .pcard:not(.wait)').length,draws:window.pulls,st:window.reqSnapshot()}));
-  assert.match(normal.count,/01 \/ 01$/);assert.equal(normal.cards,1);assert.equal(normal.draws.length,2);assert.equal(normal.draws[1].before.tickets.t1-normal.draws[1].after.tickets.t1,1);assert.deepEqual(normal.st,normalSingle);await p.click('#pull-close');
+  assert.match(normal.count,/01 \/ 01$/);assert.equal(normal.cards,1);assert.equal(normal.draws.length,2);assert.equal(normal.draws[1].before.tickets.t1+10*normal.draws[1].before.tickets.t10-normal.draws[1].after.tickets.t1-10*normal.draws[1].after.tickets.t10,1);assert.deepEqual(normal.st,normalSingle);await p.click('#pull-close');
   await p.click('#pull-1');await p.locator('#pull-fx').waitFor({state:'visible'});
   const committedSingle=await p.evaluate(()=>window.reqSnapshot());await p.click("#pull-skip");await p.locator('#pull-close').waitFor({state:'visible'});
   await p.waitForTimeout(500);
   const one=await p.evaluate(()=>({count:document.querySelector('#slot').getAttribute('aria-label'),cards:document.querySelectorAll('#pull-results .pcard:not(.wait)').length,draws:window.pulls,st:window.reqSnapshot()}));
-  assert.match(one.count,/01 \/ 01$/);assert.equal(one.cards,1);assert.equal(one.draws.length,3);assert.equal(one.draws[2].before.tickets.t1-one.draws[2].after.tickets.t1,1);for(const k of ['owned','shiny','pity','fresh','target'])assert.deepEqual(one.st[k],one.draws[2].after[k]);assert.deepEqual(one.st,committedSingle);
+  assert.match(one.count,/01 \/ 01$/);assert.equal(one.cards,1);assert.equal(one.draws.length,3);assert.equal(one.draws[2].before.tickets.t1+10*one.draws[2].before.tickets.t10-one.draws[2].after.tickets.t1-10*one.draws[2].after.tickets.t10,1);for(const k of ['owned','shiny','pity','fresh','target'])assert.deepEqual(one.st[k],one.draws[2].after[k]);assert.deepEqual(one.st,committedSingle);
   await p.locator('#pull-close').scrollIntoViewIfNeeded();await p.screenshot({path:join(out,label+'-single-final.png')});
   await p.click('#pull-close');if(user)await p.evaluate(()=>G.HaloAccount.flush());
   const saved=await p.evaluate(()=>window.reqSnapshot());assert.deepEqual(saved,one.st);
   await p.reload();await p.waitForFunction(()=>window.haloReady,{},{timeout:60000});if(await p.locator('#tap-start').isVisible())await p.click('#tap-start');if(await p.locator('#btn-guest').isVisible())await p.click('#btn-guest');await p.locator('#scr-menu').waitFor({state:'visible'});
-  const loaded=await p.evaluate(()=>JSON.parse(JSON.stringify({owned:G.DB.save.owned,shiny:G.DB.save.shiny,tickets:G.DB.save.tickets,coins:G.DB.save.coins,pity:G.DB.save.pity,fresh:G.DB.save.fresh,target:G.DB.save.target})));
+  const loaded=await p.evaluate(()=>JSON.parse(JSON.stringify({owned:G.DB.save.owned,shiny:G.DB.save.shiny,tickets:G.DB.save.tickets,coins:G.DB.save.coins,pity:G.DB.save.pity,fresh:G.DB.save.fresh,target:G.DB.save.target,ach:G.DB.save.ach})));
   assert.deepEqual(loaded,saved);assert.equal(await p.locator('#pull-fx').isVisible(),false);
+  const earned=await p.evaluate((before)=>G.AchDefs.LIST.filter(a=>G.DB.save.ach?.[a.id]&&!before.ach?.[a.id]).reduce((n,a)=>n+G.Gacha.voucherCount(a.reward),0),proof.draws[0].before);
+  assert.equal(await p.evaluate(()=>G.Gacha.voucherCount(G.DB.save.tickets)),3+earned);
+  console.log('PASS exact mixed wallet 15 - 10 - 1 - 1 + native earned achievement vouchers',earned);
+  const gift=await p.evaluate(async()=>{const before=G.Gacha.voucherCount(G.DB.save.tickets);const won=await G.Eco.claimDailyGift();const after=G.Gacha.voucherCount(G.DB.save.tickets);const duplicate=await G.Eco.claimDailyGift();return {before,after,won,duplicate,final:G.Gacha.voucherCount(G.DB.save.tickets)}});
+  if(gift.won==='won'){assert.equal(gift.after-gift.before,10);assert.equal(gift.duplicate,'used');assert.equal(gift.after,gift.final)}
+  else assert.equal(gift.won,'used');
+  if(user)await p.evaluate(()=>G.HaloAccount.flush());
+  // Native insufficient-funds button, independent of awards earned by actual draw.
+  await p.evaluate(()=>{G.DB.save.tickets={t1:9,t10:0};G.DB.commit(true)});
+  await p.click('[data-go=gacha]');assert.equal(await p.locator('#pull-10').isDisabled(),true);assert.equal(await p.locator('#pull-100').isDisabled(),true);
+  if(label==='desktop-guest'){
+   await p.evaluate(()=>{G.DB.save.tickets={t1:9,t10:9};G.DB.commit(true);G.GachaUI.refresh()});
+   assert.equal(await p.locator('#pull-100').isDisabled(),true);
+   await p.evaluate(()=>{G.DB.save.tickets={t1:0,t10:10};G.DB.commit(true);G.GachaUI.refresh();const old=G.Gacha.pullBatch;window.batchDebit=null;G.Gacha.pullBatch=function(s,...args){const before=G.Gacha.voucherCount(s.tickets);const result=old.call(this,s,...args);window.batchDebit={before,after:G.Gacha.voucherCount(s.tickets),count:result?.results.length,guarantees:result?.steps.every(rs=>rs.some(r=>r.rarity>=4))};return result;}});
+   assert.equal(await p.locator('#pull-100').isDisabled(),false);
+   await p.click('#pull-100');await p.locator('#pull-fx').waitFor({state:'visible'});await p.click('#pull-skip');await p.locator('#pull-close').waitFor({state:'visible',timeout:45000});
+   assert.deepEqual(await p.evaluate(()=>window.batchDebit),{before:100,after:0,count:100,guarantees:true});
+   await p.screenshot({path:join(out,label+'-100-vouchers.png')});console.log('PASS native 99 reject, 100 atomic ten batches');
+  }
   console.log('PASS native requisition',label,proof.size,proof.cards.map(c=>[c.name,c.label,c.art]),'10 original awards, one normal plus one skipped draw, all three scan phases, reload no duplicate',lang,mode?'modern':'classic',quality);
   await ctx.close();
  }

@@ -107,7 +107,7 @@ G.SCFusionUI = (() => {
   function rewardText(reward) {
     if (!plain(reward)) return '';
     const parts = [];
-    if (plain(reward.tickets)) { if (reward.tickets.t1) parts.push(G.L('online.rw.t1', reward.tickets.t1)); if (reward.tickets.t10) parts.push(G.L('online.rw.t10', reward.tickets.t10)); }
+    if(plain(reward.tickets)&&G.Gacha.voucherCount(reward.tickets))parts.push(G.L('halo.voucher.reward',G.Gacha.voucherCount(reward.tickets)));
     if (plain(reward.megaStone)) parts.push(L('reward.stone', reward.megaStone.quantity || 1));
     if (plain(reward.skin)) parts.push(L('reward.skin'));
     if (plain(reward.shinySet)) parts.push(L('reward.shinySet'));

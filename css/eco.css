@@ -1,6 +1,6 @@
 /* 1.1 economy: currencies, the Lab, item choice screens, level-up tools, pause items and the run summary. */
 .dust-ic, .gold-ic { display: inline-block; width: 16px; height: 16px; vertical-align: -3px; }
-.dust-ic { background: url(../assets/ui/stardust.png) no-repeat center / contain; image-rendering: pixelated; }
+.dust-ic { background: url(../assets/halo/ui/data-chip.png) no-repeat center / contain; image-rendering: pixelated; }
 .gold-ic { background: url(../assets/ui/gold.png) no-repeat center / contain; image-rendering: pixelated; }
 .ui-ic { image-rendering: pixelated; vertical-align: -2px; }
 .tag-chip .ui-ic { margin-right: 3px; vertical-align: -2px; }

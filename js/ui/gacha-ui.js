@@ -85,21 +85,18 @@ G.GachaUI = (() => {
   let skipButton = null;
 
   function init() {
-    $('pull-1').onclick = () => pull(1);
-    $('pull-10').onclick = () => pull(10, 't1');
-    $('pull-10b').onclick = () => pull(10, 't10');
+    $('pull-1').onclick = () => pull(1,'voucher');
+    $('pull-10').onclick = () => pull(10, 'voucher');
     $('pull-close').onclick = close;
-    let batchAnchor = $('pull-10b');
-    for (const [id, use, icon, cost] of [['pull-100', 't1', 'ticket', 100], ['pull-100b', 't10', 'ticket10', 10]]) {
-      if ($(id)) continue;
+    if (!$('pull-100')) {
+      const id='pull-100',use='voucher',icon='voucher',cost=100;
       const button = document.createElement('button');
       button.id = id;
       button.type = 'button';
       button.className = 'btn';
       button.innerHTML = `<span data-i18n="gacha.batch100">${G.L('gacha.batch100')}</span> · ${G.Icons.html(icon, 18)} ${cost}`;
       button.onclick = () => pull(100, use);
-      batchAnchor.after(button);
-      batchAnchor = button;
+      $('pull-10').after(button);
     }
     if (!skipButton) {
       skipButton = document.createElement('button');
@@ -205,10 +202,8 @@ G.GachaUI = (() => {
       <span>${w}% · ${G.Gacha.pool(r, gen).length}</span></div>`).join('') +
       G.L('ui.b826d5a2f2', G.Icons.html('shiny', 12), G.Gacha.PITY_5);
 
-    const t = s.tickets;
-    $('cost-1').innerHTML = `${G.Icons.html('ticket', 18)} 1`;
-    $('cost-10').innerHTML = `${G.Icons.html('ticket', 18)} 10`;
-    $('cost-10b').innerHTML = `${G.Icons.html('ticket10', 18)} 1`;
+    $('cost-1').innerHTML = `${G.Icons.html('voucher', 18)} 1`;
+    $('cost-10').innerHTML = `${G.Icons.html('voucher', 18)} 10`;
     refreshBalance();
     const blocked = showSaveState();
     if (G.GachaTargetUI) G.GachaTargetUI.render(fresh, s, gen,
@@ -237,13 +232,10 @@ G.GachaUI = (() => {
       commitPull(captureOwner());
       refresh();
     });
-    $('pull-1').disabled = busy || blocked || !open || !G.Gacha.costOf(s, 1);
-    $('pull-10').disabled = busy || blocked || !open || !G.Gacha.costOf(s, 10, 't1');
-    $('pull-10b').disabled = busy || blocked || !open || !G.Gacha.costOf(s, 10, 't10');
-    for (const [id, use, need] of [['pull-100', 't1', 100], ['pull-100b', 't10', 10]]) {
-      $(id).disabled = busy || blocked || !open || !(t[use] >= need);
-      $(id).title = G.L(use === 't1' ? 'gacha.batch100.needT1' : 'gacha.batch100.needT10');
-    }
+    $('pull-1').disabled = busy || blocked || !open || !G.Gacha.costOf(s, 1,'voucher');
+    $('pull-10').disabled = busy || blocked || !open || !G.Gacha.costOf(s, 10, 'voucher');
+    $('pull-100').disabled=busy||blocked||!open||!G.Gacha.costOf(s,100,'voucher');
+    $('pull-100').title=G.L('halo.voucher.need100');
     if (G.GachaInfo) G.GachaInfo.mount($('gacha-rates'), s, 'gen', gen);
   }
 
@@ -251,7 +243,7 @@ G.GachaUI = (() => {
   function refreshBalance() {
     const t = G.DB.save.tickets;
     if (G.UI_V2_ENABLED === true) G.UIV2.paintWallet(t);
-    $('gacha-tickets').innerHTML = G.L('ui.408d8bcdd2', G.Icons.html('ticket', 18), t.t1, G.Icons.html('ticket10', 18), t.t10);
+    $('gacha-tickets').innerHTML = G.Gacha.walletHTML(t);
     G.UI.refreshCoins();
   }
 
@@ -479,7 +471,7 @@ G.GachaUI = (() => {
     if (cloudRefused()) { showSaveState(); G.UI.toast(G.L(REFUSED)); return; }
     if (showSaveState()) { G.UI.toast(G.L(pendingSave.key)); return; }
     // Mega A2 block 9 (MEGA_REGION_POOLS on, signed in): the server pays and rolls this pull; no page pull follows.
-    if (G.MegaRegionClient?.serverPaid?.()) return pullServer(n, use);
+    if (G.MegaRegionClient?.serverPaid?.()) { if(use==='voucher') { G.UI.toast(G.L('megaRegion.pullFailed')); return; } return pullServer(n, use); }
     busy = true;
     let batch, res;
     try {
@@ -563,12 +555,12 @@ G.GachaUI = (() => {
       const pack = n === 100;
       // A hundred-draw is ten ten-draws, so it is priced as ten ten-draws: ten ten-pull tickets or a hundred single ones.
       // The shared cost table knows only 1 and 10 draws, so the pack checks its own currency instead of asking it.
-      const pay = pack ? (use === 't10' ? G.DB.save.tickets.t10 >= 10 : G.DB.save.tickets.t1 >= 100)
+      const pay = pack ? (use === 'voucher' ? !!G.Gacha.costOf(G.DB.save,100,use) : use === 't10' ? G.DB.save.tickets.t10 >= 10 : G.DB.save.tickets.t1 >= 100)
         : !!G.Gacha.costOf(G.DB.save, n, use);
       if (!pay) { G.UI.toast(G.L('limited.ticketsShort')); return; }
       // 1.46 banner Mega (MEGA_LIMITED_DROPS on, signed in): the server pays this pull, applies the same counter rewards
       // and rolls the Mega stone; nothing is pulled on the page. Off: the page pays it exactly as before.
-      if (G.MegaRegionClient?.limitedServer?.()) { handed = true; return pullServer(n, use, false, 'limited'); }
+      if (G.MegaRegionClient?.limitedServer?.()) { if(use==='voucher'){G.UI.toast(G.L('megaRegion.pullFailed'));return;} handed = true; return pullServer(n, use, false, 'limited'); }
       if (pack) {
         // Exactly the ordinary banner's hundred-pull (G.Gacha.pullBatch): ten ten-draws on a draft copy, one commit. Each
         // ten carries the model's own four-star guarantee, so a hundred-draw repeats it ten times instead of once. A step

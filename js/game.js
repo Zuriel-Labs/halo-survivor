@@ -1045,8 +1045,8 @@ G.Game = (() => {
       const src = (pl.tkSrc = pl.tkSrc || {})[p.src || 'other'] = pl.tkSrc[p.src || 'other'] || { t1: 0, t10: 0 };   // Run summary: tickets by source.
       if (p.kind === 'ticket') src.t1++; else src.t10++;
       bankTickets();
-      G.FX.dmgText(who.x, who.y - who.bodyH - 8, p.kind === 'ticket' ? G.L('text.d45ccb7768') : G.L('text.418c9fa258'), p.kind === 'ticket' ? '#ffd23f' : '#d9a6ff', true);
-      G.FX.ring(who.x, who.y, 6, 50, p.kind === 'ticket' ? '#ffd23f' : '#c47bff', 0.4, 3);
+      G.FX.dmgText(who.x, who.y - who.bodyH - 8, '+'+G.L('halo.voucher.reward',p.kind==='ticket'?1:10), '#d9a6ff', true);
+      G.FX.ring(who.x, who.y, 6, 50, '#c47bff', 0.4, 3);
       return;
     }
     if (p.kind === 'heal') {

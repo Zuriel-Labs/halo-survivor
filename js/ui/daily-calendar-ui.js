@@ -49,8 +49,7 @@ G.DailyCalendarUI = (() => {
     if (!reward) return '';
     const parts = [];
     if (reward.dust) parts.push(G.L('online.rw.dust', reward.dust));
-    if (reward.t1) parts.push(G.L('online.rw.t1', reward.t1));
-    if (reward.t10) parts.push(G.L('online.rw.t10', reward.t10));
+    if (G.Gacha.voucherCount(reward)) parts.push(G.L('halo.voucher.reward',G.Gacha.voucherCount(reward)));
     if (reward.egg) parts.push(G.L('online.rw.egg', G.L('eggs.' + reward.egg)));
     if (reward.stone) parts.push(G.L('campaignGift.item.universalMegaStone'));
     return parts.join(' · ');
@@ -70,9 +69,8 @@ G.DailyCalendarUI = (() => {
   function prizeIcon(kind, tier) {
     const px = 16;
     try {
-      if (kind === 'dust') return '<img class="dc-pi" src="assets/ui/stardust.png" width="' + px + '" height="' + px + '" alt="">';
-      if (kind === 't1') return G.Icons.html('ticket', px);
-      if (kind === 't10') return G.Icons.html('ticket10', px);
+      if (kind === 'dust') return '<img class="dc-pi" src="assets/halo/ui/data-chip.png" width="' + px + '" height="' + px + '" alt="">';
+      if (kind === 'voucher') return G.Icons.html('voucher',px);
       if (kind === 'egg') return '<span class="egg-art mini ' + esc(tier) + '"></span>';
       if (kind === 'stone') { const src = G.MegaVisualAssets && G.MegaVisualAssets.universal(32); return src ? '<img class="dc-pi" src="' + esc(src) + '" width="16" height="16" alt="">' : ''; }
     } catch (e) { /* A missing icon leaves the amount; the label still carries the full text. */ }
@@ -82,8 +80,7 @@ G.DailyCalendarUI = (() => {
     if (!reward) return '';
     const parts = [];
     if (reward.dust) parts.push(['dust', String(reward.dust)]);
-    if (reward.t1) parts.push(['t1', '×' + reward.t1]);
-    if (reward.t10) parts.push(['t10', '×' + reward.t10]);
+    if (G.Gacha.voucherCount(reward)) parts.push(['voucher','×'+G.Gacha.voucherCount(reward)]);
     if (reward.egg) parts.push(['egg', '', reward.egg]);
     if (reward.stone) parts.push(['stone', '']);
     return parts.map(([kind, amount, tier]) => '<span class="dc-pz">' + prizeIcon(kind, tier) + (amount && amounts ? '<i>' + esc(amount) + '</i>' : '') + '</span>').join('');

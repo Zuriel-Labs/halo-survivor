@@ -62,7 +62,7 @@ test('synthetic OAuth state/PKCE, two accounts, revisioned save isolation, logou
     await login('fake-eve','e',{aud:'incorrect-client'}).then(x=>assert.match(x.end.headers.get('location'),/reason=token/));
     const sa=await (await get('/api/save',a.cookie)).json(),sb=await (await get('/api/save',b.cookie)).json();
     assert.notEqual(sa.scope,sb.scope);assert.equal(sa.rev,0);assert.equal(sb.rev,0);
-    const one={v:3,created:1,updated:2,stats:{runs:3}},two={v:3,created:3,updated:4,stats:{runs:7}};
+    const one={v:3,created:1,updated:2,stats:{runs:3},tickets:{t1:5,t10:1}},two={v:3,created:3,updated:4,stats:{runs:7},tickets:{t1:7,t10:6}};
     assert.equal((await put(a.cookie,sa.scope,0,one)).status,200);
     assert.equal((await put(b.cookie,sb.scope,0,two)).status,200);
     assert.equal((await put(b.cookie,sa.scope,1,one)).status,409);
@@ -73,6 +73,13 @@ test('synthetic OAuth state/PKCE, two accounts, revisioned save isolation, logou
     const aAgain=await login('fake-alice','a2');
     assert.equal((await (await get('/api/save',aAgain.cookie)).json()).scope,sa.scope);
     assert.deepEqual((await (await get('/api/save',aAgain.cookie)).json()).save,one);
+    // New client spent ten of the 15 legacy vouchers. An older concurrent reader
+    // presenting its previously valid legacy ledger may not restore the ten-token.
+    const spent={...one,updated:3,tickets:{t1:5,t10:0}};
+    assert.equal((await put(aAgain.cookie,sa.scope,1,spent)).status,200);
+    assert.equal((await put(a.cookie,sa.scope,1,one)).status,409);
+    assert.deepEqual((await (await get('/api/save',a.cookie)).json()).save,spent);
+    assert.deepEqual((await (await get('/api/save',b.cookie)).json()).save,two);
     assert.equal((await (await get('/api/save','__Host-halo_session=invalid')).json()).signedIn,false);
     const logout=await api(new Request(origin+'/api/auth/logout',{method:'POST',headers:{Cookie:a.cookie,Origin:origin,'X-Halo-Account':sa.scope}}));
     assert.equal(logout.status,200);assert.match(logout.headers.getSetCookie()[0],/Max-Age=0/);

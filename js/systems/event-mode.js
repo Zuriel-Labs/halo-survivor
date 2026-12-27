@@ -163,8 +163,7 @@ G.Event = (() => {
     if (!rw) return '';
     const out = [];
     if (rw.dust) out.push(G.L('online.rw.dust', rw.dust));
-    if (rw.t1) out.push(G.L('online.rw.t1', rw.t1));
-    if (rw.t10) out.push(G.L('online.rw.t10', rw.t10));
+    if(G.Gacha.voucherCount(rw))out.push(G.L('halo.voucher.reward',G.Gacha.voucherCount(rw)));
     for (const mon of [rw.mon, ...(rw.mons || [])].filter(Boolean))
       if (G.DEX_BY[mon.dex]) out.push(G.L('online.rw.mon', G.DEX_BY[mon.dex].name + (mon.shiny ? ' ★' : '')));
     if (rw.candles) out.push(G.L('event.rw.candles', rw.candles));

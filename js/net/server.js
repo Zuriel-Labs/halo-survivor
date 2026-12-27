@@ -196,9 +196,12 @@ G.Rewards = {
     return got;
   },
   text(got) {
-    return got.map(g => g.kind === 'dust' ? G.L('online.rw.dust', g.n) : g.kind === 't1' ? G.L('online.rw.t1', g.n) : g.kind === 't10' ? G.L('online.rw.t10', g.n)
+    const vouchers=got.reduce((n,g)=>n+(g.kind==='t1'?g.n:g.kind==='t10'?10*g.n:0),0);
+    const parts=got.filter(g=>g.kind!=='t1'&&g.kind!=='t10').map(g => g.kind === 'dust' ? G.L('online.rw.dust', g.n)
       : g.kind === 'darkEgg' ? G.L(g.shinyX > 1 ? 'event.rw.darkEggShiny' : 'event.rw.darkEgg')
-      : G.L(g.kind === 'egg' ? 'online.rw.egg' : 'online.rw.mon', G.DEX_BY[g.dex].name + (g.shiny ? ' ★' : ''))).join(' · ');
+      : G.L(g.kind === 'egg' ? 'online.rw.egg' : 'online.rw.mon', G.DEX_BY[g.dex].name + (g.shiny ? ' ★' : '')));
+    if(vouchers)parts.push(G.L('halo.voucher.reward',vouchers));
+    return parts.join(' · ');
   }
 };
 

@@ -264,7 +264,7 @@ G.GengarCaveUI = (() => {
     if (!rw) return '';
     const mons = [rw.mon, ...(rw.mons || [])].filter(m => m && G.DEX_BY[m.dex]);
     const words = [rw.title && `“${G.Event.titleName(rw.title)}”`, rw.frame && G.Event.cosmeticName('frame', rw.frame), rw.avatar && G.Event.cosmeticName('avatar', rw.avatar),
-      rw.t1 && G.L('online.rw.t1', rw.t1), G.Event.rewardText({ dust: rw.dust, t10: rw.t10, egg: rw.egg })].filter(Boolean);
+      G.Event.rewardText({ dust: rw.dust, t1:rw.t1,t10: rw.t10, egg: rw.egg })].filter(Boolean);
     const all = [...mons.map(m => G.DEX_BY[m.dex].name + (m.shiny ? ' ★' : '')), ...words].join(' · ');
     return `<span class="gc-prize-cell" title="${esc(all)}">${mons.map(m => `<span class="gc-prize-mon${m.shiny ? ' shiny' : ''}">${G.UI.portrait(m.dex, !!m.shiny, 24)}</span>`).join('')}${words.length ? `<span class="gc-prize-txt">${esc(words[0])}</span>` : ''}</span>`;
   }
@@ -279,8 +279,8 @@ G.GengarCaveUI = (() => {
     if (rw.title) out.push(`<span class="gc-chip gc-chip-title">${art('reward-title', 16, 'gc-chip-ico')}“${esc(G.Event.titleName(rw.title))}”</span>`);
     if (rw.frame) out.push(`<span class="gc-chip">${ART.has('reward-frame') ? art('reward-frame', 16, 'gc-chip-ico') : `<i class="gc-ring" style="--ring:${G.Event.frameRing(rw.frame) || '#a98cff'}" aria-hidden="true"></i>`}${esc(G.Event.cosmeticName('frame', rw.frame))}</span>`);
     if (rw.avatar) out.push(`<span class="gc-chip">${ART.has('reward-avatar') ? art('reward-avatar', 16, 'gc-chip-ico') : '<i class="gc-ava-ico" aria-hidden="true"></i>'}${esc(G.Event.cosmeticName('avatar', rw.avatar))}</span>`);
-    if (rw.t1) out.push(`<span class="gc-chip">${G.Icons.html('ticket', 16)}${esc(G.L('online.rw.t1', rw.t1))}</span>`);
-    const rest = G.Event.rewardText({ dust: rw.dust, t10: rw.t10, egg: rw.egg });
+    if(G.Gacha.voucherCount(rw))out.push(`<span class="gc-chip">${G.Icons.html('voucher',16)}${esc(G.L('halo.voucher.reward',G.Gacha.voucherCount(rw)))}</span>`);
+    const rest = G.Event.rewardText({ dust: rw.dust, egg: rw.egg });
     if (rest) out.push(`<span class="gc-chip">${esc(rest)}</span>`);
     return out.join('');
   }
