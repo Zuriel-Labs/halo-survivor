@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id);
 import {adaptCatalog,pickReference} from './catalog-resolver.js?v=a9001200cefb';
-const [catalog,index]=await Promise.all(['reference-catalog.json?v=f028e2684ec2','guide.json?v=204ba823eaa3'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error(r.status);return r.json()})));
+const [catalog,index]=await Promise.all(['reference-catalog.json?v=f028e2684ec2','guide.json?v=0ffd3bcdaa7c'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error(r.status);return r.json()})));
 const data=adaptCatalog(catalog,index);
 document.getElementById('guideBadge').textContent='Guide '+index.guideVersion;
 const buildSelect=$('build'),legacySelect=$('legacy'),nav=$('navigation'),search=$('search'),chapter=$('chapter');
@@ -242,7 +242,8 @@ function layout(){
  hover=null;observer.disconnect();cards.clear();$('buildBadge').textContent=build.label;const commitTime=build.commitTime?new Intl.DateTimeFormat('en-US',{timeZone:index.timezone||undefined,year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit',timeZoneName:'short'}).format(new Date(build.commitTime)):'';
  $('buildDetail').textContent=build.sourceCommit?'Commit '+build.sourceCommit.slice(0,12)+(commitTime?' · '+commitTime:''):'Release Provenance';
  $('buildProvenance').textContent=[build.sourceCommit?'Full Commit: '+build.sourceCommit:'',build.commitTime?'Commit Timestamp (UTC): '+build.commitTime:'',build.detail].filter(Boolean).join(' · ');
- $('release-provenance').open=false;$('openReleaseNotes').hidden=!build.note;$('releaseNotesBody').textContent=build.note||'';
+ $('release-provenance').open=false;const items=Array.isArray(build.releaseNotes)&&build.releaseNotes.length?build.releaseNotes:null,notesBody=$('releaseNotesBody');$('openReleaseNotes').hidden=!items&&!build.note;notesBody.replaceChildren();
+ if(items&&items.length>1){const list=node('ul','release-note-list');for(const item of items)list.append(node('li','',item));notesBody.append(list)}else notesBody.append(node('p','',items?items[0]:build.note||''));
  const categories=visibleSections();nav.replaceChildren();nav.hidden=categories.length<2;$('clearSearch').hidden=!search.value.trim();for(const s of (nav.hidden?[]:categories)){const b=button(s.name,()=>{section=s.id;search.value='';screenFilter='';layout()},s.id===section?'active':'');b.setAttribute('aria-pressed',String(s.id===section));nav.append(b)}
  chapter.replaceChildren();const s=visibleSections().find(v=>v.id===section)||visibleSections()[0];section=s.id;const query=search.value.trim().toLowerCase();
  const list=(query?visibleSections().flatMap(termsFor):termsFor(s)).filter(t=>[t.id,t.title,t.desc,t.section,t.screen,...(t.aliases||[])].filter(Boolean).join(' ').toLowerCase().includes(query));

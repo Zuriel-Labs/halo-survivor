@@ -7443,7 +7443,14 @@
           "captureId": "CAP-f57c44296380dfe74ce4ab5a",
           "evidence": "Exact native semantic key and fully visible measured Full counterpart; separate logical screen, feedback remains original."
         }
-      }
+      },
+      "releaseNotes": [
+        "Current public Production, exact source 9849a3059c82.",
+        "Co-op and PvP are disabled, even after sign-in; the gray Co-op placeholder is not a playable lobby.",
+        "Google sign-in syncs Production account saves; guest progress stays browser-local.",
+        "Live current captures and exact-source isolated synthetic fixtures are labeled per screen.",
+        "Private Canary has separate saves. Older releases are in the Legacy selector."
+      ]
     },
     {
       "id": "canary-0323",
@@ -15051,7 +15058,13 @@
           "captureId": "CAP-f57c44296380dfe74ce4ab5a",
           "evidence": "Exact native semantic key and fully visible measured Full counterpart; separate logical screen, feedback remains original."
         }
-      }
+      },
+      "releaseNotes": [
+        "Current private Canary, source 9849a3059c82, with Co-op enabled and PvP disabled.",
+        "Native guest title/onboarding and signed-in synthetic deck/Co-op have separate captures. Common solo menus use exact-source isolated fixtures explicitly labeled.",
+        "Use a distinct Google account for every co-op player; duplicate invitations are refused. Real family-account testing is not yet confirmed.",
+        "Production and Canary saves remain separate."
+      ]
     },
     {
       "id": "canary-0322",
@@ -15068,7 +15081,13 @@
         "BH121": "CAP-54201f387dadb331f923de3a",
         "BH126": "CAP-b1bbc4224fe39cc305ed49fb",
         "BH131": "CAP-eb06248deb637870406e4180"
-      }
+      },
+      "releaseNotes": [
+        "P2 Luminous Bloom adds colored aura and a dark silhouette around collectibles, including XP, credits, recovery pods, special pickups and extraction vaults.",
+        "Dense fields dim the glow without removing the contrast floor.",
+        "Settings Low/FX0 retains the visibility cue; existing weather and solid-wall occlusion are preserved.",
+        "Native warning edges remain visible over dense loot without changes to damage or timing."
+      ]
     },
     {
       "id": "canary-0321",
@@ -15082,7 +15101,10 @@
       "version": "0.3.21-alpha",
       "captures": {
         "CO055": "CAP-e9eb18469a72713873cf84b7"
-      }
+      },
+      "releaseNotes": [
+        "The co-op lobby and results can copy a privacy-safe diagnostic report. It retains connection stages, HTTP status and closed-vocabulary reasons, not room codes, account IDs, tokens, URLs or personal data. This historical screen uses an isolated synthetic account; the later 0.3.23 release adds explicit distinct-account guidance."
+      ]
     },
     {
       "id": "canary-0320",
@@ -15101,7 +15123,13 @@
         "SR162": "CAP-61864bfd30e7bdd1bf08e68a",
         "SR166": "CAP-b7899c74e0d5eeaf1766b21c",
         "BH136": "CAP-43e6c4ab2e2aaed31ce4d8a1"
-      }
+      },
+      "releaseNotes": [
+        "Redundant yellow information buttons and inventory hold-tip overlays are removed from mission choice modals.",
+        "Essential names, full effects, rarity, stack counts and prices stay inline.",
+        "Genuine inventory inspection is still available during gameplay.",
+        "Pagination and adaptive input guides remain."
+      ]
     },
     {
       "id": "canary-0319",
@@ -15120,7 +15148,12 @@
         "SR170": "CAP-7e855802b533d28b8416ed43",
         "SR174": "CAP-e637a9480632294c857120e6",
         "SR178": "CAP-3343e5f08e14e51c5fe692eb"
-      }
+      },
+      "releaseNotes": [
+        "Guides follow the most recent intentional input, not the viewport or merely connecting a controller.",
+        "Keyboard/mouse, standard gamepad and touch can switch in the same mission or modal.",
+        "Standard controller input was verified with browser simulation; physical hardware was not tested. Historical cards retain info buttons."
+      ]
     },
     {
       "id": "canary-0318",
@@ -15137,7 +15170,13 @@
         "AAP137": "CAP-5ea26a32a91d1cdb40f56301",
         "AAP143": "CAP-8377e3abbfa3c675f7f4f3a5",
         "AAP147": "CAP-a59e0c5708b506f9273498e4"
-      }
+      },
+      "releaseNotes": [
+        "Paid Armor Upgrades now apply to every equipped armor.",
+        "The strongest previously earned level of each stat is retained; older purchases are preserved in history rather than stacked or refunded.",
+        "The Lab was already account-wide.",
+        "Intrinsic armor stats, passives and the second starting move remain armor-specific."
+      ]
     },
     {
       "id": "canary-0317",
@@ -15152,7 +15191,10 @@
       "captures": {
         "SR182": "CAP-e9c8d072b4129abcd718d579",
         "SR188": "CAP-00d22a7afb655c764c53a4c4"
-      }
+      },
+      "releaseNotes": [
+        "Four choices per page keep mission rewards usable on keyboard, touch and controller. Historical screens still contain the older info buttons and simultaneous hints; later versions refine these."
+      ]
     },
     {
       "id": "canary-0316",
@@ -15170,7 +15212,12 @@
         "TFA172": "CAP-4ecc8c9f28e6249bc7ac911c",
         "CD272": "CAP-4d7471bea5625ea2a43e7f27",
         "CD277": "CAP-5a89b656354cf78c21723d23"
-      }
+      },
+      "releaseNotes": [
+        "The press-to-start screen now exposes the same live terrain and wandering characters used by the Command Deck.",
+        "The dark translucent scrim keeps the title readable; system or game reduced-motion preferences hold the landing scene still and disable the start-prompt blink.",
+        "These are actual deployed synthetic guest captures. The landing is a presentation scene, not an active mission. Production remains separate."
+      ]
     },
     {
       "id": "canary-0315",
@@ -15186,7 +15233,12 @@
         "BH151": "CAP-6e63185702e67ffd501851e9",
         "BH156": "CAP-3ab98da0c7f9b76bf0f3d5ba",
         "BH161": "CAP-a11838851513292961cc338a"
-      }
+      },
+      "releaseNotes": [
+        "F4 Scorched Carpet replaces Ravager Burn Trail circles with layered, animated ground flames.",
+        "Hostile strike warning outlines and progression remain readable above active fire; damage, radius and lifetime are unchanged.",
+        "Desktop and mobile are actual deployed returning-guest captures; the overlap view is an isolated native fixture using the exact 0.3.15 source tree. Production remains separate."
+      ]
     },
     {
       "id": "canary-0314",
@@ -15204,7 +15256,13 @@
         "RT090": "CAP-34e3938a55241c606519d126",
         "RT096": "CAP-cc4c6572fd25a36a06e77117",
         "RT101": "CAP-fa15e728808e5ca55715f5cb"
-      }
+      },
+      "releaseNotes": [
+        "Approved C1 UNSC Armory Terminal with a single scan, match, authorization and issuance flow, plus centered armor rarity beams from 0.3.13.",
+        "Exact isolated 0.3.14 guest/synthetic account captures in English, Spanish, and Japanese.",
+        "Prior requisition machine screenshots are preserved separately under 0.3.11.",
+        "Reward odds, costs and quantities are unchanged."
+      ]
     },
     {
       "id": "canary-0312",
@@ -15223,7 +15281,12 @@
         "BH171": "CAP-4305af23580fddc8fc3b5844",
         "BH175": "CAP-8329a9b7dc45602a26f0e7bc",
         "BH179": "CAP-bcc6ea35d16482f4e1e46798"
-      }
+      },
+      "releaseNotes": [
+        "Focused captures of Pulse Carbine behavior/art and the Hardlight Blade Return visual from integrated 0.3.12.",
+        "Isolated guest and controlled attack fixtures only; the Hardlight test substitutes the projectile independently of the equipped HUD icon.",
+        "Nominal Pulse burst damage and range are preserved; individual hit rounding and modifiers can affect actual totals."
+      ]
     },
     {
       "id": "canary-0311",
@@ -15241,7 +15304,10 @@
         "RT120": "CAP-acc1dc0089814f20542f3ff2",
         "RT125": "CAP-f4b98e3311bd816114abdda1",
         "RT130": "CAP-1c35d19de0df71021665b6c6"
-      }
+      },
+      "releaseNotes": [
+        "Actual isolated browser screenshots of the new UNSC requisition terminal. The complete and mid-reveal examples use synthetic guest/account data only. The result mechanics, costs and odds were unchanged. Earlier version captures remain separately selectable."
+      ]
     },
     {
       "id": "canary-0310",
@@ -15260,7 +15326,12 @@
         "BH188": "CAP-a9940c12a02d95908125e799",
         "BH193": "CAP-b8464f8eaa7aa60b5028f04c",
         "BH198": "CAP-45f653a40199fc911321505f"
-      }
+      },
+      "releaseNotes": [
+        "Focused visual reference for the approved Amber Deployment Plate and right-side Tactical Comms.",
+        "Actual isolated synthetic-account browser captures from the 0.3.10 source.",
+        "Production 0.3.6 and prior co-op reference remain separately selectable. Older images are not represented as 0.3.10 captures."
+      ]
     },
     {
       "id": "canary-038",
@@ -15279,7 +15350,12 @@
         "CO083": "CAP-de622aeb7bf040bd276cbc0e",
         "CO088": "CAP-800b543b25fdb9b76c08d053",
         "CO095": "CAP-34d2eea8516b1f4e1c46e570"
-      }
+      },
+      "releaseNotes": [
+        "Focused co-op reference from the exact deployed 0.3.8 source, captured with synthetic accounts on an isolated local service. No live room code or personal account data.",
+        "Private room invitation and real two-player run verified; real account acceptance on Canary remains pending.",
+        "PvP is disabled. Full prior release screens remain available under Production 0.3.6."
+      ]
     },
     {
       "id": "canary-037",
@@ -15294,7 +15370,11 @@
       "captures": {
         "AAP152": "CAP-62b981a08d1bcf7cbac73eb5",
         "AAP157": "CAP-dd112349a76e79869100e341"
-      }
+      },
+      "releaseNotes": [
+        "Focused correction reference: exact 0.3.7 Armor Upgrades screenshots only. All other screens remain as shown in the full 0.3.6 Production reference.",
+        "Co-op missing-portrait fallback now uses a question mark instead of an internal ID."
+      ]
     },
     {
       "id": "canary-036",
@@ -15338,7 +15418,10 @@
         "BH230": "CAP-82bbcf5de1cc9399579cf903",
         "BH241": "CAP-f2b3219b1539c864d36c8684",
         "BH236": "CAP-929f8c871ab5881958bf17e1"
-      }
+      },
+      "releaseNotes": [
+        "Historical Production reference. Full Production 0.3.6 reference, exact isolated guest captures. Select Canary 0.3.7 for corrected Armor Upgrades or Canary 0.3.8 for co-op; PvP is disabled in 0.3.8."
+      ]
     },
     {
       "id": "canary-035",
@@ -15381,7 +15464,10 @@
         "BH223": "CAP-58b83ec518612d1d5241acae",
         "BH230": "CAP-70de00f4fe1a88772bfee59a",
         "BH236": "CAP-cc081d116cf5eb6bf8eda3ee"
-      }
+      },
+      "releaseNotes": [
+        "Historical reference from Canary 0.3.5. Prior healing visuals, before the approved balanced effect."
+      ]
     },
     {
       "id": "canary-034",
@@ -15420,7 +15506,13 @@
         "AAP183": "CAP-9970a8fa4c95deb52a6abde6",
         "AAP189": "CAP-d0a0761f3706a65b091ee2b7",
         "SIR160": "CAP-ab6563f1b6474387d0e8f018"
-      }
+      },
+      "releaseNotes": [
+        "Credited enemy defeats for Cryo recovery (100 / 200 / 400 kills).",
+        "Mission-only numeric shortcuts.",
+        "Standard controller navigation.",
+        "All screenshots use isolated guest data."
+      ]
     },
     {
       "id": "shared-033",
@@ -15456,7 +15548,10 @@
         "RT136": "CAP-f44e9e189e73bd477a589a5b",
         "AAP177": "CAP-4c074464bb569c2eb0dfba6c",
         "SIR153": "CAP-521cb754909e2aa9d73c1769"
-      }
+      },
+      "releaseNotes": [
+        "Historical reference from Production 0.3.3; the current deployment uses 0.3.6."
+      ]
     },
     {
       "id": "canary-032",
@@ -15492,7 +15587,10 @@
         "RT136": "CAP-f8f7624ba341ee7c4e804587",
         "AAP177": "CAP-842962e1b1d1f46e2760015d",
         "SIR153": "CAP-3b165ccb9ea3614142e8c6ac"
-      }
+      },
+      "releaseNotes": [
+        "Canary archive: all screenshots are from the verified 0.3.2 build with isolated guest data. The current release has a Halo-only Command Deck footer."
+      ]
     },
     {
       "id": "canary-031",
@@ -15516,7 +15614,10 @@
         "SIR144": "CAP-223f00d2a3e5dd75e0d44693",
         "SR201": "CAP-8450539e1566e4bbfec2fb1a",
         "SR219": "CAP-032488afbb445b24d61db2d7"
-      }
+      },
+      "releaseNotes": [
+        "Canary archive: all images are from the verified 0.3.1 build with isolated guest data. Earlier controls may differ from the current Canary."
+      ]
     },
     {
       "id": "prod-030",
@@ -15540,7 +15641,10 @@
         "SIR144": "CAP-830c1788760e55f76b4f5d4a",
         "SR201": "CAP-77963c72a5954d49119bcd95",
         "SR219": "CAP-81d31136addc0c2bfcadab22"
-      }
+      },
+      "releaseNotes": [
+        "Production archive: captures show the verified 0.3.0 interface. Some agreed labels and controls differ from newer Canary builds; version-specific screenshots are kept separate."
+      ]
     }
   ],
   "captures": {
@@ -277079,7 +277183,7 @@
       1180
     ]
   },
-  "guideVersion": "0.3.32",
+  "guideVersion": "0.3.33",
   "viewportProfiles": {
     "Full": {
       "description": "Complete verified native view or sequential native scroll pages; default."
