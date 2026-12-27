@@ -11,27 +11,27 @@
     },
     "BH": {
       "name": "Battlefield & HUD",
-      "next": 295
+      "next": 298
     },
     "SR": {
       "name": "Selections & Rewards",
-      "next": 365
+      "next": 371
     },
     "AAP": {
       "name": "Armory & Account Progression",
-      "next": 1552
+      "next": 1663
     },
     "RT": {
       "name": "Requisition Terminal",
-      "next": 292
+      "next": 309
     },
     "SIR": {
       "name": "Settings, Intel & Records",
-      "next": 1098
+      "next": 1429
     },
     "CO": {
       "name": "Co-op",
-      "next": 111
+      "next": 119
     }
   },
   "chapters": [
@@ -2334,7 +2334,22 @@
         "AAP218",
         "AAP219",
         "AAP220",
-        "AAP221"
+        "AAP221",
+        "AAP1552",
+        "AAP1553",
+        "AAP1554",
+        "AAP1555",
+        "AAP1556",
+        "AAP1557",
+        "AAP1558",
+        "AAP1559",
+        "AAP1560",
+        "AAP1561",
+        "AAP1562",
+        "AAP1563",
+        "AAP1564",
+        "AAP1565",
+        "AAP1566"
       ]
     },
     "AAP045": {
@@ -2833,7 +2848,8 @@
         "RT266",
         "RT267",
         "RT268",
-        "RT269"
+        "RT269",
+        "RT308"
       ]
     },
     "RT059": {
@@ -4069,7 +4085,11 @@
         "CO021",
         "CO022",
         "CO023",
-        "CO024"
+        "CO024",
+        "CO115",
+        "CO116",
+        "CO117",
+        "CO118"
       ]
     },
     "CO025": {
@@ -4139,7 +4159,11 @@
         "CO051",
         "CO052",
         "CO053",
-        "CO054"
+        "CO054",
+        "CO111",
+        "CO112",
+        "CO113",
+        "CO114"
       ]
     },
     "BH111": {
@@ -5613,7 +5637,31 @@
         "AAP232",
         "AAP233",
         "AAP234",
-        "AAP235"
+        "AAP235",
+        "AAP1567",
+        "AAP1568",
+        "AAP1569",
+        "AAP1570",
+        "AAP1571",
+        "AAP1572",
+        "AAP1573",
+        "AAP1574",
+        "AAP1575",
+        "AAP1576",
+        "AAP1577",
+        "AAP1578",
+        "AAP1579",
+        "AAP1580",
+        "AAP1581",
+        "AAP1582",
+        "AAP1583",
+        "AAP1584",
+        "AAP1585",
+        "AAP1586",
+        "AAP1587",
+        "AAP1588",
+        "AAP1589",
+        "AAP1590"
       ]
     },
     "RT143": {
@@ -5663,7 +5711,23 @@
         "RT204",
         "RT205",
         "RT206",
-        "RT207"
+        "RT207",
+        "RT292",
+        "RT293",
+        "RT294",
+        "RT295",
+        "RT296",
+        "RT297",
+        "RT298",
+        "RT299",
+        "RT300",
+        "RT301",
+        "RT302",
+        "RT303",
+        "RT304",
+        "RT305",
+        "RT306",
+        "RT307"
       ]
     },
     "SIR167": {
@@ -5745,7 +5809,37 @@
         "AAP347",
         "AAP348",
         "AAP349",
-        "AAP350"
+        "AAP350",
+        "AAP1591",
+        "AAP1592",
+        "AAP1593",
+        "AAP1594",
+        "AAP1595",
+        "AAP1596",
+        "AAP1597",
+        "AAP1598",
+        "AAP1599",
+        "AAP1600",
+        "AAP1601",
+        "AAP1602",
+        "AAP1603",
+        "AAP1604",
+        "AAP1605",
+        "AAP1606",
+        "AAP1607",
+        "AAP1608",
+        "AAP1609",
+        "AAP1610",
+        "AAP1611",
+        "AAP1612",
+        "AAP1613",
+        "AAP1614",
+        "AAP1657",
+        "AAP1658",
+        "AAP1659",
+        "AAP1660",
+        "AAP1661",
+        "AAP1662"
       ]
     },
     "AAP253": {
@@ -5795,7 +5889,12 @@
         "AAP391",
         "AAP392",
         "AAP393",
-        "AAP394"
+        "AAP394",
+        "AAP1615",
+        "AAP1616",
+        "AAP1617",
+        "AAP1618",
+        "AAP1619"
       ]
     },
     "AAP272": {
@@ -5833,7 +5932,22 @@
         "AAP431",
         "AAP432",
         "AAP433",
-        "AAP434"
+        "AAP434",
+        "AAP1620",
+        "AAP1621",
+        "AAP1622",
+        "AAP1623",
+        "AAP1624",
+        "AAP1625",
+        "AAP1626",
+        "AAP1627",
+        "AAP1628",
+        "AAP1629",
+        "AAP1630",
+        "AAP1631",
+        "AAP1632",
+        "AAP1633",
+        "AAP1634"
       ]
     },
     "AAP281": {
@@ -5877,7 +5991,11 @@
         "AAP469",
         "AAP470",
         "AAP471",
-        "AAP472"
+        "AAP472",
+        "AAP1635",
+        "AAP1636",
+        "AAP1637",
+        "AAP1638"
       ]
     },
     "SIR193": {
@@ -5909,7 +6027,20 @@
         "SIR265",
         "SIR266",
         "SIR267",
-        "SIR268"
+        "SIR268",
+        "SIR1098",
+        "SIR1099",
+        "SIR1100",
+        "SIR1101",
+        "SIR1102",
+        "SIR1103",
+        "SIR1104",
+        "SIR1105",
+        "SIR1106",
+        "SIR1107",
+        "SIR1108",
+        "SIR1109",
+        "SIR1110"
       ]
     },
     "SIR206": {
@@ -5945,7 +6076,40 @@
         "SIR426",
         "SIR427",
         "SIR428",
-        "SIR429"
+        "SIR429",
+        "SIR1126",
+        "SIR1127",
+        "SIR1128",
+        "SIR1129",
+        "SIR1130",
+        "SIR1131",
+        "SIR1132",
+        "SIR1133",
+        "SIR1134",
+        "SIR1135",
+        "SIR1136",
+        "SIR1137",
+        "SIR1138",
+        "SIR1139",
+        "SIR1140",
+        "SIR1141",
+        "SIR1142",
+        "SIR1143",
+        "SIR1144",
+        "SIR1145",
+        "SIR1146",
+        "SIR1147",
+        "SIR1148",
+        "SIR1149",
+        "SIR1150",
+        "SIR1151",
+        "SIR1152",
+        "SIR1153",
+        "SIR1154",
+        "SIR1155",
+        "SIR1156",
+        "SIR1157",
+        "SIR1158"
       ]
     },
     "SIR224": {
@@ -5983,7 +6147,22 @@
         "SIR511",
         "SIR512",
         "SIR513",
-        "SIR514"
+        "SIR514",
+        "SIR1159",
+        "SIR1160",
+        "SIR1161",
+        "SIR1162",
+        "SIR1163",
+        "SIR1164",
+        "SIR1165",
+        "SIR1166",
+        "SIR1167",
+        "SIR1168",
+        "SIR1169",
+        "SIR1170",
+        "SIR1171",
+        "SIR1172",
+        "SIR1173"
       ]
     },
     "SIR238": {
@@ -6004,7 +6183,22 @@
         "SIR246",
         "SIR247",
         "SIR248",
-        "SIR272"
+        "SIR272",
+        "SIR1111",
+        "SIR1112",
+        "SIR1113",
+        "SIR1114",
+        "SIR1115",
+        "SIR1116",
+        "SIR1117",
+        "SIR1118",
+        "SIR1119",
+        "SIR1120",
+        "SIR1121",
+        "SIR1122",
+        "SIR1123",
+        "SIR1124",
+        "SIR1125"
       ]
     },
     "SR263": {
@@ -6021,7 +6215,13 @@
         "SR266",
         "SR267",
         "SR268",
-        "SR269"
+        "SR269",
+        "SR365",
+        "SR366",
+        "SR367",
+        "SR368",
+        "SR369",
+        "SR370"
       ]
     },
     "AAP1530": {
@@ -6040,7 +6240,16 @@
         "AAP1535",
         "AAP1536",
         "AAP1537",
-        "AAP1538"
+        "AAP1538",
+        "AAP1639",
+        "AAP1640",
+        "AAP1641",
+        "AAP1642",
+        "AAP1643",
+        "AAP1644",
+        "AAP1645",
+        "AAP1646",
+        "AAP1647"
       ]
     },
     "AAP1539": {
@@ -6063,7 +6272,16 @@
         "AAP1548",
         "AAP1549",
         "AAP1550",
-        "AAP1551"
+        "AAP1551",
+        "AAP1648",
+        "AAP1649",
+        "AAP1650",
+        "AAP1651",
+        "AAP1652",
+        "AAP1653",
+        "AAP1654",
+        "AAP1655",
+        "AAP1656"
       ]
     },
     "SIR542": {
@@ -6234,7 +6452,216 @@
         "SIR1094",
         "SIR1095",
         "SIR1096",
-        "SIR1097"
+        "SIR1097",
+        "SIR1174",
+        "SIR1175",
+        "SIR1176",
+        "SIR1177",
+        "SIR1178",
+        "SIR1179",
+        "SIR1180",
+        "SIR1181",
+        "SIR1182",
+        "SIR1183",
+        "SIR1184",
+        "SIR1185",
+        "SIR1186",
+        "SIR1187",
+        "SIR1188",
+        "SIR1189",
+        "SIR1190",
+        "SIR1191",
+        "SIR1192",
+        "SIR1193",
+        "SIR1194",
+        "SIR1195",
+        "SIR1196",
+        "SIR1197",
+        "SIR1198",
+        "SIR1199",
+        "SIR1200",
+        "SIR1201",
+        "SIR1202",
+        "SIR1203",
+        "SIR1204",
+        "SIR1205",
+        "SIR1206",
+        "SIR1207",
+        "SIR1208",
+        "SIR1209",
+        "SIR1210",
+        "SIR1211",
+        "SIR1212",
+        "SIR1213",
+        "SIR1214",
+        "SIR1215",
+        "SIR1216",
+        "SIR1217",
+        "SIR1218",
+        "SIR1219",
+        "SIR1220",
+        "SIR1221",
+        "SIR1222",
+        "SIR1223",
+        "SIR1224",
+        "SIR1225",
+        "SIR1226",
+        "SIR1227",
+        "SIR1228",
+        "SIR1229",
+        "SIR1230",
+        "SIR1231",
+        "SIR1232",
+        "SIR1233",
+        "SIR1234",
+        "SIR1235",
+        "SIR1236",
+        "SIR1237",
+        "SIR1238",
+        "SIR1239",
+        "SIR1240",
+        "SIR1241",
+        "SIR1242",
+        "SIR1243",
+        "SIR1244",
+        "SIR1245",
+        "SIR1246",
+        "SIR1247",
+        "SIR1248",
+        "SIR1249",
+        "SIR1250",
+        "SIR1251",
+        "SIR1252",
+        "SIR1253",
+        "SIR1254",
+        "SIR1255",
+        "SIR1256",
+        "SIR1257",
+        "SIR1258",
+        "SIR1259",
+        "SIR1260",
+        "SIR1261",
+        "SIR1262",
+        "SIR1263",
+        "SIR1264",
+        "SIR1265",
+        "SIR1266",
+        "SIR1267",
+        "SIR1268",
+        "SIR1269",
+        "SIR1270",
+        "SIR1271",
+        "SIR1272",
+        "SIR1273",
+        "SIR1274",
+        "SIR1275",
+        "SIR1276",
+        "SIR1277",
+        "SIR1278",
+        "SIR1279",
+        "SIR1280",
+        "SIR1281",
+        "SIR1282",
+        "SIR1283",
+        "SIR1284",
+        "SIR1285",
+        "SIR1286",
+        "SIR1287",
+        "SIR1288",
+        "SIR1289",
+        "SIR1290",
+        "SIR1291",
+        "SIR1292",
+        "SIR1293",
+        "SIR1294",
+        "SIR1295",
+        "SIR1296",
+        "SIR1297",
+        "SIR1298",
+        "SIR1299",
+        "SIR1300",
+        "SIR1301",
+        "SIR1302",
+        "SIR1303",
+        "SIR1304",
+        "SIR1305",
+        "SIR1306",
+        "SIR1307",
+        "SIR1308",
+        "SIR1309",
+        "SIR1310",
+        "SIR1311",
+        "SIR1312",
+        "SIR1313",
+        "SIR1314",
+        "SIR1315",
+        "SIR1316",
+        "SIR1317",
+        "SIR1318",
+        "SIR1319",
+        "SIR1320",
+        "SIR1321",
+        "SIR1322",
+        "SIR1323",
+        "SIR1324",
+        "SIR1325",
+        "SIR1326",
+        "SIR1327",
+        "SIR1328",
+        "SIR1329",
+        "SIR1330",
+        "SIR1331",
+        "SIR1332",
+        "SIR1333",
+        "SIR1334",
+        "SIR1335",
+        "SIR1336",
+        "SIR1337",
+        "SIR1338",
+        "SIR1339",
+        "SIR1340",
+        "SIR1341",
+        "SIR1342",
+        "SIR1343",
+        "SIR1344",
+        "SIR1345",
+        "SIR1346",
+        "SIR1347",
+        "SIR1348",
+        "SIR1349",
+        "SIR1350",
+        "SIR1351",
+        "SIR1352",
+        "SIR1353",
+        "SIR1354",
+        "SIR1355",
+        "SIR1356",
+        "SIR1357",
+        "SIR1358",
+        "SIR1359",
+        "SIR1360",
+        "SIR1361",
+        "SIR1362",
+        "SIR1363",
+        "SIR1364",
+        "SIR1365",
+        "SIR1366",
+        "SIR1367",
+        "SIR1368",
+        "SIR1369",
+        "SIR1370",
+        "SIR1371",
+        "SIR1372",
+        "SIR1373",
+        "SIR1374",
+        "SIR1375",
+        "SIR1376",
+        "SIR1377",
+        "SIR1378",
+        "SIR1379",
+        "SIR1380",
+        "SIR1381",
+        "SIR1382"
       ]
     },
     "SIR552": {
@@ -6271,7 +6698,53 @@
       "references": [
         "SIR566",
         "SIR567",
-        "SIR568"
+        "SIR568",
+        "SIR1383",
+        "SIR1384",
+        "SIR1385",
+        "SIR1386",
+        "SIR1387",
+        "SIR1388",
+        "SIR1389",
+        "SIR1390",
+        "SIR1391",
+        "SIR1392",
+        "SIR1393",
+        "SIR1394",
+        "SIR1395",
+        "SIR1396",
+        "SIR1397",
+        "SIR1398",
+        "SIR1399",
+        "SIR1400",
+        "SIR1401",
+        "SIR1402",
+        "SIR1403",
+        "SIR1404",
+        "SIR1405",
+        "SIR1406",
+        "SIR1407",
+        "SIR1408",
+        "SIR1409",
+        "SIR1410",
+        "SIR1411",
+        "SIR1412",
+        "SIR1413",
+        "SIR1414",
+        "SIR1415",
+        "SIR1416",
+        "SIR1417",
+        "SIR1418",
+        "SIR1419",
+        "SIR1420",
+        "SIR1421",
+        "SIR1422",
+        "SIR1423",
+        "SIR1424",
+        "SIR1425",
+        "SIR1426",
+        "SIR1427",
+        "SIR1428"
       ]
     },
     "SIR569": {
@@ -6379,7 +6852,10 @@
         "BH281",
         "BH282",
         "BH283",
-        "BH284"
+        "BH284",
+        "BH295",
+        "BH296",
+        "BH297"
       ]
     },
     "BH285": {
@@ -45108,6 +45584,4290 @@
       "title": "Animated battlefield background",
       "desc": "",
       "aliases": []
+    },
+    "AAP1552": {
+      "id": "AAP1552",
+      "screen": "AAP033",
+      "kind": "element",
+      "title": "Daily gift",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:daily-gift"
+    },
+    "AAP1553": {
+      "id": "AAP1553",
+      "screen": "AAP033",
+      "kind": "element",
+      "title": "What’s new",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-news"
+    },
+    "AAP1554": {
+      "id": "AAP1554",
+      "screen": "AAP033",
+      "kind": "element",
+      "title": "Sound",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-sound"
+    },
+    "AAP1555": {
+      "id": "AAP1555",
+      "screen": "AAP033",
+      "kind": "element",
+      "title": "Fullscreen",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-full"
+    },
+    "AAP1556": {
+      "id": "AAP1556",
+      "screen": "AAP033",
+      "kind": "element",
+      "title": "Community service",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-discord"
+    },
+    "AAP1557": {
+      "id": "AAP1557",
+      "screen": "AAP033",
+      "kind": "element",
+      "title": "Language",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-globe"
+    },
+    "AAP1558": {
+      "id": "AAP1558",
+      "screen": "AAP033",
+      "kind": "element",
+      "title": "About & credits",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-contact"
+    },
+    "AAP1559": {
+      "id": "AAP1559",
+      "screen": "AAP033",
+      "kind": "element",
+      "title": "Settings",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-settings"
+    },
+    "AAP1560": {
+      "id": "AAP1560",
+      "screen": "AAP033",
+      "kind": "element",
+      "title": "Return to sign-in",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-logout"
+    },
+    "AAP1561": {
+      "id": "AAP1561",
+      "screen": "AAP033",
+      "kind": "element",
+      "title": "Purchase Vitality",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "purchase:Vitality"
+    },
+    "AAP1562": {
+      "id": "AAP1562",
+      "screen": "AAP033",
+      "kind": "element",
+      "title": "Purchase Weapon damage",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "purchase:Weapon damage"
+    },
+    "AAP1563": {
+      "id": "AAP1563",
+      "screen": "AAP033",
+      "kind": "element",
+      "title": "Purchase Thrusters",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "purchase:Thrusters"
+    },
+    "AAP1564": {
+      "id": "AAP1564",
+      "screen": "AAP033",
+      "kind": "element",
+      "title": "Purchase Reload cycle",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "purchase:Reload cycle"
+    },
+    "AAP1565": {
+      "id": "AAP1565",
+      "screen": "AAP033",
+      "kind": "element",
+      "title": "Purchase Armor plating",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "purchase:Armor plating"
+    },
+    "AAP1566": {
+      "id": "AAP1566",
+      "screen": "AAP033",
+      "kind": "element",
+      "title": "Purchase Biofoam Regeneration",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "purchase:Biofoam Regeneration"
+    },
+    "AAP1567": {
+      "id": "AAP1567",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Daily gift",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:daily-gift"
+    },
+    "AAP1568": {
+      "id": "AAP1568",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "What’s new",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-news"
+    },
+    "AAP1569": {
+      "id": "AAP1569",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Sound",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-sound"
+    },
+    "AAP1570": {
+      "id": "AAP1570",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Fullscreen",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-full"
+    },
+    "AAP1571": {
+      "id": "AAP1571",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Community service",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-discord"
+    },
+    "AAP1572": {
+      "id": "AAP1572",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Language",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-globe"
+    },
+    "AAP1573": {
+      "id": "AAP1573",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "About & credits",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-contact"
+    },
+    "AAP1574": {
+      "id": "AAP1574",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Settings",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-settings"
+    },
+    "AAP1575": {
+      "id": "AAP1575",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Return to sign-in",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-logout"
+    },
+    "AAP1576": {
+      "id": "AAP1576",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Upgrades",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:30#scr-upgrades/div:0/div:1#lab-tabs/button:0|Upgrades"
+    },
+    "AAP1577": {
+      "id": "AAP1577",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Items",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:30#scr-upgrades/div:0/div:1#lab-tabs/button:1|Items"
+    },
+    "AAP1578": {
+      "id": "AAP1578",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Purchase Weapon damage",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "purchase:Weapon damage"
+    },
+    "AAP1579": {
+      "id": "AAP1579",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Purchase Thrusters",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "purchase:Thrusters"
+    },
+    "AAP1580": {
+      "id": "AAP1580",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Purchase Reload cycle",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "purchase:Reload cycle"
+    },
+    "AAP1581": {
+      "id": "AAP1581",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Purchase Armor plating",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "purchase:Armor plating"
+    },
+    "AAP1582": {
+      "id": "AAP1582",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Purchase Biofoam Regeneration",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "purchase:Biofoam Regeneration"
+    },
+    "AAP1583": {
+      "id": "AAP1583",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Purchase Salvage Magnet",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "purchase:Salvage Magnet"
+    },
+    "AAP1584": {
+      "id": "AAP1584",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Purchase Combat telemetry",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "purchase:Combat telemetry"
+    },
+    "AAP1585": {
+      "id": "AAP1585",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Purchase Salvage yield",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "purchase:Salvage yield"
+    },
+    "AAP1586": {
+      "id": "AAP1586",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Purchase Weapon mount",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "purchase:Weapon mount"
+    },
+    "AAP1587": {
+      "id": "AAP1587",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Purchase Targeting calibration",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "purchase:Targeting calibration"
+    },
+    "AAP1588": {
+      "id": "AAP1588",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Purchase Requisition reroll",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "purchase:Requisition reroll"
+    },
+    "AAP1589": {
+      "id": "AAP1589",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Purchase Loadout ban",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "purchase:Loadout ban"
+    },
+    "AAP1590": {
+      "id": "AAP1590",
+      "screen": "AAP193",
+      "kind": "element",
+      "title": "Purchase Salvage scanner",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "purchase:Salvage scanner"
+    },
+    "AAP1591": {
+      "id": "AAP1591",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Spartan Mark VI MOD · Silent Cartographer 001",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Silent Cartographer:1"
+    },
+    "AAP1592": {
+      "id": "AAP1592",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Silent Cartographer 002",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Silent Cartographer:2"
+    },
+    "AAP1593": {
+      "id": "AAP1593",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Silent Cartographer 003",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Silent Cartographer:3"
+    },
+    "AAP1594": {
+      "id": "AAP1594",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Silent Cartographer 004",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Silent Cartographer:4"
+    },
+    "AAP1595": {
+      "id": "AAP1595",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Silent Cartographer 005",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Silent Cartographer:5"
+    },
+    "AAP1596": {
+      "id": "AAP1596",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Silent Cartographer 006",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Silent Cartographer:6"
+    },
+    "AAP1597": {
+      "id": "AAP1597",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Silent Cartographer 007",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Silent Cartographer:7"
+    },
+    "AAP1598": {
+      "id": "AAP1598",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Silent Cartographer 008",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Silent Cartographer:8"
+    },
+    "AAP1599": {
+      "id": "AAP1599",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Silent Cartographer 009",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Silent Cartographer:9"
+    },
+    "AAP1600": {
+      "id": "AAP1600",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Silent Cartographer 010",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Silent Cartographer:10"
+    },
+    "AAP1601": {
+      "id": "AAP1601",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Silent Cartographer 011",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Silent Cartographer:11"
+    },
+    "AAP1602": {
+      "id": "AAP1602",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Silent Cartographer 012",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Silent Cartographer:12"
+    },
+    "AAP1603": {
+      "id": "AAP1603",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Silent Cartographer 013",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Silent Cartographer:13"
+    },
+    "AAP1604": {
+      "id": "AAP1604",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Silent Cartographer 014",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Silent Cartographer:14"
+    },
+    "AAP1605": {
+      "id": "AAP1605",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Silent Cartographer 015",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Silent Cartographer:15"
+    },
+    "AAP1606": {
+      "id": "AAP1606",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Daily gift",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:daily-gift"
+    },
+    "AAP1607": {
+      "id": "AAP1607",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "What’s new",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-news"
+    },
+    "AAP1608": {
+      "id": "AAP1608",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Sound",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-sound"
+    },
+    "AAP1609": {
+      "id": "AAP1609",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Fullscreen",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-full"
+    },
+    "AAP1610": {
+      "id": "AAP1610",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Community service",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-discord"
+    },
+    "AAP1611": {
+      "id": "AAP1611",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Language",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-globe"
+    },
+    "AAP1612": {
+      "id": "AAP1612",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "About & credits",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-contact"
+    },
+    "AAP1613": {
+      "id": "AAP1613",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Settings",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-settings"
+    },
+    "AAP1614": {
+      "id": "AAP1614",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Return to sign-in",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-logout"
+    },
+    "AAP1615": {
+      "id": "AAP1615",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Spartan Mark VI",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:545#scr-pc/div:0/div:4#pc-body/div:0#pc-grid/article:0/h3:2/button:0|Spartan Mark VI"
+    },
+    "AAP1616": {
+      "id": "AAP1616",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Normal ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:545#scr-pc/div:0/div:4#pc-body/div:0#pc-grid/article:0/div:5/button:0|Normal ×1"
+    },
+    "AAP1617": {
+      "id": "AAP1617",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Service variant ×0",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:545#scr-pc/div:0/div:4#pc-body/div:0#pc-grid/article:0/div:5/button:1|Service variant ×0"
+    },
+    "AAP1618": {
+      "id": "AAP1618",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Loadout",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:545#scr-pc/div:0/div:4#pc-body/div:0#pc-grid/article:0/div:6/button:1|Loadout"
+    },
+    "AAP1619": {
+      "id": "AAP1619",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Upgrades",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:545#scr-pc/div:0/div:4#pc-body/div:0#pc-grid/article:0/div:7/button:0|Upgrades"
+    },
+    "AAP1620": {
+      "id": "AAP1620",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Frame 01 · General-purpose 0 / 15",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:19"
+    },
+    "AAP1621": {
+      "id": "AAP1621",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Frame 02 · Plasma 0 / 15",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:20"
+    },
+    "AAP1622": {
+      "id": "AAP1622",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Frame 03 · Kinetic 1 / 15",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:21"
+    },
+    "AAP1623": {
+      "id": "AAP1623",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Frame 04 · Recon 0 / 15",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:22"
+    },
+    "AAP1624": {
+      "id": "AAP1624",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Frame 05 · Arc 0 / 15",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:23"
+    },
+    "AAP1625": {
+      "id": "AAP1625",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Frame 06 · Signal 0 / 15",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:24"
+    },
+    "AAP1626": {
+      "id": "AAP1626",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Frame 07 · Cryogenic 0 / 15",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:25"
+    },
+    "AAP1627": {
+      "id": "AAP1627",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Frame 08 · CQB 0 / 15",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:26"
+    },
+    "AAP1628": {
+      "id": "AAP1628",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Frame 09 · Biohazard 0 / 15",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:27"
+    },
+    "AAP1629": {
+      "id": "AAP1629",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Frame 10 · Demolition 0 / 15",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:28"
+    },
+    "AAP1630": {
+      "id": "AAP1630",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Frame 11 · Air support 0 / 15",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:29"
+    },
+    "AAP1631": {
+      "id": "AAP1631",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Frame 12 · Swarm 0 / 15",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:30"
+    },
+    "AAP1632": {
+      "id": "AAP1632",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Frame 13 · Heavy ordnance 0 / 15",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:31"
+    },
+    "AAP1633": {
+      "id": "AAP1633",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Frame 14 · Stealth 0 / 15",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:32"
+    },
+    "AAP1634": {
+      "id": "AAP1634",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Frame 15 · Siege 0 / 15",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:33"
+    },
+    "AAP1635": {
+      "id": "AAP1635",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "MJOLNIR Overcharge X · Spartan Mark VI Forerunner Outpost",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "overcharge-observed:mm-row-0"
+    },
+    "AAP1636": {
+      "id": "AAP1636",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "MJOLNIR Overcharge · Spartan Mark VI Forerunner Outpost",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "overcharge-observed:mm-row-1"
+    },
+    "AAP1637": {
+      "id": "AAP1637",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "MJOLNIR Overcharge · Spartan Mark VI Forerunner Outpost",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "overcharge-observed:mm-row-2"
+    },
+    "AAP1638": {
+      "id": "AAP1638",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "MJOLNIR Overcharge · Spartan Mark VI MOD Forerunner Outpost",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "overcharge-observed:mm-row-3"
+    },
+    "RT292": {
+      "id": "RT292",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Daily gift",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:daily-gift"
+    },
+    "RT293": {
+      "id": "RT293",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "What’s new",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-news"
+    },
+    "RT294": {
+      "id": "RT294",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Sound",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-sound"
+    },
+    "RT295": {
+      "id": "RT295",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Fullscreen",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-full"
+    },
+    "RT296": {
+      "id": "RT296",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Community service",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-discord"
+    },
+    "RT297": {
+      "id": "RT297",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Language",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-globe"
+    },
+    "RT298": {
+      "id": "RT298",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "About & credits",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-contact"
+    },
+    "RT299": {
+      "id": "RT299",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Settings",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-settings"
+    },
+    "RT300": {
+      "id": "RT300",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Return to sign-in",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-logout"
+    },
+    "RT301": {
+      "id": "RT301",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Forerunner Outpost Mission 1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:31#scr-gacha/div:0/div:1#gacha-gens/button:0|Forerunner Outpost Mission 1"
+    },
+    "RT302": {
+      "id": "RT302",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Installation 04 Mission 2",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:31#scr-gacha/div:0/div:1#gacha-gens/button:1|Installation 04 Mission 2"
+    },
+    "RT303": {
+      "id": "RT303",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Reach Mission 3",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:31#scr-gacha/div:0/div:1#gacha-gens/button:2|Reach Mission 3"
+    },
+    "RT304": {
+      "id": "RT304",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Silent Cartographer Mission 4",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:31#scr-gacha/div:0/div:1#gacha-gens/button:3|Silent Cartographer Mission 4"
+    },
+    "RT305": {
+      "id": "RT305",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "New Mombasa Mission 5",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:31#scr-gacha/div:0/div:1#gacha-gens/button:4|New Mombasa Mission 5"
+    },
+    "RT306": {
+      "id": "RT306",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "High Charity Mission 6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:31#scr-gacha/div:0/div:1#gacha-gens/button:5|High Charity Mission 6"
+    },
+    "RT307": {
+      "id": "RT307",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Delta Halo Mission 7",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:31#scr-gacha/div:0/div:1#gacha-gens/button:6|Delta Halo Mission 7"
+    },
+    "SIR1098": {
+      "id": "SIR1098",
+      "screen": "SIR193",
+      "kind": "element",
+      "title": "Daily gift",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:daily-gift"
+    },
+    "SIR1099": {
+      "id": "SIR1099",
+      "screen": "SIR193",
+      "kind": "element",
+      "title": "What’s new",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-news"
+    },
+    "SIR1100": {
+      "id": "SIR1100",
+      "screen": "SIR193",
+      "kind": "element",
+      "title": "Sound",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-sound"
+    },
+    "SIR1101": {
+      "id": "SIR1101",
+      "screen": "SIR193",
+      "kind": "element",
+      "title": "Fullscreen",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-full"
+    },
+    "SIR1102": {
+      "id": "SIR1102",
+      "screen": "SIR193",
+      "kind": "element",
+      "title": "Community service",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-discord"
+    },
+    "SIR1103": {
+      "id": "SIR1103",
+      "screen": "SIR193",
+      "kind": "element",
+      "title": "Language",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-globe"
+    },
+    "SIR1104": {
+      "id": "SIR1104",
+      "screen": "SIR193",
+      "kind": "element",
+      "title": "About & credits",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-contact"
+    },
+    "SIR1105": {
+      "id": "SIR1105",
+      "screen": "SIR193",
+      "kind": "element",
+      "title": "Settings",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-settings"
+    },
+    "SIR1106": {
+      "id": "SIR1106",
+      "screen": "SIR193",
+      "kind": "element",
+      "title": "Return to sign-in",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-logout"
+    },
+    "SIR1107": {
+      "id": "SIR1107",
+      "screen": "SIR193",
+      "kind": "element",
+      "title": "Swap mission 3",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "mission-swap:body:1/section:26#scr-goals/div:0/div:2#goals-body/div:2"
+    },
+    "SIR1108": {
+      "id": "SIR1108",
+      "screen": "SIR193",
+      "kind": "element",
+      "title": "Swap mission 4",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "mission-swap:body:1/section:26#scr-goals/div:0/div:2#goals-body/div:3"
+    },
+    "SIR1109": {
+      "id": "SIR1109",
+      "screen": "SIR193",
+      "kind": "element",
+      "title": "Swap mission 5",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "mission-swap:body:1/section:26#scr-goals/div:0/div:2#goals-body/div:4"
+    },
+    "SIR1110": {
+      "id": "SIR1110",
+      "screen": "SIR193",
+      "kind": "element",
+      "title": "Swap mission 6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "mission-swap:body:1/section:26#scr-goals/div:0/div:2#goals-body/div:5"
+    },
+    "SIR1111": {
+      "id": "SIR1111",
+      "screen": "SIR238",
+      "kind": "element",
+      "title": "Patch December 25, 2026 Operation: Distinct fireteam accounts Co-op players must sign in to differen",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "patch-note:halo-0.3.23-alpha"
+    },
+    "SIR1112": {
+      "id": "SIR1112",
+      "screen": "SIR238",
+      "kind": "element",
+      "title": "Patch December 25, 2026 Operation: Luminous Bloom All ground collectibles have colored glow and dark",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "patch-note:halo-0.3.22-alpha"
+    },
+    "SIR1113": {
+      "id": "SIR1113",
+      "screen": "SIR238",
+      "kind": "element",
+      "title": "Patch December 25, 2026 Operation: Co-op diagnostics Copy diagnostics from the co-op lobby or result",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "patch-note:halo-0.3.21-alpha"
+    },
+    "SIR1114": {
+      "id": "SIR1114",
+      "screen": "SIR238",
+      "kind": "element",
+      "title": "Patch December 25, 2026 Operation: Clear reward choices Mission reward cards show item effects and s",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "patch-note:halo-0.3.20-alpha"
+    },
+    "SIR1115": {
+      "id": "SIR1115",
+      "screen": "SIR238",
+      "kind": "element",
+      "title": "Patch December 25, 2026 Operation: Adaptive controls On-screen guides follow the last intentional ke",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "patch-note:halo-0.3.19-alpha"
+    },
+    "SIR1116": {
+      "id": "SIR1116",
+      "screen": "SIR238",
+      "kind": "element",
+      "title": "Patch December 25, 2026 Operation: Account-wide upgrades Permanent Armor Upgrades now apply to every",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "patch-note:halo-0.3.18-alpha"
+    },
+    "SIR1117": {
+      "id": "SIR1117",
+      "screen": "SIR238",
+      "kind": "element",
+      "title": "Daily gift",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:daily-gift"
+    },
+    "SIR1118": {
+      "id": "SIR1118",
+      "screen": "SIR238",
+      "kind": "element",
+      "title": "What’s new",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-news"
+    },
+    "SIR1119": {
+      "id": "SIR1119",
+      "screen": "SIR238",
+      "kind": "element",
+      "title": "Sound",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-sound"
+    },
+    "SIR1120": {
+      "id": "SIR1120",
+      "screen": "SIR238",
+      "kind": "element",
+      "title": "Fullscreen",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-full"
+    },
+    "SIR1121": {
+      "id": "SIR1121",
+      "screen": "SIR238",
+      "kind": "element",
+      "title": "Community service",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-discord"
+    },
+    "SIR1122": {
+      "id": "SIR1122",
+      "screen": "SIR238",
+      "kind": "element",
+      "title": "Language",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-globe"
+    },
+    "SIR1123": {
+      "id": "SIR1123",
+      "screen": "SIR238",
+      "kind": "element",
+      "title": "About & credits",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-contact"
+    },
+    "SIR1124": {
+      "id": "SIR1124",
+      "screen": "SIR238",
+      "kind": "element",
+      "title": "Settings",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-settings"
+    },
+    "SIR1125": {
+      "id": "SIR1125",
+      "screen": "SIR238",
+      "kind": "element",
+      "title": "Return to sign-in",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-logout"
+    },
+    "RT308": {
+      "id": "RT308",
+      "screen": "RT052",
+      "kind": "element",
+      "title": "Skip",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:pull-skip"
+    },
+    "CO111": {
+      "id": "CO111",
+      "screen": "CO046",
+      "kind": "element",
+      "title": "Return to sign-in",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-logout"
+    },
+    "CO112": {
+      "id": "CO112",
+      "screen": "CO046",
+      "kind": "element",
+      "title": "Create room",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:546/div:3/div:0/button:3|Create room"
+    },
+    "CO113": {
+      "id": "CO113",
+      "screen": "CO046",
+      "kind": "element",
+      "title": "Room code",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:input:body:1/section:546/div:3/div:0/form:4/label:0/input:0|Room code"
+    },
+    "CO114": {
+      "id": "CO114",
+      "screen": "CO046",
+      "kind": "element",
+      "title": "Join room",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:546/div:3/div:0/form:4/button:1|Join room"
+    },
+    "AAP1639": {
+      "id": "AAP1639",
+      "screen": "AAP1530",
+      "kind": "element",
+      "title": "Daily gift",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:daily-gift"
+    },
+    "AAP1640": {
+      "id": "AAP1640",
+      "screen": "AAP1530",
+      "kind": "element",
+      "title": "What’s new",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-news"
+    },
+    "AAP1641": {
+      "id": "AAP1641",
+      "screen": "AAP1530",
+      "kind": "element",
+      "title": "Sound",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-sound"
+    },
+    "AAP1642": {
+      "id": "AAP1642",
+      "screen": "AAP1530",
+      "kind": "element",
+      "title": "Fullscreen",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-full"
+    },
+    "AAP1643": {
+      "id": "AAP1643",
+      "screen": "AAP1530",
+      "kind": "element",
+      "title": "Community service",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-discord"
+    },
+    "AAP1644": {
+      "id": "AAP1644",
+      "screen": "AAP1530",
+      "kind": "element",
+      "title": "Language",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-globe"
+    },
+    "AAP1645": {
+      "id": "AAP1645",
+      "screen": "AAP1530",
+      "kind": "element",
+      "title": "About & credits",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-contact"
+    },
+    "AAP1646": {
+      "id": "AAP1646",
+      "screen": "AAP1530",
+      "kind": "element",
+      "title": "Settings",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-settings"
+    },
+    "AAP1647": {
+      "id": "AAP1647",
+      "screen": "AAP1530",
+      "kind": "element",
+      "title": "Return to sign-in",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-logout"
+    },
+    "AAP1648": {
+      "id": "AAP1648",
+      "screen": "AAP1539",
+      "kind": "element",
+      "title": "Daily gift",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:daily-gift"
+    },
+    "AAP1649": {
+      "id": "AAP1649",
+      "screen": "AAP1539",
+      "kind": "element",
+      "title": "What’s new",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-news"
+    },
+    "AAP1650": {
+      "id": "AAP1650",
+      "screen": "AAP1539",
+      "kind": "element",
+      "title": "Sound",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-sound"
+    },
+    "AAP1651": {
+      "id": "AAP1651",
+      "screen": "AAP1539",
+      "kind": "element",
+      "title": "Fullscreen",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-full"
+    },
+    "AAP1652": {
+      "id": "AAP1652",
+      "screen": "AAP1539",
+      "kind": "element",
+      "title": "Community service",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-discord"
+    },
+    "AAP1653": {
+      "id": "AAP1653",
+      "screen": "AAP1539",
+      "kind": "element",
+      "title": "Language",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-globe"
+    },
+    "AAP1654": {
+      "id": "AAP1654",
+      "screen": "AAP1539",
+      "kind": "element",
+      "title": "About & credits",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-contact"
+    },
+    "AAP1655": {
+      "id": "AAP1655",
+      "screen": "AAP1539",
+      "kind": "element",
+      "title": "Settings",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-settings"
+    },
+    "AAP1656": {
+      "id": "AAP1656",
+      "screen": "AAP1539",
+      "kind": "element",
+      "title": "Return to sign-in",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-logout"
+    },
+    "BH295": {
+      "id": "BH295",
+      "screen": "BH273",
+      "kind": "element",
+      "title": "On",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:38#scr-pause/div:0/div:5#pause-cast/div:2/div:1/button:0|On"
+    },
+    "BH296": {
+      "id": "BH296",
+      "screen": "BH273",
+      "kind": "element",
+      "title": "Off",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:38#scr-pause/div:0/div:5#pause-cast/div:2/div:1/button:1|Off"
+    },
+    "BH297": {
+      "id": "BH297",
+      "screen": "BH273",
+      "kind": "element",
+      "title": "Mute all",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:38#scr-pause/div:0/div:7#pause-sound/button:2|Mute all"
+    },
+    "CO115": {
+      "id": "CO115",
+      "screen": "CO015",
+      "kind": "element",
+      "title": "Return to sign-in",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-logout"
+    },
+    "CO116": {
+      "id": "CO116",
+      "screen": "CO015",
+      "kind": "element",
+      "title": "Room code",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:input:body:1/section:547/div:3/div:0/form:4/label:0/input:0|Room code"
+    },
+    "CO117": {
+      "id": "CO117",
+      "screen": "CO015",
+      "kind": "element",
+      "title": "Join room",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:547/div:3/div:0/form:4/button:1|Join room"
+    },
+    "CO118": {
+      "id": "CO118",
+      "screen": "CO015",
+      "kind": "element",
+      "title": "Ready",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:547/div:6/div:0/button:0|Ready"
+    },
+    "SIR1126": {
+      "id": "SIR1126",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Plasma Discharge",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:0bf9dcaf0625873287b7ce323523928dd38505b70fa32328a5b24fbbdcf56751"
+    },
+    "SIR1127": {
+      "id": "SIR1127",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "MA5 Assault Rifle",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:982a7b6c1b61413503f3ab709c88119614e3c7a16f9086d3c56e208b321f4d8a"
+    },
+    "SIR1128": {
+      "id": "SIR1128",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Needler",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:c919110b36f3742a9bd86cb3a58877b570fdde5ae6d96adf90c39c1327e6a4bd"
+    },
+    "SIR1129": {
+      "id": "SIR1129",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Beam Rifle",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:ea054dc5b6243842419151039548cd6edf4d3201ec920148031c5b210e98c95e"
+    },
+    "SIR1130": {
+      "id": "SIR1130",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Repair Field",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:d07ac22899f5538b9708f37bb30dc1509889ed44dc42fdcb18a55e01e8c6ab03"
+    },
+    "SIR1131": {
+      "id": "SIR1131",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Plasma Sword",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:1b12124ef00862985c57fafb6901efd118795288be70984df221756b7b9e2340"
+    },
+    "SIR1132": {
+      "id": "SIR1132",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Hardlight Returning Discs",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:05b3e65e5c51e7a96b40ad5934b770af909cb3929fd39f6242f67c52da87e4c0"
+    },
+    "SIR1133": {
+      "id": "SIR1133",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Sentinel Escort Formation",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:1b743f15601fc30270d81e51adf4181d0f64200c3226ccc0da5ca20fd2de95a3"
+    },
+    "SIR1134": {
+      "id": "SIR1134",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Containment Field",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:7880a44b8afecb27bd5ef40d5fc0742db21ae0dcf3ec012074a69b51e0fcb7a8"
+    },
+    "SIR1135": {
+      "id": "SIR1135",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Shock Rifle",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:5fb605f52776bf46b049f108b389762ba10f40557e59a24f91b704e4448e9cd7"
+    },
+    "SIR1136": {
+      "id": "SIR1136",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Dynamo Field",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:a193b6c6ba265073ac690fdc1057a3f4a045f3a17ba997646c98e3c0f3065492"
+    },
+    "SIR1137": {
+      "id": "SIR1137",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Disruptor",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:0427d6137efd6c3b316e894687484291baabadd53a7c5be806c0ea1c57ae5712"
+    },
+    "SIR1138": {
+      "id": "SIR1138",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Pulse Carbine",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:c15db03aa29b8f251ccbbe9c7df2a9fb9ed2be22f1c6312e05e148d2a09fa4bb"
+    },
+    "SIR1139": {
+      "id": "SIR1139",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Sentinel Beam",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:4b973334e3a278b979d5629e45ed9594273df87146a839fb68cca281b98273f7"
+    },
+    "SIR1140": {
+      "id": "SIR1140",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Sentinel Pulse",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:85ce452e28b4d77715dcfb246592807b4179895d7abcd13d78a5e777cdd4703d"
+    },
+    "SIR1141": {
+      "id": "SIR1141",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Infusion Launcher",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:ab6c3648bf36206c65ad60596aa8fd3d7b5773e7aabbdd3beec556407788af40"
+    },
+    "SIR1142": {
+      "id": "SIR1142",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Plasma Grenade",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:2794161342bfbe4c14938708df3a14dd71c278621faf25b1d3db0a8ef11d5159"
+    },
+    "SIR1143": {
+      "id": "SIR1143",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "All classes 149",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:41#scr-atlas/div:0#atlas-shell/div:2#atlas-panel/nav:0#atlas-types/button:0|All classes 149"
+    },
+    "SIR1144": {
+      "id": "SIR1144",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "MJOLNIR Overcharge 35",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:41#scr-atlas/div:0#atlas-shell/div:2#atlas-panel/nav:0#atlas-types/button:1|MJOLNIR Overcharge 35"
+    },
+    "SIR1145": {
+      "id": "SIR1145",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "General-purpose 13",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:41#scr-atlas/div:0#atlas-shell/div:2#atlas-panel/nav:0#atlas-types/button:2|General-purpose 13"
+    },
+    "SIR1146": {
+      "id": "SIR1146",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Plasma 8",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:41#scr-atlas/div:0#atlas-shell/div:2#atlas-panel/nav:0#atlas-types/button:3|Plasma 8"
+    },
+    "SIR1147": {
+      "id": "SIR1147",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Kinetic 7",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:41#scr-atlas/div:0#atlas-shell/div:2#atlas-panel/nav:0#atlas-types/button:4|Kinetic 7"
+    },
+    "SIR1148": {
+      "id": "SIR1148",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Recon 8",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:41#scr-atlas/div:0#atlas-shell/div:2#atlas-panel/nav:0#atlas-types/button:5|Recon 8"
+    },
+    "SIR1149": {
+      "id": "SIR1149",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Arc 8",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:41#scr-atlas/div:0#atlas-shell/div:2#atlas-panel/nav:0#atlas-types/button:6|Arc 8"
+    },
+    "SIR1150": {
+      "id": "SIR1150",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Cryogenic 7",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:41#scr-atlas/div:0#atlas-shell/div:2#atlas-panel/nav:0#atlas-types/button:7|Cryogenic 7"
+    },
+    "SIR1151": {
+      "id": "SIR1151",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "CQB 8",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:41#scr-atlas/div:0#atlas-shell/div:2#atlas-panel/nav:0#atlas-types/button:8|CQB 8"
+    },
+    "SIR1152": {
+      "id": "SIR1152",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Biohazard 7",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:41#scr-atlas/div:0#atlas-shell/div:2#atlas-panel/nav:0#atlas-types/button:9|Biohazard 7"
+    },
+    "SIR1153": {
+      "id": "SIR1153",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Demolition 8",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:41#scr-atlas/div:0#atlas-shell/div:2#atlas-panel/nav:0#atlas-types/button:10|Demolition 8"
+    },
+    "SIR1154": {
+      "id": "SIR1154",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Air support 6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:41#scr-atlas/div:0#atlas-shell/div:2#atlas-panel/nav:0#atlas-types/button:11|Air support 6"
+    },
+    "SIR1155": {
+      "id": "SIR1155",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Signal 10",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:41#scr-atlas/div:0#atlas-shell/div:2#atlas-panel/nav:0#atlas-types/button:12|Signal 10"
+    },
+    "SIR1156": {
+      "id": "SIR1156",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Swarm 6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:41#scr-atlas/div:0#atlas-shell/div:2#atlas-panel/nav:0#atlas-types/button:13|Swarm 6"
+    },
+    "SIR1157": {
+      "id": "SIR1157",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Heavy ordnance 9",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:41#scr-atlas/div:0#atlas-shell/div:2#atlas-panel/nav:0#atlas-types/button:14|Heavy ordnance 9"
+    },
+    "SIR1158": {
+      "id": "SIR1158",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Stealth 8",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:41#scr-atlas/div:0#atlas-shell/div:2#atlas-panel/nav:0#atlas-types/button:15|Stealth 8"
+    },
+    "SIR1159": {
+      "id": "SIR1159",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 16",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:eead43fb4c4e7881922bc798f2e0b4562769fdbbab23acdab8e5d7635b233f16"
+    },
+    "SIR1160": {
+      "id": "SIR1160",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 17",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:369e340df18ff156b81fe7f93a6ce8e722ea0338d1c93d4d703651fe8cf3703f"
+    },
+    "SIR1161": {
+      "id": "SIR1161",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 18",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:e3013e11d691b25096ad7eb15e9808a502bee957ab270f4614a12c10cebe5eeb"
+    },
+    "SIR1162": {
+      "id": "SIR1162",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 19",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:69e9be57c313b9b914642e0fd4b069b141aa41bdcd3b0dbad3aa976abb5dd223"
+    },
+    "SIR1163": {
+      "id": "SIR1163",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 20",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:e1a583582fd6fea33bed8c996521f72f2446a4634efc7609f246bc539fee601d"
+    },
+    "SIR1164": {
+      "id": "SIR1164",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 21",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:3388b56c5870ffe4f867e1bead6678df0e17bf0a1244d2b6ffd5172d4f2a2452"
+    },
+    "SIR1165": {
+      "id": "SIR1165",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 22",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:d228be2fd280cd853830e35db1afef6dd6b1f973136989c336179b8e60280b5d"
+    },
+    "SIR1166": {
+      "id": "SIR1166",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 23",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:975cef49c5fe17458823b96b505fc0060c4786a7d1871d39eecc8dd9e198350c"
+    },
+    "SIR1167": {
+      "id": "SIR1167",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 24",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:088d27a3f2e1d8fa4d261e68f0cc9ac1f46b38ea7064d1c00eb97c5457d7eb0f"
+    },
+    "SIR1168": {
+      "id": "SIR1168",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 25",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:ae17d7a0b64ee49fe61544c108bf0afb761aac079caad4aff5142111ff28d8a1"
+    },
+    "SIR1169": {
+      "id": "SIR1169",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 26",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:46fa5fa104e1fb35befdfd279c25597944da04e5e57a0f9b2fe3a91450734184"
+    },
+    "SIR1170": {
+      "id": "SIR1170",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 27",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:13bbfbbaf2824c3a95203971148727de0175c3f88a7cb6b3700501986a8558a0"
+    },
+    "SIR1171": {
+      "id": "SIR1171",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 28",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:5028a66a6cf1d137748c7358945095c4b952caefb710b05bafbe9af237a42bf0"
+    },
+    "SIR1172": {
+      "id": "SIR1172",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 29",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:6f9bd3b8a90608138ccf467a381b6389aa81421e21a77f714ca48bbe265077b6"
+    },
+    "SIR1173": {
+      "id": "SIR1173",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 30",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:eb7e612ae30a6ee9ab42652b13e539b3c5a2cf50d1b73ca56dc668cbb871af7b"
+    },
+    "SIR1174": {
+      "id": "SIR1174",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Attacker · Biohazard",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "attacker:Biohazard"
+    },
+    "SIR1175": {
+      "id": "SIR1175",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Biohazard → General-purpose · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Biohazard:General-purpose"
+    },
+    "SIR1176": {
+      "id": "SIR1176",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Biohazard → Plasma · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Biohazard:Plasma"
+    },
+    "SIR1177": {
+      "id": "SIR1177",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Biohazard → Kinetic · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Biohazard:Kinetic"
+    },
+    "SIR1178": {
+      "id": "SIR1178",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Biohazard → Arc · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Biohazard:Arc"
+    },
+    "SIR1179": {
+      "id": "SIR1179",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Biohazard → Recon · ×1.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Biohazard:Recon"
+    },
+    "SIR1180": {
+      "id": "SIR1180",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Biohazard → Cryogenic · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Biohazard:Cryogenic"
+    },
+    "SIR1181": {
+      "id": "SIR1181",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Biohazard → CQB · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Biohazard:CQB"
+    },
+    "SIR1182": {
+      "id": "SIR1182",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Biohazard → Biohazard · ×0.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Biohazard:Biohazard"
+    },
+    "SIR1183": {
+      "id": "SIR1183",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Biohazard → Demolition · ×0.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Biohazard:Demolition"
+    },
+    "SIR1184": {
+      "id": "SIR1184",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Biohazard → Air support · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Biohazard:Air support"
+    },
+    "SIR1185": {
+      "id": "SIR1185",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Biohazard → Signal · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Biohazard:Signal"
+    },
+    "SIR1186": {
+      "id": "SIR1186",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Biohazard → Swarm · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Biohazard:Swarm"
+    },
+    "SIR1187": {
+      "id": "SIR1187",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Biohazard → Heavy ordnance · ×0.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Biohazard:Heavy ordnance"
+    },
+    "SIR1188": {
+      "id": "SIR1188",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Biohazard → Stealth · ×0.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Biohazard:Stealth"
+    },
+    "SIR1189": {
+      "id": "SIR1189",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Biohazard → Siege · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Biohazard:Siege"
+    },
+    "SIR1190": {
+      "id": "SIR1190",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Biohazard → Covert · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Biohazard:Covert"
+    },
+    "SIR1191": {
+      "id": "SIR1191",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Biohazard → Armored · ×0.3",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Biohazard:Armored"
+    },
+    "SIR1192": {
+      "id": "SIR1192",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Biohazard → Support · ×1.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Biohazard:Support"
+    },
+    "SIR1193": {
+      "id": "SIR1193",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Attacker · Demolition",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "attacker:Demolition"
+    },
+    "SIR1194": {
+      "id": "SIR1194",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Demolition → General-purpose · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Demolition:General-purpose"
+    },
+    "SIR1195": {
+      "id": "SIR1195",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Demolition → Plasma · ×1.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Demolition:Plasma"
+    },
+    "SIR1196": {
+      "id": "SIR1196",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Demolition → Kinetic · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Demolition:Kinetic"
+    },
+    "SIR1197": {
+      "id": "SIR1197",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Demolition → Arc · ×1.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Demolition:Arc"
+    },
+    "SIR1198": {
+      "id": "SIR1198",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Demolition → Recon · ×0.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Demolition:Recon"
+    },
+    "SIR1199": {
+      "id": "SIR1199",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Demolition → Cryogenic · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Demolition:Cryogenic"
+    },
+    "SIR1200": {
+      "id": "SIR1200",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Demolition → CQB · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Demolition:CQB"
+    },
+    "SIR1201": {
+      "id": "SIR1201",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Demolition → Biohazard · ×1.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Demolition:Biohazard"
+    },
+    "SIR1202": {
+      "id": "SIR1202",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Demolition → Demolition · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Demolition:Demolition"
+    },
+    "SIR1203": {
+      "id": "SIR1203",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Demolition → Air support · ×0.3",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Demolition:Air support"
+    },
+    "SIR1204": {
+      "id": "SIR1204",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Demolition → Signal · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Demolition:Signal"
+    },
+    "SIR1205": {
+      "id": "SIR1205",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Demolition → Swarm · ×0.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Demolition:Swarm"
+    },
+    "SIR1206": {
+      "id": "SIR1206",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Demolition → Heavy ordnance · ×1.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Demolition:Heavy ordnance"
+    },
+    "SIR1207": {
+      "id": "SIR1207",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Demolition → Stealth · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Demolition:Stealth"
+    },
+    "SIR1208": {
+      "id": "SIR1208",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Demolition → Siege · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Demolition:Siege"
+    },
+    "SIR1209": {
+      "id": "SIR1209",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Demolition → Covert · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Demolition:Covert"
+    },
+    "SIR1210": {
+      "id": "SIR1210",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Demolition → Armored · ×1.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Demolition:Armored"
+    },
+    "SIR1211": {
+      "id": "SIR1211",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Demolition → Support · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Demolition:Support"
+    },
+    "SIR1212": {
+      "id": "SIR1212",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Attacker · Air support",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "attacker:Air support"
+    },
+    "SIR1213": {
+      "id": "SIR1213",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Air support → General-purpose · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Air support:General-purpose"
+    },
+    "SIR1214": {
+      "id": "SIR1214",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Air support → Plasma · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Air support:Plasma"
+    },
+    "SIR1215": {
+      "id": "SIR1215",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Air support → Kinetic · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Air support:Kinetic"
+    },
+    "SIR1216": {
+      "id": "SIR1216",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Air support → Arc · ×0.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Air support:Arc"
+    },
+    "SIR1217": {
+      "id": "SIR1217",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Air support → Recon · ×1.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Air support:Recon"
+    },
+    "SIR1218": {
+      "id": "SIR1218",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Air support → Cryogenic · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Air support:Cryogenic"
+    },
+    "SIR1219": {
+      "id": "SIR1219",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Air support → CQB · ×1.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Air support:CQB"
+    },
+    "SIR1220": {
+      "id": "SIR1220",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Air support → Biohazard · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Air support:Biohazard"
+    },
+    "SIR1221": {
+      "id": "SIR1221",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Air support → Demolition · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Air support:Demolition"
+    },
+    "SIR1222": {
+      "id": "SIR1222",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Air support → Air support · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Air support:Air support"
+    },
+    "SIR1223": {
+      "id": "SIR1223",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Air support → Signal · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Air support:Signal"
+    },
+    "SIR1224": {
+      "id": "SIR1224",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Air support → Swarm · ×1.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Air support:Swarm"
+    },
+    "SIR1225": {
+      "id": "SIR1225",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Air support → Heavy ordnance · ×0.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Air support:Heavy ordnance"
+    },
+    "SIR1226": {
+      "id": "SIR1226",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Air support → Stealth · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Air support:Stealth"
+    },
+    "SIR1227": {
+      "id": "SIR1227",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Air support → Siege · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Air support:Siege"
+    },
+    "SIR1228": {
+      "id": "SIR1228",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Air support → Covert · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Air support:Covert"
+    },
+    "SIR1229": {
+      "id": "SIR1229",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Air support → Armored · ×0.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Air support:Armored"
+    },
+    "SIR1230": {
+      "id": "SIR1230",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Air support → Support · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Air support:Support"
+    },
+    "SIR1231": {
+      "id": "SIR1231",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Attacker · Signal",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "attacker:Signal"
+    },
+    "SIR1232": {
+      "id": "SIR1232",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Signal → General-purpose · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Signal:General-purpose"
+    },
+    "SIR1233": {
+      "id": "SIR1233",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Signal → Plasma · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Signal:Plasma"
+    },
+    "SIR1234": {
+      "id": "SIR1234",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Signal → Kinetic · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Signal:Kinetic"
+    },
+    "SIR1235": {
+      "id": "SIR1235",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Signal → Arc · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Signal:Arc"
+    },
+    "SIR1236": {
+      "id": "SIR1236",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Signal → Recon · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Signal:Recon"
+    },
+    "SIR1237": {
+      "id": "SIR1237",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Signal → Cryogenic · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Signal:Cryogenic"
+    },
+    "SIR1238": {
+      "id": "SIR1238",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Signal → CQB · ×1.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Signal:CQB"
+    },
+    "SIR1239": {
+      "id": "SIR1239",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Signal → Biohazard · ×1.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Signal:Biohazard"
+    },
+    "SIR1240": {
+      "id": "SIR1240",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Signal → Demolition · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Signal:Demolition"
+    },
+    "SIR1241": {
+      "id": "SIR1241",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Signal → Air support · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Signal:Air support"
+    },
+    "SIR1242": {
+      "id": "SIR1242",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Signal → Signal · ×0.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Signal:Signal"
+    },
+    "SIR1243": {
+      "id": "SIR1243",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Signal → Swarm · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Signal:Swarm"
+    },
+    "SIR1244": {
+      "id": "SIR1244",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Signal → Heavy ordnance · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Signal:Heavy ordnance"
+    },
+    "SIR1245": {
+      "id": "SIR1245",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Signal → Stealth · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Signal:Stealth"
+    },
+    "SIR1246": {
+      "id": "SIR1246",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Signal → Siege · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Signal:Siege"
+    },
+    "SIR1247": {
+      "id": "SIR1247",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Signal → Covert · ×0.3",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Signal:Covert"
+    },
+    "SIR1248": {
+      "id": "SIR1248",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Signal → Armored · ×0.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Signal:Armored"
+    },
+    "SIR1249": {
+      "id": "SIR1249",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Signal → Support · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Signal:Support"
+    },
+    "SIR1250": {
+      "id": "SIR1250",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Attacker · Swarm",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "attacker:Swarm"
+    },
+    "SIR1251": {
+      "id": "SIR1251",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Swarm → General-purpose · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Swarm:General-purpose"
+    },
+    "SIR1252": {
+      "id": "SIR1252",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Swarm → Plasma · ×0.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Swarm:Plasma"
+    },
+    "SIR1253": {
+      "id": "SIR1253",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Swarm → Kinetic · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Swarm:Kinetic"
+    },
+    "SIR1254": {
+      "id": "SIR1254",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Swarm → Arc · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Swarm:Arc"
+    },
+    "SIR1255": {
+      "id": "SIR1255",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Swarm → Recon · ×1.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Swarm:Recon"
+    },
+    "SIR1256": {
+      "id": "SIR1256",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Swarm → Cryogenic · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Swarm:Cryogenic"
+    },
+    "SIR1257": {
+      "id": "SIR1257",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Swarm → CQB · ×0.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Swarm:CQB"
+    },
+    "SIR1258": {
+      "id": "SIR1258",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Swarm → Biohazard · ×0.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Swarm:Biohazard"
+    },
+    "SIR1259": {
+      "id": "SIR1259",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Swarm → Demolition · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Swarm:Demolition"
+    },
+    "SIR1260": {
+      "id": "SIR1260",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Swarm → Air support · ×0.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Swarm:Air support"
+    },
+    "SIR1261": {
+      "id": "SIR1261",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Swarm → Signal · ×1.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Swarm:Signal"
+    },
+    "SIR1262": {
+      "id": "SIR1262",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Swarm → Swarm · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Swarm:Swarm"
+    },
+    "SIR1263": {
+      "id": "SIR1263",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Swarm → Heavy ordnance · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Swarm:Heavy ordnance"
+    },
+    "SIR1264": {
+      "id": "SIR1264",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Swarm → Stealth · ×0.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Swarm:Stealth"
+    },
+    "SIR1265": {
+      "id": "SIR1265",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Swarm → Siege · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Swarm:Siege"
+    },
+    "SIR1266": {
+      "id": "SIR1266",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Swarm → Covert · ×1.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Swarm:Covert"
+    },
+    "SIR1267": {
+      "id": "SIR1267",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Swarm → Armored · ×0.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Swarm:Armored"
+    },
+    "SIR1268": {
+      "id": "SIR1268",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Swarm → Support · ×0.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Swarm:Support"
+    },
+    "SIR1269": {
+      "id": "SIR1269",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Attacker · Heavy ordnance",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "attacker:Heavy ordnance"
+    },
+    "SIR1270": {
+      "id": "SIR1270",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Heavy ordnance → General-purpose · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Heavy ordnance:General-purpose"
+    },
+    "SIR1271": {
+      "id": "SIR1271",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Heavy ordnance → Plasma · ×1.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Heavy ordnance:Plasma"
+    },
+    "SIR1272": {
+      "id": "SIR1272",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Heavy ordnance → Kinetic · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Heavy ordnance:Kinetic"
+    },
+    "SIR1273": {
+      "id": "SIR1273",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Heavy ordnance → Arc · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Heavy ordnance:Arc"
+    },
+    "SIR1274": {
+      "id": "SIR1274",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Heavy ordnance → Recon · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Heavy ordnance:Recon"
+    },
+    "SIR1275": {
+      "id": "SIR1275",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Heavy ordnance → Cryogenic · ×1.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Heavy ordnance:Cryogenic"
+    },
+    "SIR1276": {
+      "id": "SIR1276",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Heavy ordnance → CQB · ×0.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Heavy ordnance:CQB"
+    },
+    "SIR1277": {
+      "id": "SIR1277",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Heavy ordnance → Biohazard · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Heavy ordnance:Biohazard"
+    },
+    "SIR1278": {
+      "id": "SIR1278",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Heavy ordnance → Demolition · ×0.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Heavy ordnance:Demolition"
+    },
+    "SIR1279": {
+      "id": "SIR1279",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Heavy ordnance → Air support · ×1.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Heavy ordnance:Air support"
+    },
+    "SIR1280": {
+      "id": "SIR1280",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Heavy ordnance → Signal · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Heavy ordnance:Signal"
+    },
+    "SIR1281": {
+      "id": "SIR1281",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Heavy ordnance → Swarm · ×1.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Heavy ordnance:Swarm"
+    },
+    "SIR1282": {
+      "id": "SIR1282",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Heavy ordnance → Heavy ordnance · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Heavy ordnance:Heavy ordnance"
+    },
+    "SIR1283": {
+      "id": "SIR1283",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Heavy ordnance → Stealth · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Heavy ordnance:Stealth"
+    },
+    "SIR1284": {
+      "id": "SIR1284",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Heavy ordnance → Siege · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Heavy ordnance:Siege"
+    },
+    "SIR1285": {
+      "id": "SIR1285",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Heavy ordnance → Covert · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Heavy ordnance:Covert"
+    },
+    "SIR1286": {
+      "id": "SIR1286",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Heavy ordnance → Armored · ×0.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Heavy ordnance:Armored"
+    },
+    "SIR1287": {
+      "id": "SIR1287",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Heavy ordnance → Support · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Heavy ordnance:Support"
+    },
+    "SIR1288": {
+      "id": "SIR1288",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Attacker · Stealth",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "attacker:Stealth"
+    },
+    "SIR1289": {
+      "id": "SIR1289",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Stealth → General-purpose · ×0.3",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Stealth:General-purpose"
+    },
+    "SIR1290": {
+      "id": "SIR1290",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Stealth → Plasma · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Stealth:Plasma"
+    },
+    "SIR1291": {
+      "id": "SIR1291",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Stealth → Kinetic · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Stealth:Kinetic"
+    },
+    "SIR1292": {
+      "id": "SIR1292",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Stealth → Arc · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Stealth:Arc"
+    },
+    "SIR1293": {
+      "id": "SIR1293",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Stealth → Recon · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Stealth:Recon"
+    },
+    "SIR1294": {
+      "id": "SIR1294",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Stealth → Cryogenic · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Stealth:Cryogenic"
+    },
+    "SIR1295": {
+      "id": "SIR1295",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Stealth → CQB · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Stealth:CQB"
+    },
+    "SIR1296": {
+      "id": "SIR1296",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Stealth → Biohazard · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Stealth:Biohazard"
+    },
+    "SIR1297": {
+      "id": "SIR1297",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Stealth → Demolition · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Stealth:Demolition"
+    },
+    "SIR1298": {
+      "id": "SIR1298",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Stealth → Air support · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Stealth:Air support"
+    },
+    "SIR1299": {
+      "id": "SIR1299",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Stealth → Signal · ×1.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Stealth:Signal"
+    },
+    "SIR1300": {
+      "id": "SIR1300",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Stealth → Swarm · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Stealth:Swarm"
+    },
+    "SIR1301": {
+      "id": "SIR1301",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Stealth → Heavy ordnance · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Stealth:Heavy ordnance"
+    },
+    "SIR1302": {
+      "id": "SIR1302",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Stealth → Stealth · ×1.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Stealth:Stealth"
+    },
+    "SIR1303": {
+      "id": "SIR1303",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Stealth → Siege · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Stealth:Siege"
+    },
+    "SIR1304": {
+      "id": "SIR1304",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Stealth → Covert · ×0.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Stealth:Covert"
+    },
+    "SIR1305": {
+      "id": "SIR1305",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Stealth → Armored · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Stealth:Armored"
+    },
+    "SIR1306": {
+      "id": "SIR1306",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Stealth → Support · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Stealth:Support"
+    },
+    "SIR1307": {
+      "id": "SIR1307",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Attacker · Siege",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "attacker:Siege"
+    },
+    "SIR1308": {
+      "id": "SIR1308",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Siege → General-purpose · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Siege:General-purpose"
+    },
+    "SIR1309": {
+      "id": "SIR1309",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Siege → Plasma · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Siege:Plasma"
+    },
+    "SIR1310": {
+      "id": "SIR1310",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Siege → Kinetic · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Siege:Kinetic"
+    },
+    "SIR1311": {
+      "id": "SIR1311",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Siege → Arc · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Siege:Arc"
+    },
+    "SIR1312": {
+      "id": "SIR1312",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Siege → Recon · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Siege:Recon"
+    },
+    "SIR1313": {
+      "id": "SIR1313",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Siege → Cryogenic · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Siege:Cryogenic"
+    },
+    "SIR1314": {
+      "id": "SIR1314",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Siege → CQB · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Siege:CQB"
+    },
+    "SIR1315": {
+      "id": "SIR1315",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Siege → Biohazard · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Siege:Biohazard"
+    },
+    "SIR1316": {
+      "id": "SIR1316",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Siege → Demolition · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Siege:Demolition"
+    },
+    "SIR1317": {
+      "id": "SIR1317",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Siege → Air support · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Siege:Air support"
+    },
+    "SIR1318": {
+      "id": "SIR1318",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Siege → Signal · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Siege:Signal"
+    },
+    "SIR1319": {
+      "id": "SIR1319",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Siege → Swarm · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Siege:Swarm"
+    },
+    "SIR1320": {
+      "id": "SIR1320",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Siege → Heavy ordnance · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Siege:Heavy ordnance"
+    },
+    "SIR1321": {
+      "id": "SIR1321",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Siege → Stealth · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Siege:Stealth"
+    },
+    "SIR1322": {
+      "id": "SIR1322",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Siege → Siege · ×1.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Siege:Siege"
+    },
+    "SIR1323": {
+      "id": "SIR1323",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Siege → Covert · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Siege:Covert"
+    },
+    "SIR1324": {
+      "id": "SIR1324",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Siege → Armored · ×0.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Siege:Armored"
+    },
+    "SIR1325": {
+      "id": "SIR1325",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Siege → Support · ×0.3",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Siege:Support"
+    },
+    "SIR1326": {
+      "id": "SIR1326",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Attacker · Covert",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "attacker:Covert"
+    },
+    "SIR1327": {
+      "id": "SIR1327",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Covert → General-purpose · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Covert:General-purpose"
+    },
+    "SIR1328": {
+      "id": "SIR1328",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Covert → Plasma · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Covert:Plasma"
+    },
+    "SIR1329": {
+      "id": "SIR1329",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Covert → Kinetic · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Covert:Kinetic"
+    },
+    "SIR1330": {
+      "id": "SIR1330",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Covert → Arc · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Covert:Arc"
+    },
+    "SIR1331": {
+      "id": "SIR1331",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Covert → Recon · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Covert:Recon"
+    },
+    "SIR1332": {
+      "id": "SIR1332",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Covert → Cryogenic · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Covert:Cryogenic"
+    },
+    "SIR1333": {
+      "id": "SIR1333",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Covert → CQB · ×0.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Covert:CQB"
+    },
+    "SIR1334": {
+      "id": "SIR1334",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Covert → Biohazard · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Covert:Biohazard"
+    },
+    "SIR1335": {
+      "id": "SIR1335",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Covert → Demolition · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Covert:Demolition"
+    },
+    "SIR1336": {
+      "id": "SIR1336",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Covert → Air support · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Covert:Air support"
+    },
+    "SIR1337": {
+      "id": "SIR1337",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Covert → Signal · ×1.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Covert:Signal"
+    },
+    "SIR1338": {
+      "id": "SIR1338",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Covert → Swarm · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Covert:Swarm"
+    },
+    "SIR1339": {
+      "id": "SIR1339",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Covert → Heavy ordnance · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Covert:Heavy ordnance"
+    },
+    "SIR1340": {
+      "id": "SIR1340",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Covert → Stealth · ×1.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Covert:Stealth"
+    },
+    "SIR1341": {
+      "id": "SIR1341",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Covert → Siege · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Covert:Siege"
+    },
+    "SIR1342": {
+      "id": "SIR1342",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Covert → Covert · ×0.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Covert:Covert"
+    },
+    "SIR1343": {
+      "id": "SIR1343",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Covert → Armored · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Covert:Armored"
+    },
+    "SIR1344": {
+      "id": "SIR1344",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Covert → Support · ×0.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Covert:Support"
+    },
+    "SIR1345": {
+      "id": "SIR1345",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Attacker · Armored",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "attacker:Armored"
+    },
+    "SIR1346": {
+      "id": "SIR1346",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Armored → General-purpose · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Armored:General-purpose"
+    },
+    "SIR1347": {
+      "id": "SIR1347",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Armored → Plasma · ×0.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Armored:Plasma"
+    },
+    "SIR1348": {
+      "id": "SIR1348",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Armored → Kinetic · ×0.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Armored:Kinetic"
+    },
+    "SIR1349": {
+      "id": "SIR1349",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Armored → Arc · ×0.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Armored:Arc"
+    },
+    "SIR1350": {
+      "id": "SIR1350",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Armored → Recon · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Armored:Recon"
+    },
+    "SIR1351": {
+      "id": "SIR1351",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Armored → Cryogenic · ×1.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Armored:Cryogenic"
+    },
+    "SIR1352": {
+      "id": "SIR1352",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Armored → CQB · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Armored:CQB"
+    },
+    "SIR1353": {
+      "id": "SIR1353",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Armored → Biohazard · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Armored:Biohazard"
+    },
+    "SIR1354": {
+      "id": "SIR1354",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Armored → Demolition · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Armored:Demolition"
+    },
+    "SIR1355": {
+      "id": "SIR1355",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Armored → Air support · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Armored:Air support"
+    },
+    "SIR1356": {
+      "id": "SIR1356",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Armored → Signal · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Armored:Signal"
+    },
+    "SIR1357": {
+      "id": "SIR1357",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Armored → Swarm · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Armored:Swarm"
+    },
+    "SIR1358": {
+      "id": "SIR1358",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Armored → Heavy ordnance · ×1.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Armored:Heavy ordnance"
+    },
+    "SIR1359": {
+      "id": "SIR1359",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Armored → Stealth · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Armored:Stealth"
+    },
+    "SIR1360": {
+      "id": "SIR1360",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Armored → Siege · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Armored:Siege"
+    },
+    "SIR1361": {
+      "id": "SIR1361",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Armored → Covert · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Armored:Covert"
+    },
+    "SIR1362": {
+      "id": "SIR1362",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Armored → Armored · ×0.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Armored:Armored"
+    },
+    "SIR1363": {
+      "id": "SIR1363",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Armored → Support · ×1.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Armored:Support"
+    },
+    "SIR1364": {
+      "id": "SIR1364",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Attacker · Support",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "attacker:Support"
+    },
+    "SIR1365": {
+      "id": "SIR1365",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Support → General-purpose · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Support:General-purpose"
+    },
+    "SIR1366": {
+      "id": "SIR1366",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Support → Plasma · ×0.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Support:Plasma"
+    },
+    "SIR1367": {
+      "id": "SIR1367",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Support → Kinetic · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Support:Kinetic"
+    },
+    "SIR1368": {
+      "id": "SIR1368",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Support → Arc · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Support:Arc"
+    },
+    "SIR1369": {
+      "id": "SIR1369",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Support → Recon · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Support:Recon"
+    },
+    "SIR1370": {
+      "id": "SIR1370",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Support → Cryogenic · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Support:Cryogenic"
+    },
+    "SIR1371": {
+      "id": "SIR1371",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Support → CQB · ×1.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Support:CQB"
+    },
+    "SIR1372": {
+      "id": "SIR1372",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Support → Biohazard · ×0.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Support:Biohazard"
+    },
+    "SIR1373": {
+      "id": "SIR1373",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Support → Demolition · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Support:Demolition"
+    },
+    "SIR1374": {
+      "id": "SIR1374",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Support → Air support · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Support:Air support"
+    },
+    "SIR1375": {
+      "id": "SIR1375",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Support → Signal · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Support:Signal"
+    },
+    "SIR1376": {
+      "id": "SIR1376",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Support → Swarm · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Support:Swarm"
+    },
+    "SIR1377": {
+      "id": "SIR1377",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Support → Heavy ordnance · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Support:Heavy ordnance"
+    },
+    "SIR1378": {
+      "id": "SIR1378",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Support → Stealth · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Support:Stealth"
+    },
+    "SIR1379": {
+      "id": "SIR1379",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Support → Siege · ×1.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Support:Siege"
+    },
+    "SIR1380": {
+      "id": "SIR1380",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Support → Covert · ×1.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Support:Covert"
+    },
+    "SIR1381": {
+      "id": "SIR1381",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Support → Armored · ×0.6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Support:Armored"
+    },
+    "SIR1382": {
+      "id": "SIR1382",
+      "screen": "SIR542",
+      "kind": "element",
+      "title": "Support → Support · ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "matrix:Support:Support"
+    },
+    "SIR1383": {
+      "id": "SIR1383",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Weapons",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:btn-partner-moves"
+    },
+    "SIR1384": {
+      "id": "SIR1384",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Run history",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:history-entry"
+    },
+    "SIR1385": {
+      "id": "SIR1385",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Play Enter the field",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:0/div:1/div:1/div:0/button:0|Play Enter the field"
+    },
+    "SIR1386": {
+      "id": "SIR1386",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Co-op Sign in with Google to create or join a private co-op room.",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:0/div:1/div:1/div:1/button:1|Co-op Sign in with Google to create or join a private co-op room."
+    },
+    "SIR1387": {
+      "id": "SIR1387",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Endless Waves until you fall",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:0/div:1/div:2/button:2|Endless Waves until you fall"
+    },
+    "SIR1388": {
+      "id": "SIR1388",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Armory 1 / 1001",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:1/div:1/button:0|Armory 1 / 1001"
+    },
+    "SIR1389": {
+      "id": "SIR1389",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Armor upgrades Upgrade all Spartan armor",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:1/div:1/button:1|Armor upgrades Upgrade all Spartan armor"
+    },
+    "SIR1390": {
+      "id": "SIR1390",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Armory lab Make every run stronger",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:1/div:1/button:2|Armory lab Make every run stronger"
+    },
+    "SIR1391": {
+      "id": "SIR1391",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Cryo recovery Recover equipment by defeating enemies",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:1/div:1/button:3|Cryo recovery Recover equipment by defeating enemies"
+    },
+    "SIR1392": {
+      "id": "SIR1392",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Social Friends, chat, Discord",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:social-entry"
+    },
+    "SIR1393": {
+      "id": "SIR1393",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Requisition 9 missions · equipment and service variants",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:2/div:1/button:1|Requisition 9 missions · equipment and service variants"
+    },
+    "SIR1394": {
+      "id": "SIR1394",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Field atlas Intelligence, weapons and maps",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:2/div:1/button:5|Field atlas Intelligence, weapons and maps"
+    },
+    "SIR1395": {
+      "id": "SIR1395",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Field manual Game guide",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:2/div:1/button:6|Field manual Game guide"
+    },
+    "SIR1396": {
+      "id": "SIR1396",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Equipment storage Manage your collection",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:2/div:1/button:7|Equipment storage Manage your collection"
+    },
+    "SIR1397": {
+      "id": "SIR1397",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Missions Missions, achievements and profile",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:2/div:1/button:8|Missions Missions, achievements and profile"
+    },
+    "SIR1398": {
+      "id": "SIR1398",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Field collection Frames, titles and gear",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:2/div:1/button:9|Field collection Frames, titles and gear"
+    },
+    "SIR1399": {
+      "id": "SIR1399",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Configurations, modules and permanent unlocks",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:mega-menu-entry"
+    },
+    "SIR1400": {
+      "id": "SIR1400",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Daily gift",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:daily-gift"
+    },
+    "SIR1401": {
+      "id": "SIR1401",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "What’s new",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-news"
+    },
+    "SIR1402": {
+      "id": "SIR1402",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Sound",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-sound"
+    },
+    "SIR1403": {
+      "id": "SIR1403",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Fullscreen",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-full"
+    },
+    "SIR1404": {
+      "id": "SIR1404",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Community service",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-discord"
+    },
+    "SIR1405": {
+      "id": "SIR1405",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "About & credits",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-contact"
+    },
+    "SIR1406": {
+      "id": "SIR1406",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Settings",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-settings"
+    },
+    "SIR1407": {
+      "id": "SIR1407",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Return to sign-in",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-logout"
+    },
+    "SIR1408": {
+      "id": "SIR1408",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Legal notice",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:a:body:1/div:11#credits-line/a:2|Legal notice"
+    },
+    "SIR1409": {
+      "id": "SIR1409",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Language · ES Español",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "language-option:ES"
+    },
+    "SIR1410": {
+      "id": "SIR1410",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Language · PT Português (Brasil)",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "language-option:PT"
+    },
+    "SIR1411": {
+      "id": "SIR1411",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Language · RU Русский",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "language-option:RU"
+    },
+    "SIR1412": {
+      "id": "SIR1412",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Language · FR Français",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "language-option:FR"
+    },
+    "SIR1413": {
+      "id": "SIR1413",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Language · DE Deutsch",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "language-option:DE"
+    },
+    "SIR1414": {
+      "id": "SIR1414",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Language · ZH 简体中文",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "language-option:ZH"
+    },
+    "SIR1415": {
+      "id": "SIR1415",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Language · ZH-T 繁體中文",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "language-option:ZH-T"
+    },
+    "SIR1416": {
+      "id": "SIR1416",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Language · JA 日本語",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "language-option:JA"
+    },
+    "SIR1417": {
+      "id": "SIR1417",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Language · TR Türkçe",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "language-option:TR"
+    },
+    "SIR1418": {
+      "id": "SIR1418",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Language · IT Italiano",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "language-option:IT"
+    },
+    "SIR1419": {
+      "id": "SIR1419",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Language · VI Tiếng Việt",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "language-option:VI"
+    },
+    "SR365": {
+      "id": "SR365",
+      "screen": "SR263",
+      "kind": "element",
+      "title": "Forerunner Outpost Mission 1 Survive the Covenant at the Forerunner ruins. Best le…",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:42#scr-regions/div:0/div:2#regions-grid/button:0|Forerunner Outpost Mission 1 Survive the Covenant at the Forerunner ruins. Best le…"
+    },
+    "SR366": {
+      "id": "SR366",
+      "screen": "SR263",
+      "kind": "element",
+      "title": "Installation 04 Mission 2 Reconnaissance mission Best level: 0",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:42#scr-regions/div:0/div:2#regions-grid/button:1|Installation 04 Mission 2 Reconnaissance mission Best level: 0"
+    },
+    "SR367": {
+      "id": "SR367",
+      "screen": "SR263",
+      "kind": "element",
+      "title": "Reach Mission 3 Frontier defense Reach level 21 in Installation 04",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:42#scr-regions/div:0/div:2#regions-grid/button:2|Reach Mission 3 Frontier defense Reach level 21 in Installation 04"
+    },
+    "SR368": {
+      "id": "SR368",
+      "screen": "SR263",
+      "kind": "element",
+      "title": "Silent Cartographer Mission 4 Coastal assault Reach level 23 in Reach",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:42#scr-regions/div:0/div:2#regions-grid/button:3|Silent Cartographer Mission 4 Coastal assault Reach level 23 in Reach"
+    },
+    "SR369": {
+      "id": "SR369",
+      "screen": "SR263",
+      "kind": "element",
+      "title": "New Mombasa Mission 5 Urban operations Reach level 25 in Silent Cartographer",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:42#scr-regions/div:0/div:2#regions-grid/button:4|New Mombasa Mission 5 Urban operations Reach level 25 in Silent Cartographer"
+    },
+    "SR370": {
+      "id": "SR370",
+      "screen": "SR263",
+      "kind": "element",
+      "title": "High Charity Mission 6 Enemy capital Reach level 26 in New Mombasa",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:42#scr-regions/div:0/div:2#regions-grid/button:5|High Charity Mission 6 Enemy capital Reach level 26 in New Mombasa"
+    },
+    "AAP1657": {
+      "id": "AAP1657",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · New Mombasa 001",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:New Mombasa:1"
+    },
+    "AAP1658": {
+      "id": "AAP1658",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · New Mombasa 002",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:New Mombasa:2"
+    },
+    "AAP1659": {
+      "id": "AAP1659",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · New Mombasa 003",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:New Mombasa:3"
+    },
+    "AAP1660": {
+      "id": "AAP1660",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · New Mombasa 004",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:New Mombasa:4"
+    },
+    "AAP1661": {
+      "id": "AAP1661",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Spartan Mark VI · New Mombasa 005",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:New Mombasa:5"
+    },
+    "AAP1662": {
+      "id": "AAP1662",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · New Mombasa 006",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:New Mombasa:6"
+    },
+    "SIR1420": {
+      "id": "SIR1420",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Play",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:0/div:1/div:1/div:0/button:0|Play"
+    },
+    "SIR1421": {
+      "id": "SIR1421",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Co-op",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:0/div:1/div:1/div:1/button:1|Co-op"
+    },
+    "SIR1422": {
+      "id": "SIR1422",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Armory",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:1/div:1/button:0|Armory"
+    },
+    "SIR1423": {
+      "id": "SIR1423",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Armor upgrades",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:1/div:1/button:1|Armor upgrades"
+    },
+    "SIR1424": {
+      "id": "SIR1424",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Armory lab",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:1/div:1/button:2|Armory lab"
+    },
+    "SIR1425": {
+      "id": "SIR1425",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Cryo recovery",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:1/div:1/button:3|Cryo recovery"
+    },
+    "SIR1426": {
+      "id": "SIR1426",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Field manual",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:2/div:1/button:6|Field manual"
+    },
+    "SIR1427": {
+      "id": "SIR1427",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Equipment storage",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:2/div:1/button:7|Equipment storage"
+    },
+    "SIR1428": {
+      "id": "SIR1428",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Field collection",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:2/div:1/button:9|Field collection"
     }
   }
 }

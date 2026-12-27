@@ -11,14 +11,16 @@ export function resolveRelease(index,id,seen=new Set()){
  const verified=new Set(source.revalidatedScreens||[]);
  for(const id of Object.keys(inherited))if(!(id in changed)&&!verified.has(id))throw Error('Unverified capture reuse '+id);
  const captureViews={};for(const [id,views] of Object.entries(base.captureViews||{}))if(id in inherited&&!(id in changed))captureViews[id]=views;
- return {...base,...source,sourceCommit:source.sourceCommit,commitTime:source.commitTime,captures:{...inherited,...changed},captureViews:{...captureViews,...source.captureViews},inheritedScreens:Object.keys(inherited).filter(id=>!(id in changed))};
+ const fullViews={};for(const [id,views] of Object.entries(base.fullViews||{}))if(id in inherited&&!(id in changed))fullViews[id]=views;
+ const profileViews={};for(const [mode,views] of Object.entries(base.profileViews||{}))for(const [id,view] of Object.entries(views))if(id in inherited&&!(id in changed))(profileViews[mode]??={})[id]=view;for(const [mode,views] of Object.entries(source.profileViews||{}))profileViews[mode]={...profileViews[mode],...views};
+ return {...base,...source,sourceCommit:source.sourceCommit,commitTime:source.commitTime,captures:{...inherited,...changed},captureViews:{...captureViews,...source.captureViews},fullViews:{...fullViews,...source.fullViews},profileViews,inheritedScreens:Object.keys(inherited).filter(id=>!(id in changed))};
 }
 export function adaptCatalog(catalog,index){
  const sections=catalog.chapters.map(ch=>({...ch,groups:ch.screens.map(id=>{
   const s=catalog.screens[id];return{id,name:[s.name,s.variant].filter(Boolean).join(' · '),short:s.indexLabel,screen:s,terms:s.references.map(r=>catalog.references[r])};
  })}));
  const sets=index.sets.map(raw=>{
-  const b=resolveRelease(index,raw.id),menuImages={},captureViews={},fullViews={};
+  const b=resolveRelease(index,raw.id),menuImages={},captureViews={},fullViews={},profileViews={};
   for(const [id,cid] of Object.entries(b.captures)){
    const screen=catalog.screens[id];
    const make=(captureId,label='')=>{const capture=index.captures[captureId];if(!capture||capture.screen!==id||!screen)throw Error('Capture/screen mismatch '+id);
@@ -28,9 +30,9 @@ export function adaptCatalog(catalog,index){
    if(variants.length){const ids=new Set(captureViews[id].flatMap(a=>Object.keys(a.termOverrides)));for(const a of captureViews[id]){a.hideTerms=screen.references.filter(r=>!ids.has(r));a.termOverrides={...a.termOverrides};for(const r of ids)if(!(r in a.termOverrides))a.termOverrides[r]={verified:false,bounds:null,point:null,geometryEvidence:'Measured in another actual capture view only.'};if(a.order)a.order=[...a.order,...[...ids].filter(r=>!a.order.includes(r))];}}
    if(captureViews[id][0].captureId!==cid)throw Error('Default capture must be first '+id);
    menuImages[id]=captureViews[id][0];
-   const full=b.fullViews?.[id]||[];fullViews[id]=full.length?full.map(v=>make(v.id,v.label)):[...captureViews[id]];
+   const full=b.fullViews?.[id]||[];fullViews[id]=full.length?full.map(v=>make(v.id,v.label)):[...captureViews[id]];for(const [mode,profiles] of Object.entries(b.profileViews||{})){const rec=profiles[id];if(rec)(profileViews[mode]??={})[id]=make(rec.id,rec.label)}
   }
-  return {...b,images:{},menuImages,captureViews,fullViews};
+  return {...b,images:{},menuImages,captureViews,fullViews,profileViews};
  });
  return {...index,sections,sets};
 }
