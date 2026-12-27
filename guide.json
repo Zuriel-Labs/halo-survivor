@@ -15103,7 +15103,8 @@
         "CO055": "CAP-e9eb18469a72713873cf84b7"
       },
       "releaseNotes": [
-        "The co-op lobby and results can copy a privacy-safe diagnostic report. It retains connection stages, HTTP status and closed-vocabulary reasons, not room codes, account IDs, tokens, URLs or personal data. This historical screen uses an isolated synthetic account; the later 0.3.23 release adds explicit distinct-account guidance."
+        "The co-op lobby and results can copy a privacy-safe diagnostic report. It retains connection stages, HTTP status and closed-vocabulary reasons, not room codes, account IDs, tokens, URLs or personal data.",
+        "This historical screen uses an isolated synthetic account; the later 0.3.23 release adds explicit distinct-account guidance."
       ]
     },
     {
@@ -15193,7 +15194,8 @@
         "SR188": "CAP-00d22a7afb655c764c53a4c4"
       },
       "releaseNotes": [
-        "Four choices per page keep mission rewards usable on keyboard, touch and controller. Historical screens still contain the older info buttons and simultaneous hints; later versions refine these."
+        "Four choices per page keep mission rewards usable on keyboard, touch and controller.",
+        "Historical screens still contain the older info buttons and simultaneous hints; later versions refine these."
       ]
     },
     {
@@ -15306,7 +15308,9 @@
         "RT130": "CAP-1c35d19de0df71021665b6c6"
       },
       "releaseNotes": [
-        "Actual isolated browser screenshots of the new UNSC requisition terminal. The complete and mid-reveal examples use synthetic guest/account data only. The result mechanics, costs and odds were unchanged. Earlier version captures remain separately selectable."
+        "Actual isolated browser screenshots of the new UNSC requisition terminal. The complete and mid-reveal examples use synthetic guest/account data only.",
+        "The result mechanics, costs and odds were unchanged.",
+        "Earlier version captures remain separately selectable."
       ]
     },
     {
@@ -15420,7 +15424,8 @@
         "BH236": "CAP-929f8c871ab5881958bf17e1"
       },
       "releaseNotes": [
-        "Historical Production reference. Full Production 0.3.6 reference, exact isolated guest captures. Select Canary 0.3.7 for corrected Armor Upgrades or Canary 0.3.8 for co-op; PvP is disabled in 0.3.8."
+        "Historical Production reference. Full Production 0.3.6 reference, exact isolated guest captures.",
+        "Select Canary 0.3.7 for corrected Armor Upgrades or Canary 0.3.8 for co-op; PvP is disabled in 0.3.8."
       ]
     },
     {
@@ -15589,7 +15594,8 @@
         "SIR153": "CAP-3b165ccb9ea3614142e8c6ac"
       },
       "releaseNotes": [
-        "Canary archive: all screenshots are from the verified 0.3.2 build with isolated guest data. The current release has a Halo-only Command Deck footer."
+        "Canary archive: all screenshots are from the verified 0.3.2 build with isolated guest data.",
+        "The current release has a Halo-only Command Deck footer."
       ]
     },
     {
@@ -15616,7 +15622,8 @@
         "SR219": "CAP-032488afbb445b24d61db2d7"
       },
       "releaseNotes": [
-        "Canary archive: all images are from the verified 0.3.1 build with isolated guest data. Earlier controls may differ from the current Canary."
+        "Canary archive: all images are from the verified 0.3.1 build with isolated guest data.",
+        "Earlier controls may differ from the current Canary."
       ]
     },
     {
@@ -15643,7 +15650,8 @@
         "SR219": "CAP-81d31136addc0c2bfcadab22"
       },
       "releaseNotes": [
-        "Production archive: captures show the verified 0.3.0 interface. Some agreed labels and controls differ from newer Canary builds; version-specific screenshots are kept separate."
+        "Production archive: captures show the verified 0.3.0 interface.",
+        "Some agreed labels and controls differ from newer Canary builds; version-specific screenshots are kept separate."
       ]
     }
   ],
@@ -277183,7 +277191,7 @@
       1180
     ]
   },
-  "guideVersion": "0.3.33",
+  "guideVersion": "0.3.34",
   "viewportProfiles": {
     "Full": {
       "description": "Complete verified native view or sequential native scroll pages; default."
