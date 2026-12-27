@@ -52,7 +52,7 @@ async function check(locale,mode,viewport,v2,snap=false){
   assert.ok((await cards.nth(0).getAttribute('aria-label')).includes(await p.evaluate(()=>G.L('first.crack','01',0,2))));
   await cards.nth(0).click();
   assert.equal(await cards.nth(0).locator('.halo-cryo-actor').count(),0);
-  assert.ok((await cards.nth(0).locator('.halo-cryo-frame').getAttribute('src')).endsWith('pod-2.png'));
+  assert.ok((await cards.nth(0).locator('.halo-cryo-frame').getAttribute('src')).endsWith('pod-2-silhouette.png'));
   assert.ok((await cards.nth(0).getAttribute('aria-label')).includes(await p.evaluate(()=>G.L('first.crack','01',1,2))));
   await cards.nth(0).click();
   assert.ok((await cards.nth(0).locator('.halo-cryo-frame').getAttribute('src')).endsWith('pod-4.png'));
@@ -111,7 +111,7 @@ async function legacy(){
   const state=await p.evaluate(()=>G.DB.save.firstPartner);
   assert.deepEqual(state.ids,original.ids);assert.deepEqual(state.cracks,[0,1,1,1,1,2]);assert.equal(state.tapGoal,2);assert.equal(state.selected,5);
   const cards=p.locator('.first-egg');assert.equal(await cards.nth(5).locator('.halo-cryo-selected-actor').count(),1);
-  for(let i=1;i<=4;i++){assert.ok((await cards.nth(i).locator('.halo-cryo-frame').getAttribute('src')).endsWith('pod-2.png'));assert.equal(await cards.nth(i).locator('.halo-cryo-actor').count(),0);}
+  for(let i=1;i<=4;i++){assert.ok((await cards.nth(i).locator('.halo-cryo-frame').getAttribute('src')).endsWith('pod-2-silhouette.png'));assert.equal(await cards.nth(i).locator('.halo-cryo-actor').count(),0);}
   await cards.nth(3).click();assert.equal(await cards.nth(3).locator('.halo-cryo-actor').count(),1);
   assert.equal(await p.evaluate(()=>G.DB.save.firstPartner.selected),5);
   await p.click('#first-confirm');await p.locator('#scr-menu').waitFor({state:'visible'});

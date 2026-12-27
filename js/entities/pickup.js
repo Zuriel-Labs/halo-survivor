@@ -5,7 +5,7 @@
 G.PickupGlow = (() => {
   const colors = Object.freeze({
     xp:'#67eaff', xpBig:'#ffe39a', coin:'#ffbd68', heal:'#7bffae', magnet:'#ff9bdf',
-    bomb:'#ff9b69', ticket:'#e8d077', ticket10:'#d5adff', item:'#ffe27b', egg:'#bcb6ff', vault:'#ffe27b'
+    bomb:'#ff9b69', ticket:'#d5adff', ticket10:'#d5adff', item:'#ffe27b', egg:'#bcb6ff', vault:'#ffe27b'
   });
   const atlas = new WeakMap(), placeholder = new Map(), PAD = 14;
 
@@ -97,7 +97,7 @@ G.Pickups = (() => {
     magnet:{ color: '#ff9ed8', glow: '#b03d84', r: 6.5 },
     bomb:  { color: '#ff7b3d', glow: '#b03d10', r: 6.5 },
     coin:  { color: '#ffd23f', glow: '#b8860b', r: 5.5 },
-    ticket:   { color: '#ffd23f', glow: '#c08a10', r: 7 },
+    ticket:   { color: '#c47bff', glow: '#8a3fd0', r: 7 },
     ticket10: { color: '#c47bff', glow: '#8a3fd0', r: 8 },
     item:     { color: '#ffd23f', glow: '#c08a10', r: 9 }       // The pickup value contains the item ID.
   };

@@ -45,8 +45,9 @@ G.UI = (() => {
   function refreshCoins() {
     const s = G.DB.save;
     $('coins').textContent = s ? s.coins.toLocaleString(G.I18n.locale()) : '0';
+    $('coins').parentElement.setAttribute('aria-label',G.L('end.dust')+': '+$('coins').textContent);
     const t = (s && s.tickets) || { t1: 0, t10: 0 };
-    $('tickets-pill').innerHTML = `${G.Icons.html('ticket', 18)} ${t.t1} &nbsp;${G.Icons.html('ticket10', 18)} ${t.t10}`;
+    $('tickets-pill').innerHTML = `${G.Gacha.walletHTML(t)}`;
     // Sync indicator: green means saved remotely, yellow means saving,
     // red means offline; save locally and upload after reconnection.
     const st = G.DB.guest ? 'guest' : G.DB.syncState;

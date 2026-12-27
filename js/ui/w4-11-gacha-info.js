@@ -123,10 +123,6 @@ G.GachaInfo = (() => {
       row.style.color = G.Gacha.RARITY_COLOR[rarity]; row.textContent = '★'.repeat(rarity) + ' ' + G.Gacha.RARITY_NAME[rarity] + ' · ' + fmt(rate) + '%'; panel.append(row);
     }
     line(G.L('gacha.info.pity', fmt(Math.max(...G.Gacha.RATES.map(([r]) => r))), fmt(G.Gacha.PITY_5)));
-    line(G.L('gacha.info.fresh', fmt(G.Gacha.FRESH_PITY)));
-    line(G.L('gacha.info.target', fmt(G.Gacha.TARGET_PITY)));
-    line(G.L('gacha.info.shiny', fmt(G.Gacha.SHINY_RATE * 100), fmt(1 / G.Gacha.SHINY_RATE)));
-    line(G.L('gacha.info.priority'));
   }
 
   /* The limited pool keeps the ordinary odds per rarity and adds how much of each rarity the player owns. */

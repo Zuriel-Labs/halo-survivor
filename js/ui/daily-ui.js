@@ -24,7 +24,7 @@ G.DailyUI = (() => {
     // stays in the title and the accessible name.
     const key = !navigator.locks?.request ? 'gift.unavailable' : used ? 'gift.tomorrow' : 'gift.claim', full = G.L(key, remaining);
     const caption = key === 'gift.claim' ? G.L('gacha.free') : key === 'gift.tomorrow' ? remaining : '–';
-    const html = `<span class="dg-ico">${G.Icons.html('ticket10', 20)}</span><span class="dg-cap">${esc(caption)}</span>`;
+    const html = `<span class="dg-ico">${G.Icons.html('voucher', 20)}</span><span class="dg-cap">${esc(caption)}</span>`;
     if (gift.dataset.html !== html) { gift.innerHTML = html; gift.dataset.html = html; }
     gift.title = full; gift.setAttribute('aria-label', full);
     gift.classList.toggle('ready', key === 'gift.claim');

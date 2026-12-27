@@ -272,8 +272,8 @@ G.RunUI = (() => {
     const tk = Object.entries(r.tkSrc || {}).filter(([, v]) => v.t1 || v.t10);
     if (G.PROTO.gacha && !r.noRewards) {   // T114: Endless tickets stay in the run and are never credited
       // Tickets by source and the run cap (G.TICKETS.capT1 / capT10); missions and achievements are not counted.
-      const amt = v => [v.t1 ? `${G.Icons.html('ticket', 14)} +${v.t1}` : '', v.t10 ? `${G.Icons.html('ticket10', 14)} +${v.t10}` : ''].filter(Boolean).join(' ');
-      const T = G.TICKETS, cap = `<div class="oe-line oe-total"><span>${G.L('end.tkCap')}</span><b>${G.Icons.html('ticket', 14)} ${r.t1 || 0}/${T.capT1} · ${G.Icons.html('ticket10', 14)} ${r.t10 || 0}/${T.capT10}</b></div>`;
+      const amt = v => `${G.Icons.html('voucher', 14)} +${G.Gacha.voucherCount(v)}`;
+      const T = G.TICKETS, cap = `<div class="oe-line oe-total"><span>${G.L('end.tkCap')}</span><b>${G.Icons.html('voucher', 14)} ${G.Gacha.voucherCount(r)}/${T.capT1+10*T.capT10}</b></div>`;
       out.push(sec(G.L('end.tickets'), tk.map(([k, v]) => `<div class="oe-line"><span>${G.L('end.tk.' + k)}</span><b>${amt(v)}</b></div>`).join('') + cap));
     }
     const ids = Object.keys(r.items || {});
@@ -339,7 +339,7 @@ G.RunUI = (() => {
     clearTimeout(overKeyTimer);
     if (overKeyListener) removeEventListener('keydown', overKeyListener, true);
     $('over-title').textContent = r.dead ? G.L('ui.974105d34c') : G.L('ui.5082ab0c35');
-    $('over-stats').innerHTML = G.L('ui.8d9ad43de7', G.U.mmss(r.time), r.level, r.kills, r.bosses, r.judge ? G.L('ui.aecb973bbe', G.U.mmss(r.judge.time), r.judge.bosses, r.judge.bosses === 1 ? G.L('run.legend') : G.L('run.legends')) : '', r.coins, r.breakdown, G.PROTO.gacha && !r.noRewards && (r.t1 || r.t10) ? G.L('ui.628a676818', r.t1 ? G.Icons.html('ticket', 22) + ' +' + r.t1 + ' ' : '', r.t10 ? G.Icons.html('ticket10', 22) + ' +' + r.t10 + ' ×10' : '') : '', r.moves.map(m => G.L('ui.4294339de6', G.Icons.html(G.HaloArsenal?.key(m.id,m.evolved) || (m.megaSignature ? 'type:' + m.type : 'move:' + m.id), 16), m.name, m.lvl)).join(' · ') || '—', r.caught && r.caught.length ? G.L('ui.0c2bc6ae49', G.Icons.html('shiny', 12)) : '', r.record ? G.L('ui.175ab7f201') : '', '');
+    $('over-stats').innerHTML = G.L('ui.8d9ad43de7', G.U.mmss(r.time), r.level, r.kills, r.bosses, r.judge ? G.L('ui.aecb973bbe', G.U.mmss(r.judge.time), r.judge.bosses, r.judge.bosses === 1 ? G.L('run.legend') : G.L('run.legends')) : '', r.coins, r.breakdown, G.PROTO.gacha && !r.noRewards && (r.t1 || r.t10) ? G.L('ui.628a676818', G.Icons.html('voucher',22)+' +'+G.Gacha.voucherCount(r), '') : '', r.moves.map(m => G.L('ui.4294339de6', G.Icons.html(G.HaloArsenal?.key(m.id,m.evolved) || (m.megaSignature ? 'type:' + m.type : 'move:' + m.id), 16), m.name, m.lvl)).join(' · ') || '—', r.caught && r.caught.length ? G.L('ui.0c2bc6ae49', G.Icons.html('shiny', 12)) : '', r.record ? G.L('ui.175ab7f201') : '', '');
     // T114: a run that credits nothing (Endless) shows no "earned" row: its dust/coins row would read +0 next to the run's real numbers.
     if (r.noRewards) $('over-stats').querySelector('b.gold')?.parentElement?.remove();
     // An ordinary run that reached the time limit finished, it did not stop short.

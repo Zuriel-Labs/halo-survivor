@@ -316,3 +316,8 @@ body[data-input-guide="controller"] .halo-paged>.card[data-halo-page-dir]::after
 body[data-input-guide="controller"] .halo-key-guide,body[data-input-guide="touch"] .halo-key-guide{display:none!important}
 body[data-input-guide="controller"] :is(#cards,#pick-cards,#item-cards,#bond-cards).halo-paged>.card>.key,
 body[data-input-guide="touch"] :is(#cards,#pick-cards,#item-cards,#bond-cards).halo-paged>.card>.key{display:none!important}
+
+/* Issue #5: UNSC activation briefing; localized two-line instructions. */
+#first-ready .halo-activation-heading{font-family:inherit;font-size:clamp(1.4rem,4.3vw,2.6rem);font-weight:900;letter-spacing:.13em;line-height:1.12;color:#8deaf0;text-shadow:0 0 12px #399ba455;margin:0 auto 16px;max-width:100%;overflow-wrap:anywhere}
+#first-ready .halo-activation-copy{white-space:pre-line;line-height:1.55}
+@media(max-height:520px){#first-ready .halo-activation-heading{font-size:clamp(1.25rem,3vw,2rem);margin-bottom:9px}}

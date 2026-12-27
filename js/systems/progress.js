@@ -171,8 +171,7 @@ G.Progress = (() => {
 
   function rewardText(r) {
     const p = [];
-    if (r.t10) p.push(G.Icons.html('ticket10', 12) + ' ' + r.t10 + ' ×10');
-    if (r.t1) p.push(G.Icons.html('ticket', 12) + ' ' + r.t1);
+    if(G.Gacha.voucherCount(r))p.push(G.Icons.html('voucher',12)+' '+G.Gacha.voucherCount(r));
     if (r.coins) p.push('<span class="coin"></span> ' + r.coins);
     if (r.dust) p.push('<span class="dust-ic"></span> ' + r.dust);
     return p.join(' &nbsp;');

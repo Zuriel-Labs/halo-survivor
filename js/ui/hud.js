@@ -554,11 +554,6 @@ G.HUD = (() => {
   }
 
   // 12 px wave mark drawn in 2 px blocks.
-  const WAVE = ['..##..', '.#..#.', '#..##.', '#.#...', '##..##', '######'];
-  function waveIcon(ctx, x, y) {
-    WAVE.forEach((row, r) => { for (let c = 0; c < 6; c++) if (row[c] === '#') { ctx.fillStyle = r < 2 ? C.white : C.wave; ctx.fillRect(x + c * 2, y + r * 2, 2, 2); } });
-  }
-
   /* Timer in a pixel-corner plaque, then region, defeated and coins as icons. Patch 1.1 adds the Poké Ball price on the next 14 px.
      bandRight (null when the unified flag is off, js/ui/hud-band.js): the unified top band places the same plaque, centred
      between the HP/level panel and the band's right limit, or on the free line under the top-left block when the room is
@@ -575,9 +570,8 @@ G.HUD = (() => {
     if (G.UI_V2_ENABLED === true) v2Plate(ctx, x, y, pw, 28, 10);
     else plaque(ctx, x, y, pw, 28, 'rgba(27,42,107,.8)');
     lay.clockX = x; lay.clockRight = x + pw; lay.clock = { x, y, w: pw, h: 28, own: !!(band && band.own) };
-    waveIcon(ctx, x + 7, y + 8);
-    ctx.textAlign = 'left'; ctx.fillStyle = C.white;
-    ctx.fillText(t, x + 23, y + 23);
+    ctx.textAlign = 'center'; ctx.fillStyle = C.white;
+    ctx.fillText(t, x + pw / 2, y + 23);
 
     // Region · star kills · coin coins, centred as one line. On its own line the plaque is below the panel, so the line
     // keeps clear of the screen insets only; beside the panel it keeps clear of the health numbers as before.
@@ -905,7 +899,8 @@ G.HUD = (() => {
       ctx.beginPath(); ctx.arc(x, y, r - 4, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * progress);
       ctx.strokeStyle = C.yellow; ctx.lineWidth = 4; ctx.stroke();
       ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.font = F(800, 27);
-      ctx.fillText(ready ? '»' : pl.dashCd.toFixed(1), x, y + 1);
+      if(ready)G.Icons.draw(ctx,'thruster-boot',x-23,y-28,46);
+      else ctx.fillText(pl.dashCd.toFixed(1), x, y + 1);
       ctx.font = F(700, 12); ctx.fillText(G.InputHints?.label('dash',G.L('hud.space'),G.L('ui.68592184c0'))||G.L('hud.space'), x, y + 23);
       ctx.restore();
       G.Touch.addButton(x - r, y - r, r * 2, r * 2, () => pl.dash());
@@ -920,7 +915,8 @@ G.HUD = (() => {
     ctx.beginPath();ctx.arc(dashX,dashY,dashR,-Math.PI/2,-Math.PI/2+Math.PI*2*(1-pl.dashCd/G.DASH.cd));
     ctx.strokeStyle=C.yellow;ctx.lineWidth=4;ctx.stroke();
     ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font=F(800,23);
-    ctx.fillText(pl.dashCd>0?pl.dashCd.toFixed(1):'»',dashX,dashY+8);
+    if(pl.dashCd>0)ctx.fillText(pl.dashCd.toFixed(1),dashX,dashY+8);
+    else G.Icons.draw(ctx,'thruster-boot',dashX-24,dashY-24,48);
     ctx.font=F(700,12);ctx.fillText(G.InputHints?.label('dash',G.L('hud.space'),G.L('ui.68592184c0'))||(touch?G.L('ui.68592184c0'):G.L('hud.space')),dashX,dashY+dashR+16);
     G.Touch.addButton(dashX-dashR,dashY-dashR,dashR*2,dashR*2,()=>pl.dash());
 

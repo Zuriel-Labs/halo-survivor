@@ -81,11 +81,20 @@ G.Limited = (() => {
     return { id, atPull: count, kind: 'pick', rarity };
   }
   /* Pay for n pulls on the banner and create every receipt the counter crosses, in threshold order. */
-  function apply(save, n, use = 't1', windowId = '') {
-    const d = data(save), before = d.total, target = selected(save);
+  function apply(save,n,use='t1',windowId='') {
+    if(use!=='voucher')return applyCore(save,n,use,windowId);
+    if(!G.Gacha.costOf(save,n,use))return null;
+    const draft=structuredClone(save);
+    const result=applyCore(draft,n,use,windowId);
+    if(result)Object.assign(save,draft);
+    return result;
+  }
+  function applyCore(save, n, use, windowId) {
+    let d = data(save);const before = d.total, target = selected(save);
     if (!target) return null;
     const results = G.Gacha.pullBanner(save, n, use, { key: C().banner, eligible: inPool, gate: canPull });
     if (!results) return null;
+    d=data(save);
     const earned = [];
     for (let i = 1; i <= n; i++) {
       const count = before + i;

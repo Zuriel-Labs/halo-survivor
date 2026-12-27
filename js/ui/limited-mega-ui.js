@@ -242,11 +242,9 @@ G.LimitedUI = (() => {
           ${infoHtml(model)}
           <div class="lm-forms" data-forms></div>
           <div class="gacha-pulls">
-            <button type="button" class="btn grow" data-pull="1" data-use="t1"><span>${esc(G.L('limited.pull1'))}</span> ${G.Icons.html('ticket', 18)} 1</button>
-            <button type="button" class="btn gold grow" data-pull="10" data-use="t1"><span>${esc(G.L('limited.pull10'))}</span> ${G.Icons.html('ticket', 18)} 10</button>
-            <button type="button" class="btn gold grow" data-pull="10" data-use="t10"><span>${esc(G.L('limited.pull10'))}</span> ${G.Icons.html('ticket10', 18)} 1</button>
-            <button type="button" class="btn" data-pull="100" data-use="t1"><span>${esc(G.L('gacha.batch100'))}</span> ${G.Icons.html('ticket', 18)} 100</button>
-            <button type="button" class="btn" data-pull="100" data-use="t10"><span>${esc(G.L('gacha.batch100'))}</span> ${G.Icons.html('ticket10', 18)} 10</button>
+            <button type="button" class="btn grow" data-pull="1" data-use="voucher"><span>${esc(G.L('limited.pull1'))}</span> ${G.Icons.html('voucher', 18)} 1</button>
+            <button type="button" class="btn gold grow" data-pull="10" data-use="voucher"><span>${esc(G.L('limited.pull10'))}</span> ${G.Icons.html('voucher', 18)} 10</button>
+            <button type="button" class="btn" data-pull="100" data-use="voucher"><span>${esc(G.L('gacha.batch100'))}</span> ${G.Icons.html('voucher', 18)} 100</button>
           </div>
           <p class="note" data-tickets></p>
         </div>
@@ -283,12 +281,12 @@ G.LimitedUI = (() => {
     // panel cannot spend.
     for (const b of panel.querySelectorAll('[data-pull]')) {
       const n = +b.dataset.pull, use = b.dataset.use || 't1';
-      const pay = n === 100 ? (use === 't10' ? save.tickets.t10 >= 10 : save.tickets.t1 >= 100) : !!G.Gacha.costOf(save, n, use);
+      const pay = !!G.Gacha.costOf(save,n,use);
       b.disabled = !pullEnabled(live, G.GachaUI && G.GachaUI.open_) || !pay;
-      if (n === 100) b.title = G.L(use === 't10' ? 'gacha.batch100.needT10' : 'gacha.batch100.needT1');
+      if (n === 100) b.title = G.L('halo.voucher.need100');
       b.onclick = async () => { await G.GachaUI.pullLimited(n, use); render(); };
     }
-    panel.querySelector('[data-tickets]').textContent = G.L('limited.tickets', save.tickets.t1, save.tickets.t10);
+    panel.querySelector('[data-tickets]').textContent = G.L('halo.voucher.balance',G.Gacha.voucherCount(save.tickets));
     // Entry to Mega Evolve, the tab that lives in the Other group (C, js/ui/mega-menu-ui.js). Preview 9 item 4: the
     // banner is a link to that one tab, not a second copy of it, so it calls the published G.MegaMenu.open() and falls
     // back to the collection screen while that tab is not in this build yet. It sits under the Mega block as the one gold
