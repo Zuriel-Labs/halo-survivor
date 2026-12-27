@@ -26,7 +26,7 @@ try{
    await p.locator('.first-egg').first().click();await p.locator('.first-egg').first().click();await p.click('#first-confirm');await visible(p,'#scr-menu');
    if(await p.locator('#cl-close').isVisible())await p.click('#cl-close');
    const meta=await p.evaluate(()=>({version:G.PUBLIC_VERSION,coins:G.L('end.dust'),kills:G.L('history.kills'),wallet:G.Gacha.voucherCount(G.DB.save.tickets)}));
-   assert.equal(meta.version,'0.3.24-alpha');assert.equal(meta.coins,'Data Chips');assert.equal(meta.kills,'Kills');assert.match(await p.locator('#menu-stats').innerText(),/Kills/);assert.doesNotMatch(await p.locator('#menu-stats').innerText(),/Defeated|Defeats/);
+   assert.equal(meta.version,'0.3.25-alpha');assert.equal(meta.coins,'Data Chips');assert.equal(meta.kills,'Kills');assert.match(await p.locator('#menu-stats').innerText(),/Kills/);assert.doesNotMatch(await p.locator('#menu-stats').innerText(),/Defeated|Defeats/);
    assert.match(await p.locator('#coins').evaluate(e=>getComputedStyle(e.previousElementSibling).backgroundImage),/data-chip/);
    assert.match(await p.locator('#tickets-pill img').getAttribute('src'),/holo-voucher/);await snap(p,name+'-deck');
   }finally{await c.close();}

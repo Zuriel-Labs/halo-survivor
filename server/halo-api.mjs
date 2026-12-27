@@ -38,8 +38,15 @@ export function createApi(cfg,store,{fetchImpl=globalThis.fetch,now=()=>Date.now
         if (obj[key]&&typeof obj[key]==='object') stack.push(obj[key]);
       }}
       if (Buffer.byteLength(JSON.stringify(save))>MAX_SAVE_BYTES) return fail('too-large',413);
+      let comparedDigest=null;
+      if(body.resolution!==undefined){
+        const r=body.resolution;
+        if(!r||typeof r!=='object'||Array.isArray(r)||Object.keys(r).length!==2||r.mode!=='replace-compared'||
+          typeof r.previous!=='string'||!/^[0-9a-f]{64}$/.test(r.previous))return fail('bad-resolution',400);
+        comparedDigest=r.previous;
+      }
       const stamp=now();
-      if (!store.write(identity.account,save,rev,stamp)) return json({error:'conflict',rev:store.read(identity.account).rev},409);
+      if (!store.write(identity.account,save,rev,stamp,comparedDigest)) return json({error:'conflict',rev:store.read(identity.account).rev},409);
       return json({rev:rev+1,updatedAt:stamp});
     } catch {return fail('unavailable',503);}
   }

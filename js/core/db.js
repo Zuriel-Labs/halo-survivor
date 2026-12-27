@@ -156,7 +156,7 @@ G.DB = (() => {
   const open = b => !!b && !!b.tab && !b.settled;
   /* This tab's slot: K_TAB, unless it holds another tab's unsettled copy, which is never overwritten. */
   function ownSlot() {
-    const mine = tabSlots().find(k => { const b = read(k); return b && b.tab === TAB_ID; });
+    const mine = tabSlots().find(k => { const b = read(k); return !k.startsWith(K_TAB + '.choice.') && b && b.tab === TAB_ID; });
     if (mine) return mine;
     return open(read(K_TAB)) ? K_TAB + '.' + TAB_ID : K_TAB;
   }
@@ -165,7 +165,33 @@ G.DB = (() => {
     if (settled) rec.settled = Date.now();
     return write(ownSlot(), rec);
   }
-  const sameProgress = (a, b) => JSON.stringify({ ...a, updated: 0, base: 0 }) === JSON.stringify({ ...b, updated: 0, base: 0 });
+  // Compare full substantive saves, not field insertion order, root timestamps or storage base.
+  const sameProgress = (a, b) => {
+    if (!a || !b) return a === b;
+    const equal = (x, y) => {
+      if (x === y) return true;
+      if (!x || !y || typeof x !== 'object' || typeof y !== 'object' || Array.isArray(x) !== Array.isArray(y)) return false;
+      const keys = Object.keys(x);
+      return keys.length === Object.keys(y).length && keys.every(k => Object.hasOwn(y, k) && equal(x[k], y[k]));
+    };
+    const { updated: au, base: ab, ...ap } = a, { updated: bu, base: bb, ...bp } = b;
+    return equal(ap, bp);
+  };
+  const clone = v => JSON.parse(JSON.stringify(v));
+  // Stamp-only writes from another tab are not a new competing copy. Keep exact-byte guards
+  // strict for every real edit; only advance this tab's stored baseline if substantive bytes agree.
+  function refreshStampOnly() {
+    const k = saveKey();
+    if (!k || !save || expectedRaw === null || foreign || strictBlocked) return;
+    try {
+      const current = raw(k);
+      if (current === expectedRaw || current === null) return;
+      const prior = JSON.parse(expectedRaw), next = JSON.parse(current);
+      if (!sameProgress(prior, next)) return;
+      expectedRaw = current; seen = next.updated;
+      if (sameProgress(save, next)) save.updated = next.updated;
+    } catch (e) { /* An unreadable baseline is never relaxed. */ }
+  }
   /* At load: unsettled copies another tab held for this save, with progress the loaded one lacks. The stamps do not
      say which is newer: every load writes the save again, so an unanswered copy would look older after one reload. */
   function findHeld() {
@@ -216,7 +242,7 @@ G.DB = (() => {
     return true;
   }
   /* The same copy: the same stamp, or the same progress (a tab that held its copy again after the event copy was kept). */
-  const sameCopy = (a, b) => a.updated === b.updated || sameProgress(a, b);
+  const sameCopy = (a, b) => sameProgress(a, b);
   /* Settle the other open slots that hold the same copy, so one copy is never offered twice. */
   function settleLike(copy, except) {
     for (const k of tabSlots()) {
@@ -227,8 +253,10 @@ G.DB = (() => {
   function foreignWrite() {
     const k = saveKey();
     if (!k || seen === null || !save) return false;
+    refreshStampOnly();
     const s = read(k);
-    return !!s && s.updated !== seen;
+    try { return !!s && (s.updated !== seen || (raw(k) !== expectedRaw && !sameProgress(s, save))); }
+    catch (e) { return true; }
   }
   function markForeign() {
     if (foreign) return;
@@ -262,6 +290,7 @@ G.DB = (() => {
     if (!e.key || e.key !== saveKey()) return;
     // F1: a stamp alone does not identify a copy (another tab can store different progress under the stamp this tab saw, e.g. a cloud copy it adopted). Different bytes than this tab
     // wrote or loaded, holding different progress than this tab's save, are another tab's write as well.
+    refreshStampOnly();
     let other = false;
     try { const s = read(e.key); other = !!s && !!save && raw(e.key) !== expectedRaw && !sameProgress(s, save); } catch (x) { other = false; }
     if (foreignWrite() || other) markForeign();
@@ -293,6 +322,152 @@ G.DB = (() => {
     settleLike(save); findHeld();
     for (const fn of commitHooks) { try { fn(true); } catch (e) { /* Durable choice remains authoritative. */ } }
     return true;
+  }
+
+  // Existing paid ranks are consequential when a player explicitly replaces progress.
+  // The normal server write still protects these ranks; exact conflict CAS is separately
+  // confirmed and always keeps the losing copy in its account-scoped backup.
+  function hasHigherArmorRanks(kept, lost) {
+    if (!lost) return false;
+    const higher=(low,high)=>Object.entries(high||{}).some(([k,v])=>Number(v)>Number(low?.[k]||0));
+    return higher(kept?.armorUpg,lost.armorUpg) ||
+      Object.entries(lost.speciesUpg||{}).some(([dex,ranks])=>higher(kept?.speciesUpg?.[dex],ranks));
+  }
+  // Halo tab resolution: the dialog owns immutable compared copies. Only this specific
+  // confirmation may tolerate metadata drift; all ordinary exact-byte guards stay strict.
+  const tabChoices = new WeakMap();
+  let choiceSerial = 0, pendingTabSettlement = null;
+  const decisionKey = () => K_TAB + '.decision.' + encodeURIComponent(saveKey() || '');
+  function tabComparison(kind) {
+    if (!saveKey() || !save) return null;
+    try {
+      const durable = read(saveKey());
+      if (!durable) return null;
+      let slot = null, record = null;
+      if (kind === 'held') {
+        findHeld(); record = heldCopy(); slot = held[0]?.slot;
+        if (!record || !slot) return null;
+      }
+      const token = Object.freeze({});
+      const r = { binding: bindingToken, key: saveKey(), memory: clone(save), durable: clone(durable),
+        kind, slot, record: record && clone(record) };
+      tabChoices.set(token, r);
+      return { token, other: clone(kind === 'held' ? save : durable), mine: clone(kind === 'held' ? record.save : save) };
+    } catch (e) { return null; }
+  }
+  // Permanent account/browser-scoped recovery record, never re-used as an unsettled tab slot.
+  function backupTabChoice(copy) {
+    if (!copy || !saveKey()) return false;
+    const existing = tabSlots().find(k => {
+      if (!k.startsWith(K_TAB + '.choice.')) return false;
+      const b = read(k);
+      return b && b.key === saveKey() && b.save && sameProgress(b.save, copy);
+    });
+    if (existing) return true;
+    const at = Date.now();
+    return write(K_TAB + '.choice.' + TAB_ID + '.' + at + '.' + (++choiceSerial),
+      { at, key: saveKey(), tab: TAB_ID, save: clone(copy), settled: at });
+  }
+  const tabChoiceMatches = r => {
+    if (!r || bindingToken !== r.binding || saveKey() !== r.key || !sameProgress(save, r.memory) ||
+        !sameProgress(read(r.key), r.durable)) return false;
+    if (r.kind === 'held') {
+      const b = read(r.slot);
+      if (!open(b) || b.key !== r.key || b.tab !== r.record.tab || !sameProgress(b.save, r.record.save)) return false;
+    }
+    return true;
+  };
+  function settleMatchingCopies(copy) {
+    let ok = true;
+    for (const k of tabSlots()) {
+      const b = read(k);
+      if (open(b) && b.key === saveKey() && b.save && sameProgress(b.save, copy))
+        if (!write(k, { ...b, settled: Date.now() })) ok = false;
+    }
+    return ok;
+  }
+  function finishTabSettlement(chosen, rejected, picked = chosen) {
+    const settledPicked = settleMatchingCopies(picked), settledRejected = settleMatchingCopies(rejected);
+    findHeld();
+    // Receipt is only published AFTER a durable successful decision, never inferred
+    // from a backup alone. A stale peer with exactly the same losing content can
+    // recognize this pair, but a third substantive copy cannot match it.
+    return settledPicked && settledRejected &&
+      write(decisionKey(), { key: saveKey(), chosen: clone(chosen), rejected: clone(rejected), settled: Date.now() });
+  }
+  function retryTabSettlement() {
+    const p = pendingTabSettlement;
+    if (!p || p.binding !== bindingToken || p.key !== saveKey() ||
+        !sameProgress(save, p.chosen) || !sameProgress(read(p.key), p.chosen))
+      return { ok: false, reason: 'changed' };
+    if (!finishTabSettlement(p.chosen, p.rejected, p.picked)) return { ok: false, reason: 'storage', applied: true };
+    pendingTabSettlement = null;
+    return { ok: true, chosen: clone(save), rejected: clone(p.rejected) };
+  }
+  function priorTabChoice(cmp) {
+    if (!cmp || !sameSessionForTab(cmp.token)) return false;
+    const d = read(decisionKey());
+    return !!d && d.key === saveKey() && !!d.settled && sameProgress(d.chosen, cmp.other) &&
+      sameProgress(d.rejected, cmp.mine) && tabSlots().some(k=>{
+        if(!k.startsWith(K_TAB + '.choice.'))return false;
+        const b=read(k);return !!b&&b.key===d.key&&sameProgress(b.save,d.rejected);
+      });
+  }
+  function sameSessionForTab(token) {
+    const r = tabChoices.get(token);
+    return !!r && r.binding === bindingToken && r.key === saveKey();
+  }
+  function applyTabComparison(token, which) {
+    const r = tabChoices.get(token);
+    if (!r || bindingToken !== r.binding || saveKey() !== r.key) return { ok: false, reason: 'identity' };
+    if (!['other', 'this'].includes(which) || !tabChoiceMatches(r)) return { ok: false, reason: 'changed' };
+    const other = r.kind === 'held' ? r.memory : r.durable;
+    const mine = r.kind === 'held' ? r.record.save : r.memory;
+    const picked = which === 'other' ? other : mine, rejected = which === 'other' ? mine : other;
+    // Keep every losing substantive copy before any canonical write; cannot acknowledge a
+    // replacement whose backup failed. Legacy held copies remain present as well.
+    if (!backupTabChoice(rejected)) return { ok: false, reason: 'storage' };
+    if (!tabChoiceMatches(r)) return { ok: false, reason: 'changed' };
+    const guard = internalGuard(r.key);
+    let candidate;
+    try {
+      candidate = migrate(clone(picked), picked.name || user);
+      if (!sameProgress(candidate, picked)) {
+        // Migrations are permitted only for older held data; the exact original is backed up.
+        if (!backupTabChoice(picked)) return { ok: false, reason: 'storage' };
+      }
+      candidate.updated = Math.max(Date.now(), (save.updated || 0) + 1, ((read(r.key) || {}).updated || 0) + 1);
+    } catch (e) { return { ok: false, reason: 'storage' }; }
+    if (!guardValid(guard) || !tabChoiceMatches(r)) return { ok: false, reason: 'changed' };
+    if (!write(r.key, candidate)) return { ok: false, reason: 'storage' };
+    // The selected copy is now durable; if metadata writes fail we preserve the recovery
+    // copies and report an error instead of silently retrying the entire write.
+    for (const x of Object.keys(save)) if (!(x in candidate)) delete save[x];
+    Object.assign(save, candidate); user = save.name; wrote = save.updated;
+    foreign = false; loadedState();
+    if (!finishTabSettlement(save, rejected, picked)) {
+      pendingTabSettlement = { binding: bindingToken, key: saveKey(), chosen: clone(save), rejected: clone(rejected), picked: clone(picked) };
+      return { ok: false, reason: 'storage', applied: true };
+    }
+    pendingTabSettlement = null;
+    return { ok: true, chosen: clone(save), rejected: clone(rejected) };
+  }
+  // Cloud conflict after a tab decision is also an explicit overwrite, never a merge.
+  // Same binding and exact durable selected snapshot are checked immediately before writing.
+  function adoptHaloComparison(token, expected, chosen) {
+    if (!sameSession(token) || !save || !sameProgress(save, expected) ||
+        !sameProgress(read(saveKey()), expected) || foreign || heldCopy()) return { ok: false, reason: 'changed' };
+    if (!backupTabChoice(save)) return { ok: false, reason: 'storage' };
+    const guard = internalGuard(saveKey());
+    let candidate;
+    try { candidate = migrate(clone(chosen), chosen.name || user); }
+    catch (e) { return { ok: false, reason: 'storage' }; }
+    if (!guardValid(guard) || !sameSession(token) || !sameProgress(save, expected) ||
+        !sameProgress(read(saveKey()), expected) || foreign || heldCopy()) return { ok: false, reason: 'changed' };
+    if (!write(saveKey(), candidate)) return { ok: false, reason: 'storage' };
+    for (const x of Object.keys(save)) if (!(x in candidate)) delete save[x];
+    Object.assign(save, candidate); user = save.name; wrote = save.updated; foreign = false; loadedState(); findHeld();
+    return { ok: true, chosen: clone(save) };
   }
 
   // Save state.
@@ -1297,6 +1472,7 @@ G.DB = (() => {
 
   return {
     binding() { return bindingToken; }, snapshotGuard, localGuard, validSnapshot, sameSession, acquireWriter,
+    sameProgress, hasHigherArmorRanks, tabComparison, applyTabComparison, priorTabChoice, retryTabSettlement, adoptHaloComparison, backupTabChoice,
     get writerState() { return writer; },
     previewPCBatch, commitPCBatch, mutatePC,
     ready, register, login, loginWithGoogle, playAsGuest, playLocal, playHaloAccount, replaceLocal, previewLocal, logout, commit,
