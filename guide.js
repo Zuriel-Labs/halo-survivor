@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id);
 import {adaptCatalog,pickReference} from './catalog-resolver.js?v=a9001200cefb';
-const [catalog,index]=await Promise.all(['reference-catalog.json?v=0cdf602d0623','guide.json?v=7138062d0f29'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error(r.status);return r.json()})));
+const [catalog,index]=await Promise.all(['reference-catalog.json?v=0cdf602d0623','guide.json?v=020b8a094382'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error(r.status);return r.json()})));
 const data=adaptCatalog(catalog,index);
 document.getElementById('guideBadge').textContent='Guide '+index.guideVersion;
 const buildSelect=$('build'),legacySelect=$('legacy'),nav=$('navigation'),search=$('search'),chapter=$('chapter');
@@ -246,6 +246,7 @@ function layout(){
  $('buildDetail').textContent=build.sourceCommit?'Commit '+build.sourceCommit.slice(0,12)+(commitTime?' · '+commitTime:''):'Release Provenance';
  $('buildProvenance').textContent=[build.sourceCommit?'Full Commit: '+build.sourceCommit:'',build.commitTime?'Commit Timestamp (UTC): '+build.commitTime:'',build.detail].filter(Boolean).join(' · ');
  $('release-provenance').open=false;const items=Array.isArray(build.releaseNotes)&&build.releaseNotes.length?build.releaseNotes:null,notesBody=$('releaseNotesBody');$('openReleaseNotes').hidden=!items&&!build.note;notesBody.replaceChildren();
+ const promoted=build.environment==='Canary'&&currentIds.has(build.id)&&data.sets.find(q=>currentIds.has(q.id)&&q.environment==='Production'&&q.version===build.version&&q.sourceCommit===build.sourceCommit);if(promoted)notesBody.append(node('p','','Recorded at Canary release. Production now uses the same verified build.'));
  if(items&&items.length>1){const list=node('ul','release-note-list');for(const item of items)list.append(node('li','',item));notesBody.append(list)}else notesBody.append(node('p','',items?items[0]:build.note||''));
  const categories=visibleSections();nav.replaceChildren();nav.hidden=categories.length<2;$('clearSearch').hidden=!search.value.trim();for(const s of (nav.hidden?[]:categories)){const b=button(s.name,()=>{section=s.id;search.value='';screenFilter='';layout()},s.id===section?'active':'');b.setAttribute('aria-pressed',String(s.id===section));nav.append(b)}
  chapter.replaceChildren();const s=visibleSections().find(v=>v.id===section)||visibleSections()[0];section=s.id;const query=search.value.trim().toLowerCase();
