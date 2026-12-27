@@ -48,7 +48,7 @@ async function enterNew(p,locale,saveScreens=true){
  const taps=await p.evaluate(()=>G.FIRST_PARTNER.taps);
  for(let i=1;i<=taps;i++){
   await cards.nth(selected).click();
-  const src=await cards.nth(selected).locator('.halo-cryo-frame').getAttribute('src');assert.ok(src.endsWith('pod-'+Math.round(4*i/taps)+'.png'));
+  const src=await cards.nth(selected).locator('.halo-cryo-frame').getAttribute('src');assert.ok(src.endsWith(Math.round(4*i/taps)===2?'pod-2-silhouette.png':'pod-'+Math.round(4*i/taps)+'.png'));
   if(saveScreens&&i<=taps)await snap(p,'cryo-stage-'+i+'-'+locale);
  }
  assert.ok(await cards.nth(selected).locator('.halo-cryo-actor').isVisible());
