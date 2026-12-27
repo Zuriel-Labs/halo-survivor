@@ -19,7 +19,7 @@
     },
     "AAP": {
       "name": "Armory & Account Progression",
-      "next": 1722
+      "next": 1858
     },
     "RT": {
       "name": "Requisition Terminal",
@@ -391,6 +391,25 @@
         "CO015",
         "CO025",
         "CO035"
+      ]
+    },
+    {
+      "id": "save-choice-0325",
+      "name": "Save Comparison & Recovery",
+      "subtitle": "Actual native comparison, replacement confirmation, rank warning, retry and new cloud comparison; isolated synthetic and live guest evidence only.",
+      "screens": [
+        "AAP1722",
+        "AAP1723",
+        "AAP1724",
+        "AAP1725",
+        "AAP1726",
+        "AAP1727",
+        "AAP1728",
+        "AAP1729",
+        "AAP1730",
+        "AAP1731",
+        "AAP1732",
+        "AAP1733"
       ]
     }
   ],
@@ -7354,6 +7373,250 @@
         "TFA195",
         "TFA196",
         "TFA197"
+      ]
+    },
+    "AAP1722": {
+      "id": "AAP1722",
+      "category": "AAP",
+      "chapter": "save-choice-0325",
+      "name": "Two Saves Found · Tab Comparison",
+      "variant": "Desktop",
+      "indexLabel": "Two Saves Found · Tab Comparison · Desktop",
+      "references": [
+        "AAP1734",
+        "AAP1735",
+        "AAP1736",
+        "AAP1737",
+        "AAP1738",
+        "AAP1739",
+        "AAP1740",
+        "AAP1741",
+        "AAP1742",
+        "AAP1743",
+        "AAP1744",
+        "AAP1745",
+        "AAP1746",
+        "AAP1747",
+        "AAP1748",
+        "AAP1749",
+        "AAP1750",
+        "AAP1751",
+        "AAP1752"
+      ]
+    },
+    "AAP1723": {
+      "id": "AAP1723",
+      "category": "AAP",
+      "chapter": "save-choice-0325",
+      "name": "Two Saves Found · Tab Comparison",
+      "variant": "Mobile Landscape",
+      "indexLabel": "Two Saves Found · Tab Comparison · Mobile Landscape",
+      "references": [
+        "AAP1753",
+        "AAP1754",
+        "AAP1755",
+        "AAP1756",
+        "AAP1757",
+        "AAP1758",
+        "AAP1759",
+        "AAP1760",
+        "AAP1761",
+        "AAP1762",
+        "AAP1763",
+        "AAP1764",
+        "AAP1765",
+        "AAP1766",
+        "AAP1767",
+        "AAP1768",
+        "AAP1769",
+        "AAP1770",
+        "AAP1771"
+      ]
+    },
+    "AAP1724": {
+      "id": "AAP1724",
+      "category": "AAP",
+      "chapter": "save-choice-0325",
+      "name": "Replace Progress · Keep Other Tab",
+      "variant": "Desktop",
+      "indexLabel": "Replace Progress · Keep Other Tab · Desktop",
+      "references": [
+        "AAP1772",
+        "AAP1773",
+        "AAP1774",
+        "AAP1775",
+        "AAP1776",
+        "AAP1777"
+      ]
+    },
+    "AAP1725": {
+      "id": "AAP1725",
+      "category": "AAP",
+      "chapter": "save-choice-0325",
+      "name": "Replace Progress · Keep Other Tab",
+      "variant": "Mobile Landscape",
+      "indexLabel": "Replace Progress · Keep Other Tab · Mobile Landscape",
+      "references": [
+        "AAP1778",
+        "AAP1779",
+        "AAP1780",
+        "AAP1781",
+        "AAP1782",
+        "AAP1783"
+      ]
+    },
+    "AAP1726": {
+      "id": "AAP1726",
+      "category": "AAP",
+      "chapter": "save-choice-0325",
+      "name": "Replace Progress · Lower Armor Rank Warning",
+      "variant": "Desktop",
+      "indexLabel": "Replace Progress · Lower Armor Rank Warning · Desktop",
+      "references": [
+        "AAP1784",
+        "AAP1785",
+        "AAP1786",
+        "AAP1787",
+        "AAP1788",
+        "AAP1789",
+        "AAP1790"
+      ]
+    },
+    "AAP1727": {
+      "id": "AAP1727",
+      "category": "AAP",
+      "chapter": "save-choice-0325",
+      "name": "Replace Progress · Lower Armor Rank Warning",
+      "variant": "Mobile Landscape",
+      "indexLabel": "Replace Progress · Lower Armor Rank Warning · Mobile Landscape",
+      "references": [
+        "AAP1791",
+        "AAP1792",
+        "AAP1793",
+        "AAP1794",
+        "AAP1795",
+        "AAP1796",
+        "AAP1797"
+      ]
+    },
+    "AAP1728": {
+      "id": "AAP1728",
+      "category": "AAP",
+      "chapter": "save-choice-0325",
+      "name": "Save Resolution · Retry Comparison",
+      "variant": "Desktop",
+      "indexLabel": "Save Resolution · Retry Comparison · Desktop",
+      "references": [
+        "AAP1798",
+        "AAP1799",
+        "AAP1800",
+        "AAP1801",
+        "AAP1802"
+      ]
+    },
+    "AAP1729": {
+      "id": "AAP1729",
+      "category": "AAP",
+      "chapter": "save-choice-0325",
+      "name": "Save Resolution · Retry Comparison",
+      "variant": "Mobile Landscape",
+      "indexLabel": "Save Resolution · Retry Comparison · Mobile Landscape",
+      "references": [
+        "AAP1803",
+        "AAP1804",
+        "AAP1805",
+        "AAP1806",
+        "AAP1807"
+      ]
+    },
+    "AAP1730": {
+      "id": "AAP1730",
+      "category": "AAP",
+      "chapter": "save-choice-0325",
+      "name": "Two Saves Found · Fresh Cloud Comparison",
+      "variant": "Desktop",
+      "indexLabel": "Two Saves Found · Fresh Cloud Comparison · Desktop",
+      "references": [
+        "AAP1808",
+        "AAP1809",
+        "AAP1810",
+        "AAP1811",
+        "AAP1812",
+        "AAP1813",
+        "AAP1814",
+        "AAP1815",
+        "AAP1816",
+        "AAP1817",
+        "AAP1818",
+        "AAP1819",
+        "AAP1820",
+        "AAP1821",
+        "AAP1822",
+        "AAP1823",
+        "AAP1824",
+        "AAP1825",
+        "AAP1826"
+      ]
+    },
+    "AAP1731": {
+      "id": "AAP1731",
+      "category": "AAP",
+      "chapter": "save-choice-0325",
+      "name": "Two Saves Found · Fresh Cloud Comparison",
+      "variant": "Mobile Landscape",
+      "indexLabel": "Two Saves Found · Fresh Cloud Comparison · Mobile Landscape",
+      "references": [
+        "AAP1827",
+        "AAP1828",
+        "AAP1829",
+        "AAP1830",
+        "AAP1831",
+        "AAP1832",
+        "AAP1833",
+        "AAP1834",
+        "AAP1835",
+        "AAP1836",
+        "AAP1837",
+        "AAP1838",
+        "AAP1839",
+        "AAP1840",
+        "AAP1841",
+        "AAP1842",
+        "AAP1843",
+        "AAP1844",
+        "AAP1845"
+      ]
+    },
+    "AAP1732": {
+      "id": "AAP1732",
+      "category": "AAP",
+      "chapter": "save-choice-0325",
+      "name": "Replace Progress · Fresh Cloud Confirmation",
+      "variant": "Desktop",
+      "indexLabel": "Replace Progress · Fresh Cloud Confirmation · Desktop",
+      "references": [
+        "AAP1846",
+        "AAP1847",
+        "AAP1848",
+        "AAP1849",
+        "AAP1850",
+        "AAP1851"
+      ]
+    },
+    "AAP1733": {
+      "id": "AAP1733",
+      "category": "AAP",
+      "chapter": "save-choice-0325",
+      "name": "Replace Progress · Fresh Cloud Confirmation",
+      "variant": "Mobile Landscape",
+      "indexLabel": "Replace Progress · Fresh Cloud Confirmation · Mobile Landscape",
+      "references": [
+        "AAP1852",
+        "AAP1853",
+        "AAP1854",
+        "AAP1855",
+        "AAP1856",
+        "AAP1857"
       ]
     }
   },
@@ -52792,6 +53055,1094 @@
       "kind": "element",
       "title": "More controls",
       "desc": "Compact touch top bar opens additional controls.",
+      "aliases": []
+    },
+    "AAP1722": {
+      "id": "AAP1722",
+      "screen": "AAP1722",
+      "kind": "screen",
+      "title": "Whole screen",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP1723": {
+      "id": "AAP1723",
+      "screen": "AAP1723",
+      "kind": "screen",
+      "title": "Whole screen",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP1724": {
+      "id": "AAP1724",
+      "screen": "AAP1724",
+      "kind": "screen",
+      "title": "Whole screen",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP1725": {
+      "id": "AAP1725",
+      "screen": "AAP1725",
+      "kind": "screen",
+      "title": "Whole screen",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP1726": {
+      "id": "AAP1726",
+      "screen": "AAP1726",
+      "kind": "screen",
+      "title": "Whole screen",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP1727": {
+      "id": "AAP1727",
+      "screen": "AAP1727",
+      "kind": "screen",
+      "title": "Whole screen",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP1728": {
+      "id": "AAP1728",
+      "screen": "AAP1728",
+      "kind": "screen",
+      "title": "Whole screen",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP1729": {
+      "id": "AAP1729",
+      "screen": "AAP1729",
+      "kind": "screen",
+      "title": "Whole screen",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP1730": {
+      "id": "AAP1730",
+      "screen": "AAP1730",
+      "kind": "screen",
+      "title": "Whole screen",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP1731": {
+      "id": "AAP1731",
+      "screen": "AAP1731",
+      "kind": "screen",
+      "title": "Whole screen",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP1732": {
+      "id": "AAP1732",
+      "screen": "AAP1732",
+      "kind": "screen",
+      "title": "Whole screen",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP1733": {
+      "id": "AAP1733",
+      "screen": "AAP1733",
+      "kind": "screen",
+      "title": "Whole screen",
+      "desc": "",
+      "aliases": []
+    },
+    "AAP1734": {
+      "id": "AAP1734",
+      "screen": "AAP1722",
+      "kind": "element",
+      "title": "Save Comparison Panel",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1735": {
+      "id": "AAP1735",
+      "screen": "AAP1722",
+      "kind": "element",
+      "title": "Two saves found",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1736": {
+      "id": "AAP1736",
+      "screen": "AAP1722",
+      "kind": "element",
+      "title": "Comparison Instructions",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1737": {
+      "id": "AAP1737",
+      "screen": "AAP1722",
+      "kind": "element",
+      "title": "Compared Save Cards",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1738": {
+      "id": "AAP1738",
+      "screen": "AAP1722",
+      "kind": "element",
+      "title": "Other Tab Copy Panel",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1739": {
+      "id": "AAP1739",
+      "screen": "AAP1722",
+      "kind": "element",
+      "title": "Other tab's progress",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1740": {
+      "id": "AAP1740",
+      "screen": "AAP1722",
+      "kind": "element",
+      "title": "Other Tab Copy · Loadout",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1741": {
+      "id": "AAP1741",
+      "screen": "AAP1722",
+      "kind": "element",
+      "title": "Other Tab Copy · Runs And Best Time",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1742": {
+      "id": "AAP1742",
+      "screen": "AAP1722",
+      "kind": "element",
+      "title": "Other Tab Copy · Units And Data Chips",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1743": {
+      "id": "AAP1743",
+      "screen": "AAP1722",
+      "kind": "element",
+      "title": "Other Tab Copy · Last Updated",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1744": {
+      "id": "AAP1744",
+      "screen": "AAP1722",
+      "kind": "element",
+      "title": "This Tab Copy Panel",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1745": {
+      "id": "AAP1745",
+      "screen": "AAP1722",
+      "kind": "element",
+      "title": "This tab's progress",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1746": {
+      "id": "AAP1746",
+      "screen": "AAP1722",
+      "kind": "element",
+      "title": "This Tab Copy · Loadout",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1747": {
+      "id": "AAP1747",
+      "screen": "AAP1722",
+      "kind": "element",
+      "title": "This Tab Copy · Runs And Best Time",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1748": {
+      "id": "AAP1748",
+      "screen": "AAP1722",
+      "kind": "element",
+      "title": "This Tab Copy · Units And Data Chips",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1749": {
+      "id": "AAP1749",
+      "screen": "AAP1722",
+      "kind": "element",
+      "title": "This Tab Copy · Last Updated",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1750": {
+      "id": "AAP1750",
+      "screen": "AAP1722",
+      "kind": "element",
+      "title": "Decision Controls",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1751": {
+      "id": "AAP1751",
+      "screen": "AAP1722",
+      "kind": "element",
+      "title": "Keep the other tab's progress",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1752": {
+      "id": "AAP1752",
+      "screen": "AAP1722",
+      "kind": "element",
+      "title": "Use this tab's progress",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1753": {
+      "id": "AAP1753",
+      "screen": "AAP1723",
+      "kind": "element",
+      "title": "Save Comparison Panel",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1754": {
+      "id": "AAP1754",
+      "screen": "AAP1723",
+      "kind": "element",
+      "title": "Two saves found",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1755": {
+      "id": "AAP1755",
+      "screen": "AAP1723",
+      "kind": "element",
+      "title": "Comparison Instructions",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1756": {
+      "id": "AAP1756",
+      "screen": "AAP1723",
+      "kind": "element",
+      "title": "Compared Save Cards",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1757": {
+      "id": "AAP1757",
+      "screen": "AAP1723",
+      "kind": "element",
+      "title": "Other Tab Copy Panel",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1758": {
+      "id": "AAP1758",
+      "screen": "AAP1723",
+      "kind": "element",
+      "title": "Other tab's progress",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1759": {
+      "id": "AAP1759",
+      "screen": "AAP1723",
+      "kind": "element",
+      "title": "Other Tab Copy · Loadout",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1760": {
+      "id": "AAP1760",
+      "screen": "AAP1723",
+      "kind": "element",
+      "title": "Other Tab Copy · Runs And Best Time",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1761": {
+      "id": "AAP1761",
+      "screen": "AAP1723",
+      "kind": "element",
+      "title": "Other Tab Copy · Units And Data Chips",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1762": {
+      "id": "AAP1762",
+      "screen": "AAP1723",
+      "kind": "element",
+      "title": "Other Tab Copy · Last Updated",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1763": {
+      "id": "AAP1763",
+      "screen": "AAP1723",
+      "kind": "element",
+      "title": "This Tab Copy Panel",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1764": {
+      "id": "AAP1764",
+      "screen": "AAP1723",
+      "kind": "element",
+      "title": "This tab's progress",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1765": {
+      "id": "AAP1765",
+      "screen": "AAP1723",
+      "kind": "element",
+      "title": "This Tab Copy · Loadout",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1766": {
+      "id": "AAP1766",
+      "screen": "AAP1723",
+      "kind": "element",
+      "title": "This Tab Copy · Runs And Best Time",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1767": {
+      "id": "AAP1767",
+      "screen": "AAP1723",
+      "kind": "element",
+      "title": "This Tab Copy · Units And Data Chips",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1768": {
+      "id": "AAP1768",
+      "screen": "AAP1723",
+      "kind": "element",
+      "title": "This Tab Copy · Last Updated",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1769": {
+      "id": "AAP1769",
+      "screen": "AAP1723",
+      "kind": "element",
+      "title": "Decision Controls",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1770": {
+      "id": "AAP1770",
+      "screen": "AAP1723",
+      "kind": "element",
+      "title": "Keep the other tab's progress",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1771": {
+      "id": "AAP1771",
+      "screen": "AAP1723",
+      "kind": "element",
+      "title": "Use this tab's progress",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1772": {
+      "id": "AAP1772",
+      "screen": "AAP1724",
+      "kind": "element",
+      "title": "Save Comparison Panel",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1773": {
+      "id": "AAP1773",
+      "screen": "AAP1724",
+      "kind": "element",
+      "title": "Replace progress?",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1774": {
+      "id": "AAP1774",
+      "screen": "AAP1724",
+      "kind": "element",
+      "title": "Replacement Explanation",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1775": {
+      "id": "AAP1775",
+      "screen": "AAP1724",
+      "kind": "element",
+      "title": "Decision Controls",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1776": {
+      "id": "AAP1776",
+      "screen": "AAP1724",
+      "kind": "element",
+      "title": "Replace",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1777": {
+      "id": "AAP1777",
+      "screen": "AAP1724",
+      "kind": "element",
+      "title": "Back",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1778": {
+      "id": "AAP1778",
+      "screen": "AAP1725",
+      "kind": "element",
+      "title": "Save Comparison Panel",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1779": {
+      "id": "AAP1779",
+      "screen": "AAP1725",
+      "kind": "element",
+      "title": "Replace progress?",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1780": {
+      "id": "AAP1780",
+      "screen": "AAP1725",
+      "kind": "element",
+      "title": "Replacement Explanation",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1781": {
+      "id": "AAP1781",
+      "screen": "AAP1725",
+      "kind": "element",
+      "title": "Decision Controls",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1782": {
+      "id": "AAP1782",
+      "screen": "AAP1725",
+      "kind": "element",
+      "title": "Replace",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1783": {
+      "id": "AAP1783",
+      "screen": "AAP1725",
+      "kind": "element",
+      "title": "Back",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1784": {
+      "id": "AAP1784",
+      "screen": "AAP1726",
+      "kind": "element",
+      "title": "Save Comparison Panel",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1785": {
+      "id": "AAP1785",
+      "screen": "AAP1726",
+      "kind": "element",
+      "title": "Replace progress?",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1786": {
+      "id": "AAP1786",
+      "screen": "AAP1726",
+      "kind": "element",
+      "title": "Replacement Explanation",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1787": {
+      "id": "AAP1787",
+      "screen": "AAP1726",
+      "kind": "element",
+      "title": "Lower Armor Rank Warning",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1788": {
+      "id": "AAP1788",
+      "screen": "AAP1726",
+      "kind": "element",
+      "title": "Decision Controls",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1789": {
+      "id": "AAP1789",
+      "screen": "AAP1726",
+      "kind": "element",
+      "title": "Replace",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1790": {
+      "id": "AAP1790",
+      "screen": "AAP1726",
+      "kind": "element",
+      "title": "Back",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1791": {
+      "id": "AAP1791",
+      "screen": "AAP1727",
+      "kind": "element",
+      "title": "Save Comparison Panel",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1792": {
+      "id": "AAP1792",
+      "screen": "AAP1727",
+      "kind": "element",
+      "title": "Replace progress?",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1793": {
+      "id": "AAP1793",
+      "screen": "AAP1727",
+      "kind": "element",
+      "title": "Replacement Explanation",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1794": {
+      "id": "AAP1794",
+      "screen": "AAP1727",
+      "kind": "element",
+      "title": "Lower Armor Rank Warning",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1795": {
+      "id": "AAP1795",
+      "screen": "AAP1727",
+      "kind": "element",
+      "title": "Decision Controls",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1796": {
+      "id": "AAP1796",
+      "screen": "AAP1727",
+      "kind": "element",
+      "title": "Replace",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1797": {
+      "id": "AAP1797",
+      "screen": "AAP1727",
+      "kind": "element",
+      "title": "Back",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1798": {
+      "id": "AAP1798",
+      "screen": "AAP1728",
+      "kind": "element",
+      "title": "Save Comparison Panel",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1799": {
+      "id": "AAP1799",
+      "screen": "AAP1728",
+      "kind": "element",
+      "title": "Two saves found",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1800": {
+      "id": "AAP1800",
+      "screen": "AAP1728",
+      "kind": "element",
+      "title": "Storage Retry Explanation",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1801": {
+      "id": "AAP1801",
+      "screen": "AAP1728",
+      "kind": "element",
+      "title": "Decision Controls",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1802": {
+      "id": "AAP1802",
+      "screen": "AAP1728",
+      "kind": "element",
+      "title": "Retry comparison",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1803": {
+      "id": "AAP1803",
+      "screen": "AAP1729",
+      "kind": "element",
+      "title": "Save Comparison Panel",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1804": {
+      "id": "AAP1804",
+      "screen": "AAP1729",
+      "kind": "element",
+      "title": "Two saves found",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1805": {
+      "id": "AAP1805",
+      "screen": "AAP1729",
+      "kind": "element",
+      "title": "Storage Retry Explanation",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1806": {
+      "id": "AAP1806",
+      "screen": "AAP1729",
+      "kind": "element",
+      "title": "Decision Controls",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1807": {
+      "id": "AAP1807",
+      "screen": "AAP1729",
+      "kind": "element",
+      "title": "Retry comparison",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1808": {
+      "id": "AAP1808",
+      "screen": "AAP1730",
+      "kind": "element",
+      "title": "Save Comparison Panel",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1809": {
+      "id": "AAP1809",
+      "screen": "AAP1730",
+      "kind": "element",
+      "title": "Two saves found",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1810": {
+      "id": "AAP1810",
+      "screen": "AAP1730",
+      "kind": "element",
+      "title": "Comparison Instructions",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1811": {
+      "id": "AAP1811",
+      "screen": "AAP1730",
+      "kind": "element",
+      "title": "Compared Save Cards",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1812": {
+      "id": "AAP1812",
+      "screen": "AAP1730",
+      "kind": "element",
+      "title": "Cloud Copy Panel",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1813": {
+      "id": "AAP1813",
+      "screen": "AAP1730",
+      "kind": "element",
+      "title": "Cloud progress",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1814": {
+      "id": "AAP1814",
+      "screen": "AAP1730",
+      "kind": "element",
+      "title": "Cloud Copy · Loadout",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1815": {
+      "id": "AAP1815",
+      "screen": "AAP1730",
+      "kind": "element",
+      "title": "Cloud Copy · Runs And Best Time",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1816": {
+      "id": "AAP1816",
+      "screen": "AAP1730",
+      "kind": "element",
+      "title": "Cloud Copy · Units And Data Chips",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1817": {
+      "id": "AAP1817",
+      "screen": "AAP1730",
+      "kind": "element",
+      "title": "Cloud Copy · Last Updated",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1818": {
+      "id": "AAP1818",
+      "screen": "AAP1730",
+      "kind": "element",
+      "title": "This Device Copy Panel",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1819": {
+      "id": "AAP1819",
+      "screen": "AAP1730",
+      "kind": "element",
+      "title": "This device's progress",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1820": {
+      "id": "AAP1820",
+      "screen": "AAP1730",
+      "kind": "element",
+      "title": "This Device Copy · Loadout",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1821": {
+      "id": "AAP1821",
+      "screen": "AAP1730",
+      "kind": "element",
+      "title": "This Device Copy · Runs And Best Time",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1822": {
+      "id": "AAP1822",
+      "screen": "AAP1730",
+      "kind": "element",
+      "title": "This Device Copy · Units And Data Chips",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1823": {
+      "id": "AAP1823",
+      "screen": "AAP1730",
+      "kind": "element",
+      "title": "This Device Copy · Last Updated",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1824": {
+      "id": "AAP1824",
+      "screen": "AAP1730",
+      "kind": "element",
+      "title": "Decision Controls",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1825": {
+      "id": "AAP1825",
+      "screen": "AAP1730",
+      "kind": "element",
+      "title": "Keep cloud progress",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1826": {
+      "id": "AAP1826",
+      "screen": "AAP1730",
+      "kind": "element",
+      "title": "Use this device's progress",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1827": {
+      "id": "AAP1827",
+      "screen": "AAP1731",
+      "kind": "element",
+      "title": "Save Comparison Panel",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1828": {
+      "id": "AAP1828",
+      "screen": "AAP1731",
+      "kind": "element",
+      "title": "Two saves found",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1829": {
+      "id": "AAP1829",
+      "screen": "AAP1731",
+      "kind": "element",
+      "title": "Comparison Instructions",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1830": {
+      "id": "AAP1830",
+      "screen": "AAP1731",
+      "kind": "element",
+      "title": "Compared Save Cards",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1831": {
+      "id": "AAP1831",
+      "screen": "AAP1731",
+      "kind": "element",
+      "title": "Cloud Copy Panel",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1832": {
+      "id": "AAP1832",
+      "screen": "AAP1731",
+      "kind": "element",
+      "title": "Cloud progress",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1833": {
+      "id": "AAP1833",
+      "screen": "AAP1731",
+      "kind": "element",
+      "title": "Cloud Copy · Loadout",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1834": {
+      "id": "AAP1834",
+      "screen": "AAP1731",
+      "kind": "element",
+      "title": "Cloud Copy · Runs And Best Time",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1835": {
+      "id": "AAP1835",
+      "screen": "AAP1731",
+      "kind": "element",
+      "title": "Cloud Copy · Units And Data Chips",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1836": {
+      "id": "AAP1836",
+      "screen": "AAP1731",
+      "kind": "element",
+      "title": "Cloud Copy · Last Updated",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1837": {
+      "id": "AAP1837",
+      "screen": "AAP1731",
+      "kind": "element",
+      "title": "This Device Copy Panel",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1838": {
+      "id": "AAP1838",
+      "screen": "AAP1731",
+      "kind": "element",
+      "title": "This device's progress",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1839": {
+      "id": "AAP1839",
+      "screen": "AAP1731",
+      "kind": "element",
+      "title": "This Device Copy · Loadout",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1840": {
+      "id": "AAP1840",
+      "screen": "AAP1731",
+      "kind": "element",
+      "title": "This Device Copy · Runs And Best Time",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1841": {
+      "id": "AAP1841",
+      "screen": "AAP1731",
+      "kind": "element",
+      "title": "This Device Copy · Units And Data Chips",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1842": {
+      "id": "AAP1842",
+      "screen": "AAP1731",
+      "kind": "element",
+      "title": "This Device Copy · Last Updated",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1843": {
+      "id": "AAP1843",
+      "screen": "AAP1731",
+      "kind": "element",
+      "title": "Decision Controls",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1844": {
+      "id": "AAP1844",
+      "screen": "AAP1731",
+      "kind": "element",
+      "title": "Keep cloud progress",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1845": {
+      "id": "AAP1845",
+      "screen": "AAP1731",
+      "kind": "element",
+      "title": "Use this device's progress",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1846": {
+      "id": "AAP1846",
+      "screen": "AAP1732",
+      "kind": "element",
+      "title": "Save Comparison Panel",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1847": {
+      "id": "AAP1847",
+      "screen": "AAP1732",
+      "kind": "element",
+      "title": "Replace progress?",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1848": {
+      "id": "AAP1848",
+      "screen": "AAP1732",
+      "kind": "element",
+      "title": "Replacement Explanation",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1849": {
+      "id": "AAP1849",
+      "screen": "AAP1732",
+      "kind": "element",
+      "title": "Decision Controls",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1850": {
+      "id": "AAP1850",
+      "screen": "AAP1732",
+      "kind": "element",
+      "title": "Replace",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1851": {
+      "id": "AAP1851",
+      "screen": "AAP1732",
+      "kind": "element",
+      "title": "Back",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1852": {
+      "id": "AAP1852",
+      "screen": "AAP1733",
+      "kind": "element",
+      "title": "Save Comparison Panel",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1853": {
+      "id": "AAP1853",
+      "screen": "AAP1733",
+      "kind": "element",
+      "title": "Replace progress?",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1854": {
+      "id": "AAP1854",
+      "screen": "AAP1733",
+      "kind": "element",
+      "title": "Replacement Explanation",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1855": {
+      "id": "AAP1855",
+      "screen": "AAP1733",
+      "kind": "element",
+      "title": "Decision Controls",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1856": {
+      "id": "AAP1856",
+      "screen": "AAP1733",
+      "kind": "element",
+      "title": "Replace",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
+      "aliases": []
+    },
+    "AAP1857": {
+      "id": "AAP1857",
+      "screen": "AAP1733",
+      "kind": "element",
+      "title": "Back",
+      "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
       "aliases": []
     }
   }
