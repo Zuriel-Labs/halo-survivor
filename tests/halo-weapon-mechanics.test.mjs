@@ -108,3 +108,27 @@ test("Cindershot-like fictional player impact budget has only bounded additional
  f.step(.10);assert.equal(a.hp,990);assert.ok(Math.abs(b.hp-999.2)<1e-8);
  f.step(.1);assert.equal(a.hp,990);
 });
+
+test('Split actual damage packets retain one original passive event and credit a later kill once',()=>{
+ const f=fixture(),e=f.enemy(30,0,25);const form={key:'synthetic-form'};f.pl.playerMega=form;
+ let direct=0,requests=0,kill=0;
+ f.G.MegaPassives={FLAG:true,
+  prepareHit(pl,target,damage){direct++;return {state:{form:pl.playerMega},damage:damage*1.2,event:{hpFrac:target.hp/target.maxHp},enemy:target,requests:['native']}},
+  finishHit(h){requests+=h.requests.length;if(h.enemy.dead&&h.event.hpFrac>0)kill++;}
+ };
+ const group={seen:new Map(),maxHits:1};
+ for(let i=0;i<3;i++)f.shoot('water-gun',{vx:300,dmg:10,haloLogicalGroup:group,haloLogicalScale:3});
+ f.step(.10);
+ assert.equal(direct,1);assert.equal(requests,1);assert.equal(kill,1);assert.equal(e.dead,true);
+ assert.ok(Math.abs(f.pl.dmgDealt-36)<1e-8);
+});
+test('A split volley may not retain an expired Overcharge multiplier',()=>{
+ const f=fixture(),e=f.enemy(30,0,1000);const form={key:'synthetic-form'};f.pl.playerMega=form;
+ let direct=0;
+ f.G.MegaPassives={FLAG:true,prepareHit(pl,target,damage){direct++;return {state:{form:pl.playerMega},damage:damage*2,event:{hpFrac:target.hp/target.maxHp},enemy:target,requests:[]}},finishHit(){}};
+ const group={seen:new Map(),maxHits:1};
+ f.shoot('water-gun',{vx:300,dmg:5,haloLogicalGroup:group,haloLogicalScale:2});f.step(.10);
+ assert.equal(e.hp,990);f.pl.playerMega=null;
+ f.shoot('water-gun',{vx:300,dmg:5,haloLogicalGroup:group,haloLogicalScale:2});f.step(.10);
+ assert.equal(e.hp,985);assert.equal(direct,1);
+});

@@ -201,7 +201,8 @@ G.Combat = (() => {
       const n = Math.max(1, m.count | 0), spread = n === 1 ? 0 : (m.spread || 0) * n;
       // Keep aim at cast time; do not track or retarget during the burst.
       const f = { kind: "pulse-burst", owner: pl, m, burst, ghost, aim: pl.aim,
-        offsets: fan(pl, burst.shots, spread), dmg: burst.perShot * pl.atk, t: 0, sent: 0 };
+        offsets: fan(pl, burst.shots, spread), dmg: burst.perShot * pl.atk, t: 0, sent: 0,
+        groups:m.id==="confusion"?null:Array.from({length:n},()=>logicalHitGroup((m.pierce|0)+1)) };
       pulseShot(f); fields.push(f); return;
     }
     const col = G.U.TYPE_COLOR[m.type];
@@ -227,13 +228,15 @@ G.Combat = (() => {
   }
 
   function pulseShot(f) {
-    const pl = f.owner, m = f.m, a = f.aim + f.offsets[f.sent++] + G.U.rand(-0.03,0.03), color = f.burst.color;
+    const pl=f.owner,m=f.m,index=f.sent++,a=f.aim+f.offsets[index]+G.U.rand(-0.03,0.03),color=f.burst.color;
+    const group=f.groups?.[Math.min(f.groups.length-1,Math.floor(index*f.groups.length/f.burst.shots))];
     G.Projectiles.spawn(Object.assign({
       x: pl.x + Math.cos(a)*3, y: pl.y + Math.sin(a)*3,
       vx: Math.cos(a)*m.speed, vy: Math.sin(a)*m.speed,
       dmg: f.dmg, r: m.size, life: f.burst.ballistic?Math.max(m.life,6):m.life, pierce: m.pierce | 0,
       color, haloBallistic:!!f.burst.ballistic, homing: 0, hits: new Set(), vis: G.VFX.forMove(m), ghost: f.ghost, owner: pl,
-      haloProcScale: Math.min(1, Math.max(1, m.count | 0) / f.burst.shots)
+      haloProcScale: Math.min(1, Math.max(1, m.count | 0) / f.burst.shots),
+      haloLogicalGroup:group||null,haloLogicalScale:f.burst.shots/Math.max(1,m.count|0)
     }, payload(m)));
     G.FX.spark(pl.x + Math.cos(a)*pl.r, pl.y-G.LIFT+Math.sin(a)*pl.r, color, Math.cos(a), Math.sin(a), 2);
   }
@@ -283,11 +286,11 @@ G.Combat = (() => {
     if(!profile){beam(pl,m);return;}
     const n=profile.shots,interval=profile.interval;
     const f={kind:"beam-stream",owner:pl,m:{...m,dmg:m.dmg/n},ghost,
-      aim:pl.aim,burst:{shots:n,interval},t:0,sent:1};
-    beam(pl,f.m,f.aim,f.ghost,1/n,true);fields.push(f);
+      aim:pl.aim,burst:{shots:n,interval},t:0,sent:1,logicalGroup:logicalHitGroup(Infinity)};
+    beam(pl,f.m,f.aim,f.ghost,1/n,true,f.logicalGroup,n);fields.push(f);
   }
 
-  function beam(pl, m, aim=pl.aim, visualGhost=ghost, procScale=1, kick=true) {
+  function beam(pl, m, aim=pl.aim, visualGhost=ghost, procScale=1, kick=true,logicalGroup=null,logicalScale=1) {
     const col = G.U.TYPE_COLOR[m.type];
     const w = m.width;
     const ca = Math.cos(aim), sa = Math.sin(aim);
@@ -307,7 +310,7 @@ G.Combat = (() => {
       return Math.abs(-px * sa + py * ca) <= w / 2 + r;
     };
     for (const e of G.EnemyMgr.queryCircle(mx, my, len / 2 + w)) {
-      if (onBeam(e.x, e.y, e.r)&&G.World.clearShot(pl.x,pl.y,e.x,e.y)) hit(pl, e, m.dmg * pl.atk, col, ca, sa, 0, m,{procScale});
+      if (onBeam(e.x, e.y, e.r)&&G.World.clearShot(pl.x,pl.y,e.x,e.y)) hit(pl, e, m.dmg * pl.atk, col, ca, sa, 0, m,{procScale,logicalGroup,logicalScale});
     }
     for (const p of G.World.propsInCircle(mx, my, len / 2 + w)) {
       if (onBeam(p.x, p.y, p.r)&&G.World.clearShot(pl.x,pl.y,p.x,p.y,p)) G.World.damageProp(p, m.dmg * pl.atk, col);
@@ -391,9 +394,11 @@ G.Combat = (() => {
         const hex = m.hex && (cur.burn > 0 || cur.poison > 0 || cur.slow > 0) ? m.hex : 1;
         const damage=m.dmg*pl.atk*k*hex,pattern=G.Moves.specialPattern(m);
         if(pattern?.delay){
-          hit(pl,cur,damage*pattern.immediate,col,tx-fx,ty-fy,0,m,{procScale:pattern.immediate});
+          const logicalGroup=logicalHitGroup(1);
+          hit(pl,cur,damage*pattern.immediate,col,tx-fx,ty-fy,0,m,
+            {procScale:pattern.immediate,logicalGroup,logicalScale:1/pattern.immediate});
           if(!cur.dead)fields.push({kind:"calcine-charge",owner:pl,enemy:cur,m,vis,col,x:cur.x,y:cur.y,
-            dmg:damage*pattern.delayed,t:0,delay:pattern.delay,procScale:pattern.delayed,ghost:false});
+            dmg:damage*pattern.delayed,t:0,delay:pattern.delay,procScale:pattern.delayed,logicalGroup,ghost:false});
         }else hit(pl,cur,damage,col,tx-fx,ty-fy,0,m);
       }
       k *= 0.85;
@@ -585,10 +590,10 @@ G.Combat = (() => {
     }
   }
 
-  function strikeArea(field, radius, damage, push, stun = false,procScale=1) {
+  function strikeArea(field, radius, damage, push, stun = false,procScale=1,logicalGroup=null,logicalScale=1) {
     for (const enemy of G.EnemyMgr.queryCircle(field.x, field.y, radius)) {
       if(!G.World.clearShot(field.x,field.y,enemy.x,enemy.y))continue;
-      hit(field.owner, enemy, damage, field.col, enemy.x - field.x, enemy.y - field.y, push, field.m,{procScale});
+      hit(field.owner, enemy, damage, field.col, enemy.x - field.x, enemy.y - field.y, push, field.m,{procScale,logicalGroup,logicalScale});
       if (stun && !enemy.dead) {
         const duration = field.m.stun || 1;
         enemy.applyStun(enemy.boss || enemy.judge ? duration * 0.35 : duration);
@@ -667,7 +672,8 @@ G.Combat = (() => {
         G.FX.burst(x,y-6,col,12,160);
       }
       if(G.Camera.sees(x,y,40))G.Audio.sfx("break");
-      if(!field.ghost)strikeArea(field,r,field.dmg/pulses,0,sent===0,1/pulses);
+      if(pulses>1&&!field.logicalGroup)field.logicalGroup=logicalHitGroup(Infinity);
+      if(!field.ghost)strikeArea(field,r,field.dmg/pulses,0,sent===0,1/pulses,field.logicalGroup,pulses);
       field.sent=sent+1;return field.sent>=pulses;
     },
     "calcine-charge"(field){
@@ -677,7 +683,7 @@ G.Combat = (() => {
       if(field.t<field.delay)return false;
       G.FX.sp("halo-attack-calcine-arc","halo_attack_calcine-arc",e.x,e.y-G.LIFT,{life:.22,scale:1.3});
       G.FX.burst(e.x,e.y-G.LIFT,"#ffa5ec",6,90);
-      if(!field.ghost&&!field.owner.dead)hit(field.owner,e,field.dmg,field.col,e.x-field.owner.x,e.y-field.owner.y,0,field.m,{procScale:field.procScale});
+      if(!field.ghost&&!field.owner.dead)hit(field.owner,e,field.dmg,field.col,e.x-field.owner.x,e.y-field.owner.y,0,field.m,{procScale:field.procScale,logicalGroup:field.logicalGroup,logicalScale:1/field.procScale});
       return true;
     },
 
@@ -801,7 +807,7 @@ G.Combat = (() => {
       if(f.kind==="beam-stream"){
         if(f.owner.dead){fields.splice(i,1);return;}
         while(f.sent<f.burst.shots&&f.t+1e-9>=f.sent*f.burst.interval){
-          f.sent++;beam(f.owner,f.m,f.aim,f.ghost,1/f.burst.shots,false);
+          f.sent++;beam(f.owner,f.m,f.aim,f.ghost,1/f.burst.shots,false,f.logicalGroup,f.burst.shots);
         }
         if(f.sent>=f.burst.shots)fields.splice(i,1);
         return;
@@ -1142,6 +1148,38 @@ G.Combat = (() => {
     if (S.stun > 0 && !e.boss && Math.random() < S.stun * chanceScale) e.applySlow(1, G.Items.BY.kingsrock.stunDur);
   }
 
+  function logicalHitGroup(maxHits){return {seen:new Map(),maxHits:Math.max(1,maxHits)};}
+
+  function logicalPassive(pl,e,damage,extra,range,group=null,scale=1){
+    let slot=group?.seen.get(e.id);
+    if(slot){
+      // An Overcharge ending or changing while a packet is in flight must
+      // not carry its old passive multiplier into later ordinary damage.
+      if(slot.passive.state.form!==pl.playerMega)return {damage,passive:null,slot:null};
+      return {damage:damage*slot.mul,passive:null,slot};
+    }
+    if(group&&group.seen.size>=group.maxHits)return {damage,passive:null,slot:null};
+    const logicalDamage=group?damage*Math.max(1,scale):damage;
+    const passive=G.MegaPassives.prepareHit?.(pl,e,logicalDamage,extra,range);
+    if(!passive)return {damage,passive:null,slot:null};
+    const mul=logicalDamage>0?passive.damage/logicalDamage:1;
+    if(group){slot={passive,mul,killHandled:false};group.seen.set(e.id,slot);}
+    return {damage:damage*mul,passive,slot};
+  }
+
+  function finishLogicalPassive(result,e){
+    if(!result)return;
+    if(result.passive){
+      G.MegaPassives.finishHit(result.passive);
+      if(result.slot&&e.dead)result.slot.killHandled=true;
+    }else if(result.slot&&e.dead&&!result.slot.killHandled){
+      result.slot.killHandled=true;
+      // The final damage packet may earn the kill; direct-hit requests
+      // already ran on the first packet, so replay only the native kill step.
+      G.MegaPassives.finishHit({...result.slot.passive,requests:[]});
+    }
+  }
+
   function hit(pl, e, dmg, col, dx, dy, knock, m, meta = {}) {
     if (G.Moves12Combat?.control(e)?.kind === 'charm') return {effective:0,killed:false};
     const k = typeK(m.type, e);
@@ -1151,8 +1189,9 @@ G.Combat = (() => {
     const limit = meta.damageLimit ?? null;
     if (limit !== null && !(dmg > 0 && limit > 0)) return {effective:0,killed:false};
     const passive = G.MegaPassives?.FLAG === true && !ghost
-      ? G.MegaPassives.prepareHit?.(pl, e, dmg, meta.isExtra || meta.noLink || (meta.source && meta.source !== 'primary'), reach(m)) : null;
-    if (passive) dmg = passive.damage;
+      ? logicalPassive(pl,e,dmg,meta.isExtra||meta.noLink||(meta.source&&meta.source!=='primary'),
+        reach(m),meta.logicalGroup,meta.logicalScale) : null;
+    if(passive)dmg=passive.damage;
     const creditEffective = limit !== null || meta.creditEffective === true;
     const shield = creditEffective ? Math.max(0, e.shield || 0) : 0;
     const label = crit ? 'crit' : G.Types.label(G.Types.mult(m.type, e.types));
@@ -1168,7 +1207,7 @@ G.Combat = (() => {
     if (m.poison) e.applyPoison(m.poison);
     if (m.slow) e.applySlow(m.slow);
     itemStatus(pl, e, meta.procScale??1);
-    if (passive) G.MegaPassives.finishHit(passive);
+    finishLogicalPassive(passive,e);
     return {effective,killed:before>0&&!!e.dead};
   }
 
@@ -1211,7 +1250,7 @@ G.Combat = (() => {
       if(primary)hit(owner,primary,p.dmg,o.color,primary.x-p.x,primary.y-p.y,p.knock,move);
       if(extra){
         const each=p.dmg*(primary ? .15 : 1)/extra;
-        for(const e of others)hit(owner,e,each,o.color,e.x-p.x,e.y-p.y,p.knock,move);
+        for(const e of others)hit(owner,e,each,o.color,e.x-p.x,e.y-p.y,p.knock,move,{isExtra:true,noLink:true,procScale:.15});
         if(prop)G.World.damageProp(prop,each,o.color);
       }
       return;
@@ -1355,8 +1394,9 @@ G.Combat = (() => {
         const crit = isCrit(pl);
         const tk = p.mtype ? typeK(p.mtype, e) : 1;
         const k = tk * G.RunItems.superK(pl, tk) * (crit ? pl.critMul : 1);
-        const passive = G.MegaPassives?.FLAG === true && p.owner === pl
-          ? G.MegaPassives.prepareHit?.(pl, e, p.dmg * k, p.isExtra, targetReach(G.Moves?.BY_ID?.[p.mid])) : null;
+        const passive=G.MegaPassives?.FLAG===true&&p.owner===pl
+          ? logicalPassive(pl,e,p.dmg*k,p.isExtra,targetReach(G.Moves?.BY_ID?.[p.mid]),
+            p.haloLogicalGroup,p.haloLogicalScale) : null;
         const execute=p.haloSkewer&&e.hp/e.maxHp<p.haloSkewer.threshold?(e.boss||e.mega?p.haloSkewer.bossK:p.haloSkewer.executeK):1;
         const fullDamage = (passive?.damage ?? p.dmg * k)*execute;
         const needle=p.mid==='bubble'&&!p.orb;
@@ -1379,7 +1419,7 @@ G.Combat = (() => {
         const lifeSteal = p.drain || 0;   // draining shots give the caster this much HP per hit
         if (lifeSteal) pl.heal(lifeSteal);
         itemStatus(pl, e, p.haloProcScale ?? 1);
-        if (passive) G.MegaPassives.finishHit(passive);
+        finishLogicalPassive(passive,e);
 
         if(p.haloRicochet)ricochetImpact(p,e,p.owner||pl);
         if(p.haloSkewer&&e.dead){
