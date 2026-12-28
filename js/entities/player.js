@@ -648,7 +648,19 @@ G.Player = class Player {
     if (G.MegaPassives?.FLAG === true) G.CoopPassives?.update(this, dt);
     G.RunItems.tick(this, dt);
     if (this.power && (this.power.t -= dt) <= 0) { this.power.def.off(this); this.power = null; }
-    if (this.regen > 0) { const before = this.hp; this.hp = Math.min(this.maxHp, this.hp + this.regen * dt); if (this.hp > before) G.FX.healing(this); if (this === G.Game?.player) G.RunStats?.regen(this, this.hp - before); }
+    if (this.regen > 0) {
+      const before = this.hp;
+      this.hp = Math.min(this.maxHp, this.hp + this.regen * dt);
+      if (this.hp > before) {
+        // aqua-ring (Repair Field) is the sole named regen buff. Passive
+        // regen and direct/queued heals keep the original ordinary green cue.
+        // At the HP cap this is source presence, not a fabricated HP split.
+        const repair = this.buffs.regen.n * this.buffs.regen.amount > 0;
+        if (!repair || this.regenFlat + this.S.regen > 0) G.FX.healing(this);
+        if (repair) G.FX.repairHealing(this);
+      }
+      if (this === G.Game?.player) G.RunStats?.regen(this, this.hp - before);
+    }
 
     // Movement with collision handling.
     // A cooperative pause menu stops only the local player's movement.

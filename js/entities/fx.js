@@ -9,7 +9,7 @@ G.FX = (() => {
   // Baked sheet effects (fx-sheets.js): at most this many at once per quality, and per sheet name when listed.
   const CAP_SHEETS = [8, 18, 32], CAP_SHEET = { crit: [0, 4, 8], strong: [0, 3, 6], popxp: [2, 4, 6], popcoin: [2, 4, 6], zap: [2, 6, 10], darkburst: [1, 2, 3] };
   let parts = [], sprites = [], texts = [], rings = [], slashes = [], beams = [], sheets = [], bolts = [], pulses = [], heals = [];
-  let healClock = 0, lastHeal = new WeakMap();
+  let healClock = 0, lastHeal = new WeakMap(), lastRepairHeal = new WeakMap();
   // Effects created while the local player's attacks run are marked so "Hide my attacks" can skip them.
   // Damage numbers are never marked.
   let own = false, ally = false;
@@ -22,7 +22,7 @@ G.FX = (() => {
     : G.Settings.attackAlpha(effect.own);
   function owned(v) { own = !!v; }
 
-  function clear() { parts = []; sprites = []; texts = []; rings = []; slashes = []; beams = []; sheets = []; bolts = []; pulses = []; heals = []; healClock = 0; lastHeal = new WeakMap(); G.MegaPack2Moves?.clear(); }
+  function clear() { parts = []; sprites = []; texts = []; rings = []; slashes = []; beams = []; sheets = []; bolts = []; pulses = []; heals = []; healClock = 0; lastHeal = new WeakMap(); lastRepairHeal = new WeakMap(); G.MegaPack2Moves?.clear(); }
 
   const snap = v => Math.round(v / PX) * PX;
 
@@ -70,11 +70,13 @@ G.FX = (() => {
   // restorative crosses rise independently; not a combat ring or plasma spark.
   // No gameplay state is stored here; continuous regen is presentation-throttled.
   const HEAL_POSES = [[-24,-2,0,1,6],[19,-9,.025,.76,5],[-13,-20,.095,.91,5],[25,-1,.16,.59,4],[2,-17,.23,.97,5]];
-  function healingAt(x,y) {
+  function healingAt(x,y,repair = false) {
     if (!G.Camera.sees(x,y,60)) return;
     for (const [dx,dy,delay,alpha,size] of HEAL_POSES) {
       if (heals.length >= CAP_SPRITES[q()]) break;
-      heals.push({x:x+dx,y:y+dy,t:-delay,life:.46,alpha,size});
+      // The .22s offset separates the bright cross centers from the ordinary stream.
+      // Each channel still has the original rise, size and 0.46s fade.
+      heals.push({x:x+dx,y:y+dy,t:-delay-(repair ? .22 : 0),life:.46,alpha,size,...(repair?{repair:true}:{})});
     }
   }
   function healing(entity, legacyBurst = 0) {
@@ -85,17 +87,25 @@ G.FX = (() => {
     lastHeal.set(entity,healClock);
     healingAt(entity.x,entity.y-(entity.bodyH||G.LIFT*2)*.55);
   }
+  // Separate presentation-only throttle: a green pulse never suppresses a blue one.
+  // Pending delayed crosses are invisible; each visible stream ends before its
+  // own next 0.70s emission starts, even during sustained regeneration.
+  function repairHealing(entity) {
+    if (!entity || entity.dead || healClock-(lastRepairHeal.get(entity) ?? -Infinity)<.7) return;
+    lastRepairHeal.set(entity,healClock);
+    healingAt(entity.x,entity.y-(entity.bodyH||G.LIFT*2)*.55,true);
+  }
   function drawHeal(ctx,h) {
     if(h.t<0)return;
     const u=h.t/h.life, x=Math.round(h.x),y=Math.round(h.y-58*h.t),s=h.size*PX,p=PX*1.5;
     ctx.save();ctx.globalAlpha*=h.alpha*Math.pow(1-u,1.45);
-    ctx.fillStyle='#123c29';
+    ctx.fillStyle=h.repair?'#18364e':'#123c29';
     ctx.fillRect(x-p*1.5,y-s/2-p,p*3,s+p*2);
     ctx.fillRect(x-s/2-p,y-p*1.5,s+p*2,p*3);
-    ctx.fillStyle='#48ff78';
+    ctx.fillStyle=h.repair?'#67d9ff':'#48ff78';
     ctx.fillRect(x-p/2,y-s/2,p,s);
     ctx.fillRect(x-s/2,y-p/2,s,p);
-    ctx.fillStyle='#c9ffd3';ctx.fillRect(x-p/2,y-p/2,p,p);
+    ctx.fillStyle=h.repair?'#d8f6ff':'#c9ffd3';ctx.fillRect(x-p/2,y-p/2,p,p);
     ctx.restore();
   }
 
@@ -467,6 +477,6 @@ G.FX = (() => {
     }
   }
 
-  return { owned, withAlly, clear, px, burst, spark, sp, twinkle, healing, healingAt, trail, dmgText, ring, explosion, slash, beam, sheet, bolt, pulse,
+  return { owned, withAlly, clear, px, burst, spark, sp, twinkle, healing, healingAt, repairHealing, trail, dmgText, ring, explosion, slash, beam, sheet, bolt, pulse,
            update, draw, drawUnder, drawHealing, get count() { return parts.length + sprites.length + texts.length + heals.length; } };
 })();
