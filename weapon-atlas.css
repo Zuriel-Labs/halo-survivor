@@ -36,3 +36,5 @@
 .sprite-mat.effect{min-height:88px;padding:0;overflow:hidden}.sprite-mat.effect img{width:100%;height:auto;max-height:140px;aspect-ratio:5/3;object-fit:contain;image-rendering:pixelated}@media(min-width:671px) and (max-width:950px){.filter-pair{grid-template-columns:1fr}}
 
 .reference-target{outline:2px solid var(--gold);outline-offset:3px}
+
+.atlas-comparison dd{white-space:pre-line;overflow-wrap:anywhere}.comparison-sources{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.comparison-sources a{min-height:44px;display:inline-flex;align-items:center;padding:8px 12px;border:1px solid #537876;border-radius:5px}.comparison-sources a:focus-visible{outline:2px solid #94dfd8;outline-offset:2px}
