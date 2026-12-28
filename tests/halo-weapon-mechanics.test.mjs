@@ -114,7 +114,7 @@ test('Split actual damage packets retain one original passive event and credit a
  let direct=0,requests=0,kill=0;
  f.G.MegaPassives={FLAG:true,
   prepareHit(pl,target,damage){direct++;return {state:{form:pl.playerMega},damage:damage*1.2,event:{hpFrac:target.hp/target.maxHp},enemy:target,requests:['native']}},
-  finishHit(h){requests+=h.requests.length;if(h.enemy.dead&&h.event.hpFrac>0)kill++;}
+  finishHit(h){requests+=h.requests.length;if(h.enemy.dead&&h.event.hpFrac>0)kill++;},finishGroupedKill(pl,target,slot){if(target.dead&&slot.event.hpFrac>0)kill++;}
  };
  const group={seen:new Map(),maxHits:1};
  for(let i=0;i<3;i++)f.shoot('water-gun',{vx:300,dmg:10,haloLogicalGroup:group,haloLogicalScale:3});

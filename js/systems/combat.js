@@ -1155,16 +1155,23 @@ G.Combat = (() => {
     if(slot){
       // An Overcharge ending or changing while a packet is in flight must
       // not carry its old passive multiplier into later ordinary damage.
-      if(slot.passive.state.form!==pl.playerMega)return {damage,passive:null,slot:null};
-      return {damage:damage*slot.mul,passive:null,slot};
+      if(slot.formKey!==pl.playerMega?.key||slot.formAt!==pl.playerMega?.at)return {damage,passive:null,slot:null};
+      return {damage:damage*slot.mul,passive:null,slot,owner:pl};
     }
     if(group&&group.seen.size>=group.maxHits)return {damage,passive:null,slot:null};
     const logicalDamage=group?damage*Math.max(1,scale):damage;
     const passive=G.MegaPassives.prepareHit?.(pl,e,logicalDamage,extra,range);
     if(!passive)return {damage,passive:null,slot:null};
     const mul=logicalDamage>0?passive.damage/logicalDamage:1;
-    if(group){slot={passive,mul,killHandled:false};group.seen.set(e.id,slot);}
-    return {damage:damage*mul,passive,slot};
+    if(group){
+      // The active-run codec serializes this graph. Store scalar event data
+      // only; never persist a runtime binding, callbacks, or a passive receipt.
+      slot={mul,formKey:pl.playerMega?.key,formAt:pl.playerMega?.at,
+        event:{targetId:passive.event.targetId,flags:{...passive.event.flags},boss:!!passive.event.boss,hpFrac:passive.event.hpFrac},
+        damage:passive.damage,range:passive.range??null,killHandled:false};
+      group.seen.set(e.id,slot);
+    }
+    return {damage:group?damage*mul:passive.damage,passive,slot,owner:pl};
   }
 
   function finishLogicalPassive(result,e){
@@ -1176,7 +1183,7 @@ G.Combat = (() => {
       result.slot.killHandled=true;
       // The final damage packet may earn the kill; direct-hit requests
       // already ran on the first packet, so replay only the native kill step.
-      G.MegaPassives.finishHit({...result.slot.passive,requests:[]});
+      G.MegaPassives.finishGroupedKill?.(result.owner,e,result.slot);
     }
   }
 
