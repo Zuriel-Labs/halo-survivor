@@ -321,3 +321,58 @@ body[data-input-guide="touch"] :is(#cards,#pick-cards,#item-cards,#bond-cards).h
 #first-ready .halo-activation-heading{font-family:inherit;font-size:clamp(1.4rem,4.3vw,2.6rem);font-weight:900;letter-spacing:.13em;line-height:1.12;color:#8deaf0;text-shadow:0 0 12px #399ba455;margin:0 auto 16px;max-width:100%;overflow-wrap:anywhere}
 #first-ready .halo-activation-copy{white-space:pre-line;line-height:1.55}
 @media(max-height:520px){#first-ready .halo-activation-heading{font-size:clamp(1.25rem,3vw,2rem);margin-bottom:9px}}
+
+/* Bond descriptions need actual text width, not the fixed shared reward cap or
+   the modern auto-fit grid's narrow icon columns. Keep the choice body as the
+   only scrolling region; the heading and Skip/Back always remain reachable. */
+#scr-bond.scr > .box,
+.ui-v2 #scr-bond.scr > .box {
+  width:min(1120px,100%) !important;
+  max-width:100%;
+  min-height:0;
+  overflow:hidden;
+  container-type:inline-size;
+}
+#scr-bond > .box > :not(#bond-cards){flex:none;min-width:0}
+#scr-bond > .box > .row{margin-top:8px;flex-wrap:wrap}
+#scr-bond #bond-cards{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-auto-rows:max-content;
+  align-content:start;
+  flex:0 1 auto;
+  min-height:0;
+  overflow-x:hidden;
+  overflow-y:auto;
+  padding:3px;
+  gap:10px;
+}
+@container (min-width: 630px){
+  #scr-bond #bond-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+#scr-bond #bond-cards > .card{
+  flex-direction:row;
+  align-items:center;
+  min-height:0;
+  min-width:0;
+  gap:12px;
+  padding:10px 12px;
+  transform:none;
+  overflow-wrap:break-word;
+  word-break:normal;
+  grid-column:auto;
+}
+#scr-bond #bond-cards > .card .ico{flex:0 0 46px;width:46px;height:46px}
+#scr-bond #bond-cards > .card .txt{flex:1 1 0;min-width:0;overflow-wrap:break-word;word-break:normal}
+#scr-bond #bond-cards > .card .nm{display:block;font-size:max(18px,calc(15px / var(--ui-scale,1)));line-height:1.2;overflow-wrap:break-word}
+#scr-bond #bond-cards > .card .tag-chip{display:inline-block;white-space:nowrap;vertical-align:middle}
+#scr-bond #bond-cards > .card .ds{font-size:max(14px,calc(12px / var(--ui-scale,1)));line-height:1.35;overflow-wrap:break-word}
+#scr-bond #bond-cards > .card > .key{flex:none}
+@media(max-height:520px){
+  #scr-bond #bond-cards{gap:6px}
+  #scr-bond #bond-cards > .card{gap:6px;padding:6px 8px}
+  #scr-bond #bond-cards > .card .ico{flex-basis:32px;width:32px;height:32px}
+  #scr-bond #bond-cards > .card .nm{font-size:max(15px,calc(14px / var(--ui-scale,1)))}
+  #scr-bond #bond-cards > .card .ds{font-size:max(12px,calc(12px / var(--ui-scale,1)))}
+  #scr-bond > .box > .row{margin-top:4px}
+}
