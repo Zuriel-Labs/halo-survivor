@@ -733,8 +733,38 @@
     "signal-beam":Object.freeze({ricochet:true,seekAfterSurface:true})
   });
   function specialPattern(m){return m&&!m.megaSignature?SPECIAL_PATTERNS[m.id]||null:null;}
+  // WPN010/011 only. Keep legacy per-hit values and cooldown as the
+  // progression/save baseline. The non-overlapping animated sweep has a
+  // shorter start-to-start interval at higher tiers, and a longer duration.
+  // Normalize the original total damage and expected logical hits per second
+  // to the actual interval, independent of the number of raster flame lobes.
+  const FLAME_SWEEP_DURATIONS=[1,1.09,1.18,1.27,1.36,1.4];
+  const FLAME_SWEEP_INTERVALS=[1.65,1.60,1.55,1.50,1.45,1.44];
+  function flameSweep(m, cooldownMul=1) {
+    if(m?.id!=='flamethrower'||m.megaSignature)return null;
+    const tier=m.evolved?5:Math.max(0,Math.min(4,(m.lvl|0)-1));
+    const duration=FLAME_SWEEP_DURATIONS[tier],nominal=FLAME_SWEEP_INTERVALS[tier];
+    const mul=Number.isFinite(cooldownMul)&&cooldownMul>0?cooldownMul:1;
+    const interval=duration+Math.max(.04,(nominal-duration)*mul);
+    const legacyInterval=Math.max(.05,m.cd*mul);
+    const oldCount=Math.max(2,m.count|0),equivalent=oldCount*interval/legacyInterval;
+    const packets=Math.max(1,Math.round(equivalent)),damage=m.dmg*equivalent;
+    // Keep all full logical samples at legacy damage; only the final one
+    // carries the fractional correction. This avoids shifting every native
+    // integer HP rounding boundary together while preserving raw DPS.
+    const lastWeight=equivalent-(packets-1);
+    return {tier,duration,interval,packets,damage,perPacket:damage/packets,procScale:equivalent/packets,lastWeight,reach:m.speed*m.life};
+  }
+  // Native coordinates: facing right means left is negative screen angle.
+  // The first crossing takes one second. Longer tiers smoothly reverse.
+  function flameSweepAngle(aim,t){
+    const phase=Math.max(0,t)%2,sweep=phase<=1?phase:2-phase;
+    return aim+(2*sweep-1)*Math.PI/4;
+  }
   // Read-only presentation facts from the exact same native attack adapters.
-  function attackFacts(m){
+  function attackFacts(m,cooldownMul=1){
+    const sweep=flameSweep(m,cooldownMul);
+    if(sweep)return {...m,sweep:true,cd:sweep.interval,dur:sweep.duration,dmg:sweep.damage,count:sweep.packets,radius:sweep.reach,arc:Math.PI/2,life:undefined,speed:undefined,size:undefined};
     const stream=projectileStream(m),fuel=fuelRodCast(m),beam=beamStream(m);
     if(stream)return {...m,count:stream.shots,dmg:stream.damage,
       life:stream.ballistic?Math.max(m.life,6):m.life,shotInterval:stream.interval};
@@ -749,6 +779,6 @@
     if(special?.splashRadius)return {...m,splashRadius:special.splashRadius};
     return m;
   }
-  G.Moves = { pulseBurst, projectileStream, ordnanceProfile, beamStream, fuelRodCast, specialPattern, attackFacts, ALL: RAW, BY_ID, POOL, poolFor, instance, levelUp, nextUpText, startFor, registerPack,
+  G.Moves = { flameSweep, flameSweepAngle, pulseBurst, projectileStream, ordnanceProfile, beamStream, fuelRodCast, specialPattern, attackFacts, ALL: RAW, BY_ID, POOL, poolFor, instance, levelUp, nextUpText, startFor, registerPack,
               EVO, NEED_NAME, evoInfo, evolve };
 })();

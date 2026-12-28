@@ -132,3 +132,19 @@ test('A split volley may not retain an expired Overcharge multiplier',()=>{
  f.shoot('water-gun',{vx:300,dmg:5,haloLogicalGroup:group,haloLogicalScale:2});f.step(.10);
  assert.equal(e.hp,985);assert.equal(direct,1);
 });
+
+
+test('Flame sweep samples rebase to owner motion without sweeping through solid cover or adding visual projectiles',()=>{
+ const f=fixture();f.pl.x=0;f.pl.y=0;
+ const a=f.shoot('flamethrower',{x:20,y:0,vx:100,vy:0,haloFlameSample:true,haloFlameOwnerX:0,haloFlameOwnerY:0});
+ f.pl.x=12;f.pl.y=8;f.step(.01);
+ assert.equal(a.px,32);assert.equal(a.py,8);assert.equal(a.x,33);assert.equal(a.y,8);
+ assert.equal(a.haloFlameOwnerX,12);assert.equal(a.haloFlameOwnerY,8);
+ f.G.Settings={get:()=>false,attackAlpha:()=>1};
+ const fail=()=>{throw Error('hidden damage sample was drawn')};
+ f.G.VFX={forType:fail,draw:fail};
+ f.G.Projectiles.draw({beginPath:fail,save:fail});
+ f.wall(x=>x>=42&&x<=45?'wall':null);
+ f.pl.x=35;f.step(.01);
+ assert.equal(f.G.Projectiles.all().length,0);
+});

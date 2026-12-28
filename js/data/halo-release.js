@@ -309,8 +309,11 @@
   ja:['作戦：リペアフィールド','リペアフィールドの回復は上昇する水色の十字で表示し、通常の回復は緑色のままです。視覚効果のタイミングのみ変更しました。']
  };
  for(const [locale,v] of Object.entries(release0328))G.HaloLocales.extend(locale,{'halo.release.0328.title':v[0],'halo.release.0328.heal':v[1]});
- G.PUBLIC_VERSION='0.3.28-alpha';
- const changelog=[{version:G.PUBLIC_VERSION,date:'2026-12-28',chg:['halo.release.0328.heal']},
+ const release0329={"en":["Operation: White-Hot Sweep","Flamethrower and its Refit now sweep a continuous white-hot plume across the fixed front arc. Upgrades extend the alternating sweep and shorten its interval."],"es":["Operación: Barrido al rojo blanco","Flamethrower y su variante Refit barren un arco frontal fijo con una llama blanca continua. Las mejoras prolongan el barrido alterno y acortan su intervalo."],"pt-BR":["Operação: Varredura Incandescente","Flamethrower e seu Refit varrem um arco frontal fixo com uma chama branca contínua. Melhorias prolongam a varredura alternada e reduzem seu intervalo."],"fr":["Opération : Balayage incandescent","Flamethrower et son Refit balayent un arc frontal fixe avec une flamme blanche continue. Les améliorations prolongent le balayage alterné et réduisent son intervalle."],"de":["Operation: Weißglühender Schwenk","Flamethrower und Refit schwenken eine durchgehende weißglühende Flamme über einen festen Frontbogen. Aufwertungen verlängern den wechselnden Schwenk und verkürzen das Intervall."],"it":["Operazione: Spazzata incandescente","Flamethrower e il suo Refit spazzano un arco frontale fisso con una fiamma bianca continua. Gli aggiornamenti allungano la spazzata alternata e riducono l’intervallo."],"tr":["Operasyon: Akkor Alev","Flamethrower ve Refit, sabit bir ön yay boyunca sürekli beyaz sıcak alev süpürür. Yükseltmeler gidip gelen süpürmenin süresini uzatır ve aralığını kısaltır."],"vi":["Chiến dịch: Quét lửa trắng","Flamethrower và Refit quét luồng lửa trắng liên tục theo cung trước cố định. Nâng cấp kéo dài lượt quét qua lại và rút ngắn khoảng cách giữa lượt."],"ru":["Операция: Раскалённая дуга","Flamethrower и Refit ведут непрерывную белую струю по фиксированной передней дуге. Улучшения продлевают качание и сокращают интервал."],"zh":["行动：白热横扫","Flamethrower 及其改装型以持续的白热火焰扫过固定的前方弧线。升级延长往返横扫并缩短间隔。"],"zh-Hant":["行動：白熱橫掃","Flamethrower 及其改裝型以持續的白熱火焰掃過固定的前方弧線。升級延長往返橫掃並縮短間隔。"],"ja":["作戦：白熱スイープ","Flamethrower と Refit は固定された前方の弧を白熱の連続炎で掃射します。強化で往復時間が延び、間隔が短くなります。"]};
+ for(const [locale,copy] of Object.entries(release0329))G.HaloLocales.extend(locale,{'halo.release.0329.title':copy[0],'halo.release.0329.sweep':copy[1]});
+ G.PUBLIC_VERSION='0.3.29-alpha';
+ const changelog=[{version:G.PUBLIC_VERSION,date:'2026-12-28',chg:['halo.release.0329.sweep']},
+  {version:'0.3.28-alpha',date:'2026-12-28',chg:['halo.release.0328.heal']},
   {version:'0.3.27-alpha',date:'2026-12-28',chg:['halo.release.0327.art','halo.release.0327.rhythm']},
   {version:'0.3.26-alpha',date:'2026-12-28',fix:['halo.release.0326.bond']},
   {version:'0.3.25-alpha',date:'2026-12-27',fix:['halo.release.0325.conflict']},
@@ -343,7 +346,8 @@
   {version:'0.2.0-alpha',date:'2026-12-23',new:['halo.release.new'],chg:['halo.release.change'],fix:['halo.release.fix','halo.release.pending']},
   {version:'0.1-alpha',date:'2026-12-23',new:['halo.release.priorNew'],chg:['halo.release.priorChange'],fix:['halo.release.priorFix']}];
  G.HALO_CHANGELOG=changelog;
- const articles=[{id:'halo-0.3.28-alpha',tag:'patch',date:'2026-12-28',title:'halo.release.0328.title',items:['halo.release.0328.heal']},
+ const articles=[{id:'halo-0.3.29-alpha',tag:'patch',date:'2026-12-28',title:'halo.release.0329.title',items:['halo.release.0329.sweep']},
+  {id:'halo-0.3.28-alpha',tag:'patch',date:'2026-12-28',title:'halo.release.0328.title',items:['halo.release.0328.heal']},
   {id:'halo-0.3.27-alpha',tag:'patch',date:'2026-12-28',title:'halo.release.0327.title',items:['halo.release.0327.art','halo.release.0327.rhythm']},
   {id:'halo-0.3.26-alpha',tag:'patch',date:'2026-12-28',title:'halo.release.0326.title',items:['halo.release.0326.bond']},
   {id:'halo-0.3.25-alpha',tag:'patch',date:'2026-12-27',title:'halo.release.0325.title',items:['halo.release.0325.conflict']},

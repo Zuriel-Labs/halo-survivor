@@ -34,7 +34,7 @@ G.LevelUp = (() => {
   const pct = v => (v >= 0 ? '+' : '') + Math.round(v * 100) + '%';
   const MOVE_ROWS = [
     ['dmg', 'card.damage', (m, pl) => fix(m.dmg * pl.atk, 1)],
-    ['cd', 'card.cooldown', (m, pl) => fix(m.cd * pl.cdMul, 2) + 's'],
+    ['cd', 'card.cooldown', (m, pl) => fix(m.sweep?m.cd:m.cd * pl.cdMul, 2) + 's'],
     ['count', 'card.count', m => fix(m.count, 0)],
     ['pierce', 'card.pierce', m => fix(m.pierce, 0)],
     ['radius', 'card.area', m => fix(m.radius, 0)],
@@ -61,7 +61,7 @@ G.LevelUp = (() => {
   function moveRows(pl, before, after) {
     const rows = [];
     const burst=G.Moves.projectileStream(after);
-    after=G.Moves.attackFacts(after);if(before)before=G.Moves.attackFacts(before);
+    after=G.Moves.attackFacts(after,pl.cdMul);if(before)before=G.Moves.attackFacts(before,pl.cdMul);
     for (const [k, label, f] of MOVE_ROWS) {
       if (after[k] == null || (k === 'cd' && after.kind === 'orbit')) continue;
       const to = f(after, pl), from = before && before[k] != null ? f(before, pl) : '—';
@@ -69,9 +69,11 @@ G.LevelUp = (() => {
       // The shared card layout keeps the same values, but the label follows
       // the active weapon family (e.g. execution hits vs missile count).
       let key=label;
-      if(k==='count')key=burst?'halo.weapon.burstShots':'atlas.count.'+after.kind;
+      if(k==='count'&&after.sweep)key='halo.weapon.sweepSamples';
+      else if(k==='count')key=burst?'halo.weapon.burstShots':'atlas.count.'+after.kind;
       if(k==='dmg'&&burst)key='halo.weapon.burstDamage';
-      if(k==='radius')key=['beam','dash','boomerang','charge'].includes(after.kind)?'atlas.param.reach':after.kind==='chain'?'halo.weapon.chainRadius':'atlas.param.radius';
+      if(k==='dmg'&&after.sweep)key='halo.weapon.sweepDamage';
+      if(k==='radius')key=after.sweep||['beam','dash','boomerang','charge'].includes(after.kind)?'atlas.param.reach':after.kind==='chain'?'halo.weapon.chainRadius':'atlas.param.radius';
       if(k==='speed'&&after.kind==='orbit')key='halo.weapon.orbitSpeed';
       if(k==='amount')key='atlas.buff.'+after.stat;
       if(k==='life'&&['snowball','throw','scale'].includes(after.kind))key='halo.weapon.travelTime';
