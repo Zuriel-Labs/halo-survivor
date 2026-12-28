@@ -294,8 +294,24 @@
   "halo.release.0327.rhythm":"Rapid assault and plasma volleys, sustained beams, guided impact ordnance and visible Skewer spikes."
  };
  for(const locale of Object.keys(release0326))G.HaloLocales.extend(locale,release0327);
- G.PUBLIC_VERSION='0.3.27-alpha';
- const changelog=[{version:G.PUBLIC_VERSION,date:'2026-12-28',chg:['halo.release.0327.art','halo.release.0327.rhythm']},
+ const release0328={
+  en:['Operation: Repair Field','Repair Field regeneration now uses light-blue rising crosses; ordinary healing remains green. The two visual streams are slightly staggered, with no healing-rule change.'],
+  es:['Operación: Campo de reparación','La regeneración del Campo de reparación usa cruces celestes ascendentes; la curación normal sigue siendo verde. Solo cambia el tiempo del efecto visual.'],
+  'pt-BR':['Operação: Campo de reparo','A regeneração do Campo de reparo usa cruzes azul-claras que sobem; a cura comum continua verde. Apenas o tempo do efeito visual muda.'],
+  fr:['Opération : Champ de réparation','La régénération du Champ de réparation utilise des croix bleu clair ascendantes ; les soins ordinaires restent verts. Seul le rythme visuel change.'],
+  de:['Operation: Reparaturfeld','Das Reparaturfeld zeigt aufsteigende hellblaue Kreuze; normale Heilung bleibt grün. Nur der visuelle Zeitpunkt ändert sich.'],
+  it:['Operazione: Campo di riparazione','La rigenerazione del Campo di riparazione mostra croci azzurre ascendenti; le cure normali restano verdi. Cambia solo il ritmo visivo.'],
+  tr:['Operasyon: Onarım Alanı','Onarım Alanı iyileşmesi yükselen açık mavi artılarla gösterilir; normal iyileşme yeşil kalır. Yalnızca görsel zamanlama değişir.'],
+  vi:['Chiến dịch: Trường sửa chữa','Hồi phục từ Trường sửa chữa dùng dấu cộng xanh nhạt bay lên; hồi phục thường vẫn xanh lá. Chỉ thay đổi thời điểm hiệu ứng.'],
+  ru:['Операция: Ремонтное поле','Регенерация Ремонтного поля показана поднимающимися голубыми крестами; обычное лечение остаётся зелёным. Изменено только время эффекта.'],
+  zh:['行动：修复力场','修复力场的再生显示为上升的浅蓝色十字；普通治疗仍为绿色。仅调整视觉时序。'],
+  'zh-Hant':['行動：修復力場','修復力場的再生顯示為上升的淺藍色十字；普通治療仍為綠色。僅調整視覺時序。'],
+  ja:['作戦：リペアフィールド','リペアフィールドの回復は上昇する水色の十字で表示し、通常の回復は緑色のままです。視覚効果のタイミングのみ変更しました。']
+ };
+ for(const [locale,v] of Object.entries(release0328))G.HaloLocales.extend(locale,{'halo.release.0328.title':v[0],'halo.release.0328.heal':v[1]});
+ G.PUBLIC_VERSION='0.3.28-alpha';
+ const changelog=[{version:G.PUBLIC_VERSION,date:'2026-12-28',chg:['halo.release.0328.heal']},
+  {version:'0.3.27-alpha',date:'2026-12-28',chg:['halo.release.0327.art','halo.release.0327.rhythm']},
   {version:'0.3.26-alpha',date:'2026-12-28',fix:['halo.release.0326.bond']},
   {version:'0.3.25-alpha',date:'2026-12-27',fix:['halo.release.0325.conflict']},
   {version:'0.3.24-alpha',date:'2026-12-27',chg:['halo.release.0324.ux']},
@@ -327,7 +343,8 @@
   {version:'0.2.0-alpha',date:'2026-12-23',new:['halo.release.new'],chg:['halo.release.change'],fix:['halo.release.fix','halo.release.pending']},
   {version:'0.1-alpha',date:'2026-12-23',new:['halo.release.priorNew'],chg:['halo.release.priorChange'],fix:['halo.release.priorFix']}];
  G.HALO_CHANGELOG=changelog;
- const articles=[{id:'halo-0.3.27-alpha',tag:'patch',date:'2026-12-28',title:'halo.release.0327.title',items:['halo.release.0327.art','halo.release.0327.rhythm']},
+ const articles=[{id:'halo-0.3.28-alpha',tag:'patch',date:'2026-12-28',title:'halo.release.0328.title',items:['halo.release.0328.heal']},
+  {id:'halo-0.3.27-alpha',tag:'patch',date:'2026-12-28',title:'halo.release.0327.title',items:['halo.release.0327.art','halo.release.0327.rhythm']},
   {id:'halo-0.3.26-alpha',tag:'patch',date:'2026-12-28',title:'halo.release.0326.title',items:['halo.release.0326.bond']},
   {id:'halo-0.3.25-alpha',tag:'patch',date:'2026-12-27',title:'halo.release.0325.title',items:['halo.release.0325.conflict']},
   {id:'halo-0.3.24-alpha',tag:'patch',date:'2026-12-27',title:'halo.release.0324.title',items:['halo.release.0324.ux']},
