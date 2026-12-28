@@ -35,6 +35,16 @@ PROFILES={
 'dynamo-grenade':(('233344','456b93','7bd8ff','b5f9ff','f8ffff'),['...111...','..12321..','.1234321.','123454321','123454321','123454321','.1234321.','..12321..','...111...'],False,True),
 'shroud-charge':(('30254b','675782','a894c0','d6c4ee','faf5ff'),['...111111...','..12333321..','.1234444321.','123455554321','123455554321','.1234444321.','..12333321..','...111111...'],False,True),
 }
+# Distinct campaign variants are represented by appropriate energy silhouettes,
+# rather than turning red/green variants into the same cyan base blade.
+PROFILES["bloodblade"]=(("4a1746","a42d75","f04c84","ffb1b8","fff2e8"),PROFILES["energy-sword"][1],True,False)
+PROFILES["infected-blade"]=(("344128","668823","a6d837","dff179","ffffe5"),PROFILES["energy-sword"][1],True,False)
+PROFILES["calcine-arc"]=(("341f45","783b85","db72d8","ffb8f2","fff6f4"),["..1..3.........","...23.21..1....","112345432.23...","......234543211","........21...1."],True,False)
+PROFILES["purging-arc"]=(("173c67","326caf","72d9ff","fff3a1","ffffff"),["..2...13..2....",".233.245.234...","123454543454321","...2132..123...","..1.......1...."],True,False)
+PROFILES["bulldog-pellet"]=(("422c16","a36925","e29a42","ffca66","fff0b9"),["...1234..","112344541","...1234.."],True,False)
+PROFILES["gravity-hammer"]=(PROFILES["gravity-hammer"][0],[".......11.......","...1122..2211...","..123......321..",".123........321.","123..........321",".234....11..432.","..234..122.432..","...2344444432...",".....123321....."],False,False)
+PROFILES["hammer-rush"]=(("394469","667bad","a1c6ff","e3f0ff","ffffff"),PROFILES["gravity-hammer"][1],False,False)
+PROFILES["hammer-diminisher"]=(("532c2e","a64b40","f17b49","ffb681","fff6d9"),PROFILES["gravity-hammer"][1],False,False)
 def png(name,pal,rows):
  w=max(map(len,rows));h=len(rows); colors=[bytes((0,0,0,0))]+[bytes.fromhex(c+'ff') for c in pal]
  raw=b''.join(b'\0'+b''.join(colors[int(v)] if v!='.' else colors[0] for v in row.ljust(w,'.')) for row in rows)

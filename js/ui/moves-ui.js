@@ -47,7 +47,7 @@ G.MovesUI = (() => {
   function growth(id) {
     const d = G.Moves.BY_ID[id], rows = [];
     for (let l = 1; l <= d.maxLvl; l++) {
-      const s = G.Moves.instance(id, l);
+      const s = G.Moves.attackFacts(G.Moves.instance(id, l));
       rows.push({ lvl: l, dmg: s.dmg != null ? Math.round(s.dmg) : null, cd: s.cd != null ? pct(s.cd) : null, up: l > 1 ? d.ups[l - 2].t : '' });
     }
     return rows;
@@ -69,7 +69,7 @@ G.MovesUI = (() => {
       + `<span class="mv-main"><b>${esc(nameOf(e.id))}</b><small>${G.U.TYPE_NAME[d.type]} · ${esc(kindName(d.kind))}</small><small class="mv-src">${src}</small></span>`
       + (got ? `<span class="mv-got" title="${esc(G.L('life.moves.got'))}">✓</span>` : '') + '</button>';
     if (openId === e.id) {
-      const rows = growth(e.id);
+      const rows = growth(e.id), actual=G.Moves.attackFacts(G.Moves.instance(e.id));
       const midpoint = Math.ceil(rows.length / 2);
       const table = G.UI_V2_ENABLED === true && ctx.pl && rows.length > 5
         ? `<div class="mv-growth">${growthTable(rows.slice(0, midpoint),d.kind)}${growthTable(rows.slice(midpoint),d.kind)}</div>`
@@ -77,7 +77,7 @@ G.MovesUI = (() => {
       html += `<div class="mv-detail" data-for="${e.id}">`
         + `<p class="mv-desc">${esc(d.desc || '')}</p>`
         + `<div class="mv-facts"><span>${G.UI.typeChips([d.type])}</span><span>${esc(G.L('life.moves.kind'))}: <b>${esc(kindName(d.kind))}</b></span>`
-        + (d.dmg != null ? `<span>${esc(G.L('life.moves.dmg'))}: <b>${Math.round(d.dmg)}</b></span>` : '')
+        + (actual.dmg != null ? `<span>${esc(G.L('life.moves.dmg'))}: <b>${Math.round(actual.dmg)}</b></span>` : '')
         + (d.cd != null ? `<span>${esc(G.L('life.moves.cd'))}: <b>${G.L('life.moves.sec', pct(d.cd))}</b></span>` : '')
         + '</div>'
         + table

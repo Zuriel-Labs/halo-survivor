@@ -707,6 +707,36 @@
       untracked:true,ballistic:m.id==="water-gun"};
   }
 
-  G.Moves = { pulseBurst, projectileStream, ALL: RAW, BY_ID, POOL, poolFor, instance, levelUp, nextUpText, startFor, registerPack,
+  function ordnanceProfile(m) {
+    if(m?.megaSignature)return null;
+    return ({"dragon-breath":{radius:36,power:.68+.17*Math.min(1,Math.max(0,(m.count-7)/6)),color:"#82e75f",art:"fuel-rod"},
+      "aura-sphere":{radius:26,power:1,color:"#ffba70",art:"rocket-hydra"},
+      "air-slash":{radius:26,power:.9,color:"#ffba70",art:"rocket-hydra"},
+      "sucker-punch":{radius:38,power:1,color:"#ffb05b",art:"rocket-tracker"}
+    })[m.id]||null;
+  }
+
+  function beamStream(m){
+    if(m?.megaSignature||!["psybeam","dragon-rage","ice-beam"].includes(m?.id))return null;
+    return {shots:3,interval:Math.min(.17,m.cd*.70/2)};
+  }
+  function fuelRodCast(m){
+    if(m?.id!=="dragon-breath"||m.megaSignature)return null;
+    const count=Math.max(1,m.count|0),rounds=Math.ceil(count/7),ordnance=ordnanceProfile(m);
+    return {count,rounds,ordnance,perShot:m.dmg*count*ordnance.power/rounds};
+  }
+  // Read-only presentation facts from the exact same native attack adapters.
+  function attackFacts(m){
+    const stream=projectileStream(m),fuel=fuelRodCast(m),beam=beamStream(m);
+    if(stream)return {...m,count:stream.shots,dmg:stream.damage,
+      life:stream.ballistic?Math.max(m.life,6):m.life,shotInterval:stream.interval};
+    if(fuel)return {...m,count:fuel.rounds,dmg:fuel.perShot,splashRadius:fuel.ordnance.radius,pierce:0};
+    const o=ordnanceProfile(m);
+    if(o)return {...m,dmg:m.dmg*o.power,splashRadius:o.radius,pierce:0};
+    if(beam)return {...m,ticks:beam.shots,shotInterval:beam.interval};
+    if(m?.id==="knock-off"&&!m.megaSignature)return {...m,speed:620,life:m.radius/620};
+    return m;
+  }
+  G.Moves = { pulseBurst, projectileStream, ordnanceProfile, beamStream, fuelRodCast, attackFacts, ALL: RAW, BY_ID, POOL, poolFor, instance, levelUp, nextUpText, startFor, registerPack,
               EVO, NEED_NAME, evoInfo, evolve };
 })();

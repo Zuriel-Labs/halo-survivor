@@ -1,0 +1,139 @@
+{
+  "sourceSha256": "a556a65dd713ff02afee0fca5bf72c1f6777a25787be05f2374851e81b3c2169",
+  "sourceDimensions": [
+    1774,
+    887
+  ],
+  "sourceOrigin": "Original authored generative raster concepts, no existing official artwork supplied.",
+  "normalization": "Alpha-bound independent crop, area resample to native 32x32 RGBA, contrast gamma, crisp alpha and modest palette quantization.",
+  "entries": [
+    {
+      "key": "water-gun",
+      "box": [
+        33,
+        147,
+        377,
+        191
+      ],
+      "target": [
+        30,
+        15
+      ],
+      "opaque": 271,
+      "sha256": "ebbabda40bea6166d49acd499684bd5cc3da91d5b53c1778d4addd92ff4dbd41",
+      "disposition": "candidate"
+    },
+    {
+      "key": "bubble-beam",
+      "box": [
+        477,
+        157,
+        380,
+        186
+      ],
+      "target": [
+        30,
+        15
+      ],
+      "opaque": 309,
+      "sha256": "ea449fe48c66ab5b3471bb7754b1adefadc7378f56fb74765b63a9a0c80f076a",
+      "disposition": "candidate"
+    },
+    {
+      "key": "hydro-pump",
+      "box": [
+        915,
+        146,
+        387,
+        187
+      ],
+      "target": [
+        30,
+        14
+      ],
+      "opaque": 253,
+      "sha256": "07ccc1deb1a98d84f24d13ee61a764c95b67403e3285a5620b7b247183cb9a74",
+      "disposition": "retained-existing-higher-quality-beam-rifle"
+    },
+    {
+      "key": "aura-sphere",
+      "box": [
+        1367,
+        127,
+        373,
+        216
+      ],
+      "target": [
+        30,
+        17
+      ],
+      "opaque": 369,
+      "sha256": "2efc9e496e4686323f2c5acb2a1a5d3ec31fa82a8c2b5a40abc6ec75a88f2350",
+      "disposition": "candidate"
+    },
+    {
+      "key": "knock-off",
+      "box": [
+        22,
+        575,
+        393,
+        190
+      ],
+      "target": [
+        30,
+        15
+      ],
+      "opaque": 205,
+      "sha256": "19337d48d8cad4cb14008d89963d0e112e3a466915e0c578a72fa1c3dbc57265",
+      "disposition": "candidate"
+    },
+    {
+      "key": "dragon-breath",
+      "box": [
+        473,
+        566,
+        371,
+        205
+      ],
+      "target": [
+        30,
+        17
+      ],
+      "opaque": 410,
+      "sha256": "2fc9ba10b7551cee98e56b07b5411309ffa74380c410d820bfda13ba61c2bae0",
+      "disposition": "candidate"
+    },
+    {
+      "key": "power-gem",
+      "box": [
+        915,
+        550,
+        377,
+        225
+      ],
+      "target": [
+        30,
+        18
+      ],
+      "opaque": 352,
+      "sha256": "493f9edf63d8708193c3138b00dae0f10e5ec9aed6c52b19db7237f9babc0b1a",
+      "disposition": "candidate"
+    },
+    {
+      "key": "flash-cannon",
+      "box": [
+        1351,
+        577,
+        406,
+        173
+      ],
+      "target": [
+        30,
+        13
+      ],
+      "opaque": 219,
+      "sha256": "500aa2144968c8a03c5c59d2f1b94558ef4290659020a131fdd37215abcc401c",
+      "disposition": "candidate"
+    }
+  ]
+}

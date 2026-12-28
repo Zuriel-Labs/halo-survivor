@@ -112,11 +112,12 @@ G.Combat = (() => {
     if (G.MegaBlizzard362?.handles(m)) { G.MegaBlizzard362.cast(pl, m, sig, ghost); return; } // Mega 362: the blizzard disc around the caster hits the enemies inside it (replaces the native cast)
     G.MegaSignatureFX?.cast(pl, m, sig ? { ghost, target: sig.target, x: sig.x, y: sig.y } : { ghost });
     G.MegaPack2Moves?.cast(pl, m, { ghost });
+    if(m.id==='knock-off'&&!m.megaSignature){fireSkewer(pl,m);return;}
     if (G.Moves12Combat?.handles(m.kind)) { G.Moves12Bridge.cast(pl,m);return; }
     switch (m.kind) {
       case 'projectile': fireProjectiles(pl, m); break;
       case 'melee':      melee(pl, m); break;
-      case 'beam':       beam(pl, m); break;
+      case 'beam':       fireBeam(pl, m); break;
       case 'nova':       nova(pl, m); break;
       case 'aura':       aura(pl, m); break;
       case 'buff':       buff(pl, m); break;
@@ -178,6 +179,22 @@ G.Combat = (() => {
     return Array.from({ length: n }, (_, i) => (i - (n - 1) / 2) * step + shift);
   }
 
+  // The Skewer now launches a visible straight spike instead of instantly
+  // striking distant unrelated targets. Its existing execution upgrade remains
+  // a Survivor-specific bonus; killed targets allow bounded forward overrun.
+  function fireSkewer(pl,m){
+    const candidates=G.EnemyMgr.queryCircle(pl.x,pl.y,m.radius).filter(e=>!e.dead&&
+      !G.Moves12Combat?.control(e)&&G.World.clearShot(pl.x,pl.y,e.x,e.y));
+    candidates.sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp);
+    const target=candidates[0],a=target?Math.atan2(target.y-pl.y,target.x-pl.x):pl.aim;
+    const speed=620,color="#d9b18a",cfg={remaining:Math.max(1,m.count|0),threshold:m.threshold,
+      executeK:m.executeK,bossK:m.bossK,extraXp:!!m.extraXp};
+    G.Projectiles.spawn(Object.assign({x:pl.x+Math.cos(a)*4,y:pl.y+Math.sin(a)*4,
+      vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,dmg:m.dmg*pl.atk,r:5,life:m.radius/speed,
+      color,pierce:0,haloSkewer:cfg,hits:new Set(),vis:G.VFX.forMove(m),ghost,owner:pl},payload(m)));
+    G.FX.spark(pl.x+Math.cos(a)*pl.r,pl.y-G.LIFT+Math.sin(a)*pl.r,color,Math.cos(a),Math.sin(a),4);
+  }
+
   function fireProjectiles(pl, m) {
     const burst = G.Moves.projectileStream(m);
     if (burst) {
@@ -195,12 +212,13 @@ G.Combat = (() => {
     const mega = G.MegaGengarMove?.projectile(pl, m, { ghost }) || {};
     for (let i = 0; i < n; i++) {
       const off = offs[i];
+      const ordnance=G.Moves.ordnanceProfile(m);
       const a = pl.aim + off + G.U.rand(-0.03, 0.03);
       G.Projectiles.spawn(Object.assign({
         x: pl.x + Math.cos(a) * 3, y: pl.y + Math.sin(a) * 3,
         vx: Math.cos(a) * m.speed, vy: Math.sin(a) * m.speed,
-        dmg: m.dmg * pl.atk, r: m.size, life: m.life,
-        pierce: m.pierce | 0, color: col, homing: m.homing || 0,
+        dmg: m.dmg * pl.atk * (ordnance?.power??1), r: m.size, life: m.life,
+        pierce: m.pierce | 0, color: ordnance?.color||col, haloImpact:ordnance, homing: m.homing || 0,
         hits: new Set(), vis, ghost, owner: pl
       }, payload(m), mega));
     }
@@ -257,17 +275,29 @@ G.Combat = (() => {
     }
   }
 
-  function beam(pl, m) {
+  function fireBeam(pl,m){
+    // Sentinel and Focus are sustained beams; the precision Beam Rifle and
+    // Railgun remain distinct single release events. Existing cast budget is
+    // divided over a compact tracked interval, not multiplied.
+    const profile=G.Moves.beamStream(m);
+    if(!profile){beam(pl,m);return;}
+    const n=profile.shots,interval=profile.interval;
+    const f={kind:"beam-stream",owner:pl,m:{...m,dmg:m.dmg/n},ghost,
+      aim:pl.aim,burst:{shots:n,interval},t:0,sent:1};
+    beam(pl,f.m,f.aim,f.ghost,1/n,true);fields.push(f);
+  }
+
+  function beam(pl, m, aim=pl.aim, visualGhost=ghost, procScale=1, kick=true) {
     const col = G.U.TYPE_COLOR[m.type];
     const w = m.width;
-    const ca = Math.cos(pl.aim), sa = Math.sin(pl.aim);
+    const ca = Math.cos(aim), sa = Math.sin(aim);
 
     // Solid cover clips both the displayed beam and its damage.
     const obstruction=G.World.traceSolid(pl.x,pl.y,pl.x+ca*m.radius,pl.y+sa*m.radius,w/2);
     const len=obstruction?m.radius*obstruction.t:m.radius;
-    G.FX.beam(pl.x, pl.y - G.LIFT, pl.aim, len, w, col, G.VFX.forMove(m));
-    if (ghost) return;
-    G.Camera.kick(0.08);
+    G.FX.beam(pl.x, pl.y - G.LIFT, aim, len, w, col, G.VFX.forMove(m));
+    if (visualGhost) return;
+    if(kick)G.Camera.kick(0.08);
 
     const mx = pl.x + ca * len / 2, my = pl.y + sa * len / 2;
     const onBeam = (x, y, r) => {
@@ -277,7 +307,7 @@ G.Combat = (() => {
       return Math.abs(-px * sa + py * ca) <= w / 2 + r;
     };
     for (const e of G.EnemyMgr.queryCircle(mx, my, len / 2 + w)) {
-      if (onBeam(e.x, e.y, e.r)&&G.World.clearShot(pl.x,pl.y,e.x,e.y)) hit(pl, e, m.dmg * pl.atk, col, ca, sa, 0, m);
+      if (onBeam(e.x, e.y, e.r)&&G.World.clearShot(pl.x,pl.y,e.x,e.y)) hit(pl, e, m.dmg * pl.atk, col, ca, sa, 0, m,{procScale});
     }
     for (const p of G.World.propsInCircle(mx, my, len / 2 + w)) {
       if (onBeam(p.x, p.y, p.r)&&G.World.clearShot(pl.x,pl.y,p.x,p.y,p)) G.World.damageProp(p, m.dmg * pl.atk, col);
@@ -460,6 +490,20 @@ G.Combat = (() => {
 
   /* Short cone of fast, limited-range projectiles. */
   function cone(pl, m) {
+    if(m.id==="dragon-breath"&&!m.megaSignature){
+      const {count,rounds,ordnance}=G.Moves.fuelRodCast(m);
+      const offsets=fan(pl,rounds,Math.min(.33,(m.arc||.9)*.25));
+      const vis=G.VFX.forMove(m);
+      for(const off of offsets){
+        const a=pl.aim+off;
+        G.Projectiles.spawn(Object.assign({x:pl.x+Math.cos(a)*4,y:pl.y+Math.sin(a)*4,
+          vx:Math.cos(a)*m.speed,vy:Math.sin(a)*m.speed,dmg:m.dmg*count*ordnance.power*pl.atk/rounds,
+          r:m.size,life:m.life,pierce:0,color:ordnance.color,haloImpact:ordnance,hits:new Set(),
+          vis,ghost,owner:pl},payload(m)));
+      }
+      G.FX.spark(pl.x+Math.cos(pl.aim)*pl.r,pl.y-G.LIFT+Math.sin(pl.aim)*pl.r,
+        ordnance.color,Math.cos(pl.aim),Math.sin(pl.aim),4);return;
+    }
     const col = G.U.TYPE_COLOR[m.type], vis = G.VFX.forMove(m);
     const n = Math.max(2, m.count | 0), arc = m.arc || 0.9, offs = fan(pl, n, arc);
     for (let i = 0; i < n; i++) {
@@ -698,6 +742,14 @@ G.Combat = (() => {
         if (f.sent >= f.burst.shots) fields.splice(i,1);
         return;
       }
+      if(f.kind==="beam-stream"){
+        if(f.owner.dead){fields.splice(i,1);return;}
+        while(f.sent<f.burst.shots&&f.t+1e-9>=f.sent*f.burst.interval){
+          f.sent++;beam(f.owner,f.m,f.aim,f.ghost,1/f.burst.shots,false);
+        }
+        if(f.sent>=f.burst.shots)fields.splice(i,1);
+        return;
+      }
       if (Object.hasOwn(areaUpdates, f.kind)) {
         if (f.owner.dead || areaUpdates[f.kind](f, dt)) fields.splice(i, 1);
         return;
@@ -878,7 +930,7 @@ G.Combat = (() => {
     G.Moves12Bridge?.draw(ctx,false);
     const now = performance.now() / 1000;
     for (const f of fields) {
-      if (f.kind === "pulse-burst" || isScorchedField(f)) continue;
+      if (f.kind === "pulse-burst" || f.kind === "beam-stream" || isScorchedField(f)) continue;
       const alpha = G.Settings.attackAlpha(true, !!f.owner && f.owner !== G.Game.player);
       if (!G.Camera.sees(f.x, f.y, 60)) continue;
       ctx.save();
@@ -950,7 +1002,7 @@ G.Combat = (() => {
     G.Moves12Bridge?.draw(ctx,true);
     const now = performance.now() / 1000;
     for (const f of fields) {
-      if (f.kind === "pulse-burst") continue;
+      if (f.kind === "pulse-burst" || f.kind === "beam-stream") continue;
       const alpha = G.Settings.attackAlpha(true, !!f.owner && f.owner !== G.Game.player);
       if (!G.Camera.sees(f.x, f.y, 200)) continue;
       if (f.kind === 'meteor' && f.t > 0) {
@@ -1072,7 +1124,7 @@ G.Combat = (() => {
     if (m.burn) e.applyBurn(m.burn);
     if (m.poison) e.applyPoison(m.poison);
     if (m.slow) e.applySlow(m.slow);
-    itemStatus(pl, e);
+    itemStatus(pl, e, meta.procScale??1);
     if (passive) G.MegaPassives.finishHit(passive);
     return {effective,killed:before>0&&!!e.dead};
   }
@@ -1096,6 +1148,31 @@ G.Combat = (() => {
 
   // Halo variants: preserve base stats, original stable IDs and upgrade budgets.
   function haloBlast(p,pl) {
+    if(p.haloImpact){
+      const f=p.haloFuse,owner=p.owner||pl,o=p.haloImpact,r=o.radius;
+      G.FX.withAlly(owner!==G.Game.player,()=>{
+        G.FX.sp("halo-attack-"+o.art,"halo_attack_"+o.art,p.x,p.y-G.LIFT,{life:.25,scale:1.8});
+        G.FX.burst(p.x,p.y-G.LIFT,o.color,10,120);
+        G.FX.burst(p.x,p.y-G.LIFT,"#ff9c42",4,90);
+      });
+      if(p.ghost||owner.dead)return;
+      const primary=f.enemy&&!f.enemy.dead?f.enemy:null;
+      const es=G.EnemyMgr.queryCircle(p.x,p.y,r).filter(e=>!e.dead&&!G.Moves12Combat?.control(e)&&
+        G.U.dist2(e.x,e.y,p.x,p.y)<=(r+e.r)**2&&G.World.clearShot(p.x,p.y,e.x,e.y));
+      if(primary&&!es.includes(primary))es.unshift(primary);
+      const prop=f.prop?.destructible&&!f.prop.dead?f.prop:null;
+      const move={...G.Moves.BY_ID[p.mid],...p,type:p.mtype,id:p.mid};
+      // The direct-hit ordnance owns its prior cast budget plus a small
+      // bounded secondary share. Splash-only impacts distribute the budget.
+      const others=es.filter(e=>e!==primary),extra=others.length+(prop?1:0);
+      if(primary)hit(owner,primary,p.dmg,o.color,primary.x-p.x,primary.y-p.y,p.knock,move);
+      if(extra){
+        const each=p.dmg*(primary ? .15 : 1)/extra;
+        for(const e of others)hit(owner,e,each,o.color,e.x-p.x,e.y-p.y,p.knock,move);
+        if(prop)G.World.damageProp(prop,each,o.color);
+      }
+      return;
+    }
     const f=p.haloFuse,needle=p.mid==='bubble',owner=p.owner||pl;
     const color=needle?'#ff67cb':'#53dfff',family=needle?'needler-burst':'emp';
     G.FX.withAlly(owner!==G.Game.player,()=>{
@@ -1133,9 +1210,9 @@ G.Combat = (() => {
     for(let i=0;i<=steps;i++){
       const x=sx+dx*end*i/steps,y=sy+dy*end*i/steps;
       const e=G.EnemyMgr.queryCircle(x,y,p.r).find(e=>!e.dead&&!G.Moves12Combat?.control(e)&&G.U.dist2(e.x,e.y,x,y)<=(p.r+e.r)**2&&G.World.clearShot(x,y,e.x,e.y));
-      if(e){p.x=x;p.y=y;G.Projectiles.attach(p,e,null,.68);return true;}
+      if(e){p.x=x;p.y=y;G.Projectiles.attach(p,e,null,p.haloImpact ? .01 : .68);return true;}
     }
-    if(obstruction){p.x=obstruction.x;p.y=obstruction.y;G.Projectiles.attach(p,null,obstruction.block==='wall'?null:obstruction.block,.68);return true;}
+    if(obstruction){p.x=obstruction.x;p.y=obstruction.y;G.Projectiles.attach(p,null,obstruction.block==='wall'?null:obstruction.block,p.haloImpact ? .01 : .68);return true;}
     return false;
   }
 
@@ -1149,7 +1226,7 @@ G.Combat = (() => {
         if(p.t>=p.haloFuse.until){projectiles.splice(i,1);haloBlast(p,pl);}
         continue;
       }
-      if(p.friendly&&p.mid==='mud-shot'&&!p.orb){haloStick(p);continue;}
+      if(p.friendly&&(p.mid==='mud-shot'||p.haloImpact)&&!p.orb){haloStick(p);continue;}
 
       const sx=p.orb||p.px==null?p.x:p.px,sy=p.orb||p.py==null?p.y:p.py;
       const solid=p.orb?null:G.World.traceSolid(sx,sy,p.x,p.y,p.r);
@@ -1236,7 +1313,8 @@ G.Combat = (() => {
         const k = tk * G.RunItems.superK(pl, tk) * (crit ? pl.critMul : 1);
         const passive = G.MegaPassives?.FLAG === true && p.owner === pl
           ? G.MegaPassives.prepareHit?.(pl, e, p.dmg * k, p.isExtra, targetReach(G.Moves?.BY_ID?.[p.mid])) : null;
-        const fullDamage = passive?.damage ?? p.dmg * k;
+        const execute=p.haloSkewer&&e.hp/e.maxHp<p.haloSkewer.threshold?(e.boss||e.mega?p.haloSkewer.bossK:p.haloSkewer.executeK):1;
+        const fullDamage = (passive?.damage ?? p.dmg * k)*execute;
         const needle=p.mid==='bubble'&&!p.orb;
         const damage=needle?fullDamage*.4:fullDamage;
         if(needle){
@@ -1259,6 +1337,10 @@ G.Combat = (() => {
         itemStatus(pl, e, p.haloProcScale ?? 1);
         if (passive) G.MegaPassives.finishHit(passive);
 
+        if(p.haloSkewer&&e.dead){
+          if(p.haloSkewer.extraXp&&!p.owner?.remote)G.Pickups.dropXp(e.x,e.y,1);
+          if(--p.haloSkewer.remaining>0)continue;
+        }
         if (!p.orb && redirectShot(p, e)) break;
         if (!p.orb) {
           if (p.pierce > 0) { p.pierce--; }

@@ -52,7 +52,7 @@ G.Projectiles = (() => {
         continue;
       }
       if (p.t >= p.life) {
-        if(p.friendly&&p.mid==='mud-shot') { attach(p,null,null,.68); continue; }
+        if(p.friendly&&(p.mid==='mud-shot'||p.haloImpact)) { attach(p,null,null,p.haloImpact ? .01 : .68); continue; }
         list.splice(i, 1); continue;
       }
 
