@@ -112,11 +112,12 @@ G.Combat = (() => {
     if (G.MegaBlizzard362?.handles(m)) { G.MegaBlizzard362.cast(pl, m, sig, ghost); return; } // Mega 362: the blizzard disc around the caster hits the enemies inside it (replaces the native cast)
     G.MegaSignatureFX?.cast(pl, m, sig ? { ghost, target: sig.target, x: sig.x, y: sig.y } : { ghost });
     G.MegaPack2Moves?.cast(pl, m, { ghost });
+    if(m.id==='knock-off'&&!m.megaSignature){fireSkewer(pl,m);return;}
     if (G.Moves12Combat?.handles(m.kind)) { G.Moves12Bridge.cast(pl,m);return; }
     switch (m.kind) {
       case 'projectile': fireProjectiles(pl, m); break;
       case 'melee':      melee(pl, m); break;
-      case 'beam':       beam(pl, m); break;
+      case 'beam':       fireBeam(pl, m); break;
       case 'nova':       nova(pl, m); break;
       case 'aura':       aura(pl, m); break;
       case 'buff':       buff(pl, m); break;
@@ -178,13 +179,30 @@ G.Combat = (() => {
     return Array.from({ length: n }, (_, i) => (i - (n - 1) / 2) * step + shift);
   }
 
+  // The Skewer now launches a visible straight spike instead of instantly
+  // striking distant unrelated targets. Its existing execution upgrade remains
+  // a Survivor-specific bonus; killed targets allow bounded forward overrun.
+  function fireSkewer(pl,m){
+    const candidates=G.EnemyMgr.queryCircle(pl.x,pl.y,m.radius).filter(e=>!e.dead&&
+      !G.Moves12Combat?.control(e)&&G.World.clearShot(pl.x,pl.y,e.x,e.y));
+    candidates.sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp);
+    const target=candidates[0],a=target?Math.atan2(target.y-pl.y,target.x-pl.x):pl.aim;
+    const speed=620,color="#d9b18a",cfg={remaining:Math.max(1,m.count|0),threshold:m.threshold,
+      executeK:m.executeK,bossK:m.bossK,extraXp:!!m.extraXp};
+    G.Projectiles.spawn(Object.assign({x:pl.x+Math.cos(a)*4,y:pl.y+Math.sin(a)*4,
+      vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,dmg:m.dmg*pl.atk,r:5,life:m.radius/speed,
+      color,pierce:0,haloSkewer:cfg,hits:new Set(),vis:G.VFX.forMove(m),ghost,owner:pl},payload(m)));
+    G.FX.spark(pl.x+Math.cos(a)*pl.r,pl.y-G.LIFT+Math.sin(a)*pl.r,color,Math.cos(a),Math.sin(a),4);
+  }
+
   function fireProjectiles(pl, m) {
-    const burst = G.Moves.pulseBurst(m);
+    const burst = G.Moves.projectileStream(m);
     if (burst) {
       const n = Math.max(1, m.count | 0), spread = n === 1 ? 0 : (m.spread || 0) * n;
       // Keep aim at cast time; do not track or retarget during the burst.
       const f = { kind: "pulse-burst", owner: pl, m, burst, ghost, aim: pl.aim,
-        offsets: fan(pl, burst.shots, spread), dmg: burst.perShot * pl.atk, t: 0, sent: 0 };
+        offsets: fan(pl, burst.shots, spread), dmg: burst.perShot * pl.atk, t: 0, sent: 0,
+        groups:m.id==="confusion"?null:Array.from({length:n},()=>logicalHitGroup((m.pierce|0)+1)) };
       pulseShot(f); fields.push(f); return;
     }
     const col = G.U.TYPE_COLOR[m.type];
@@ -195,12 +213,13 @@ G.Combat = (() => {
     const mega = G.MegaGengarMove?.projectile(pl, m, { ghost }) || {};
     for (let i = 0; i < n; i++) {
       const off = offs[i];
+      const ordnance=G.Moves.ordnanceProfile(m);
       const a = pl.aim + off + G.U.rand(-0.03, 0.03);
       G.Projectiles.spawn(Object.assign({
         x: pl.x + Math.cos(a) * 3, y: pl.y + Math.sin(a) * 3,
         vx: Math.cos(a) * m.speed, vy: Math.sin(a) * m.speed,
-        dmg: m.dmg * pl.atk, r: m.size, life: m.life,
-        pierce: m.pierce | 0, color: col, homing: m.homing || 0,
+        dmg: m.dmg * pl.atk * (ordnance?.power??1), r: m.size, life: m.life,
+        pierce: m.pierce | 0, color: ordnance?.color||col, haloImpact:ordnance, haloRicochet:G.Moves.specialPattern(m)?.ricochet?m.id:null, homing: m.homing || 0,
         hits: new Set(), vis, ghost, owner: pl
       }, payload(m), mega));
     }
@@ -209,13 +228,15 @@ G.Combat = (() => {
   }
 
   function pulseShot(f) {
-    const pl = f.owner, m = f.m, a = f.aim + f.offsets[f.sent++] + G.U.rand(-0.03,0.03), color = "#53dfff";
+    const pl=f.owner,m=f.m,index=f.sent++,a=f.aim+f.offsets[index]+G.U.rand(-0.03,0.03),color=f.burst.color;
+    const group=f.groups?.[Math.min(f.groups.length-1,Math.floor(index*f.groups.length/f.burst.shots))];
     G.Projectiles.spawn(Object.assign({
       x: pl.x + Math.cos(a)*3, y: pl.y + Math.sin(a)*3,
       vx: Math.cos(a)*m.speed, vy: Math.sin(a)*m.speed,
-      dmg: f.dmg, r: m.size, life: m.life, pierce: m.pierce | 0,
-      color, homing: 0, hits: new Set(), vis: G.VFX.forMove(m), ghost: f.ghost, owner: pl,
-      haloProcScale: Math.min(1, Math.max(1, m.count | 0) / f.burst.shots)
+      dmg: f.dmg, r: m.size, life: f.burst.ballistic?Math.max(m.life,6):m.life, pierce: m.pierce | 0,
+      color, haloBallistic:!!f.burst.ballistic, homing: 0, hits: new Set(), vis: G.VFX.forMove(m), ghost: f.ghost, owner: pl,
+      haloProcScale: Math.min(1, Math.max(1, m.count | 0) / f.burst.shots),
+      haloLogicalGroup:group||null,haloLogicalScale:f.burst.shots/Math.max(1,m.count|0)
     }, payload(m)));
     G.FX.spark(pl.x + Math.cos(a)*pl.r, pl.y-G.LIFT+Math.sin(a)*pl.r, color, Math.cos(a), Math.sin(a), 2);
   }
@@ -257,17 +278,29 @@ G.Combat = (() => {
     }
   }
 
-  function beam(pl, m) {
+  function fireBeam(pl,m){
+    // Sentinel and Focus are sustained beams; the precision Beam Rifle and
+    // Railgun remain distinct single release events. Existing cast budget is
+    // divided over a compact tracked interval, not multiplied.
+    const profile=G.Moves.beamStream(m);
+    if(!profile){beam(pl,m);return;}
+    const n=profile.shots,interval=profile.interval;
+    const f={kind:"beam-stream",owner:pl,m:{...m,dmg:m.dmg/n},ghost,
+      aim:pl.aim,burst:{shots:n,interval},t:0,sent:1,logicalGroup:logicalHitGroup(Infinity)};
+    beam(pl,f.m,f.aim,f.ghost,1/n,true,f.logicalGroup,n);fields.push(f);
+  }
+
+  function beam(pl, m, aim=pl.aim, visualGhost=ghost, procScale=1, kick=true,logicalGroup=null,logicalScale=1) {
     const col = G.U.TYPE_COLOR[m.type];
     const w = m.width;
-    const ca = Math.cos(pl.aim), sa = Math.sin(pl.aim);
+    const ca = Math.cos(aim), sa = Math.sin(aim);
 
     // Solid cover clips both the displayed beam and its damage.
     const obstruction=G.World.traceSolid(pl.x,pl.y,pl.x+ca*m.radius,pl.y+sa*m.radius,w/2);
     const len=obstruction?m.radius*obstruction.t:m.radius;
-    G.FX.beam(pl.x, pl.y - G.LIFT, pl.aim, len, w, col, G.VFX.forMove(m));
-    if (ghost) return;
-    G.Camera.kick(0.08);
+    G.FX.beam(pl.x, pl.y - G.LIFT, aim, len, w, col, G.VFX.forMove(m));
+    if (visualGhost) return;
+    if(kick)G.Camera.kick(0.08);
 
     const mx = pl.x + ca * len / 2, my = pl.y + sa * len / 2;
     const onBeam = (x, y, r) => {
@@ -277,7 +310,7 @@ G.Combat = (() => {
       return Math.abs(-px * sa + py * ca) <= w / 2 + r;
     };
     for (const e of G.EnemyMgr.queryCircle(mx, my, len / 2 + w)) {
-      if (onBeam(e.x, e.y, e.r)&&G.World.clearShot(pl.x,pl.y,e.x,e.y)) hit(pl, e, m.dmg * pl.atk, col, ca, sa, 0, m);
+      if (onBeam(e.x, e.y, e.r)&&G.World.clearShot(pl.x,pl.y,e.x,e.y)) hit(pl, e, m.dmg * pl.atk, col, ca, sa, 0, m,{procScale,logicalGroup,logicalScale});
     }
     for (const p of G.World.propsInCircle(mx, my, len / 2 + w)) {
       if (onBeam(p.x, p.y, p.r)&&G.World.clearShot(pl.x,pl.y,p.x,p.y,p)) G.World.damageProp(p, m.dmg * pl.atk, col);
@@ -359,7 +392,14 @@ G.Combat = (() => {
       if (!ghost) {
         // Hex gains damage against targets already suffering a status.
         const hex = m.hex && (cur.burn > 0 || cur.poison > 0 || cur.slow > 0) ? m.hex : 1;
-        hit(pl, cur, m.dmg * pl.atk * k * hex, col, tx - fx, ty - fy, 0, m);
+        const damage=m.dmg*pl.atk*k*hex,pattern=G.Moves.specialPattern(m);
+        if(pattern?.delay){
+          const logicalGroup=logicalHitGroup(1);
+          hit(pl,cur,damage*pattern.immediate,col,tx-fx,ty-fy,0,m,
+            {procScale:pattern.immediate,logicalGroup,logicalScale:1/pattern.immediate});
+          if(!cur.dead)fields.push({kind:"calcine-charge",owner:pl,enemy:cur,m,vis,col,x:cur.x,y:cur.y,
+            dmg:damage*pattern.delayed,t:0,delay:pattern.delay,procScale:pattern.delayed,logicalGroup,ghost:false});
+        }else hit(pl,cur,damage,col,tx-fx,ty-fy,0,m);
       }
       k *= 0.85;
       fx = tx; fy = ty;
@@ -460,6 +500,20 @@ G.Combat = (() => {
 
   /* Short cone of fast, limited-range projectiles. */
   function cone(pl, m) {
+    if(m.id==="dragon-breath"&&!m.megaSignature){
+      const {count,rounds,ordnance}=G.Moves.fuelRodCast(m);
+      const offsets=fan(pl,rounds,Math.min(.33,(m.arc||.9)*.25));
+      const vis=G.VFX.forMove(m);
+      for(const off of offsets){
+        const a=pl.aim+off;
+        G.Projectiles.spawn(Object.assign({x:pl.x+Math.cos(a)*4,y:pl.y+Math.sin(a)*4,
+          vx:Math.cos(a)*m.speed,vy:Math.sin(a)*m.speed,dmg:m.dmg*count*ordnance.power*pl.atk/rounds,
+          r:m.size,life:m.life,pierce:0,color:ordnance.color,haloImpact:ordnance,hits:new Set(),
+          vis,ghost,owner:pl},payload(m)));
+      }
+      G.FX.spark(pl.x+Math.cos(pl.aim)*pl.r,pl.y-G.LIFT+Math.sin(pl.aim)*pl.r,
+        ordnance.color,Math.cos(pl.aim),Math.sin(pl.aim),4);return;
+    }
     const col = G.U.TYPE_COLOR[m.type], vis = G.VFX.forMove(m);
     const n = Math.max(2, m.count | 0), arc = m.arc || 0.9, offs = fan(pl, n, arc);
     for (let i = 0; i < n; i++) {
@@ -492,7 +546,7 @@ G.Combat = (() => {
     switch (kind) {
       case 'stun': {
         const target = spotFor(owner, move);
-        if (target) fields.push({ ...fx, kind: 'stunzone', x: target.x, y: target.y, delay: 0.45, r: radius, dmg: damage });
+        if (target) fields.push({ ...fx, kind: 'stunzone', x: target.x, y: target.y, delay: 0.45, r: radius, dmg: damage, pulses:G.Moves.specialPattern(move)?.pulses||1,pulseInterval:G.Moves.specialPattern(move)?.interval||0,sent:0 });
         return;
       }
       case 'vortex': {
@@ -536,10 +590,10 @@ G.Combat = (() => {
     }
   }
 
-  function strikeArea(field, radius, damage, push, stun = false) {
+  function strikeArea(field, radius, damage, push, stun = false,procScale=1,logicalGroup=null,logicalScale=1) {
     for (const enemy of G.EnemyMgr.queryCircle(field.x, field.y, radius)) {
       if(!G.World.clearShot(field.x,field.y,enemy.x,enemy.y))continue;
-      hit(field.owner, enemy, damage, field.col, enemy.x - field.x, enemy.y - field.y, push, field.m);
+      hit(field.owner, enemy, damage, field.col, enemy.x - field.x, enemy.y - field.y, push, field.m,{procScale,logicalGroup,logicalScale});
       if (stun && !enemy.dead) {
         const duration = field.m.stun || 1;
         enemy.applyStun(enemy.boss || enemy.judge ? duration * 0.35 : duration);
@@ -570,14 +624,66 @@ G.Combat = (() => {
     return true;
   }
 
+  function surfaceRicochet(p,sx,sy,solid){
+    if(!p.haloRicochet||!(p.bounce>0)||solid.block!=="wall")return false;
+    const speed=Math.hypot(p.vx,p.vy);if(!(speed>0))return false;
+    const dx=p.vx/speed,dy=p.vy/speed;
+    const x=solid.x-dx*3,y=solid.y-dy*3;
+    if(!G.World.isFree(x,y,p.r))return false;
+    let vx=-p.vx,vy=-p.vy;
+    // Determine the free axis using the existing exact solid trace, not a new collision model.
+    const blockX=G.World.traceSolid(x,y,x+dx*8,y,p.r),
+          blockY=G.World.traceSolid(x,y,x,y+dy*8,p.r);
+    if(blockX&&!blockY){vx=-p.vx;vy=p.vy;}
+    else if(blockY&&!blockX){vx=p.vx;vy=-p.vy;}
+    if(p.haloRicochet==="signal-beam"){
+      const next=G.EnemyMgr.queryCircle(x,y,220).filter(e=>!e.dead&&!p.hits.has(e.id)&&G.World.clearShot(x,y,e.x,e.y))
+        .sort((a,b)=>G.U.dist2(x,y,a.x,a.y)-G.U.dist2(x,y,b.x,b.y))[0];
+      if(next){const [nx,ny]=G.U.norm(next.x-x,next.y-y);vx=nx*speed;vy=ny*speed;}
+    }
+    Object.assign(p,{x,y,vx,vy,bounce:p.bounce-1,t:Math.max(0,p.t-.25)});
+    G.FX.spark(x,y-G.LIFT,p.color,vx/speed,vy/speed,4);return true;
+  }
+
+  function ricochetImpact(p,primary,owner){
+    if(!p.haloRicochet||p.haloRicochet==="signal-beam")return;
+    const ravager=p.haloRicochet==="mirror-shot",pattern=G.Moves.specialPattern?.({id:p.haloRicochet}),r=pattern?.splashRadius??(ravager?22:28),share=pattern?.splashShare??.08,color=ravager?"#ff7557":"#ffd37a";
+    G.FX.burst(primary.x,primary.y-G.LIFT,color,ravager?10:8,100);
+    G.FX.sp(p.vis.proj,p.vis.pal,primary.x,primary.y-G.LIFT,{life:.23,scale:1.6});
+    if(p.ghost||owner.dead)return;
+    const others=G.EnemyMgr.queryCircle(primary.x,primary.y,r).filter(e=>e!==primary&&!e.dead&&
+      !G.Moves12Combat?.control(e)&&G.World.clearShot(primary.x,primary.y,e.x,e.y));
+    if(others.length){
+      const m={...G.Moves.BY_ID[p.mid],...p,id:p.mid,type:p.mtype};
+      for(const e of others)hit(owner,e,p.dmg*share/others.length,color,e.x-primary.x,e.y-primary.y,0,m,{procScale:.08});
+    }
+  }
+
   const areaUpdates = {
     stunzone(field) {
-      if (field.t < field.delay) return false;
-      const { x, y, r, col } = field;
-      G.FX.ring(x, y, 4, r, col, 0.35, 4);
-      G.FX.burst(x, y - 6, col, 12, 160);
-      if (G.Camera.sees(x, y, 40)) G.Audio.sfx('break');
-      if (!field.ghost) strikeArea(field, r, field.dmg, 0, true);
+      const pulses=field.pulses||1,sent=field.sent||0;
+      if(field.t<field.delay+sent*(field.pulseInterval||0))return false;
+      const {x,y,r,col}=field;
+      if(pulses>1){
+        G.FX.sp(field.vis.proj,field.vis.pal,x,y-6,{life:.2,scale:1.1});
+        G.FX.burst(x,y-6,"#72dcff",7,110);
+      }else{
+        G.FX.ring(x,y,4,r,col,.35,4);
+        G.FX.burst(x,y-6,col,12,160);
+      }
+      if(G.Camera.sees(x,y,40))G.Audio.sfx("break");
+      if(pulses>1&&!field.logicalGroup)field.logicalGroup=logicalHitGroup(Infinity);
+      if(!field.ghost)strikeArea(field,r,field.dmg/pulses,0,sent===0,1/pulses,field.logicalGroup,pulses);
+      field.sent=sent+1;return field.sent>=pulses;
+    },
+    "calcine-charge"(field){
+      const e=field.enemy;
+      if(!e||e.dead)return true;
+      field.x=e.x;field.y=e.y;
+      if(field.t<field.delay)return false;
+      G.FX.sp("halo-attack-calcine-arc","halo_attack_calcine-arc",e.x,e.y-G.LIFT,{life:.22,scale:1.3});
+      G.FX.burst(e.x,e.y-G.LIFT,"#ffa5ec",6,90);
+      if(!field.ghost&&!field.owner.dead)hit(field.owner,e,field.dmg,field.col,e.x-field.owner.x,e.y-field.owner.y,0,field.m,{procScale:field.procScale,logicalGroup:field.logicalGroup,logicalScale:1/field.procScale});
       return true;
     },
 
@@ -696,6 +802,14 @@ G.Combat = (() => {
         if (f.owner.dead) { fields.splice(i,1); return; }
         while (f.sent < f.burst.shots && f.t + 1e-9 >= f.sent * f.burst.interval) pulseShot(f);
         if (f.sent >= f.burst.shots) fields.splice(i,1);
+        return;
+      }
+      if(f.kind==="beam-stream"){
+        if(f.owner.dead){fields.splice(i,1);return;}
+        while(f.sent<f.burst.shots&&f.t+1e-9>=f.sent*f.burst.interval){
+          f.sent++;beam(f.owner,f.m,f.aim,f.ghost,1/f.burst.shots,false,f.logicalGroup,f.burst.shots);
+        }
+        if(f.sent>=f.burst.shots)fields.splice(i,1);
         return;
       }
       if (Object.hasOwn(areaUpdates, f.kind)) {
@@ -878,37 +992,26 @@ G.Combat = (() => {
     G.Moves12Bridge?.draw(ctx,false);
     const now = performance.now() / 1000;
     for (const f of fields) {
-      if (f.kind === "pulse-burst" || isScorchedField(f)) continue;
+      if (f.kind === "pulse-burst" || f.kind === "beam-stream" || isScorchedField(f)) continue;
       const alpha = G.Settings.attackAlpha(true, !!f.owner && f.owner !== G.Game.player);
       if (!G.Camera.sees(f.x, f.y, 60)) continue;
       ctx.save();
-      const explicitOpacity = G.Settings.get(f.owner && f.owner !== G.Game.player ? 'allyAttackOpacity' : 'ownAttackOpacity') !== 'inherit';
-      const extraAlpha = explicitOpacity ? alpha : 1;
-      if (f.kind === 'vortex' || f.kind === 'stunzone') {
-        const vortex = f.kind === 'vortex';
-        const progress = vortex ? Math.min(1, (f.life - f.t) * 2, f.t * 6) : G.U.clamp(f.t / f.delay, 0, 1);
-        const fillRadius = vortex ? f.r : f.r * progress;
-        const ellipse = (radius, start, end) => {
-          ctx.beginPath();
-          ctx.ellipse(f.x, f.y, radius, radius * 0.6, 0, start, end);
-        };
-        ctx.globalAlpha = extraAlpha * (vortex ? 0.22 * progress : 0.15 + 0.25 * progress);
-        ctx.fillStyle = f.col;
-        ellipse(fillRadius, 0, 6.2832);
-        ctx.fill();
-        ctx.globalAlpha = extraAlpha * (vortex ? 0.6 * progress : 0.8);
-        ctx.strokeStyle = f.col;
-        ctx.lineWidth = 2;
-        if (vortex) {
-          for (let band = 0; band < 3; band++) {
-            const start = now * (3 - band * 0.6) + band * 2;
-            ellipse(f.r * (0.35 + band * 0.28), start, start + 3.4);
-            ctx.stroke();
-          }
-        } else {
-          ellipse(f.r, 0, 6.2832);
-          ctx.stroke();
-        }
+      const extraAlpha = alpha;
+      if (f.kind === "vortex") {
+        const progress=Math.min(1,(f.life-f.t)*2,f.t*6);
+        const ellipse=(radius,start,end)=>{ctx.beginPath();ctx.ellipse(f.x,f.y,radius,radius*.6,0,start,end);};
+        ctx.globalAlpha=extraAlpha*.22*progress;ctx.fillStyle=f.col;ellipse(f.r,0,6.2832);ctx.fill();
+        ctx.globalAlpha=extraAlpha*.6*progress;ctx.strokeStyle=f.col;ctx.lineWidth=2;
+        for(let band=0;band<3;band++){const start=now*(3-band*.6)+band*2;ellipse(f.r*(.35+band*.28),start,start+3.4);ctx.stroke();}
+      } else if(f.kind==="stunzone"){
+        // Friendly incoming ordnance is represented by the actual device
+        // descending onto a soft neutral shadow rather than a threat outline.
+        const progress=G.U.clamp(f.t/f.delay,0,1);
+        ctx.globalAlpha=(.16+.16*progress)*alpha;ctx.fillStyle="#101b24";
+        ctx.beginPath();ctx.ellipse(f.x,f.y,9+5*progress,4+3*progress,0,0,6.2832);ctx.fill();
+        ctx.globalAlpha=alpha;
+        G.VFX.draw(ctx,f.vis.proj,f.vis.pal,f.x,f.y-4-(1-progress)*22,
+          {scale:1,angle:progress*4,alpha:.65+.35*progress,frame:Math.floor(now*12)});
       } else if (f.kind === 'patch') {
         const a = Math.min(1, (f.life - f.t) * 2, f.t * 6);
         ctx.globalAlpha = 0.32 * a * alpha;
@@ -929,9 +1032,7 @@ G.Combat = (() => {
         ctx.globalAlpha = (0.2 + k * 0.3) * alpha;
         ctx.fillStyle = '#000';
         ctx.beginPath(); ctx.ellipse(f.x, f.y, f.r * (0.3 + k * 0.7), f.r * 0.6 * (0.3 + k * 0.7), 0, 0, 6.2832); ctx.fill();
-        ctx.globalAlpha = 0.6 * alpha;
-        ctx.strokeStyle = f.col; ctx.lineWidth = 1.5; ctx.setLineDash([4, 4]);
-        ctx.beginPath(); ctx.ellipse(f.x, f.y, f.r, f.r * 0.6, 0, 0, 6.2832); ctx.stroke();
+        // A falling friendly projectile plus its soft shadow is not an enemy warning ring.
       } else if (f.kind === 'turret') {
         ctx.globalAlpha = 0.3 * alpha;
         ctx.fillStyle = '#000';
@@ -950,7 +1051,7 @@ G.Combat = (() => {
     G.Moves12Bridge?.draw(ctx,true);
     const now = performance.now() / 1000;
     for (const f of fields) {
-      if (f.kind === "pulse-burst") continue;
+      if (f.kind === "pulse-burst" || f.kind === "beam-stream") continue;
       const alpha = G.Settings.attackAlpha(true, !!f.owner && f.owner !== G.Game.player);
       if (!G.Camera.sees(f.x, f.y, 200)) continue;
       if (f.kind === 'meteor' && f.t > 0) {
@@ -1047,6 +1148,45 @@ G.Combat = (() => {
     if (S.stun > 0 && !e.boss && Math.random() < S.stun * chanceScale) e.applySlow(1, G.Items.BY.kingsrock.stunDur);
   }
 
+  function logicalHitGroup(maxHits){return {seen:new Map(),maxHits:Math.max(1,maxHits)};}
+
+  function logicalPassive(pl,e,damage,extra,range,group=null,scale=1){
+    let slot=group?.seen.get(e.id);
+    if(slot){
+      // An Overcharge ending or changing while a packet is in flight must
+      // not carry its old passive multiplier into later ordinary damage.
+      if(slot.formKey!==pl.playerMega?.key||slot.formAt!==pl.playerMega?.at)return {damage,passive:null,slot:null};
+      return {damage:damage*slot.mul,passive:null,slot,owner:pl};
+    }
+    if(group&&group.seen.size>=group.maxHits)return {damage,passive:null,slot:null};
+    const logicalDamage=group?damage*Math.max(1,scale):damage;
+    const passive=G.MegaPassives.prepareHit?.(pl,e,logicalDamage,extra,range);
+    if(!passive)return {damage,passive:null,slot:null};
+    const mul=logicalDamage>0?passive.damage/logicalDamage:1;
+    if(group){
+      // The active-run codec serializes this graph. Store scalar event data
+      // only; never persist a runtime binding, callbacks, or a passive receipt.
+      slot={mul,formKey:pl.playerMega?.key,formAt:pl.playerMega?.at,
+        event:{targetId:passive.event.targetId,flags:{...passive.event.flags},boss:!!passive.event.boss,hpFrac:passive.event.hpFrac},
+        damage:passive.damage,range:passive.range??null,killHandled:false};
+      group.seen.set(e.id,slot);
+    }
+    return {damage:group?damage*mul:passive.damage,passive,slot,owner:pl};
+  }
+
+  function finishLogicalPassive(result,e){
+    if(!result)return;
+    if(result.passive){
+      G.MegaPassives.finishHit(result.passive);
+      if(result.slot&&e.dead)result.slot.killHandled=true;
+    }else if(result.slot&&e.dead&&!result.slot.killHandled){
+      result.slot.killHandled=true;
+      // The final damage packet may earn the kill; direct-hit requests
+      // already ran on the first packet, so replay only the native kill step.
+      G.MegaPassives.finishGroupedKill?.(result.owner,e,result.slot);
+    }
+  }
+
   function hit(pl, e, dmg, col, dx, dy, knock, m, meta = {}) {
     if (G.Moves12Combat?.control(e)?.kind === 'charm') return {effective:0,killed:false};
     const k = typeK(m.type, e);
@@ -1056,8 +1196,9 @@ G.Combat = (() => {
     const limit = meta.damageLimit ?? null;
     if (limit !== null && !(dmg > 0 && limit > 0)) return {effective:0,killed:false};
     const passive = G.MegaPassives?.FLAG === true && !ghost
-      ? G.MegaPassives.prepareHit?.(pl, e, dmg, meta.isExtra || meta.noLink || (meta.source && meta.source !== 'primary'), reach(m)) : null;
-    if (passive) dmg = passive.damage;
+      ? logicalPassive(pl,e,dmg,meta.isExtra||meta.noLink||(meta.source&&meta.source!=='primary'),
+        reach(m),meta.logicalGroup,meta.logicalScale) : null;
+    if(passive)dmg=passive.damage;
     const creditEffective = limit !== null || meta.creditEffective === true;
     const shield = creditEffective ? Math.max(0, e.shield || 0) : 0;
     const label = crit ? 'crit' : G.Types.label(G.Types.mult(m.type, e.types));
@@ -1072,8 +1213,8 @@ G.Combat = (() => {
     if (m.burn) e.applyBurn(m.burn);
     if (m.poison) e.applyPoison(m.poison);
     if (m.slow) e.applySlow(m.slow);
-    itemStatus(pl, e);
-    if (passive) G.MegaPassives.finishHit(passive);
+    itemStatus(pl, e, meta.procScale??1);
+    finishLogicalPassive(passive,e);
     return {effective,killed:before>0&&!!e.dead};
   }
 
@@ -1096,6 +1237,31 @@ G.Combat = (() => {
 
   // Halo variants: preserve base stats, original stable IDs and upgrade budgets.
   function haloBlast(p,pl) {
+    if(p.haloImpact){
+      const f=p.haloFuse,owner=p.owner||pl,o=p.haloImpact,r=o.radius;
+      G.FX.withAlly(owner!==G.Game.player,()=>{
+        G.FX.sp("halo-attack-"+o.art,"halo_attack_"+o.art,p.x,p.y-G.LIFT,{life:.25,scale:1.8});
+        G.FX.burst(p.x,p.y-G.LIFT,o.color,10,120);
+        G.FX.burst(p.x,p.y-G.LIFT,"#ff9c42",4,90);
+      });
+      if(p.ghost||owner.dead)return;
+      const primary=f.enemy&&!f.enemy.dead?f.enemy:null;
+      const es=G.EnemyMgr.queryCircle(p.x,p.y,r).filter(e=>!e.dead&&!G.Moves12Combat?.control(e)&&
+        G.U.dist2(e.x,e.y,p.x,p.y)<=(r+e.r)**2&&G.World.clearShot(p.x,p.y,e.x,e.y));
+      if(primary&&!es.includes(primary))es.unshift(primary);
+      const prop=f.prop?.destructible&&!f.prop.dead?f.prop:null;
+      const move={...G.Moves.BY_ID[p.mid],...p,type:p.mtype,id:p.mid};
+      // The direct-hit ordnance owns its prior cast budget plus a small
+      // bounded secondary share. Splash-only impacts distribute the budget.
+      const others=es.filter(e=>e!==primary),extra=others.length+(prop?1:0);
+      if(primary)hit(owner,primary,p.dmg,o.color,primary.x-p.x,primary.y-p.y,p.knock,move);
+      if(extra){
+        const each=p.dmg*(primary ? .15 : 1)/extra;
+        for(const e of others)hit(owner,e,each,o.color,e.x-p.x,e.y-p.y,p.knock,move,{isExtra:true,noLink:true,procScale:.15});
+        if(prop)G.World.damageProp(prop,each,o.color);
+      }
+      return;
+    }
     const f=p.haloFuse,needle=p.mid==='bubble',owner=p.owner||pl;
     const color=needle?'#ff67cb':'#53dfff',family=needle?'needler-burst':'emp';
     G.FX.withAlly(owner!==G.Game.player,()=>{
@@ -1133,9 +1299,9 @@ G.Combat = (() => {
     for(let i=0;i<=steps;i++){
       const x=sx+dx*end*i/steps,y=sy+dy*end*i/steps;
       const e=G.EnemyMgr.queryCircle(x,y,p.r).find(e=>!e.dead&&!G.Moves12Combat?.control(e)&&G.U.dist2(e.x,e.y,x,y)<=(p.r+e.r)**2&&G.World.clearShot(x,y,e.x,e.y));
-      if(e){p.x=x;p.y=y;G.Projectiles.attach(p,e,null,.68);return true;}
+      if(e){p.x=x;p.y=y;G.Projectiles.attach(p,e,null,p.haloImpact ? .01 : .68);return true;}
     }
-    if(obstruction){p.x=obstruction.x;p.y=obstruction.y;G.Projectiles.attach(p,null,obstruction.block==='wall'?null:obstruction.block,.68);return true;}
+    if(obstruction){p.x=obstruction.x;p.y=obstruction.y;G.Projectiles.attach(p,null,obstruction.block==='wall'?null:obstruction.block,p.haloImpact ? .01 : .68);return true;}
     return false;
   }
 
@@ -1149,7 +1315,7 @@ G.Combat = (() => {
         if(p.t>=p.haloFuse.until){projectiles.splice(i,1);haloBlast(p,pl);}
         continue;
       }
-      if(p.friendly&&p.mid==='mud-shot'&&!p.orb){haloStick(p);continue;}
+      if(p.friendly&&(p.mid==='mud-shot'||p.haloImpact)&&!p.orb){haloStick(p);continue;}
 
       const sx=p.orb||p.px==null?p.x:p.px,sy=p.orb||p.py==null?p.y:p.py;
       const solid=p.orb?null:G.World.traceSolid(sx,sy,p.x,p.y,p.r);
@@ -1223,6 +1389,7 @@ G.Combat = (() => {
 
         // A teammate ghost projectile collides visually but deals no damage.
         if (p.ghost) {
+          if(p.haloRicochet)ricochetImpact(p,e,p.owner||pl);
           if (redirectShot(p, e)) break;
           G.FX.sp('impact', p.vis ? p.vis.pal : 'normal', e.x, e.y - e.bodyH * 0.5, { life: 0.12, scale: 1 });
           if (p.pierce > 0) { p.pierce--; continue; }
@@ -1234,9 +1401,11 @@ G.Combat = (() => {
         const crit = isCrit(pl);
         const tk = p.mtype ? typeK(p.mtype, e) : 1;
         const k = tk * G.RunItems.superK(pl, tk) * (crit ? pl.critMul : 1);
-        const passive = G.MegaPassives?.FLAG === true && p.owner === pl
-          ? G.MegaPassives.prepareHit?.(pl, e, p.dmg * k, p.isExtra, targetReach(G.Moves?.BY_ID?.[p.mid])) : null;
-        const fullDamage = passive?.damage ?? p.dmg * k;
+        const passive=G.MegaPassives?.FLAG===true&&p.owner===pl
+          ? logicalPassive(pl,e,p.dmg*k,p.isExtra,targetReach(G.Moves?.BY_ID?.[p.mid]),
+            p.haloLogicalGroup,p.haloLogicalScale) : null;
+        const execute=p.haloSkewer&&e.hp/e.maxHp<p.haloSkewer.threshold?(e.boss||e.mega?p.haloSkewer.bossK:p.haloSkewer.executeK):1;
+        const fullDamage = (passive?.damage ?? p.dmg * k)*execute;
         const needle=p.mid==='bubble'&&!p.orb;
         const damage=needle?fullDamage*.4:fullDamage;
         if(needle){
@@ -1257,8 +1426,13 @@ G.Combat = (() => {
         const lifeSteal = p.drain || 0;   // draining shots give the caster this much HP per hit
         if (lifeSteal) pl.heal(lifeSteal);
         itemStatus(pl, e, p.haloProcScale ?? 1);
-        if (passive) G.MegaPassives.finishHit(passive);
+        finishLogicalPassive(passive,e);
 
+        if(p.haloRicochet)ricochetImpact(p,e,p.owner||pl);
+        if(p.haloSkewer&&e.dead){
+          if(p.haloSkewer.extraXp&&!p.owner?.remote)G.Pickups.dropXp(e.x,e.y,1);
+          if(--p.haloSkewer.remaining>0)continue;
+        }
         if (!p.orb && redirectShot(p, e)) break;
         if (!p.orb) {
           if (p.pierce > 0) { p.pierce--; }
@@ -1270,6 +1444,7 @@ G.Combat = (() => {
         }
       }
       if(solid&&projectiles.includes(p)&&p.x===solid.x&&p.y===solid.y){
+        if(surfaceRicochet(p,sx,sy,solid))continue;
         const prop=solid.block;
         let stop=true;
         if(prop!=='wall'&&prop.destructible){

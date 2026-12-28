@@ -273,6 +273,17 @@ G.MegaPassives = (() => {
     applyRequests(state, killRequests, damage);
   }
 
+  // A saved split-hit packet may finish after restoration. Rebind to the
+  // current player/form and run only the original kill event, never directHit
+  // again. The packet stores only plain codec-safe event data.
+  function finishGroupedKill(player, enemy, receipt) {
+    const state = binding(player);
+    if (!state || !enemy?.dead || !receipt ||
+        state.form.key !== receipt.formKey || state.form.at !== receipt.formAt ||
+        !(receipt.event?.hpFrac > 0) || !Number.isFinite(receipt.damage)) return;
+    finishHit({ state, enemy, event: receipt.event, requests: [], damage: receipt.damage, range: receipt.range });
+  }
+
   function takeDamage(player, damage) {
     const state = binding(player);
     if (!state) return null;
@@ -393,5 +404,5 @@ G.MegaPassives = (() => {
   }
 
   return Object.freeze({ FLAG, REQUEST_TYPES, create, inert, cooldownMul, combine, modifiers, recordDash, stop, setAttackScale,
-    prepareHit, finishHit, takeDamage, finishDamage, update, enemyControl });
+    prepareHit, finishHit, finishGroupedKill, takeDamage, finishDamage, update, enemyControl });
 })();

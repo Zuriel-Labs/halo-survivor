@@ -1,0 +1,214 @@
+[
+  {
+    "key": "water-gun",
+    "type": "projectile",
+    "version": "0.3.27-alpha",
+    "graphNodes": 97,
+    "packedBytes": 4208,
+    "restoredOwner": true,
+    "groupSlots": 1,
+    "restoredSlots": 1,
+    "restoredMaxHits": "2",
+    "newDirectOnPreviouslyHitTarget": 0,
+    "additionalDamage": 5.432,
+    "lateKillEvents": 1,
+    "targetDead": true,
+    "slotKeys": [
+      "mul",
+      "formKey",
+      "formAt",
+      "event",
+      "damage",
+      "range",
+      "killHandled"
+    ],
+    "packetProperties": [
+      "haloLogicalScale"
+    ]
+  },
+  {
+    "key": "ember",
+    "type": "projectile",
+    "version": "0.3.27-alpha",
+    "graphNodes": 93,
+    "packedBytes": 4044,
+    "restoredOwner": true,
+    "groupSlots": 1,
+    "restoredSlots": 1,
+    "restoredMaxHits": "1",
+    "newDirectOnPreviouslyHitTarget": 0,
+    "additionalDamage": 7.416,
+    "lateKillEvents": 1,
+    "targetDead": true,
+    "slotKeys": [
+      "mul",
+      "formKey",
+      "formAt",
+      "event",
+      "damage",
+      "range",
+      "killHandled"
+    ],
+    "packetProperties": [
+      "haloLogicalScale"
+    ]
+  },
+  {
+    "key": "psybeam",
+    "type": "field",
+    "version": "0.3.27-alpha",
+    "graphNodes": 88,
+    "packedBytes": 3424,
+    "restoredOwner": true,
+    "groupSlots": 1,
+    "restoredSlots": 1,
+    "restoredMaxHits": "Infinity",
+    "newDirectOnPreviouslyHitTarget": 0,
+    "additionalDamage": 8.704,
+    "lateKillEvents": 1,
+    "targetDead": true,
+    "slotKeys": [
+      "mul",
+      "formKey",
+      "formAt",
+      "event",
+      "damage",
+      "range",
+      "killHandled"
+    ],
+    "packetProperties": []
+  },
+  {
+    "key": "hex",
+    "type": "field",
+    "version": "0.3.27-alpha",
+    "graphNodes": 105,
+    "packedBytes": 3836,
+    "restoredOwner": true,
+    "groupSlots": 1,
+    "restoredSlots": 1,
+    "restoredMaxHits": "1",
+    "newDirectOnPreviouslyHitTarget": 0,
+    "additionalDamage": 6.825750749999997,
+    "lateKillEvents": 1,
+    "targetDead": true,
+    "slotKeys": [
+      "mul",
+      "formKey",
+      "formAt",
+      "event",
+      "damage",
+      "range",
+      "killHandled"
+    ],
+    "packetProperties": [
+      "delay",
+      "procScale"
+    ]
+  },
+  {
+    "key": "thunder-wave",
+    "type": "field",
+    "version": "0.3.27-alpha",
+    "graphNodes": 96,
+    "packedBytes": 3776,
+    "restoredOwner": true,
+    "groupSlots": 4,
+    "restoredSlots": 5,
+    "restoredMaxHits": "Infinity",
+    "newDirectOnPreviouslyHitTarget": 0,
+    "additionalDamage": 73.60000000000002,
+    "lateKillEvents": 1,
+    "targetDead": true,
+    "slotKeys": [
+      "mul",
+      "formKey",
+      "formAt",
+      "event",
+      "damage",
+      "range",
+      "killHandled"
+    ],
+    "packetProperties": [
+      "pulseInterval",
+      "pulses",
+      "delay"
+    ]
+  },
+  {
+    "key": "dragon-breath",
+    "type": "projectile",
+    "version": "0.3.27-alpha",
+    "graphNodes": 84,
+    "packedBytes": 3616,
+    "restoredOwner": true,
+    "groupSlots": 0,
+    "restoredSlots": 0,
+    "restoredMaxHits": null,
+    "newDirectOnPreviouslyHitTarget": null,
+    "additionalDamage": 29.988000000000003,
+    "lateKillEvents": 0,
+    "targetDead": null,
+    "slotKeys": [],
+    "packetProperties": [
+      "haloImpact"
+    ]
+  },
+  {
+    "key": "aura-sphere",
+    "type": "projectile",
+    "version": "0.3.27-alpha",
+    "graphNodes": 84,
+    "packedBytes": 3536,
+    "restoredOwner": true,
+    "groupSlots": 0,
+    "restoredSlots": 0,
+    "restoredMaxHits": null,
+    "newDirectOnPreviouslyHitTarget": null,
+    "additionalDamage": 31.008,
+    "lateKillEvents": 0,
+    "targetDead": null,
+    "slotKeys": [],
+    "packetProperties": [
+      "haloImpact"
+    ]
+  },
+  {
+    "key": "power-gem",
+    "type": "projectile",
+    "version": "0.3.27-alpha",
+    "graphNodes": 83,
+    "packedBytes": 3552,
+    "restoredOwner": true,
+    "groupSlots": 0,
+    "restoredSlots": 0,
+    "restoredMaxHits": null,
+    "newDirectOnPreviouslyHitTarget": null,
+    "additionalDamage": 34.199999999999996,
+    "lateKillEvents": 0,
+    "targetDead": null,
+    "slotKeys": [],
+    "packetProperties": [
+      "haloRicochet"
+    ]
+  },
+  {
+    "key": "knock-off",
+    "type": "projectile",
+    "version": "0.3.27-alpha",
+    "graphNodes": 84,
+    "packedBytes": 3744,
+    "restoredOwner": true,
+    "groupSlots": 0,
+    "restoredSlots": 0,
+    "restoredMaxHits": null,
+    "newDirectOnPreviouslyHitTarget": null,
+    "additionalDamage": 23.32,
+    "lateKillEvents": 0,
+    "targetDead": null,
+    "slotKeys": [],
+    "packetProperties": [
+      "haloSkewer"
+    ]
+  }
+]

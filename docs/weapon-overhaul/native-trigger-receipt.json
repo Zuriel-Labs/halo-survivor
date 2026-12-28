@@ -1,0 +1,257 @@
+{
+  "source": "461c5f8f05d61a2a65ca4a41d9e57256268dee98",
+  "baselineSource": "2a9eadf26ff91de19b8f1178c6efa57b5127b9e0",
+  "manualCases": [
+    {
+      "key": "aerial-ace--evo-max",
+      "baselineManualCasts": 22,
+      "candidateManualCasts": 22,
+      "baselineDamage": 9759.85919999999,
+      "candidateDamage": 9759.85919999999,
+      "deltaPct": 0.0,
+      "baselineLastPosition": [
+        24.193486892985106,
+        24.834997697268022
+      ],
+      "candidateLastPosition": [
+        24.193486892985106,
+        24.834997697268022
+      ]
+    },
+    {
+      "key": "aerial-ace-lv1",
+      "baselineManualCasts": 14,
+      "candidateManualCasts": 14,
+      "baselineDamage": 1123.1999999999998,
+      "candidateDamage": 1123.1999999999998,
+      "deltaPct": 0.0,
+      "baselineLastPosition": [
+        -50.15093879210733,
+        84.95790345452502
+      ],
+      "candidateLastPosition": [
+        -50.15093879210733,
+        84.95790345452502
+      ]
+    },
+    {
+      "key": "aerial-ace-max",
+      "baselineManualCasts": 18,
+      "candidateManualCasts": 18,
+      "baselineDamage": 4193.280000000006,
+      "candidateDamage": 4193.280000000006,
+      "deltaPct": 0.0,
+      "baselineLastPosition": [
+        13.266256769178426,
+        52.68769550619966
+      ],
+      "candidateLastPosition": [
+        13.266256769178426,
+        52.68769550619966
+      ]
+    },
+    {
+      "key": "flame-charge--evo-max",
+      "baselineManualCasts": 20,
+      "candidateManualCasts": 20,
+      "baselineDamage": 5961.8048000000035,
+      "candidateDamage": 5961.8048000000035,
+      "deltaPct": 0.0,
+      "baselineLastPosition": [
+        7.1814192004353,
+        26.008540610630007
+      ],
+      "candidateLastPosition": [
+        7.1814192004353,
+        26.008540610630007
+      ]
+    },
+    {
+      "key": "flame-charge-lv1",
+      "baselineManualCasts": 12,
+      "candidateManualCasts": 12,
+      "baselineDamage": 844.6000000000006,
+      "candidateDamage": 844.6000000000006,
+      "deltaPct": 0.0,
+      "baselineLastPosition": [
+        -54.61261400263659,
+        -70.88157546475874
+      ],
+      "candidateLastPosition": [
+        -54.61261400263659,
+        -70.88157546475874
+      ]
+    },
+    {
+      "key": "flame-charge-max",
+      "baselineManualCasts": 16,
+      "candidateManualCasts": 16,
+      "baselineDamage": 3599.232000000008,
+      "candidateDamage": 3599.232000000008,
+      "deltaPct": 0.0,
+      "baselineLastPosition": [
+        19.17291458840716,
+        16.15973589970926
+      ],
+      "candidateLastPosition": [
+        19.17291458840716,
+        16.15973589970926
+      ]
+    },
+    {
+      "key": "quick-attack--evo-max",
+      "baselineManualCasts": 22,
+      "candidateManualCasts": 22,
+      "baselineDamage": 8391.129600000007,
+      "candidateDamage": 8391.129600000007,
+      "deltaPct": 0.0,
+      "baselineLastPosition": [
+        47.45394501131932,
+        23.876684155193573
+      ],
+      "candidateLastPosition": [
+        47.45394501131932,
+        23.876684155193573
+      ]
+    },
+    {
+      "key": "quick-attack-lv1",
+      "baselineManualCasts": 14,
+      "candidateManualCasts": 14,
+      "baselineDamage": 890.4000000000007,
+      "candidateDamage": 890.4000000000007,
+      "deltaPct": 0.0,
+      "baselineLastPosition": [
+        -3.8660718357735817,
+        121.27802867206327
+      ],
+      "candidateLastPosition": [
+        -3.8660718357735817,
+        121.27802867206327
+      ]
+    },
+    {
+      "key": "quick-attack-max",
+      "baselineManualCasts": 18,
+      "candidateManualCasts": 18,
+      "baselineDamage": 3419.135999999997,
+      "candidateDamage": 3419.135999999997,
+      "deltaPct": 0.0,
+      "baselineLastPosition": [
+        59.110300800528535,
+        19.073225823025098
+      ],
+      "candidateLastPosition": [
+        59.110300800528535,
+        19.073225823025098
+      ]
+    },
+    {
+      "key": "u-turn--evo-max",
+      "baselineManualCasts": 25,
+      "candidateManualCasts": 25,
+      "baselineDamage": 6559.0067200000085,
+      "candidateDamage": 6559.0067200000085,
+      "deltaPct": 0.0,
+      "baselineLastPosition": [
+        119.75542417471914,
+        164.64386139997436
+      ],
+      "candidateLastPosition": [
+        119.75542417471914,
+        164.64386139997436
+      ]
+    },
+    {
+      "key": "u-turn-lv1",
+      "baselineManualCasts": 15,
+      "candidateManualCasts": 15,
+      "baselineDamage": 756.7999999999996,
+      "candidateDamage": 756.7999999999996,
+      "deltaPct": 0.0,
+      "baselineLastPosition": [
+        29.64402824425929,
+        44.9336910721102
+      ],
+      "candidateLastPosition": [
+        29.64402824425929,
+        44.9336910721102
+      ]
+    },
+    {
+      "key": "u-turn-max",
+      "baselineManualCasts": 20,
+      "candidateManualCasts": 20,
+      "baselineDamage": 2928.128000000001,
+      "candidateDamage": 2928.128000000001,
+      "deltaPct": 0.0,
+      "baselineLastPosition": [
+        -60.942062453814145,
+        -121.666860843237
+      ],
+      "candidateLastPosition": [
+        -60.942062453814145,
+        -121.666860843237
+      ]
+    }
+  ],
+  "directDamagingGear": [
+    {
+      "key": "equipment:rockyhelmet",
+      "damage": 375,
+      "equipment": {
+        "id": "rockyhelmet",
+        "added": true,
+        "locked": false,
+        "hook": "contact-thorns"
+      },
+      "nativeEffectAlpha": 76
+    },
+    {
+      "key": "equipment:stickybarb",
+      "damage": 100,
+      "equipment": {
+        "id": "stickybarb",
+        "added": true,
+        "locked": true,
+        "hook": "barb"
+      },
+      "nativeEffectAlpha": 100
+    },
+    {
+      "key": "equipment:firestone",
+      "damage": 156,
+      "equipment": {
+        "id": "firestone",
+        "added": true,
+        "locked": true,
+        "hook": "burnBlast",
+        "trigger": "Native onKill hook, synthetic precondition"
+      },
+      "nativeEffectAlpha": 3272
+    },
+    {
+      "key": "equipment:icestone",
+      "damage": 156,
+      "equipment": {
+        "id": "icestone",
+        "added": true,
+        "locked": true,
+        "hook": "slowBlast",
+        "trigger": "Native onKill hook, synthetic precondition"
+      },
+      "nativeEffectAlpha": 3260
+    }
+  ],
+  "conditionalSignature": {
+    "key": "mega-signature-115",
+    "nativeCastCount": 2,
+    "damage": 3291.172800000044,
+    "actualSignature": {
+      "resolved": "mega-signature-115",
+      "contract": true,
+      "megaFormKey": "115/f/0001"
+    },
+    "nativeEffectAlpha": 20314
+  }
+}

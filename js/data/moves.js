@@ -693,6 +693,62 @@
     return { shots, damage: m.dmg * count, perShot: m.dmg * count / shots, interval: 0.05 };
   }
 
-  G.Moves = { pulseBurst, ALL: RAW, BY_ID, POOL, poolFor, instance, levelUp, nextUpText, startFor, registerPack,
+  // Original cast budgets remain intact: full-auto rhythm is a sequence,
+  // not extra damage. These timings are Survivor-normalized presentation and
+  // balance choices, not asserted measurements from a Halo FPS.
+  function projectileStream(m) {
+    const pulse=pulseBurst(m);
+    if(pulse)return {...pulse,color:"#53dfff",untracked:true};
+    if(m?.megaSignature||!["water-gun","ember"].includes(m?.id))return null;
+    const count=Math.max(1,m.count|0),shots=Math.min(16,count*2+1);
+    return {shots,damage:m.dmg*count,perShot:m.dmg*count/shots,
+      interval:Math.min(m.id==="water-gun"?.095:.11,m.cd*.76/(shots-1)),
+      color:m.id==="water-gun"?"#e8aa38":"#62e5d6",
+      untracked:true,ballistic:m.id==="water-gun"};
+  }
+
+  function ordnanceProfile(m) {
+    if(m?.megaSignature)return null;
+    return ({"dragon-breath":{radius:36,power:.68+.17*Math.min(1,Math.max(0,(m.count-7)/6)),color:"#82e75f",art:"fuel-rod"},
+      "aura-sphere":{radius:26,power:1,color:"#ffba70",art:"rocket-hydra"},
+      "air-slash":{radius:26,power:.9,color:"#ffba70",art:"rocket-hydra"},
+      "sucker-punch":{radius:38,power:1,color:"#ffb05b",art:"rocket-tracker"}
+    })[m.id]||null;
+  }
+
+  function beamStream(m){
+    if(m?.megaSignature||!["psybeam","dragon-rage","ice-beam"].includes(m?.id))return null;
+    return {shots:3,interval:Math.min(.17,m.cd*.70/2)};
+  }
+  function fuelRodCast(m){
+    if(m?.id!=="dragon-breath"||m.megaSignature)return null;
+    const count=Math.max(1,m.count|0),rounds=Math.ceil(count/7),ordnance=ordnanceProfile(m);
+    return {count,rounds,ordnance,perShot:m.dmg*count*ordnance.power/rounds};
+  }
+  const SPECIAL_PATTERNS=Object.freeze({
+    hex:Object.freeze({delay:.28,immediate:.72,delayed:.28}),
+    "thunder-wave":Object.freeze({pulses:3,interval:.17}),
+    "power-gem":Object.freeze({ricochet:true,splashRadius:28,splashShare:.08}),
+    "mirror-shot":Object.freeze({ricochet:true,splashRadius:22,splashShare:.08}),
+    "signal-beam":Object.freeze({ricochet:true,seekAfterSurface:true})
+  });
+  function specialPattern(m){return m&&!m.megaSignature?SPECIAL_PATTERNS[m.id]||null:null;}
+  // Read-only presentation facts from the exact same native attack adapters.
+  function attackFacts(m){
+    const stream=projectileStream(m),fuel=fuelRodCast(m),beam=beamStream(m);
+    if(stream)return {...m,count:stream.shots,dmg:stream.damage,
+      life:stream.ballistic?Math.max(m.life,6):m.life,shotInterval:stream.interval};
+    if(fuel)return {...m,count:fuel.rounds,dmg:fuel.perShot,splashRadius:fuel.ordnance.radius,pierce:0};
+    const o=ordnanceProfile(m);
+    if(o)return {...m,dmg:m.dmg*o.power,splashRadius:o.radius,pierce:0};
+    if(beam)return {...m,ticks:beam.shots,shotInterval:beam.interval};
+    if(m?.id==="knock-off"&&!m.megaSignature)return {...m,speed:620,life:m.radius/620};
+    const special=specialPattern(m);
+    if(special?.pulses)return {...m,ticks:special.pulses,shotInterval:special.interval};
+    if(special?.delay)return {...m,detonationDelay:special.delay};
+    if(special?.splashRadius)return {...m,splashRadius:special.splashRadius};
+    return m;
+  }
+  G.Moves = { pulseBurst, projectileStream, ordnanceProfile, beamStream, fuelRodCast, specialPattern, attackFacts, ALL: RAW, BY_ID, POOL, poolFor, instance, levelUp, nextUpText, startFor, registerPack,
               EVO, NEED_NAME, evoInfo, evolve };
 })();

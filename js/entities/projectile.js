@@ -52,7 +52,7 @@ G.Projectiles = (() => {
         continue;
       }
       if (p.t >= p.life) {
-        if(p.friendly&&p.mid==='mud-shot') { attach(p,null,null,.68); continue; }
+        if(p.friendly&&(p.mid==='mud-shot'||p.haloImpact)) { attach(p,null,null,p.haloImpact ? .01 : .68); continue; }
         list.splice(i, 1); continue;
       }
 
@@ -147,7 +147,7 @@ G.Projectiles = (() => {
     for (const p of list) {
       const v = p.vis || G.VFX.forType('normal');
       const shape = v.proj;
-      const a = p.orb || p.haloFuse ? 1 : Math.min(1, (p.life - p.t) * 4);
+      const a = p.orb || p.haloFuse || (p.friendly && p.haloBallistic) ? 1 : Math.min(1, (p.life - p.t) * 4);
       let angle = 0;
       if (G.VFX.isDir(shape)) angle = p.orb ? p.oa + Math.PI / 2 : Math.atan2(p.vy, p.vx);
       else if (G.VFX.spins(shape)) angle = p.t * 9;

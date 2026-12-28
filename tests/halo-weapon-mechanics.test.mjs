@@ -15,11 +15,12 @@ function fixture(base=false){
    return null;
  };
  G.World.clearShot=(ax,ay,bx,by,ignore=null)=>!G.World.traceSolid(ax,ay,bx,by,0,ignore);
+ G.World.isFree=(x,y,r)=>!wall?.(x,y,r);
  const ctx=vm.createContext({G,console});
  for(const f of ['js/entities/projectile.js','js/systems/combat.js']){
    const code=base?globalThis.baseline[f]:fs.readFileSync(f,'utf8');vm.runInContext(code,ctx);
  }
- const enemy=(x,y,hp=1000)=>{const e={id:enemies.length+1,x,y,r:12,bodyH:24,hp,dead:false,types:['normal'],cy(){return this.y},hurt(d){this.hp-=d;log.push(['hit',this.id,d]);if(this.hp<=0)this.dead=true;},applySlow(){log.push(['slow',this.id])},applyBurn:noop,applyPoison:noop};enemies.push(e);return e};
+ const enemy=(x,y,hp=1000)=>{const e={id:enemies.length+1,x,y,r:12,bodyH:24,hp,maxHp:hp,dead:false,types:['normal'],cy(){return this.y},hurt(d){this.hp-=d;log.push(['hit',this.id,d]);if(this.hp<=0)this.dead=true;},applySlow(){log.push(['slow',this.id])},applyBurn:noop,applyPoison:noop};enemies.push(e);return e};
  let now=0;const step=(dt)=>{now+=dt;G.Projectiles.update(dt,pl,enemies);G.Combat.resolve(dt,pl,now);};
  const shoot=(mid,o={})=>G.Projectiles.spawn({mid,mtype:G.Moves.BY_ID[mid]?.type||'normal',x:0,y:0,vx:100,vy:0,dmg:10,r:6,life:2,hits:new Set(),friendly:true,owner:pl,...o});
  return {G,enemy,shoot,step,log,fx,props,pl,wall:f=>wall=f};
@@ -71,4 +72,63 @@ test('Upgraded sticky grenade keeps the direct hit cap, with diminishing pierce 
  f.shoot('mud-shot',{pierce:2});f.step(.2);assert.ok(f.G.Projectiles.all()[0].haloFuse);
  f.step(.69);assert.deepEqual(targets.map(t=>+(1000-t.hp).toFixed(3)),[6,6,6]);
  f.step(1);assert.deepEqual(targets.map(t=>+(1000-t.hp).toFixed(3)),[6,6,6]);
+});
+
+test('New fictional player guided impact shares a bounded splash and never hits twice',()=>{
+ const f=fixture(),primary=f.enemy(35,0),secondary=f.enemy(40,20),far=f.enemy(80,0);
+ const p=f.shoot('water-gun',{vx:300,haloImpact:{radius:26,color:'#ffba70',art:'rocket-hydra'},life:1});
+ f.step(.1);assert.ok(p.haloFuse);assert.equal(primary.hp,1000);
+ f.step(.02);assert.equal(primary.hp,990);assert.equal(secondary.hp,998.5);assert.equal(far.hp,1000);
+ f.step(.2);assert.equal(primary.hp,990);assert.equal(secondary.hp,998.5);
+ assert.equal(f.G.Projectiles.all().length,0);
+});
+test('New player ordnance cannot damage through a solid wall or ghost cast',()=>{
+ const f=fixture(),e=f.enemy(55,0);f.wall(x=>x>=25&&x<=30?'wall':null);
+ f.shoot('water-gun',{vx:300,haloImpact:{radius:36,color:'#82e75f',art:'fuel-rod'}});
+ f.step(.1);f.step(.02);assert.equal(e.hp,1000);
+ const g=fixture(),a=g.enemy(30,0);g.shoot('water-gun',{vx:300,ghost:true,haloImpact:{radius:36,color:'#82e75f',art:'fuel-rod'}});
+ g.step(.1);g.step(.02);assert.equal(a.hp,1000);
+});
+test('Visible Skewer spike applies existing low-health bonus, with bounded forward continuation',()=>{
+ const f=fixture(),a=f.enemy(30,0,10),b=f.enemy(65,0,1000);a.maxHp=100;b.maxHp=1000;
+ f.shoot('water-gun',{vx:300,haloSkewer:{remaining:2,threshold:.3,executeK:2,bossK:1.5,extraXp:false}});
+ f.step(.1);assert.equal(a.dead,true);f.step(.12);assert.equal(b.hp,990);
+ f.step(.5);assert.equal(b.hp,990);assert.equal(f.G.Projectiles.all().length,0);
+});
+
+test("Selected hardlight ricochet reflects at solid cover and consumes only existing bounce capacity",()=>{
+ const f=fixture();f.wall(x=>x>=25&&x<=30?"wall":null);
+ const p=f.shoot("water-gun",{vx:300,bounce:1,haloRicochet:"power-gem",vis:{proj:"halo-attack-cindershot",pal:"halo_attack_cindershot"}});
+ f.step(.10);assert.equal(p.bounce,0);assert.ok(p.vx<0);assert.ok(p.x<25);
+ f.step(.02);assert.ok(p.x<25);assert.equal(f.G.Projectiles.all().length,1);
+});
+test("Cindershot-like fictional player impact budget has only bounded additional nearby splash",()=>{
+ const f=fixture(),a=f.enemy(30,0),b=f.enemy(32,20);
+ f.shoot("water-gun",{vx:300,haloRicochet:"power-gem",vis:{proj:"halo-attack-cindershot",pal:"halo_attack_cindershot"}});
+ f.step(.10);assert.equal(a.hp,990);assert.ok(Math.abs(b.hp-999.2)<1e-8);
+ f.step(.1);assert.equal(a.hp,990);
+});
+
+test('Split actual damage packets retain one original passive event and credit a later kill once',()=>{
+ const f=fixture(),e=f.enemy(30,0,25);const form={key:'synthetic-form'};f.pl.playerMega=form;
+ let direct=0,requests=0,kill=0;
+ f.G.MegaPassives={FLAG:true,
+  prepareHit(pl,target,damage){direct++;return {state:{form:pl.playerMega},damage:damage*1.2,event:{hpFrac:target.hp/target.maxHp},enemy:target,requests:['native']}},
+  finishHit(h){requests+=h.requests.length;if(h.enemy.dead&&h.event.hpFrac>0)kill++;},finishGroupedKill(pl,target,slot){if(target.dead&&slot.event.hpFrac>0)kill++;}
+ };
+ const group={seen:new Map(),maxHits:1};
+ for(let i=0;i<3;i++)f.shoot('water-gun',{vx:300,dmg:10,haloLogicalGroup:group,haloLogicalScale:3});
+ f.step(.10);
+ assert.equal(direct,1);assert.equal(requests,1);assert.equal(kill,1);assert.equal(e.dead,true);
+ assert.ok(Math.abs(f.pl.dmgDealt-36)<1e-8);
+});
+test('A split volley may not retain an expired Overcharge multiplier',()=>{
+ const f=fixture(),e=f.enemy(30,0,1000);const form={key:'synthetic-form'};f.pl.playerMega=form;
+ let direct=0;
+ f.G.MegaPassives={FLAG:true,prepareHit(pl,target,damage){direct++;return {state:{form:pl.playerMega},damage:damage*2,event:{hpFrac:target.hp/target.maxHp},enemy:target,requests:[]}},finishHit(){}};
+ const group={seen:new Map(),maxHits:1};
+ f.shoot('water-gun',{vx:300,dmg:5,haloLogicalGroup:group,haloLogicalScale:2});f.step(.10);
+ assert.equal(e.hp,990);f.pl.playerMega=null;
+ f.shoot('water-gun',{vx:300,dmg:5,haloLogicalGroup:group,haloLogicalScale:2});f.step(.10);
+ assert.equal(e.hp,985);assert.equal(direct,1);
 });

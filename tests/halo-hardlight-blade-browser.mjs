@@ -40,6 +40,9 @@ try{for(const [viewport,touch] of [[{width:1280,height:800},false],[{width:1024,
  const icon=new Image();icon.src=G.Icons.url('move:psycho-cut');await icon.decode();ctx.drawImage(icon,25,55,80,80);ctx.font='14px sans-serif';ctx.fillText('Selection icon',15,156);
  const positions=[],draws=[],angles=[];const ownDraw=ctx.drawImage.bind(ctx),ownRotate=ctx.rotate.bind(ctx);
  ctx.drawImage=(img,...args)=>{draws.push(img.currentSrc||img.src);ownDraw(img,...args)};ctx.rotate=a=>{angles.push(a);ownRotate(a)};
+ // Awaiting icon decode yields to the live frame loop; clear any unrelated
+ // auto-cast projectiles before the synchronous two-blade sample.
+ G.Projectiles.clear();
  if(!G.Combat.castManual(pl,m))throw Error('native cast failed');
  const list=G.Projectiles.all().filter(p=>p.mid==='psycho-cut');if(list.length!==2)throw Error('native projectile count '+list.length);
  const samples=[.13,.27,.46,.65,.83,1.05];let elapsed=0;

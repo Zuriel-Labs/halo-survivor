@@ -25,11 +25,13 @@ G.HaloAttackArt = (() => {
     shield:[17,17,0,0,['#20475e','#4b91b9','#83c9ee','#d1f5ff','#ffffff']],
     beacon:[15,12,0,0,['#263850','#455974','#5aa5d8','#84e5fa','#effdff']]
   };
+  const WEAPONS={"plasma-rifle":[13,6,1,0,["#14384a","#187a91","#3bd1d6","#a0ffdf","#f2ffff"]],"stalker-bolt":[15,5,1,0,["#381c25","#953348","#ed5873","#ffb1a2","#fff9e7"]],"fuel-rod":[15,5,1,0,["#233d19","#468328","#82e75f","#c4ff89","#fdffca"]],"brute-grenade":[13,7,1,0,["#332722","#876042","#cc9b65","#edc29a","#ffdeb1"]],"rocket-hydra":[15,7,1,0,["#342d30","#6d7775","#9faeab","#ecc487","#fff1c2"]],"rocket-tracker":[15,7,1,0,["#2d2420","#846745","#c7b182","#ffbc52","#fff2bb"]],"spiker":[13,5,1,0,["#2e1f1a","#7d4d2b","#ce8c4c","#ffc783","#fff1d3"]],"skewer":[14,5,1,0,["#362924","#806950","#b5a389","#e4cdb2","#fff5dc"]],"plasma-flame":[14,7,1,0,["#632715","#b04219","#ef6925","#ffb74d","#fff4a0"]],"ravager-bolt":[14,7,1,0,["#431a23","#ac2435","#fb5545","#ff9e5c","#fff4d6"]],"cindershot":[13,9,0,1,["#4c2918","#aa641e","#ef9c31","#ffe17a","#fffce1"]],"heatwave":[10,9,1,0,["#462660","#8b49ac","#d894ec","#fbb4ff","#fff4fe"]],"boltshot":[10,7,1,0,["#4a2819","#b45f18","#f09e29","#ffd777","#fff6dc"]],"beam-rifle":[20,5,1,0,["#321d6b","#6841ab","#a682d8","#e4bcff","#fcf6ff"]],"sentinel-beam":[20,7,1,0,["#633019","#b76821","#eca63a","#ffeb90","#ffffed"]],"focus-beam":[20,7,1,0,["#3a245a","#744bb0","#b78efa","#decbff","#fffaff"]],"binary-beam":[20,9,1,0,["#661b17","#b63b1b","#ed712c","#ffd776","#fff5d9"]],"railgun-shot":[18,5,1,0,["#37271c","#9b5c1c","#ec9933","#ffd476","#fff5db"]],"energy-sword":[16,9,1,0,["#1b5572","#3da5cb","#87dfff","#c8faff","#ffffff"]],"gravity-hammer":[16,9,0,0,["#283043","#596a87","#92b8dc","#ccedff","#fffaff"]],"cryo-bomb":[13,9,0,1,["#19445b","#347e9c","#72cfe2","#c2f9ff","#f9ffff"]],"infusion-charge":[11,9,0,1,["#39274c","#7c3f81","#d66db3","#c6fac0","#f9ffda"]],"forerunner-disc":[12,9,0,1,["#552d17","#a55a20","#f9a239","#ffdd85","#fffadd"]],"dynamo-grenade":[9,9,0,1,["#233344","#456b93","#7bd8ff","#b5f9ff","#f8ffff"]],"shroud-charge":[12,8,0,1,["#30254b","#675782","#a894c0","#d6c4ee","#faf5ff"]],"bloodblade":[16,9,1,0,["#4a1746","#a42d75","#f04c84","#ffb1b8","#fff2e8"]],"infected-blade":[16,9,1,0,["#344128","#668823","#a6d837","#dff179","#ffffe5"]],"calcine-arc":[15,5,1,0,["#341f45","#783b85","#db72d8","#ffb8f2","#fff6f4"]],"purging-arc":[15,5,1,0,["#173c67","#326caf","#72d9ff","#fff3a1","#ffffff"]],"bulldog-pellet":[9,3,1,0,["#422c16","#a36925","#e29a42","#ffca66","#fff0b9"]],"hammer-rush":[16,9,0,0,["#394469","#667bad","#a1c6ff","#e3f0ff","#ffffff"]],"hammer-diminisher":[16,9,0,0,["#532c2e","#a64b40","#f17b49","#ffb681","#fff6d9"]]};
+  Object.assign(FAMILIES,WEAPONS);
   const prefixes='halo-attack-', PALETTE='halo_attack_';
   const images={},ready=Promise.all(Object.keys(FAMILIES).map(name=>new Promise(resolve=>{
     const img=images[name]=new Image();img.onload=()=>resolve(name);img.onerror=()=>resolve(null);
     // Reuse the exact arsenal selection art, not the generic hardlight orb.
-    img.src=name==='hardlight-blade'?'assets/halo/arsenal/icons/psycho-cut.png':'assets/halo/attacks/'+(name==='pulse-carbine'?'shock':name)+'.png?v=attack-03';
+    img.src=WEAPONS[name]?'assets/halo/attacks/weapon/'+name+'.png?v=identity-01':name==='hardlight-blade'?'assets/halo/arsenal/icons/psycho-cut.png':'assets/halo/attacks/'+(name==='pulse-carbine'?'shock':name)+'.png?v=attack-03';
   }))).then(results=>results.every(Boolean));
   const loaded=name=>images[name]?.complete&&images[name].naturalWidth>0;
   const TYPES={normal:'tracer',fire:'plasma',water:'tracer',grass:'tracer',electric:'shock',psychic:'hardlight',poison:'toxin',ground:'grenade',flying:'rocket',bug:'needler',rock:'rocket',ice:'cryo',fighting:'hammer',ghost:'hardlight',dragon:'plasma',fairy:'shield',steel:'tracer',dark:'hardlight',aura:'hardlight'};
@@ -74,8 +76,28 @@ G.HaloAttackArt = (() => {
   group('cryo','ice-shard ice-beam powder-snow freeze-dry hail avalanche');
   group('emp','discharge hyper-voice psychic extrasensory magnitude sand-tomb whirlpool vacuum-wave ominous-wind dark-pulse night-shade disarming-voice');
   group('shield','swords-dance agility harden aqua-ring dragon-dance fairy-wind dazzling-gleam draining-kiss metal-burst');
+  // Player-only presentation identity. Preserve old haloFamily for native
+  // hit/field behavior. Explicit signature attacks retain their existing
+  // distinct render modules rather than inheriting a base weapon projectile.
+  const weaponProfile = Object.freeze({
+    "ember":"plasma-rifle", "hydro-pump":"beam-rifle", "shadow-ball":"stalker-bolt",
+    "dragon-breath":"fuel-rod", "rock-throw":"brute-grenade",
+    "aura-sphere":"rocket-hydra", "air-slash":"rocket-hydra", "seed-bomb":"rocket-hydra",
+    "sucker-punch":"rocket-tracker", "meteor-mash":"rocket-tracker",
+    "poison-sting":"spiker", "knock-off":"skewer", "flamethrower":"plasma-flame",
+    "mirror-shot":"ravager-bolt", "power-gem":"cindershot", "signal-beam":"heatwave",
+    "energy-ball":"boltshot", "psybeam":"sentinel-beam", "dragon-rage":"focus-beam",
+    "solar-beam":"binary-beam", "flash-cannon":"railgun-shot",
+    "vine-whip":"energy-sword", "dragon-claw":"energy-sword", "play-rough":"bloodblade", "night-slash":"infected-blade",
+    "body-slam":"gravity-hammer", "rolling-kick":"hammer-rush", "outrage":"hammer-diminisher",
+    "hex":"calcine-arc", "electroweb":"purging-arc", "bubble-beam":"bulldog-pellet",
+    "ice-shard":"cryo-bomb", "freeze-dry":"cryo-bomb", "hail":"cryo-bomb",
+    "sludge":"infusion-charge", "acid-spray":"infusion-charge", "toxic-spikes":"infusion-charge",
+    "razor-leaf":"forerunner-disc", "gyro-ball":"forerunner-disc",
+    "thunder-wave":"dynamo-grenade", "mist-ball":"shroud-charge"
+  });
   const OLD={fire:'plasma',drop:'tracer',bubble:'needler',leaf:'tracer',bolt:'shock',shard:'cryo',rock:'grenade',blob:'toxin',needle:'needler',star:'hardlight',streak:'tracer',wind:'emp',web:'beacon',ring:'emp',crescent:'sword',note:'emp',impact:'explosion',claw:'sword',jaws:'hammer',arrow:'shield',ball:'hardlight',shadow:'hardlight',heart:'shield',pulseMote:'hardlight'};
-  const PACK={'fx-venoshock-burst.png':'toxin','fx-metal-burst-shards.png':'tracer','fx-avalanche-block.png':'cryo','fx-phantom-force-rift.png':'hardlight','fx-tailwind-gust.png':'emp','fx-electroweb-node.png':'beacon','fx-electroweb-thread.png':'shock','fx-knock-off-claw.png':'tracer','fx-attack-order-bug.png':'beacon','fx-rollout-boulder.png':'grenade','fx-circle-throw-trail.png':'tracer','fx-circle-throw-dust.png':'explosion','fx-charm-heart.png':'shield','fx-scale-shot-scale.png':'cryo'};
+  const PACK={'fx-venoshock-burst.png':'toxin','fx-metal-burst-shards.png':'tracer','fx-avalanche-block.png':'cryo','fx-phantom-force-rift.png':'hardlight','fx-tailwind-gust.png':'emp','fx-electroweb-node.png':'beacon','fx-electroweb-thread.png':'shock','fx-knock-off-claw.png':'skewer','fx-attack-order-bug.png':'beacon','fx-rollout-boulder.png':'grenade','fx-circle-throw-trail.png':'tracer','fx-circle-throw-dust.png':'explosion','fx-charm-heart.png':'shield','fx-scale-shot-scale.png':'cryo'};
   for(const [name,[w,h,dir,spin,pal]] of Object.entries(FAMILIES)){
     V.PAL[PALETTE+name]=pal; V.SHAPES[prefixes+name]={w,h,dir:!!dir,spin:!!spin,gen(){}};
   }
@@ -103,7 +125,7 @@ G.HaloAttackArt = (() => {
       // The original boot-time effect is the only fallback. Explicit new names
       // have a matching legacy shape so network failures never yield blank cues.
       const fallback={tracer:'streak',plasma:'fire',needler:'needle',shock:'bolt','pulse-carbine':'bolt',grenade:'rock',rocket:'streak',sword:'crescent',hammer:'impact',laser:'streak',cryo:'shard',toxin:'blob',hardlight:'ball','hardlight-blade':'crescent',emp:'ring',explosion:'impact',shield:'ring',beacon:'ball'};
-      base.draw(ctx,nameOf(shape)?fallback[name]:shape,palName(pal)?'normal':pal,x,y,o);
+      base.draw(ctx,nameOf(shape)?(fallback[name]||(WEAPONS[name]?.[2]?'streak':'ball')):shape,palName(pal)?'normal':pal,x,y,o);
     }
   }
   V.draw=draw;
@@ -115,19 +137,19 @@ G.HaloAttackArt = (() => {
     return sprites.get(n);
   };
   V.forMove=function(m){
-    const v=base.forMove(m),n=family(m),key=prefixes+n;
+    const v=base.forMove(m),n=family(m),art=!m?.megaSignature&&weaponProfile[m?.id]||n,key=prefixes+art;
     // Keep all flags from the native selector (bolt, pulse, rise, inward, etc.).
     // Melee's accent choice remains native, only its paint/texture changes.
-    return {...v,pal:PALETTE+n,proj:key,trail:n==='pulse-carbine'?null:({tracer:'spark',plasma:'spark',needler:'needle-spark',cryo:'spark',rocket:'ember',toxin:'wisp',shock:'spark',hardlight:'wisp','hardlight-blade':'wisp'}[n]||v.trail),
+    return {...v,pal:PALETTE+art,proj:key,trail:n==='pulse-carbine'?null:({tracer:'spark',plasma:'spark',needler:'needle-spark',cryo:'spark',rocket:'ember',toxin:'wisp',shock:'spark',hardlight:'wisp','hardlight-blade':'wisp'}[n]||v.trail),
       ...(v.aura?{aura:prefixes+n}:{}),...(v.buff?{buff:prefixes+'shield'}:{}),
-      ...(v.beam?{beam:v.beam==='lightning'?'lightning':key}:{}),haloFamily:n};
+      ...(v.beam?{beam:v.beam==='lightning'?'lightning':key}:{}),haloFamily:n,weaponArt:art};
   };
   V.forType=function(type){const v=base.forType(type),n=HOSTILE[type]||'plasma';return {...v,pal:PALETTE+n,proj:prefixes+n,haloFamily:n};};
   V.isDir=function(shape){const n=nameOf(shape)||PACK[shape];return n?!!FAMILIES[n][2]:base.isDir(shape);};
   V.spins=function(shape){const n=nameOf(shape)||PACK[shape];return n?!!FAMILIES[n][3]:base.spins(shape);};
   V.frames=function(shape){const n=nameOf(shape);return n?4:base.frames(shape);};
   function beam(ctx,b,alpha,fade){
-    const n=palName(b.pal)||'laser',im=canvas(n==='shock'?'shock':n==='cryo'?'cryo':n==='plasma'?'plasma':n==='hardlight'?'hardlight':n==='tracer'?'tracer':'laser');
+    const n=palName(b.pal)||'laser',im=canvas(WEAPONS[n]?n:n==='shock'?'shock':n==='cryo'?'cryo':n==='plasma'?'plasma':n==='hardlight'?'hardlight':n==='tracer'?'tracer':'laser');
     if(!im)return false;
     ctx.save();ctx.imageSmoothingEnabled=false;ctx.globalAlpha*=alpha;ctx.translate(Math.round(b.x),Math.round(b.y));ctx.rotate(Math.round(b.angle/(Math.PI/16))*Math.PI/16);
     // Preserve the cast length and width. Stretch the generated beam core
@@ -135,7 +157,7 @@ G.HaloAttackArt = (() => {
     const h=Math.max(3,b.width*(.64+.25*fade));ctx.drawImage(im,0,-h/2,b.len,h);ctx.restore();return true;
   }
   function slash(ctx,s,alpha,fade){
-    const n=palName(s.pal)==='hammer'?'hammer':'sword',r=s.radius*(.72+.28*(1-fade));
+    const identity=palName(s.pal),n=WEAPONS[identity]?identity:identity==='hammer'?'hammer':'sword',r=s.radius*(.72+.28*(1-fade));
     return paint(ctx,n,s.x+Math.cos(s.angle)*r*.76,s.y+Math.sin(s.angle)*r*.76,{angle:s.angle,alpha:alpha*.85,scale:Math.min(2.5,Math.max(.8,s.radius/30)),frame:Math.floor(s.t*16)});
   }
   function ring(ctx,r,alpha,rad){
@@ -172,6 +194,6 @@ G.HaloAttackArt = (() => {
     if(n&&loaded(n))return paint(ctx,n,x,y,{...o,scale:(o.scale??2)/PX});
     return oldPack.apply(this,arguments);
   };
-  return Object.freeze({families:Object.freeze(Object.keys(FAMILIES)),family,resolve,paint,beam,slash,ring,signature,ready,
+  return Object.freeze({families:Object.freeze(Object.keys(FAMILIES)),weaponProfile,family,resolve,paint,beam,slash,ring,signature,ready,
     loaded:()=>Object.keys(FAMILIES).filter(loaded),pack:Object.freeze({...PACK}),signatureTypes:Object.freeze({...signatureTypes})});
 })();

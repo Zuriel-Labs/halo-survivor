@@ -15,8 +15,8 @@ try {
  await page.evaluate(()=>G.AtlasUI.open());
  await page.locator('#atlas-search').fill('Skewer');await page.locator('#atlas-card-knock-off').click();
  const desc=await page.locator('#atlas-desc').innerText();
- assert.match(desc,/lowest remaining-health percentage within 200 world units/);assert.match(desc,/×2 damage.*×1.5.*No projectile is fired/);
- const facts=await page.locator('#atlas-params').innerText();assert.match(facts,/Maximum execution-chain hits/);
+ assert.match(desc,/heavy straight spike toward the lowest-health visible hostile within 200 world units/);assert.match(desc,/×2 damage.*×1.5.*A kill permits the spike to continue in the same direction/);assert.doesNotMatch(desc,/No projectile is fired/);
+ const facts=await page.locator('#atlas-params').innerText();assert.match(facts,/Maximum execution-chain hits/);assert.match(facts,/Projectile lifetime/);assert.match(facts,/Speed/);
  if(shots)await page.screenshot({path:shots+'/atlas-skewer.png'});
  await page.click('#atlas-version');const refit=await page.locator('#atlas-desc').innerText();
  assert.equal((refit.match(/extra XP pickup/g)||[]).length,1);assert.match(refit,/1 extra XP pickup/);

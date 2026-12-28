@@ -52,13 +52,16 @@ G.LevelUp = (() => {
     ['pull', 'card.pull', m => fix(m.pull, 2)],
     ['knock', 'card.knock', m => fix(m.knock, 2)],
     ['stun', 'card.stun', m => fix(m.stun, 2)+'s'],
-    ['charge', 'card.charge', m => fix(m.charge, 2)+'s']
+    ['charge', 'card.charge', m => fix(m.charge, 2)+'s'],
+    ['shotInterval','halo.weapon.shotInterval',m=>fix(m.shotInterval,3)+'s'],
+    ['splashRadius','halo.weapon.splashRadius',m=>fix(m.splashRadius,0)],
+    ['ticks','halo.weapon.ticks',m=>fix(m.ticks,0)],
+    ['detonationDelay','halo.weapon.detonationDelay',m=>fix(m.detonationDelay,2)+'s']
   ];
   function moveRows(pl, before, after) {
     const rows = [];
-    const burst=G.Moves.pulseBurst(after), prior=before&&G.Moves.pulseBurst(before);
-    if(burst)after={...after,count:burst.shots,dmg:burst.damage};
-    if(prior)before={...before,count:prior.shots,dmg:prior.damage};
+    const burst=G.Moves.projectileStream(after);
+    after=G.Moves.attackFacts(after);if(before)before=G.Moves.attackFacts(before);
     for (const [k, label, f] of MOVE_ROWS) {
       if (after[k] == null || (k === 'cd' && after.kind === 'orbit')) continue;
       const to = f(after, pl), from = before && before[k] != null ? f(before, pl) : '—';

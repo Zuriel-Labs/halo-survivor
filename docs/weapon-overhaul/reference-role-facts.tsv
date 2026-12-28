@@ -1,0 +1,114 @@
+water-gun|MA40/MA5 Assault Rifle|Olive and graphite bullpup silhouette, cyan display, gold kinetic tracer; rapid automatic stream.|Automatic rifle; MA40 Longshot favors ranged performance. Survivor volleys share old cast budget and use finite long offscreen-safe tracer lifetime.
+ember|Plasma Rifle|Purple curved Covenant housing with blue-cyan plasma bolt.|Classic sustained plasma fire. Survivor shortened repeated volley and retained burn adaptation; Brute Plasma Rifle refit keeps deliberate red identity.
+confusion|Pulse Carbine|Purple Banished weapon, rapid bright blue electrical bolts.|Official precision burst, slight aim-dependent tracking; retain owner-approved 5–8 straight bolts and no homing.
+bubble|Needler|Purple launch body, narrow pink crystal shard, pink delayed burst.|Official homing shard/supercombine; retain existing owner-approved radial shard delivery and individual 40/60 delayed-burst split.
+body-slam|Gravity Hammer|Heavy red/graphite hammer silhouette, blue-white impact shock-wave.|Close heavy gravitic impact; native melee spread preserves Survivor progression.
+vine-whip|Energy Sword|Twin cyan energy blades, swept luminous blue-white blade.|Canonical sword close melee; game-approved display name Plasma Sword retained.
+thunder-shock|Shock Rifle|Red Banished frame with cyan electrical discharge.|Long electrical precision attack; survivor rapid traversing bolt with piercing retained, no unverified raw timing.
+thunderbolt|Disruptor|Compact red weapon with blue electric chain.|Electrical damage/chain role; native direct chain abstraction, not original FPS projectile or exact DoT.
+shadow-ball|Stalker Rifle|Long red precision frame, narrow red-pink energy bolt.|Precision semi-automatic role; current piercing projectile retained.
+psybeam|Sentinel Beam|Silver/graphite Forerunner frame, warm golden continuous beam.|Sustained beam; Arcane variant trades capacity for more damage. Survivor three pulses share old budget.
+aura-sphere|Pursuit Hydra|Olive launcher with distinct multi-aperture orange indicators, guided rocket and amber impact.|Official variant improves lock and travel; guided impact splash now bounded for Survivor.
+air-slash|Hydra|Compact launcher and guided micro-rocket.|Guided/unguided canonical modes; existing guided mode retained as Survivor selection.
+bubble-beam|CQS48 Bulldog|Olive/graphite drum shotgun, compact gold pellets.|Close fan of pellets, not long rifle tracer; existing slow modifier is Survivor-specific.
+hex|Calcine Disruptor|Red electrical variant, distinct magenta-pink arc.|Official delayed detonation rounds; current condition-amplifying chain retained as Survivor adaptation, not measured detonation timing.
+power-gem|Cindershot|Silver angular hardlight launcher, warm orange energy charge.|Canonical bouncy explosive weapon; existing distinct-hostile ricochet retained as episode-specific Survivor adaptation; no unverified radius or separate explosion invented.
+sucker-punch|M41 Tracker|Twin-tube olive launcher, guided amber rocket.|Official stronger lock-on; now guided impact with bounded splash, not real FPS tracking parameters.
+knock-off|Skewer|Crimson heavy lance launcher, visible straight metallic spike.|Slow powerful spike; existing Survivor low-health bonus and bounded kill-only forward continuation retained.
+dragon-claw|Duelist Energy Sword|Gold accented hilt, cyan twin blade sweep.|Official lightweight variant improves agility; current close-range blade role retained.
+outrage|Diminisher of Hope|Red heavy hammer, hot red-orange shock-wave.|Official custom hammer grants mobility; original Survivor rotary melee preserved and documented.
+play-rough|Elite Bloodblade|Red-magenta energy blade and matching red-pink swipe.|Canonical Jega sword variant; native melee.
+night-slash|Infected Energy Sword|Dark red/green hilt, luminous green blade distinct from healing symbols.|Multiplayer variant, rotary slash adaptation; no fake canon infection effect.
+rolling-kick|Rushdown Hammer|Red hammer with pale blue-white shock-wave.|Official improved range and mobility; native all-around sweep adapted from close hammer impact.
+mirror-shot|Ravager Rebound|Banished red launcher with red-orange plasma bolt.|Official bouncing multiple detonations; native distinct-target ricochet retained as Survivor adaptation, no claimed equivalent secondary detonation.
+signal-beam|Scatterbound Heatwave|Silver angular hardlight frame, distinct purple hardlight wave.|Official rounds seek after ricochet; native seeks after hitting a hostile, rather than exact surface ricochet. Document adaptation.
+electroweb|Purging Shock Rifle|Red precision rifle with bright blue/gold voltaic effect.|Official variant stronger chaining/detonation; native linked-target network retained as Survivor adaptation.
+metal-claw|Mutilator Bash|Bulky olive close-range shotgun-hammer silhouette, impact burst.|Infinite multiplayer combination weapon; current bash-only mode retained, not claimed full shotgun behavior.
+mud-shot|Plasma Grenade|Blue luminous sticky charge, blue-white blast.|Sticky contact/fuse and blast; retain current owner-approved .68s Survivor fuse and budget split.
+rock-tomb|Frag Grenade|Compact dark grenade and actual incoming impact marker.|Canonical thrown explosive; current marked fixed-impact Survivor adaptation; no enemy-like warning ring.
+thunder-wave|Dynamo Grenade|Blue segmented electric device and cyan discharge.|Canonical electrical grenade; current fixed delayed impact adaptation not a repeating shock field.
+spikes|Spike Grenade Mine|Armored spike device, deployed mine.|Canon spike grenade is not a mine; preserve explicitly adapted placement.
+flame-wheel|Ravager Burn Trail|Layered warm ground flame carpet without red warning circle.|Ravager charged plasma pool is not a foot trail; user-approved F4 terrain adaptation retained.
+quick-attack|Grapple Pound|Grappleshot equipment, directional impact.|Grappleshot mobility/melee upgrade; existing dash strike adapted.
+dynamic-punch|Grapple Shock Pound|Grapple equipment and directional shock blast.|Official upgraded grappleshot includes shockwave; fixed-impact adaptation.
+agility|Thruster|Thruster equipment, non-projectile speed stack cue.|Official directional equipment; existing sustained speed boost intentionally adapted.
+extrasensory|Repulsor|Repulsor equipment and cyan-blue pulse.|Official pushes away targets/projectiles; existing damage/knockback adaptation.
+circle-throw|Repulsor Throw|Repulsor device and directional throw trail.|Derived repulsion attack; no separate official throwing weapon.
+phantom-force|Quantum Translocator|Translocator equipment and spatial rift.|Official translocation equipment; phase-out attack adapted.
+dark-pulse|Shroud Screen Shockwave|Shroud equipment, violet pulse.|Official creates obscuring screen; native damaging radial adaptation does not conceal.
+mist-ball|Shroud Screen Charge|Shroud equipment, muted violet guided charge.|Canonical concealment equipment; native guided damage adaptation not an official shot.
+aqua-ring|Repair Field|Repair field equipment and rising green/fading pluses.|Healing identity; existing health regeneration stacks, no hostile visual overlap.
+night-shade|Active Camo Disruption|Camo equipment and faint disruption field.|Canonical concealment; existing damage aura adaptation does not make user invisible.
+aerial-ace|Thruster Melee|Thruster boot/device and directional impact.|Thruster mobility-derived dash strike.
+tailwind|Thruster Acceleration Lane|Thruster module and lane.|Original directional speed lane, derived from mobility equipment.
+vacuum-wave|Gravity Repulsion|Forerunner field apparatus and repulsion pulse.|Derived gravity equipment behavior; native knockback.
+whirlwind|Grav Hammer Pulse|Hammer/gravity device and shock burst.|Derived hammer impact repulsion; not separate canon weapon.
+discharge|Dynamo Field|Dynamo device and electric field.|Electrical grenade inspired aura; no actual enemy weapon disabling.
+flamethrower|Flamethrower|Heavy dark olive weapon and orange/yellow flames.|Classic close continuous flame; Survivor short fan approximation with burn.
+hydro-pump|Beam Rifle|Long violet Covenant rifle; narrow purple-white precision beam.|Classic precision energy discharge; native single beam with terrain clipping.
+poison-sting|Spiker|Red-brown Brute silhouette, visible amber spike.|Projectile spike role; current poison adaptation explicitly retained.
+rock-throw|Brute Shot|Brute red angular ordnance weapon and large grenade-like projectile.|Classic grenade launcher; native knockback contact attack currently lacks separate splash; explicit Survivor adaptation.
+bite|Brute Mauler Bash|Heavy short Brute weapon silhouette, impact.|Classic shotgun; bash-only adaptation.
+dragon-rage|Focus Rifle|Purple/gold precision energy housing; violet sustained beam.|Classic sustained beam, now shared three-pulse game damage.
+flash-cannon|Railgun|Long olive angular energy rifle, cyan rail details and warm release.|Classic charged precision projectile; single native piercing release retained, no invented charge timing.
+hyper-beam|Spartan Laser|Heavy olive energy weapon, red luminous discharge.|Classic charge then straight red beam; native charge preserved.
+solar-beam|Binary Rifle|Silver hardlight precision frame, split orange-red beam lines.|Classic precision beam weapon; native charge retained as Survivor timing.
+energy-ball|Boltshot|Silver angular pistol, orange hardlight bolt.|Classic hardlight sidearm; homing approximation is Survivor-specific, closer to later variants than Halo4's charge mode.
+shadow-sneak|Needle Rifle|Long purple crystalline rifle, bright pink needles.|Classic precision needle role; existing seeking attack lacks Needler delayed burst, explicit adaptation.
+dragon-breath|Fuel Rod Cannon|Bulky purple launcher with vivid green energy aperture; heavy green shot and impact.|Classic explosive plasma ordnance, now visible heavy projectile and bounded splash instead of seven-cone scatter.
+harden|Armor Lock|Armor equipment, protection field.|Classic brief invulnerability; sustained defense stack adaptation does not grant invulnerability.
+fairy-wind|Drop Shield Pulse|Shield device and light radial pulses.|Classic restoration/protection equipment; offensive radial adaptation does not grant shield barrier.
+u-turn|Evade Strike|Mobility equipment and directional sweep.|Classic evasion; Survivor dash attack.
+substitute|Autosentry|Forerunner deployed turret, native sentry silhouette.|Classic autonomous deployable, current turret role.
+karate-chop|Combat Knife|Short blade silhouette, close slash.|Classic close melee-derived role, native arc.
+dazzling-gleam|Hardlight Defense Field|Forerunner shield device, hardlight area.|Canonical Hardlight Shield protection; native damaging aura adaptation.
+sludge|Infusion Launcher|Banished purple-green infusion charge.|HW2 Voridus infusion theme; original corrosive projectile adaptation.
+toxic|Infusion Trail|Corrosive ground pool.|Voridus leaves infused trails; existing poison field, separate from F4 flame.
+ice-beam|Cryo Beam|UNSC cryo device and icy cyan beam.|HW2 Serina cryo technology-derived three-pulse sustained beam, not named canonical rifle.
+powder-snow|Cryo Field|Cryo module and cyan area effect.|Serina cryogenic technology-derived slowing aura.
+toxic-spikes|Infusion Mine|Purple-green infusion deployment.|Voridus technology-inspired mine.
+hail|Cryo Bombardment|Cryogenic ordnance falling from above.|Serina tech-derived localized bombardment.
+ice-shard|Cryo Missile|Cryo projectile visually icy blue crystalline charge.|Derived guidance and cryo damage role.
+freeze-dry|Cryo Bomb|Cryo bomb landing and pale blue ice impact.|Derived fixed impact, no hostile-like warning outline.
+avalanche|Cryo Barrier|Visible ice barriers and fracture.|Serina tech-derived blockade; exact native mechanics retained.
+acid-spray|Infusion Rebound|Purple-green infusion charge.|Voridus-derived native rebound attack, not named official weapon.
+venoshock|Infusion Detonator|Purple-green field detonation.|Infusion technology-derived poison detonation.
+meteor-mash|Archer Missile Barrage|Heavy orange missile and falling impact.|HW2 support-inspired bombardment, not handheld weapon.
+dragon-dance|Siege Overdrive|Support equipment and non-projectile damage stack effect.|Halo-inspired original boost, not canonical weapon.
+gust|Wasp Escort|UNSC aerial support drone/charge.|Original orbit adaptation of vehicle support; no actual Wasp gun mode claim.
+wing-attack|Banshee Strafing Sweep|Covenant aerial support and directional impact.|Vehicle armament-inspired melee sweep, not canonical aircraft fire delivery.
+bulldoze|Scorpion Shockwave|UNSC armored support and seismic pulse.|Original support aura, not Scorpion cannon.
+rock-slide|Wraith Mortar|Covenant vehicle-inspired heavy falling ordnance.|Existing localized plasma bombardment, derived vehicle attack.
+will-o-wisp|Plasma Turret|Deployed turret and plasma shots.|Vehicle/emplacement technology-inspired placed game turret.
+rollout|Scorpion Ordnance Sphere|Armored rolling ordnance.|Original rolling sphere, not a canonical tank shell.
+tackle|Spartan Melee|Armor fist/impact.|Original close armor strike.
+swords-dance|Damage Boost|Weapon-enhancement module.|Original non-projectile attack stat buff.
+fire-spin|Plasma Capacitor Orbit|Orbiting plasma charges.|Original player defense-by-damage orbit, not a canonical gun.
+heat-wave|Plasma Discharge|Radial plasma bolts.|Original radial discharge.
+razor-leaf|Hardlight Returning Discs|Warm orange hardlight disc silhouette.|Original returning projectile adaptation.
+leaf-storm|Sentinel Escort Formation|Sentinel/drone orbit.|Original escort formation.
+giga-drain|Containment Field|Signal containment device and animated area.|Original damaging aura, no healing.
+psychic|Sentinel Pulse|Forerunner signal pulses.|Original radial guided pulse.
+hyper-voice|Concussive Burst|Concussive energy burst.|Original area projectile.
+bug-bite|Aggressor Sentinel Strike|Sentinel drone and close impact.|Original close strike inspired by Sentinel entity.
+string-shot|Stasis Mine|Placed stasis device.|Original slowing mine, not canonical name.
+bug-buzz|Enforcer Sentinel Field|Enforcer-themed energy pulses.|Original area damage.
+lick|Stun Baton|Compact baton and closeness cue.|Original melee slowing attack; no canonical claim.
+bonemerang|Fusion Coil Return|Returning charge device.|Canon Fusion Coil is explosive prop, original returning adaptation.
+psycho-cut|Hardlight Blade Return|Actual rotating orange blade aligned to selection sprite.|Owner-approved returning blade; preserve exact motion.
+rapid-spin|Hardlight Rotary Blade|Warm hardlight rotary sweep.|Original melee spin.
+flame-charge|Brute Charge|Brute activation and directional impact.|Original dash burn.
+whirlpool|Gravity Well|Blue rotational rings and inward particles.|Owner-approved gravity motion distinguished from healing.
+seed-bomb|Pursuit Rocket|Original guided/rebounding rocket silhouette.|Variant-inspired rebound behavior, not a canonical distinct weapon; stable ID preserved.
+electro-ball|Arcing Disruptor Charge|Blue arc charge.|Original electrical rebound.
+sand-tomb|Grav Lift Containment|Gravitic field and cyclic motion.|Original pull field.
+magnitude|Seismic Strike|Ground-focused seismic wave.|Original sequential strike.
+ancient-power|Promethean Escort|Forerunner orbital escort.|Original orbital attack.
+ominous-wind|Containment Singularity|Signal containment motion.|Original concentrated pull field.
+draining-kiss|Repair Field Drone|Guided repair field effect with health feedback.|Original damaging/healing hybrid, not canonical weapon.
+disarming-voice|Sentinel Repulsion|Forerunner repulsion pulse.|Original push damage, does not disable enemy weapons.
+gyro-ball|Hardlight Rotor|Warm disc/rotary movement.|Original radial sweep.
+metal-burst|Spartan Shield Counterburst|Shield module and reactive shards.|Original counterattack.
+attack-order|Sentinel Command|Drone support and swarm cues.|Original commanded swarm.
+charm|Forerunner Control Pulse|Control device and non-ballistic cue.|Original control ability; no official standalone gun.
+scale-shot|Hardlight Armor Shard Volley|Hardlight armor shards.|Original radial shard attack with armor interaction.
