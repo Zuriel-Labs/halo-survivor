@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "entries": 262,
+  "allDecodedFrames": 21059,
+  "minDistinctDecodedFrames": 67,
+  "nativeVisualEvidence": 262,
+  "currentGameSource": "461c5f8f05d61a2a65ca4a41d9e57256268dee98",
+  "historicalAtlasUnchanged": true,
+  "newAssetBytes": 79711346,
+  "coverageReceiptSHA256": "ddb9d1fcac170853ef2ac61f3e5072968c5b04ed44c31d8a2d301ee41f7f0955",
+  "decodeReceiptSHA256": "ce5771affcc988841b8ba13c753842226a4086dd5d91f9582ed7278bb2096211",
+  "nativeViewerReceiptSHA256": "bdf93b7e033ff859434ea78211b514dd64cab441cc1c5d603a1c13a1ab1b392a",
+  "fullCurrentEntries": 262,
+  "scope": {
+    "base": 114,
+    "refit": 109,
+    "overcharge": 35,
+    "equipment": 4
+  },
+  "viewerCases": 55,
+  "viewerProfiles": [
+    [
+      400,
+      880
+    ],
+    [
+      820,
+      1180
+    ],
+    [
+      880,
+      400
+    ],
+    [
+      1180,
+      820
+    ],
+    [
+      1366,
+      950
+    ]
+  ],
+  "assetManifestSHA256": "4373f22a12a51aa4cd29675fc1643cc595e4b8ad2a2cd800cfbc4dae6b0a7251",
+  "note": "Actual private candidate capture/QA. No live Canary or public Guide release implied."
+}

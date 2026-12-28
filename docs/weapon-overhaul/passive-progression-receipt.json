@@ -1,0 +1,95 @@
+{
+  "fixture": "Actual synthetic player with Focus Thread solo Overcharge bound; designated non-signature base weapon. Same source engine and 10-second fixture, instrumented actual prepareHit only. Distinct targets entering later pulses can alter logical counts slightly; no per-subshot multiplication.",
+  "originalRegression": {
+    "key": "water-gun",
+    "baselineCasts": 23,
+    "beforeFixCasts": 23,
+    "baselineDirectHits": 23,
+    "beforeFixDirectHits": 67
+  },
+  "rows": [
+    {
+      "key": "water-gun",
+      "actualCasts": [
+        23,
+        23
+      ],
+      "passiveDirectHits": [
+        23,
+        24
+      ],
+      "damage": [
+        409.8079999999999,
+        411.37600000000015
+      ],
+      "deltaPct": 0.3826182016945179
+    },
+    {
+      "key": "ember",
+      "actualCasts": [
+        19,
+        19
+      ],
+      "passiveDirectHits": [
+        19,
+        19
+      ],
+      "damage": [
+        458.7119999999999,
+        458.7119999999999
+      ],
+      "deltaPct": 0.0
+    },
+    {
+      "key": "psybeam",
+      "actualCasts": [
+        9,
+        9
+      ],
+      "passiveDirectHits": [
+        13,
+        12
+      ],
+      "damage": [
+        369.4560000000001,
+        378.16000000000025
+      ],
+      "deltaPct": 2.3558962366290404
+    },
+    {
+      "key": "hex",
+      "actualCasts": [
+        12,
+        12
+      ],
+      "passiveDirectHits": [
+        48,
+        48
+      ],
+      "damage": [
+        316.532175,
+        309.7064242500001
+      ],
+      "deltaPct": -2.1564160894543716
+    },
+    {
+      "key": "thunder-wave",
+      "actualCasts": [
+        6,
+        6
+      ],
+      "passiveDirectHits": [
+        38,
+        35
+      ],
+      "damage": [
+        1147.8000000000002,
+        1146.0000000000025
+      ],
+      "deltaPct": -0.15682174594856546
+    }
+  ],
+  "acceptance": "No packet multiplication; preserve native logical direct-hit and delayed kill semantics.",
+  "candidateSource": "461c5f8f05d61a2a65ca4a41d9e57256268dee98",
+  "finalExactRuntimeReverified": true
+}

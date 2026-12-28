@@ -1,0 +1,6895 @@
+{
+  "baselineSource": "2a9eadf26ff91de19b8f1178c6efa57b5127b9e0",
+  "candidateBehaviorSource": "461c5f8f05d61a2a65ca4a41d9e57256268dee98",
+  "finalVisualSource": "461c5f8f05d61a2a65ca4a41d9e57256268dee98",
+  "fixture": "Identical actual deterministic synthetic six enemy 10-second fixture, Lv1/max and refits; no actual player records. Manual-only actions and direct equipment require separate trigger fixtures.",
+  "cases": 407,
+  "withinTwentyPct": 407,
+  "zeroDamageBoth": 27,
+  "largestNonzeroVariance": 14.666666666666526,
+  "outliers": [],
+  "rows": [
+    {
+      "key": "acid-spray--evo-max",
+      "baselineDamage": 5849.093249999989,
+      "candidateDamage": 5849.093249999989,
+      "deltaPct": 0.0,
+      "baselineCasts": 19,
+      "candidateCasts": 19,
+      "baselineNativeTiming": {
+        "cd": 0.42339999999999994,
+        "life": 1.6,
+        "signatureCd": 0.42339999999999994
+      },
+      "candidateNativeTiming": {
+        "cd": 0.42339999999999994,
+        "life": 1.6,
+        "signatureCd": 0.42339999999999994
+      }
+    },
+    {
+      "key": "acid-spray-lv1",
+      "baselineDamage": 504.56000000000034,
+      "candidateDamage": 504.56000000000034,
+      "deltaPct": 0.0,
+      "baselineCasts": 18,
+      "candidateCasts": 18,
+      "baselineNativeTiming": {
+        "cd": 0.58,
+        "life": 1.6,
+        "signatureCd": 0.58
+      },
+      "candidateNativeTiming": {
+        "cd": 0.58,
+        "life": 1.6,
+        "signatureCd": 0.58
+      }
+    },
+    {
+      "key": "acid-spray-max",
+      "baselineDamage": 2228.225999999996,
+      "candidateDamage": 2228.225999999996,
+      "deltaPct": 0.0,
+      "baselineCasts": 19,
+      "candidateCasts": 19,
+      "baselineNativeTiming": {
+        "cd": 0.42339999999999994,
+        "life": 1.6,
+        "signatureCd": 0.42339999999999994
+      },
+      "candidateNativeTiming": {
+        "cd": 0.42339999999999994,
+        "life": 1.6,
+        "signatureCd": 0.42339999999999994
+      }
+    },
+    {
+      "key": "aerial-ace--evo-max",
+      "baselineDamage": 0,
+      "candidateDamage": 0,
+      "deltaPct": 0.0,
+      "baselineCasts": null,
+      "candidateCasts": 1,
+      "baselineNativeTiming": {
+        "cd": 0.45,
+        "signatureCd": 0.45
+      },
+      "candidateNativeTiming": {
+        "cd": 0.45,
+        "signatureCd": 0.45
+      }
+    },
+    {
+      "key": "aerial-ace-lv1",
+      "baselineDamage": 0,
+      "candidateDamage": 0,
+      "deltaPct": 0.0,
+      "baselineCasts": null,
+      "candidateCasts": 1,
+      "baselineNativeTiming": {
+        "cd": 0.75,
+        "signatureCd": 0.75
+      },
+      "candidateNativeTiming": {
+        "cd": 0.75,
+        "signatureCd": 0.75
+      }
+    },
+    {
+      "key": "aerial-ace-max",
+      "baselineDamage": 0,
+      "candidateDamage": 0,
+      "deltaPct": 0.0,
+      "baselineCasts": null,
+      "candidateCasts": 1,
+      "baselineNativeTiming": {
+        "cd": 0.5625,
+        "signatureCd": 0.5625
+      },
+      "candidateNativeTiming": {
+        "cd": 0.5625,
+        "signatureCd": 0.5625
+      }
+    },
+    {
+      "key": "agility-lv1",
+      "baselineDamage": 0,
+      "candidateDamage": 0,
+      "deltaPct": 0.0,
+      "baselineCasts": 12,
+      "candidateCasts": 12,
+      "baselineNativeTiming": {
+        "cd": 0.85,
+        "dur": 7,
+        "signatureCd": 0.85
+      },
+      "candidateNativeTiming": {
+        "cd": 0.85,
+        "dur": 7,
+        "signatureCd": 0.85
+      }
+    },
+    {
+      "key": "agility-max",
+      "baselineDamage": 0,
+      "candidateDamage": 0,
+      "deltaPct": 0.0,
+      "baselineCasts": 12,
+      "candidateCasts": 12,
+      "baselineNativeTiming": {
+        "cd": 0.85,
+        "dur": 10.5,
+        "signatureCd": 0.85
+      },
+      "candidateNativeTiming": {
+        "cd": 0.85,
+        "dur": 10.5,
+        "signatureCd": 0.85
+      }
+    },
+    {
+      "key": "air-slash--evo-max",
+      "baselineDamage": 6155.439003999987,
+      "candidateDamage": 5941.643221800021,
+      "deltaPct": -3.4732824427475495,
+      "baselineCasts": 22,
+      "candidateCasts": 22,
+      "baselineNativeTiming": {
+        "cd": 0.46499999999999997,
+        "life": 1.6,
+        "signatureCd": 0.46499999999999997
+      },
+      "candidateNativeTiming": {
+        "cd": 0.46499999999999997,
+        "life": 1.6,
+        "signatureCd": 0.46499999999999997
+      }
+    },
+    {
+      "key": "air-slash-lv1",
+      "baselineDamage": 351,
+      "candidateDamage": 402.4799999999995,
+      "deltaPct": 14.666666666666526,
+      "baselineCasts": 16,
+      "candidateCasts": 16,
+      "baselineNativeTiming": {
+        "cd": 0.62,
+        "life": 1.6,
+        "signatureCd": 0.62
+      },
+      "candidateNativeTiming": {
+        "cd": 0.62,
+        "life": 1.6,
+        "signatureCd": 0.62
+      }
+    },
+    {
+      "key": "air-slash-max",
+      "baselineDamage": 2296.6085999999996,
+      "candidateDamage": 2234.4417809999973,
+      "deltaPct": -2.7068965517242387,
+      "baselineCasts": 22,
+      "candidateCasts": 22,
+      "baselineNativeTiming": {
+        "cd": 0.46499999999999997,
+        "life": 1.6,
+        "signatureCd": 0.46499999999999997
+      },
+      "candidateNativeTiming": {
+        "cd": 0.46499999999999997,
+        "life": 1.6,
+        "signatureCd": 0.46499999999999997
+      }
+    },
+    {
+      "key": "ancient-power--evo-max",
+      "baselineDamage": 0,
+      "candidateDamage": 0,
+      "deltaPct": 0.0,
+      "baselineCasts": null,
+      "candidateCasts": 1,
+      "baselineNativeTiming": {
+        "cd": 0.3,
+        "signatureCd": 0.3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.3,
+        "signatureCd": 0.3
+      }
+    },
+    {
+      "key": "ancient-power-lv1",
+      "baselineDamage": 813.9600000000004,
+      "candidateDamage": 813.9600000000004,
+      "deltaPct": 0.0,
+      "baselineCasts": null,
+      "candidateCasts": 1,
+      "baselineNativeTiming": {
+        "cd": 0.3,
+        "signatureCd": 0.3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.3,
+        "signatureCd": 0.3
+      }
+    },
+    {
+      "key": "ancient-power-max",
+      "baselineDamage": 881.9096999999997,
+      "candidateDamage": 881.9096999999997,
+      "deltaPct": 0.0,
+      "baselineCasts": null,
+      "candidateCasts": 1,
+      "baselineNativeTiming": {
+        "cd": 0.3,
+        "signatureCd": 0.3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.3,
+        "signatureCd": 0.3
+      }
+    },
+    {
+      "key": "aqua-ring-lv1",
+      "baselineDamage": 0,
+      "candidateDamage": 0,
+      "deltaPct": 0.0,
+      "baselineCasts": 12,
+      "candidateCasts": 12,
+      "baselineNativeTiming": {
+        "cd": 0.9,
+        "dur": 8,
+        "signatureCd": 0.9
+      },
+      "candidateNativeTiming": {
+        "cd": 0.9,
+        "dur": 8,
+        "signatureCd": 0.9
+      }
+    },
+    {
+      "key": "aqua-ring-max",
+      "baselineDamage": 0,
+      "candidateDamage": 0,
+      "deltaPct": 0.0,
+      "baselineCasts": 12,
+      "candidateCasts": 12,
+      "baselineNativeTiming": {
+        "cd": 0.9,
+        "dur": 12,
+        "signatureCd": 0.9
+      },
+      "candidateNativeTiming": {
+        "cd": 0.9,
+        "dur": 12,
+        "signatureCd": 0.9
+      }
+    },
+    {
+      "key": "attack-order--evo-max",
+      "baselineDamage": 1092,
+      "candidateDamage": 1092,
+      "deltaPct": 0.0,
+      "baselineCasts": 3,
+      "candidateCasts": 3,
+      "baselineNativeTiming": {
+        "cd": 4.05,
+        "signatureCd": 4.05
+      },
+      "candidateNativeTiming": {
+        "cd": 4.05,
+        "signatureCd": 4.05
+      }
+    },
+    {
+      "key": "attack-order-lv1",
+      "baselineDamage": 524,
+      "candidateDamage": 524,
+      "deltaPct": 0.0,
+      "baselineCasts": 2,
+      "candidateCasts": 2,
+      "baselineNativeTiming": {
+        "cd": 5,
+        "signatureCd": 5
+      },
+      "candidateNativeTiming": {
+        "cd": 5,
+        "signatureCd": 5
+      }
+    },
+    {
+      "key": "attack-order-max",
+      "baselineDamage": 1002,
+      "candidateDamage": 1002,
+      "deltaPct": 0.0,
+      "baselineCasts": 3,
+      "candidateCasts": 3,
+      "baselineNativeTiming": {
+        "cd": 4.05,
+        "signatureCd": 4.05
+      },
+      "candidateNativeTiming": {
+        "cd": 4.05,
+        "signatureCd": 4.05
+      }
+    },
+    {
+      "key": "aura-sphere--evo-max",
+      "baselineDamage": 10763.807039999987,
+      "candidateDamage": 9533.657663999975,
+      "deltaPct": -11.428571428571555,
+      "baselineCasts": 22,
+      "candidateCasts": 22,
+      "baselineNativeTiming": {
+        "cd": 0.46499999999999997,
+        "life": 2,
+        "signatureCd": 0.46499999999999997
+      },
+      "candidateNativeTiming": {
+        "cd": 0.46499999999999997,
+        "life": 2,
+        "signatureCd": 0.46499999999999997
+      }
+    },
+    {
+      "key": "aura-sphere-lv1",
+      "baselineDamage": 496.1279999999999,
+      "candidateDamage": 528.6863999999999,
+      "deltaPct": 6.562500000000014,
+      "baselineCasts": 16,
+      "candidateCasts": 16,
+      "baselineNativeTiming": {
+        "cd": 0.62,
+        "life": 2,
+        "signatureCd": 0.62
+      },
+      "candidateNativeTiming": {
+        "cd": 0.62,
+        "life": 2,
+        "signatureCd": 0.62
+      }
+    },
+    {
+      "key": "aura-sphere-max",
+      "baselineDamage": 3237.2352000000037,
+      "candidateDamage": 3169.7928000000024,
+      "deltaPct": -2.0833333333333703,
+      "baselineCasts": 22,
+      "candidateCasts": 22,
+      "baselineNativeTiming": {
+        "cd": 0.46499999999999997,
+        "life": 2,
+        "signatureCd": 0.46499999999999997
+      },
+      "candidateNativeTiming": {
+        "cd": 0.46499999999999997,
+        "life": 2,
+        "signatureCd": 0.46499999999999997
+      }
+    },
+    {
+      "key": "avalanche--evo-max",
+      "baselineDamage": 56,
+      "candidateDamage": 56,
+      "deltaPct": 0.0,
+      "baselineCasts": 5,
+      "candidateCasts": 5,
+      "baselineNativeTiming": {
+        "cd": 2.2680000000000002,
+        "signatureCd": 2.2680000000000002
+      },
+      "candidateNativeTiming": {
+        "cd": 2.2680000000000002,
+        "signatureCd": 2.2680000000000002
+      }
+    },
+    {
+      "key": "avalanche-lv1",
+      "baselineDamage": 95,
+      "candidateDamage": 95,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 2.8,
+        "signatureCd": 2.8
+      },
+      "candidateNativeTiming": {
+        "cd": 2.8,
+        "signatureCd": 2.8
+      }
+    },
+    {
+      "key": "avalanche-max",
+      "baselineDamage": 112,
+      "candidateDamage": 112,
+      "deltaPct": 0.0,
+      "baselineCasts": 5,
+      "candidateCasts": 5,
+      "baselineNativeTiming": {
+        "cd": 2.2680000000000002,
+        "signatureCd": 2.2680000000000002
+      },
+      "candidateNativeTiming": {
+        "cd": 2.2680000000000002,
+        "signatureCd": 2.2680000000000002
+      }
+    },
+    {
+      "key": "bite--evo-max",
+      "baselineDamage": 6758.581200000008,
+      "candidateDamage": 6758.581200000008,
+      "deltaPct": 0.0,
+      "baselineCasts": 29,
+      "candidateCasts": 29,
+      "baselineNativeTiming": {
+        "cd": 0.3375,
+        "signatureCd": 0.3375
+      },
+      "candidateNativeTiming": {
+        "cd": 0.3375,
+        "signatureCd": 0.3375
+      }
+    },
+    {
+      "key": "bite-lv1",
+      "baselineDamage": 919.0199999999994,
+      "candidateDamage": 919.0199999999994,
+      "deltaPct": 0.0,
+      "baselineCasts": 22,
+      "candidateCasts": 22,
+      "baselineNativeTiming": {
+        "cd": 0.45,
+        "signatureCd": 0.45
+      },
+      "candidateNativeTiming": {
+        "cd": 0.45,
+        "signatureCd": 0.45
+      }
+    },
+    {
+      "key": "bite-max",
+      "baselineDamage": 3178.728000000005,
+      "candidateDamage": 3178.728000000005,
+      "deltaPct": 0.0,
+      "baselineCasts": 29,
+      "candidateCasts": 29,
+      "baselineNativeTiming": {
+        "cd": 0.3375,
+        "signatureCd": 0.3375
+      },
+      "candidateNativeTiming": {
+        "cd": 0.3375,
+        "signatureCd": 0.3375
+      }
+    },
+    {
+      "key": "body-slam--evo-max",
+      "baselineDamage": 7308.403199999995,
+      "candidateDamage": 7308.403199999995,
+      "deltaPct": 0.0,
+      "baselineCasts": 14,
+      "candidateCasts": 14,
+      "baselineNativeTiming": {
+        "cd": 0.7124999999999999,
+        "signatureCd": 0.7124999999999999
+      },
+      "candidateNativeTiming": {
+        "cd": 0.7124999999999999,
+        "signatureCd": 0.7124999999999999
+      }
+    },
+    {
+      "key": "body-slam-lv1",
+      "baselineDamage": 1144.8,
+      "candidateDamage": 1144.8,
+      "deltaPct": 0.0,
+      "baselineCasts": 11,
+      "candidateCasts": 11,
+      "baselineNativeTiming": {
+        "cd": 0.95,
+        "signatureCd": 0.95
+      },
+      "candidateNativeTiming": {
+        "cd": 0.95,
+        "signatureCd": 0.95
+      }
+    },
+    {
+      "key": "body-slam-max",
+      "baselineDamage": 3445.847999999999,
+      "candidateDamage": 3445.847999999999,
+      "deltaPct": 0.0,
+      "baselineCasts": 14,
+      "candidateCasts": 14,
+      "baselineNativeTiming": {
+        "cd": 0.7124999999999999,
+        "signatureCd": 0.7124999999999999
+      },
+      "candidateNativeTiming": {
+        "cd": 0.7124999999999999,
+        "signatureCd": 0.7124999999999999
+      }
+    },
+    {
+      "key": "bonemerang--evo-max",
+      "baselineDamage": 4023.492479999998,
+      "candidateDamage": 4023.492479999998,
+      "deltaPct": 0.0,
+      "baselineCasts": 11,
+      "candidateCasts": 11,
+      "baselineNativeTiming": {
+        "cd": 0.95,
+        "signatureCd": 0.95
+      },
+      "candidateNativeTiming": {
+        "cd": 0.95,
+        "signatureCd": 0.95
+      }
+    },
+    {
+      "key": "bonemerang-lv1",
+      "baselineDamage": 372.9599999999999,
+      "candidateDamage": 372.9599999999999,
+      "deltaPct": 0.0,
+      "baselineCasts": 11,
+      "candidateCasts": 11,
+      "baselineNativeTiming": {
+        "cd": 0.95,
+        "signatureCd": 0.95
+      },
+      "candidateNativeTiming": {
+        "cd": 0.95,
+        "signatureCd": 0.95
+      }
+    },
+    {
+      "key": "bonemerang-max",
+      "baselineDamage": 1838.6927999999991,
+      "candidateDamage": 1838.6927999999991,
+      "deltaPct": 0.0,
+      "baselineCasts": 11,
+      "candidateCasts": 11,
+      "baselineNativeTiming": {
+        "cd": 0.95,
+        "signatureCd": 0.95
+      },
+      "candidateNativeTiming": {
+        "cd": 0.95,
+        "signatureCd": 0.95
+      }
+    },
+    {
+      "key": "bubble--evo-max",
+      "baselineDamage": 5099.028479999991,
+      "candidateDamage": 5099.028479999991,
+      "deltaPct": 0.0,
+      "baselineCasts": 14,
+      "candidateCasts": 14,
+      "baselineNativeTiming": {
+        "cd": 0.75,
+        "life": 1.3,
+        "signatureCd": 0.75
+      },
+      "candidateNativeTiming": {
+        "cd": 0.75,
+        "life": 1.3,
+        "signatureCd": 0.75
+      }
+    },
+    {
+      "key": "bubble-beam--evo-max",
+      "baselineDamage": 3684.5255999999918,
+      "candidateDamage": 3684.5255999999918,
+      "deltaPct": 0.0,
+      "baselineCasts": 16,
+      "candidateCasts": 16,
+      "baselineNativeTiming": {
+        "cd": 0.65,
+        "life": 0.5850000000000001,
+        "signatureCd": 0.65
+      },
+      "candidateNativeTiming": {
+        "cd": 0.65,
+        "life": 0.5850000000000001,
+        "signatureCd": 0.65
+      }
+    },
+    {
+      "key": "bubble-beam-lv1",
+      "baselineDamage": 500.5199999999995,
+      "candidateDamage": 500.5199999999995,
+      "deltaPct": 0.0,
+      "baselineCasts": 16,
+      "candidateCasts": 16,
+      "baselineNativeTiming": {
+        "cd": 0.65,
+        "life": 0.45,
+        "signatureCd": 0.65
+      },
+      "candidateNativeTiming": {
+        "cd": 0.65,
+        "life": 0.45,
+        "signatureCd": 0.65
+      }
+    },
+    {
+      "key": "bubble-beam-max",
+      "baselineDamage": 1686.635999999995,
+      "candidateDamage": 1686.635999999995,
+      "deltaPct": 0.0,
+      "baselineCasts": 16,
+      "candidateCasts": 16,
+      "baselineNativeTiming": {
+        "cd": 0.65,
+        "life": 0.5850000000000001,
+        "signatureCd": 0.65
+      },
+      "candidateNativeTiming": {
+        "cd": 0.65,
+        "life": 0.5850000000000001,
+        "signatureCd": 0.65
+      }
+    },
+    {
+      "key": "bubble-lv1",
+      "baselineDamage": 655.2000000000004,
+      "candidateDamage": 655.2000000000004,
+      "deltaPct": 0.0,
+      "baselineCasts": 10,
+      "candidateCasts": 10,
+      "baselineNativeTiming": {
+        "cd": 1,
+        "life": 1.3,
+        "signatureCd": 1
+      },
+      "candidateNativeTiming": {
+        "cd": 1,
+        "life": 1.3,
+        "signatureCd": 1
+      }
+    },
+    {
+      "key": "bubble-max",
+      "baselineDamage": 2434.723199999994,
+      "candidateDamage": 2434.723199999994,
+      "deltaPct": 0.0,
+      "baselineCasts": 14,
+      "candidateCasts": 14,
+      "baselineNativeTiming": {
+        "cd": 0.75,
+        "life": 1.3,
+        "signatureCd": 0.75
+      },
+      "candidateNativeTiming": {
+        "cd": 0.75,
+        "life": 1.3,
+        "signatureCd": 0.75
+      }
+    },
+    {
+      "key": "bug-bite--evo-max",
+      "baselineDamage": 7092.703799999981,
+      "candidateDamage": 7092.703799999981,
+      "deltaPct": 0.0,
+      "baselineCasts": 32,
+      "candidateCasts": 32,
+      "baselineNativeTiming": {
+        "cd": 0.315,
+        "signatureCd": 0.315
+      },
+      "candidateNativeTiming": {
+        "cd": 0.315,
+        "signatureCd": 0.315
+      }
+    },
+    {
+      "key": "bug-bite-lv1",
+      "baselineDamage": 715.5199999999993,
+      "candidateDamage": 715.5199999999993,
+      "deltaPct": 0.0,
+      "baselineCasts": 24,
+      "candidateCasts": 24,
+      "baselineNativeTiming": {
+        "cd": 0.42,
+        "signatureCd": 0.42
+      },
+      "candidateNativeTiming": {
+        "cd": 0.42,
+        "signatureCd": 0.42
+      }
+    },
+    {
+      "key": "bug-bite-max",
+      "baselineDamage": 3263.442000000005,
+      "candidateDamage": 3263.442000000005,
+      "deltaPct": 0.0,
+      "baselineCasts": 32,
+      "candidateCasts": 32,
+      "baselineNativeTiming": {
+        "cd": 0.315,
+        "signatureCd": 0.315
+      },
+      "candidateNativeTiming": {
+        "cd": 0.315,
+        "signatureCd": 0.315
+      }
+    },
+    {
+      "key": "bug-buzz--evo-max",
+      "baselineDamage": 5764.132799999982,
+      "candidateDamage": 5764.132799999982,
+      "deltaPct": 0.0,
+      "baselineCasts": 32,
+      "candidateCasts": 32,
+      "baselineNativeTiming": {
+        "cd": 0.315,
+        "signatureCd": 0.315
+      },
+      "candidateNativeTiming": {
+        "cd": 0.315,
+        "signatureCd": 0.315
+      }
+    },
+    {
+      "key": "bug-buzz-lv1",
+      "baselineDamage": 1018.2399999999994,
+      "candidateDamage": 1018.2399999999994,
+      "deltaPct": 0.0,
+      "baselineCasts": 22,
+      "candidateCasts": 22,
+      "baselineNativeTiming": {
+        "cd": 0.45,
+        "signatureCd": 0.45
+      },
+      "candidateNativeTiming": {
+        "cd": 0.45,
+        "signatureCd": 0.45
+      }
+    },
+    {
+      "key": "bug-buzz-max",
+      "baselineDamage": 3202.29599999999,
+      "candidateDamage": 3202.29599999999,
+      "deltaPct": 0.0,
+      "baselineCasts": 32,
+      "candidateCasts": 32,
+      "baselineNativeTiming": {
+        "cd": 0.315,
+        "signatureCd": 0.315
+      },
+      "candidateNativeTiming": {
+        "cd": 0.315,
+        "signatureCd": 0.315
+      }
+    },
+    {
+      "key": "bulldoze--evo-max",
+      "baselineDamage": 6405.4881000000205,
+      "candidateDamage": 6405.4881000000205,
+      "deltaPct": 0.0,
+      "baselineCasts": 20,
+      "candidateCasts": 20,
+      "baselineNativeTiming": {
+        "cd": 0.48999999999999994,
+        "signatureCd": 0.48999999999999994
+      },
+      "candidateNativeTiming": {
+        "cd": 0.48999999999999994,
+        "signatureCd": 0.48999999999999994
+      }
+    },
+    {
+      "key": "bulldoze-lv1",
+      "baselineDamage": 1233.2100000000019,
+      "candidateDamage": 1233.2100000000019,
+      "deltaPct": 0.0,
+      "baselineCasts": 15,
+      "candidateCasts": 15,
+      "baselineNativeTiming": {
+        "cd": 0.7,
+        "signatureCd": 0.7
+      },
+      "candidateNativeTiming": {
+        "cd": 0.7,
+        "signatureCd": 0.7
+      }
+    },
+    {
+      "key": "bulldoze-max",
+      "baselineDamage": 3558.604500000009,
+      "candidateDamage": 3558.604500000009,
+      "deltaPct": 0.0,
+      "baselineCasts": 20,
+      "candidateCasts": 20,
+      "baselineNativeTiming": {
+        "cd": 0.48999999999999994,
+        "signatureCd": 0.48999999999999994
+      },
+      "candidateNativeTiming": {
+        "cd": 0.48999999999999994,
+        "signatureCd": 0.48999999999999994
+      }
+    },
+    {
+      "key": "charm--evo-max",
+      "baselineDamage": 75,
+      "candidateDamage": 75,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 3.24,
+        "signatureCd": 3.24
+      },
+      "candidateNativeTiming": {
+        "cd": 3.24,
+        "signatureCd": 3.24
+      }
+    },
+    {
+      "key": "charm-lv1",
+      "baselineDamage": 49,
+      "candidateDamage": 49,
+      "deltaPct": 0.0,
+      "baselineCasts": 3,
+      "candidateCasts": 3,
+      "baselineNativeTiming": {
+        "cd": 4,
+        "signatureCd": 4
+      },
+      "candidateNativeTiming": {
+        "cd": 4,
+        "signatureCd": 4
+      }
+    },
+    {
+      "key": "charm-max",
+      "baselineDamage": 34,
+      "candidateDamage": 34,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 3.24,
+        "signatureCd": 3.24
+      },
+      "candidateNativeTiming": {
+        "cd": 3.24,
+        "signatureCd": 3.24
+      }
+    },
+    {
+      "key": "circle-throw--evo-max",
+      "baselineDamage": 2040,
+      "candidateDamage": 2040,
+      "deltaPct": 0.0,
+      "baselineCasts": 7,
+      "candidateCasts": 7,
+      "baselineNativeTiming": {
+        "cd": 1.4580000000000002,
+        "life": 1,
+        "signatureCd": 1.4580000000000002
+      },
+      "candidateNativeTiming": {
+        "cd": 1.4580000000000002,
+        "life": 1,
+        "signatureCd": 1.4580000000000002
+      }
+    },
+    {
+      "key": "circle-throw-lv1",
+      "baselineDamage": 846,
+      "candidateDamage": 846,
+      "deltaPct": 0.0,
+      "baselineCasts": 6,
+      "candidateCasts": 6,
+      "baselineNativeTiming": {
+        "cd": 1.8,
+        "life": 1,
+        "signatureCd": 1.8
+      },
+      "candidateNativeTiming": {
+        "cd": 1.8,
+        "life": 1,
+        "signatureCd": 1.8
+      }
+    },
+    {
+      "key": "circle-throw-max",
+      "baselineDamage": 1360,
+      "candidateDamage": 1360,
+      "deltaPct": 0.0,
+      "baselineCasts": 7,
+      "candidateCasts": 7,
+      "baselineNativeTiming": {
+        "cd": 1.4580000000000002,
+        "life": 1,
+        "signatureCd": 1.4580000000000002
+      },
+      "candidateNativeTiming": {
+        "cd": 1.4580000000000002,
+        "life": 1,
+        "signatureCd": 1.4580000000000002
+      }
+    },
+    {
+      "key": "confusion--evo-max",
+      "baselineDamage": 4653.075375000009,
+      "candidateDamage": 4653.075375000009,
+      "deltaPct": 0.0,
+      "baselineCasts": 23,
+      "candidateCasts": 23,
+      "baselineNativeTiming": {
+        "cd": 0.43499999999999994,
+        "life": 1.76,
+        "signatureCd": 0.43499999999999994
+      },
+      "candidateNativeTiming": {
+        "cd": 0.43499999999999994,
+        "life": 1.76,
+        "signatureCd": 0.43499999999999994
+      }
+    },
+    {
+      "key": "confusion-lv1",
+      "baselineDamage": 239.77200000000002,
+      "candidateDamage": 239.77200000000002,
+      "deltaPct": 0.0,
+      "baselineCasts": 18,
+      "candidateCasts": 18,
+      "baselineNativeTiming": {
+        "cd": 0.58,
+        "life": 1.76,
+        "signatureCd": 0.58
+      },
+      "candidateNativeTiming": {
+        "cd": 0.58,
+        "life": 1.76,
+        "signatureCd": 0.58
+      }
+    },
+    {
+      "key": "confusion-max",
+      "baselineDamage": 1498.5749999999998,
+      "candidateDamage": 1498.5749999999998,
+      "deltaPct": 0.0,
+      "baselineCasts": 23,
+      "candidateCasts": 23,
+      "baselineNativeTiming": {
+        "cd": 0.43499999999999994,
+        "life": 1.76,
+        "signatureCd": 0.43499999999999994
+      },
+      "candidateNativeTiming": {
+        "cd": 0.43499999999999994,
+        "life": 1.76,
+        "signatureCd": 0.43499999999999994
+      }
+    },
+    {
+      "key": "dark-pulse--evo-max",
+      "baselineDamage": 8875.507200000015,
+      "candidateDamage": 8875.507200000015,
+      "deltaPct": 0.0,
+      "baselineCasts": 12,
+      "candidateCasts": 12,
+      "baselineNativeTiming": {
+        "cd": 0.8624999999999999,
+        "life": 1.1,
+        "signatureCd": 0.8624999999999999
+      },
+      "candidateNativeTiming": {
+        "cd": 0.8624999999999999,
+        "life": 1.1,
+        "signatureCd": 0.8624999999999999
+      }
+    },
+    {
+      "key": "dark-pulse-lv1",
+      "baselineDamage": 1231.7199999999996,
+      "candidateDamage": 1231.7199999999996,
+      "deltaPct": 0.0,
+      "baselineCasts": 9,
+      "candidateCasts": 9,
+      "baselineNativeTiming": {
+        "cd": 1.15,
+        "life": 1.1,
+        "signatureCd": 1.15
+      },
+      "candidateNativeTiming": {
+        "cd": 1.15,
+        "life": 1.1,
+        "signatureCd": 1.15
+      }
+    },
+    {
+      "key": "dark-pulse-max",
+      "baselineDamage": 3988.9919999999875,
+      "candidateDamage": 3988.9919999999875,
+      "deltaPct": 0.0,
+      "baselineCasts": 12,
+      "candidateCasts": 12,
+      "baselineNativeTiming": {
+        "cd": 0.8624999999999999,
+        "life": 1.1,
+        "signatureCd": 0.8624999999999999
+      },
+      "candidateNativeTiming": {
+        "cd": 0.8624999999999999,
+        "life": 1.1,
+        "signatureCd": 0.8624999999999999
+      }
+    },
+    {
+      "key": "dazzling-gleam--evo-max",
+      "baselineDamage": 6750.321300000002,
+      "candidateDamage": 6750.321300000002,
+      "deltaPct": 0.0,
+      "baselineCasts": 28,
+      "candidateCasts": 28,
+      "baselineNativeTiming": {
+        "cd": 0.35,
+        "signatureCd": 0.35
+      },
+      "candidateNativeTiming": {
+        "cd": 0.35,
+        "signatureCd": 0.35
+      }
+    },
+    {
+      "key": "dazzling-gleam-lv1",
+      "baselineDamage": 1223.6399999999983,
+      "candidateDamage": 1223.6399999999983,
+      "deltaPct": 0.0,
+      "baselineCasts": 20,
+      "candidateCasts": 20,
+      "baselineNativeTiming": {
+        "cd": 0.5,
+        "signatureCd": 0.5
+      },
+      "candidateNativeTiming": {
+        "cd": 0.5,
+        "signatureCd": 0.5
+      }
+    },
+    {
+      "key": "dazzling-gleam-max",
+      "baselineDamage": 3750.1784999999913,
+      "candidateDamage": 3750.1784999999913,
+      "deltaPct": 0.0,
+      "baselineCasts": 28,
+      "candidateCasts": 28,
+      "baselineNativeTiming": {
+        "cd": 0.35,
+        "signatureCd": 0.35
+      },
+      "candidateNativeTiming": {
+        "cd": 0.35,
+        "signatureCd": 0.35
+      }
+    },
+    {
+      "key": "disarming-voice--evo-max",
+      "baselineDamage": 1190.497896,
+      "candidateDamage": 1190.497896,
+      "deltaPct": 0.0,
+      "baselineCasts": 5,
+      "candidateCasts": 5,
+      "baselineNativeTiming": {
+        "cd": 1.0010000000000001,
+        "signatureCd": 1.0010000000000001
+      },
+      "candidateNativeTiming": {
+        "cd": 1.0010000000000001,
+        "signatureCd": 1.0010000000000001
+      }
+    },
+    {
+      "key": "disarming-voice-lv1",
+      "baselineDamage": 437.7499999999999,
+      "candidateDamage": 437.7499999999999,
+      "deltaPct": 0.0,
+      "baselineCasts": 8,
+      "candidateCasts": 8,
+      "baselineNativeTiming": {
+        "cd": 1.3,
+        "signatureCd": 1.3
+      },
+      "candidateNativeTiming": {
+        "cd": 1.3,
+        "signatureCd": 1.3
+      }
+    },
+    {
+      "key": "disarming-voice-max",
+      "baselineDamage": 661.3877200000002,
+      "candidateDamage": 661.3877200000002,
+      "deltaPct": 0.0,
+      "baselineCasts": 6,
+      "candidateCasts": 6,
+      "baselineNativeTiming": {
+        "cd": 1.0010000000000001,
+        "signatureCd": 1.0010000000000001
+      },
+      "candidateNativeTiming": {
+        "cd": 1.0010000000000001,
+        "signatureCd": 1.0010000000000001
+      }
+    },
+    {
+      "key": "discharge--evo-max",
+      "baselineDamage": 6702.479999999985,
+      "candidateDamage": 6702.479999999985,
+      "deltaPct": 0.0,
+      "baselineCasts": 32,
+      "candidateCasts": 32,
+      "baselineNativeTiming": {
+        "cd": 0.315,
+        "signatureCd": 0.315
+      },
+      "candidateNativeTiming": {
+        "cd": 0.315,
+        "signatureCd": 0.315
+      }
+    },
+    {
+      "key": "discharge-lv1",
+      "baselineDamage": 1184,
+      "candidateDamage": 1184,
+      "deltaPct": 0.0,
+      "baselineCasts": 22,
+      "candidateCasts": 22,
+      "baselineNativeTiming": {
+        "cd": 0.45,
+        "signatureCd": 0.45
+      },
+      "candidateNativeTiming": {
+        "cd": 0.45,
+        "signatureCd": 0.45
+      }
+    },
+    {
+      "key": "discharge-max",
+      "baselineDamage": 3723.600000000013,
+      "candidateDamage": 3723.600000000013,
+      "deltaPct": 0.0,
+      "baselineCasts": 32,
+      "candidateCasts": 32,
+      "baselineNativeTiming": {
+        "cd": 0.315,
+        "signatureCd": 0.315
+      },
+      "candidateNativeTiming": {
+        "cd": 0.315,
+        "signatureCd": 0.315
+      }
+    },
+    {
+      "key": "dragon-breath--evo-max",
+      "baselineDamage": 4498.200000000006,
+      "candidateDamage": 4019.104215000002,
+      "deltaPct": -10.65083333333341,
+      "baselineCasts": 17,
+      "candidateCasts": 17,
+      "baselineNativeTiming": {
+        "cd": 0.6,
+        "life": 0.65,
+        "signatureCd": 0.6
+      },
+      "candidateNativeTiming": {
+        "cd": 0.6,
+        "life": 0.65,
+        "signatureCd": 0.6
+      }
+    },
+    {
+      "key": "dragon-breath-lv1",
+      "baselineDamage": 611.0999999999999,
+      "candidateDamage": 554.778,
+      "deltaPct": -9.216494845360808,
+      "baselineCasts": 17,
+      "candidateCasts": 17,
+      "baselineNativeTiming": {
+        "cd": 0.6,
+        "life": 0.5,
+        "signatureCd": 0.6
+      },
+      "candidateNativeTiming": {
+        "cd": 0.6,
+        "life": 0.5,
+        "signatureCd": 0.6
+      }
+    },
+    {
+      "key": "dragon-breath-max",
+      "baselineDamage": 2010.9599999999955,
+      "candidateDamage": 1810.3380750000015,
+      "deltaPct": -9.976425438596216,
+      "baselineCasts": 17,
+      "candidateCasts": 17,
+      "baselineNativeTiming": {
+        "cd": 0.6,
+        "life": 0.65,
+        "signatureCd": 0.6
+      },
+      "candidateNativeTiming": {
+        "cd": 0.6,
+        "life": 0.65,
+        "signatureCd": 0.6
+      }
+    },
+    {
+      "key": "dragon-claw--evo-max",
+      "baselineDamage": 9124.730999999992,
+      "candidateDamage": 9124.730999999992,
+      "deltaPct": 0.0,
+      "baselineCasts": 27,
+      "candidateCasts": 27,
+      "baselineNativeTiming": {
+        "cd": 0.375,
+        "signatureCd": 0.375
+      },
+      "candidateNativeTiming": {
+        "cd": 0.375,
+        "signatureCd": 0.375
+      }
+    },
+    {
+      "key": "dragon-claw-lv1",
+      "baselineDamage": 1316.6999999999996,
+      "candidateDamage": 1316.6999999999996,
+      "deltaPct": 0.0,
+      "baselineCasts": 20,
+      "candidateCasts": 20,
+      "baselineNativeTiming": {
+        "cd": 0.5,
+        "signatureCd": 0.5
+      },
+      "candidateNativeTiming": {
+        "cd": 0.5,
+        "signatureCd": 0.5
+      }
+    },
+    {
+      "key": "dragon-claw-max",
+      "baselineDamage": 4268.880000000009,
+      "candidateDamage": 4268.880000000009,
+      "deltaPct": 0.0,
+      "baselineCasts": 27,
+      "candidateCasts": 27,
+      "baselineNativeTiming": {
+        "cd": 0.375,
+        "signatureCd": 0.375
+      },
+      "candidateNativeTiming": {
+        "cd": 0.375,
+        "signatureCd": 0.375
+      }
+    },
+    {
+      "key": "dragon-dance-lv1",
+      "baselineDamage": 0,
+      "candidateDamage": 0,
+      "deltaPct": 0.0,
+      "baselineCasts": 15,
+      "candidateCasts": 15,
+      "baselineNativeTiming": {
+        "cd": 0.7,
+        "dur": 7,
+        "signatureCd": 0.7
+      },
+      "candidateNativeTiming": {
+        "cd": 0.7,
+        "dur": 7,
+        "signatureCd": 0.7
+      }
+    },
+    {
+      "key": "dragon-dance-max",
+      "baselineDamage": 0,
+      "candidateDamage": 0,
+      "deltaPct": 0.0,
+      "baselineCasts": 15,
+      "candidateCasts": 15,
+      "baselineNativeTiming": {
+        "cd": 0.7,
+        "dur": 10.5,
+        "signatureCd": 0.7
+      },
+      "candidateNativeTiming": {
+        "cd": 0.7,
+        "dur": 10.5,
+        "signatureCd": 0.7
+      }
+    },
+    {
+      "key": "dragon-rage--evo-max",
+      "baselineDamage": 3650.3459999999977,
+      "candidateDamage": 3617.459999999997,
+      "deltaPct": -0.9009009009009256,
+      "baselineCasts": 16,
+      "candidateCasts": 16,
+      "baselineNativeTiming": {
+        "cd": 0.6375,
+        "signatureCd": 0.6375
+      },
+      "candidateNativeTiming": {
+        "cd": 0.6375,
+        "signatureCd": 0.6375
+      }
+    },
+    {
+      "key": "dragon-rage-lv1",
+      "baselineDamage": 352.79999999999995,
+      "candidateDamage": 352.79999999999984,
+      "deltaPct": -3.222416035193199e-14,
+      "baselineCasts": 10,
+      "candidateCasts": 10,
+      "baselineNativeTiming": {
+        "cd": 1,
+        "signatureCd": 1
+      },
+      "candidateNativeTiming": {
+        "cd": 1,
+        "signatureCd": 1
+      }
+    },
+    {
+      "key": "dragon-rage-max",
+      "baselineDamage": 1315.4399999999991,
+      "candidateDamage": 1370.249999999999,
+      "deltaPct": 4.166666666666665,
+      "baselineCasts": 14,
+      "candidateCasts": 14,
+      "baselineNativeTiming": {
+        "cd": 0.75,
+        "signatureCd": 0.75
+      },
+      "candidateNativeTiming": {
+        "cd": 0.75,
+        "signatureCd": 0.75
+      }
+    },
+    {
+      "key": "draining-kiss--evo-max",
+      "baselineDamage": 5733.26914160001,
+      "candidateDamage": 5733.26914160001,
+      "deltaPct": 0.0,
+      "baselineCasts": 22,
+      "candidateCasts": 22,
+      "baselineNativeTiming": {
+        "cd": 0.44999999999999996,
+        "life": 2,
+        "signatureCd": 0.44999999999999996
+      },
+      "candidateNativeTiming": {
+        "cd": 0.44999999999999996,
+        "life": 2,
+        "signatureCd": 0.44999999999999996
+      }
+    },
+    {
+      "key": "draining-kiss-lv1",
+      "baselineDamage": 245.1399999999999,
+      "candidateDamage": 245.1399999999999,
+      "deltaPct": 0.0,
+      "baselineCasts": 17,
+      "candidateCasts": 17,
+      "baselineNativeTiming": {
+        "cd": 0.6,
+        "life": 2,
+        "signatureCd": 0.6
+      },
+      "candidateNativeTiming": {
+        "cd": 0.6,
+        "life": 2,
+        "signatureCd": 0.6
+      }
+    },
+    {
+      "key": "draining-kiss-max",
+      "baselineDamage": 1932.562632,
+      "candidateDamage": 1932.562632,
+      "deltaPct": 0.0,
+      "baselineCasts": 22,
+      "candidateCasts": 22,
+      "baselineNativeTiming": {
+        "cd": 0.44999999999999996,
+        "life": 2,
+        "signatureCd": 0.44999999999999996
+      },
+      "candidateNativeTiming": {
+        "cd": 0.44999999999999996,
+        "life": 2,
+        "signatureCd": 0.44999999999999996
+      }
+    },
+    {
+      "key": "dynamic-punch--evo-max",
+      "baselineDamage": 10981.607669760002,
+      "candidateDamage": 10981.607669760002,
+      "deltaPct": 0.0,
+      "baselineCasts": 8,
+      "candidateCasts": 8,
+      "baselineNativeTiming": {
+        "cd": 1.35,
+        "signatureCd": 1.35
+      },
+      "candidateNativeTiming": {
+        "cd": 1.35,
+        "signatureCd": 1.35
+      }
+    },
+    {
+      "key": "dynamic-punch-lv1",
+      "baselineDamage": 2106.7199999999993,
+      "candidateDamage": 2106.7199999999993,
+      "deltaPct": 0.0,
+      "baselineCasts": 6,
+      "candidateCasts": 6,
+      "baselineNativeTiming": {
+        "cd": 1.8,
+        "signatureCd": 1.8
+      },
+      "candidateNativeTiming": {
+        "cd": 1.8,
+        "signatureCd": 1.8
+      }
+    },
+    {
+      "key": "dynamic-punch-max",
+      "baselineDamage": 5917.814784000006,
+      "candidateDamage": 5917.814784000006,
+      "deltaPct": 0.0,
+      "baselineCasts": 8,
+      "candidateCasts": 8,
+      "baselineNativeTiming": {
+        "cd": 1.35,
+        "signatureCd": 1.35
+      },
+      "candidateNativeTiming": {
+        "cd": 1.35,
+        "signatureCd": 1.35
+      }
+    },
+    {
+      "key": "electro-ball--evo-max",
+      "baselineDamage": 9729.719999999952,
+      "candidateDamage": 9729.719999999952,
+      "deltaPct": 0.0,
+      "baselineCasts": 24,
+      "candidateCasts": 24,
+      "baselineNativeTiming": {
+        "cd": 0.4015,
+        "life": 1.6,
+        "signatureCd": 0.4015
+      },
+      "candidateNativeTiming": {
+        "cd": 0.4015,
+        "life": 1.6,
+        "signatureCd": 0.4015
+      }
+    },
+    {
+      "key": "electro-ball-lv1",
+      "baselineDamage": 648,
+      "candidateDamage": 648,
+      "deltaPct": 0.0,
+      "baselineCasts": 18,
+      "candidateCasts": 18,
+      "baselineNativeTiming": {
+        "cd": 0.55,
+        "life": 1.6,
+        "signatureCd": 0.55
+      },
+      "candidateNativeTiming": {
+        "cd": 0.55,
+        "life": 1.6,
+        "signatureCd": 0.55
+      }
+    },
+    {
+      "key": "electro-ball-max",
+      "baselineDamage": 3706.5599999999777,
+      "candidateDamage": 3706.5599999999777,
+      "deltaPct": 0.0,
+      "baselineCasts": 24,
+      "candidateCasts": 24,
+      "baselineNativeTiming": {
+        "cd": 0.4015,
+        "life": 1.6,
+        "signatureCd": 0.4015
+      },
+      "candidateNativeTiming": {
+        "cd": 0.4015,
+        "life": 1.6,
+        "signatureCd": 0.4015
+      }
+    },
+    {
+      "key": "electroweb--evo-max",
+      "baselineDamage": 578,
+      "candidateDamage": 578,
+      "deltaPct": 0.0,
+      "baselineCasts": 5,
+      "candidateCasts": 5,
+      "baselineNativeTiming": {
+        "cd": 2.1060000000000003,
+        "signatureCd": 2.1060000000000003
+      },
+      "candidateNativeTiming": {
+        "cd": 2.1060000000000003,
+        "signatureCd": 2.1060000000000003
+      }
+    },
+    {
+      "key": "electroweb-lv1",
+      "baselineDamage": 288,
+      "candidateDamage": 288,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 2.6,
+        "signatureCd": 2.6
+      },
+      "candidateNativeTiming": {
+        "cd": 2.6,
+        "signatureCd": 2.6
+      }
+    },
+    {
+      "key": "electroweb-max",
+      "baselineDamage": 510,
+      "candidateDamage": 510,
+      "deltaPct": 0.0,
+      "baselineCasts": 5,
+      "candidateCasts": 5,
+      "baselineNativeTiming": {
+        "cd": 2.1060000000000003,
+        "signatureCd": 2.1060000000000003
+      },
+      "candidateNativeTiming": {
+        "cd": 2.1060000000000003,
+        "signatureCd": 2.1060000000000003
+      }
+    },
+    {
+      "key": "ember--evo-max",
+      "baselineDamage": 6968.073600000002,
+      "candidateDamage": 6796.511181818151,
+      "deltaPct": -2.4621212121216844,
+      "baselineCasts": 25,
+      "candidateCasts": 25,
+      "baselineNativeTiming": {
+        "cd": 0.39,
+        "life": 1.6,
+        "signatureCd": 0.39
+      },
+      "candidateNativeTiming": {
+        "cd": 0.39,
+        "life": 1.6,
+        "signatureCd": 0.39
+      }
+    },
+    {
+      "key": "ember-lv1",
+      "baselineDamage": 352.26000000000005,
+      "candidateDamage": 352.2600000000003,
+      "deltaPct": 6.454711731199456e-14,
+      "baselineCasts": 19,
+      "candidateCasts": 19,
+      "baselineNativeTiming": {
+        "cd": 0.52,
+        "life": 1.6,
+        "signatureCd": 0.52
+      },
+      "candidateNativeTiming": {
+        "cd": 0.52,
+        "life": 1.6,
+        "signatureCd": 0.52
+      }
+    },
+    {
+      "key": "ember-max",
+      "baselineDamage": 2123.7570000000014,
+      "candidateDamage": 2223.608142857147,
+      "deltaPct": 4.701627486437736,
+      "baselineCasts": 25,
+      "candidateCasts": 25,
+      "baselineNativeTiming": {
+        "cd": 0.39,
+        "life": 1.6,
+        "signatureCd": 0.39
+      },
+      "candidateNativeTiming": {
+        "cd": 0.39,
+        "life": 1.6,
+        "signatureCd": 0.39
+      }
+    },
+    {
+      "key": "energy-ball--evo-max",
+      "baselineDamage": 7662.672159999988,
+      "candidateDamage": 7662.672159999988,
+      "deltaPct": 0.0,
+      "baselineCasts": 20,
+      "candidateCasts": 20,
+      "baselineNativeTiming": {
+        "cd": 0.48750000000000004,
+        "life": 2,
+        "signatureCd": 0.48750000000000004
+      },
+      "candidateNativeTiming": {
+        "cd": 0.48750000000000004,
+        "life": 2,
+        "signatureCd": 0.48750000000000004
+      }
+    },
+    {
+      "key": "energy-ball-lv1",
+      "baselineDamage": 339.19999999999993,
+      "candidateDamage": 339.19999999999993,
+      "deltaPct": 0.0,
+      "baselineCasts": 16,
+      "candidateCasts": 16,
+      "baselineNativeTiming": {
+        "cd": 0.65,
+        "life": 2,
+        "signatureCd": 0.65
+      },
+      "candidateNativeTiming": {
+        "cd": 0.65,
+        "life": 2,
+        "signatureCd": 0.65
+      }
+    },
+    {
+      "key": "energy-ball-max",
+      "baselineDamage": 2582.923199999997,
+      "candidateDamage": 2582.923199999997,
+      "deltaPct": 0.0,
+      "baselineCasts": 20,
+      "candidateCasts": 20,
+      "baselineNativeTiming": {
+        "cd": 0.48750000000000004,
+        "life": 2,
+        "signatureCd": 0.48750000000000004
+      },
+      "candidateNativeTiming": {
+        "cd": 0.48750000000000004,
+        "life": 2,
+        "signatureCd": 0.48750000000000004
+      }
+    },
+    {
+      "key": "extrasensory--evo-max",
+      "baselineDamage": 1090.1237759999997,
+      "candidateDamage": 1090.1237759999997,
+      "deltaPct": 0.0,
+      "baselineCasts": 5,
+      "candidateCasts": 5,
+      "baselineNativeTiming": {
+        "cd": 0.8085000000000001,
+        "signatureCd": 0.8085000000000001
+      },
+      "candidateNativeTiming": {
+        "cd": 0.8085000000000001,
+        "signatureCd": 0.8085000000000001
+      }
+    },
+    {
+      "key": "extrasensory-lv1",
+      "baselineDamage": 448.0000000000003,
+      "candidateDamage": 448.0000000000003,
+      "deltaPct": 0.0,
+      "baselineCasts": 8,
+      "candidateCasts": 8,
+      "baselineNativeTiming": {
+        "cd": 1.05,
+        "signatureCd": 1.05
+      },
+      "candidateNativeTiming": {
+        "cd": 1.05,
+        "signatureCd": 1.05
+      }
+    },
+    {
+      "key": "extrasensory-max",
+      "baselineDamage": 641.2492799999999,
+      "candidateDamage": 641.2492799999999,
+      "deltaPct": 0.0,
+      "baselineCasts": 7,
+      "candidateCasts": 7,
+      "baselineNativeTiming": {
+        "cd": 0.8085000000000001,
+        "signatureCd": 0.8085000000000001
+      },
+      "candidateNativeTiming": {
+        "cd": 0.8085000000000001,
+        "signatureCd": 0.8085000000000001
+      }
+    },
+    {
+      "key": "fairy-wind--evo-max",
+      "baselineDamage": 7410.726400000031,
+      "candidateDamage": 7410.726400000031,
+      "deltaPct": 0.0,
+      "baselineCasts": 14,
+      "candidateCasts": 14,
+      "baselineNativeTiming": {
+        "cd": 0.75,
+        "life": 1.2,
+        "signatureCd": 0.75
+      },
+      "candidateNativeTiming": {
+        "cd": 0.75,
+        "life": 1.2,
+        "signatureCd": 0.75
+      }
+    },
+    {
+      "key": "fairy-wind-lv1",
+      "baselineDamage": 793.1000000000008,
+      "candidateDamage": 793.1000000000008,
+      "deltaPct": 0.0,
+      "baselineCasts": 10,
+      "candidateCasts": 10,
+      "baselineNativeTiming": {
+        "cd": 1,
+        "life": 1.2,
+        "signatureCd": 1
+      },
+      "candidateNativeTiming": {
+        "cd": 1,
+        "life": 1.2,
+        "signatureCd": 1
+      }
+    },
+    {
+      "key": "fairy-wind-max",
+      "baselineDamage": 3457.9160000000115,
+      "candidateDamage": 3457.9160000000115,
+      "deltaPct": 0.0,
+      "baselineCasts": 14,
+      "candidateCasts": 14,
+      "baselineNativeTiming": {
+        "cd": 0.75,
+        "life": 1.2,
+        "signatureCd": 0.75
+      },
+      "candidateNativeTiming": {
+        "cd": 0.75,
+        "life": 1.2,
+        "signatureCd": 0.75
+      }
+    },
+    {
+      "key": "fire-spin--evo-max",
+      "baselineDamage": 1590.1618949999997,
+      "candidateDamage": 1590.1618949999997,
+      "deltaPct": 0.0,
+      "baselineCasts": null,
+      "candidateCasts": 1,
+      "baselineNativeTiming": {
+        "cd": 0.3,
+        "signatureCd": 0.3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.3,
+        "signatureCd": 0.3
+      }
+    },
+    {
+      "key": "fire-spin-lv1",
+      "baselineDamage": 1283.3799999999999,
+      "candidateDamage": 1283.3799999999999,
+      "deltaPct": 0.0,
+      "baselineCasts": null,
+      "candidateCasts": 1,
+      "baselineNativeTiming": {
+        "cd": 0.3,
+        "signatureCd": 0.3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.3,
+        "signatureCd": 0.3
+      }
+    },
+    {
+      "key": "fire-spin-max",
+      "baselineDamage": 2147.931100000003,
+      "candidateDamage": 2147.931100000003,
+      "deltaPct": 0.0,
+      "baselineCasts": null,
+      "candidateCasts": 1,
+      "baselineNativeTiming": {
+        "cd": 0.3,
+        "signatureCd": 0.3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.3,
+        "signatureCd": 0.3
+      }
+    },
+    {
+      "key": "flame-charge--evo-max",
+      "baselineDamage": 0,
+      "candidateDamage": 0,
+      "deltaPct": 0.0,
+      "baselineCasts": null,
+      "candidateCasts": 1,
+      "baselineNativeTiming": {
+        "cd": 0.51,
+        "signatureCd": 0.51
+      },
+      "candidateNativeTiming": {
+        "cd": 0.51,
+        "signatureCd": 0.51
+      }
+    },
+    {
+      "key": "flame-charge-lv1",
+      "baselineDamage": 0,
+      "candidateDamage": 0,
+      "deltaPct": 0.0,
+      "baselineCasts": null,
+      "candidateCasts": 1,
+      "baselineNativeTiming": {
+        "cd": 0.85,
+        "signatureCd": 0.85
+      },
+      "candidateNativeTiming": {
+        "cd": 0.85,
+        "signatureCd": 0.85
+      }
+    },
+    {
+      "key": "flame-charge-max",
+      "baselineDamage": 0,
+      "candidateDamage": 0,
+      "deltaPct": 0.0,
+      "baselineCasts": null,
+      "candidateCasts": 1,
+      "baselineNativeTiming": {
+        "cd": 0.6375,
+        "signatureCd": 0.6375
+      },
+      "candidateNativeTiming": {
+        "cd": 0.6375,
+        "signatureCd": 0.6375
+      }
+    },
+    {
+      "key": "flame-wheel--evo-max",
+      "baselineDamage": 5178.222000000014,
+      "candidateDamage": 5178.222000000014,
+      "deltaPct": 0.0,
+      "baselineCasts": 36,
+      "candidateCasts": 36,
+      "baselineNativeTiming": {
+        "cd": 0.28,
+        "dur": 4.731999999999999,
+        "signatureCd": 0.28
+      },
+      "candidateNativeTiming": {
+        "cd": 0.28,
+        "dur": 4.731999999999999,
+        "signatureCd": 0.28
+      }
+    },
+    {
+      "key": "flame-wheel-lv1",
+      "baselineDamage": 504.7000000000004,
+      "candidateDamage": 504.7000000000004,
+      "deltaPct": 0.0,
+      "baselineCasts": 36,
+      "candidateCasts": 36,
+      "baselineNativeTiming": {
+        "cd": 0.28,
+        "dur": 2.6,
+        "signatureCd": 0.28
+      },
+      "candidateNativeTiming": {
+        "cd": 0.28,
+        "dur": 2.6,
+        "signatureCd": 0.28
+      }
+    },
+    {
+      "key": "flame-wheel-max",
+      "baselineDamage": 1838.550000000004,
+      "candidateDamage": 1838.550000000004,
+      "deltaPct": 0.0,
+      "baselineCasts": 36,
+      "candidateCasts": 36,
+      "baselineNativeTiming": {
+        "cd": 0.28,
+        "dur": 3.6399999999999997,
+        "signatureCd": 0.28
+      },
+      "candidateNativeTiming": {
+        "cd": 0.28,
+        "dur": 3.6399999999999997,
+        "signatureCd": 0.28
+      }
+    },
+    {
+      "key": "flamethrower--evo-max",
+      "baselineDamage": 4444.388199999991,
+      "candidateDamage": 4444.388199999991,
+      "deltaPct": 0.0,
+      "baselineCasts": 15,
+      "candidateCasts": 15,
+      "baselineNativeTiming": {
+        "cd": 0.7,
+        "life": 0.546,
+        "signatureCd": 0.7
+      },
+      "candidateNativeTiming": {
+        "cd": 0.7,
+        "life": 0.546,
+        "signatureCd": 0.7
+      }
+    },
+    {
+      "key": "flamethrower-lv1",
+      "baselineDamage": 757.0500000000005,
+      "candidateDamage": 757.0500000000005,
+      "deltaPct": 0.0,
+      "baselineCasts": 15,
+      "candidateCasts": 15,
+      "baselineNativeTiming": {
+        "cd": 0.7,
+        "life": 0.42,
+        "signatureCd": 0.7
+      },
+      "candidateNativeTiming": {
+        "cd": 0.7,
+        "life": 0.42,
+        "signatureCd": 0.7
+      }
+    },
+    {
+      "key": "flamethrower-max",
+      "baselineDamage": 2049.082000000007,
+      "candidateDamage": 2049.082000000007,
+      "deltaPct": 0.0,
+      "baselineCasts": 15,
+      "candidateCasts": 15,
+      "baselineNativeTiming": {
+        "cd": 0.7,
+        "life": 0.546,
+        "signatureCd": 0.7
+      },
+      "candidateNativeTiming": {
+        "cd": 0.7,
+        "life": 0.546,
+        "signatureCd": 0.7
+      }
+    },
+    {
+      "key": "flash-cannon--evo-max",
+      "baselineDamage": 3405.5018999999984,
+      "candidateDamage": 3405.5018999999984,
+      "deltaPct": 0.0,
+      "baselineCasts": 15,
+      "candidateCasts": 15,
+      "baselineNativeTiming": {
+        "cd": 0.669375,
+        "signatureCd": 0.669375
+      },
+      "candidateNativeTiming": {
+        "cd": 0.669375,
+        "signatureCd": 0.669375
+      }
+    },
+    {
+      "key": "flash-cannon-lv1",
+      "baselineDamage": 392.84,
+      "candidateDamage": 392.84,
+      "deltaPct": 0.0,
+      "baselineCasts": 10,
+      "candidateCasts": 10,
+      "baselineNativeTiming": {
+        "cd": 1.05,
+        "signatureCd": 1.05
+      },
+      "candidateNativeTiming": {
+        "cd": 1.05,
+        "signatureCd": 1.05
+      }
+    },
+    {
+      "key": "flash-cannon-max",
+      "baselineDamage": 1342.6710000000003,
+      "candidateDamage": 1342.6710000000003,
+      "deltaPct": 0.0,
+      "baselineCasts": 13,
+      "candidateCasts": 13,
+      "baselineNativeTiming": {
+        "cd": 0.7875000000000001,
+        "signatureCd": 0.7875000000000001
+      },
+      "candidateNativeTiming": {
+        "cd": 0.7875000000000001,
+        "signatureCd": 0.7875000000000001
+      }
+    },
+    {
+      "key": "freeze-dry--evo-max",
+      "baselineDamage": 4351.517614079998,
+      "candidateDamage": 4351.517614079998,
+      "deltaPct": 0.0,
+      "baselineCasts": 10,
+      "candidateCasts": 10,
+      "baselineNativeTiming": {
+        "cd": 1.0499999999999998,
+        "signatureCd": 1.0499999999999998
+      },
+      "candidateNativeTiming": {
+        "cd": 1.0499999999999998,
+        "signatureCd": 1.0499999999999998
+      }
+    },
+    {
+      "key": "freeze-dry-lv1",
+      "baselineDamage": 997.919999999999,
+      "candidateDamage": 997.919999999999,
+      "deltaPct": 0.0,
+      "baselineCasts": 8,
+      "candidateCasts": 8,
+      "baselineNativeTiming": {
+        "cd": 1.4,
+        "signatureCd": 1.4
+      },
+      "candidateNativeTiming": {
+        "cd": 1.4,
+        "signatureCd": 1.4
+      }
+    },
+    {
+      "key": "freeze-dry-max",
+      "baselineDamage": 2720.7290879999996,
+      "candidateDamage": 2720.7290879999996,
+      "deltaPct": 0.0,
+      "baselineCasts": 10,
+      "candidateCasts": 10,
+      "baselineNativeTiming": {
+        "cd": 1.0499999999999998,
+        "signatureCd": 1.0499999999999998
+      },
+      "candidateNativeTiming": {
+        "cd": 1.0499999999999998,
+        "signatureCd": 1.0499999999999998
+      }
+    },
+    {
+      "key": "giga-drain--evo-max",
+      "baselineDamage": 6162.601500000013,
+      "candidateDamage": 6162.601500000013,
+      "deltaPct": 0.0,
+      "baselineCasts": 25,
+      "candidateCasts": 25,
+      "baselineNativeTiming": {
+        "cd": 0.385,
+        "signatureCd": 0.385
+      },
+      "candidateNativeTiming": {
+        "cd": 0.385,
+        "signatureCd": 0.385
+      }
+    },
+    {
+      "key": "giga-drain-lv1",
+      "baselineDamage": 1154.339999999998,
+      "candidateDamage": 1154.339999999998,
+      "deltaPct": 0.0,
+      "baselineCasts": 18,
+      "candidateCasts": 18,
+      "baselineNativeTiming": {
+        "cd": 0.55,
+        "signatureCd": 0.55
+      },
+      "candidateNativeTiming": {
+        "cd": 0.55,
+        "signatureCd": 0.55
+      }
+    },
+    {
+      "key": "giga-drain-max",
+      "baselineDamage": 3423.6674999999886,
+      "candidateDamage": 3423.6674999999886,
+      "deltaPct": 0.0,
+      "baselineCasts": 25,
+      "candidateCasts": 25,
+      "baselineNativeTiming": {
+        "cd": 0.385,
+        "signatureCd": 0.385
+      },
+      "candidateNativeTiming": {
+        "cd": 0.385,
+        "signatureCd": 0.385
+      }
+    },
+    {
+      "key": "gust--evo-max",
+      "baselineDamage": 0,
+      "candidateDamage": 0,
+      "deltaPct": 0.0,
+      "baselineCasts": null,
+      "candidateCasts": 1,
+      "baselineNativeTiming": {
+        "cd": 0.26,
+        "signatureCd": 0.26
+      },
+      "candidateNativeTiming": {
+        "cd": 0.26,
+        "signatureCd": 0.26
+      }
+    },
+    {
+      "key": "gust-lv1",
+      "baselineDamage": 1806.9999999999984,
+      "candidateDamage": 1806.9999999999984,
+      "deltaPct": 0.0,
+      "baselineCasts": null,
+      "candidateCasts": 1,
+      "baselineNativeTiming": {
+        "cd": 0.26,
+        "signatureCd": 0.26
+      },
+      "candidateNativeTiming": {
+        "cd": 0.26,
+        "signatureCd": 0.26
+      }
+    },
+    {
+      "key": "gust-max",
+      "baselineDamage": 2170.6587499999987,
+      "candidateDamage": 2170.6587499999987,
+      "deltaPct": 0.0,
+      "baselineCasts": null,
+      "candidateCasts": 1,
+      "baselineNativeTiming": {
+        "cd": 0.26,
+        "signatureCd": 0.26
+      },
+      "candidateNativeTiming": {
+        "cd": 0.26,
+        "signatureCd": 0.26
+      }
+    },
+    {
+      "key": "gyro-ball--evo-max",
+      "baselineDamage": 8394.462003200017,
+      "candidateDamage": 8394.462003200017,
+      "deltaPct": 0.0,
+      "baselineCasts": 12,
+      "candidateCasts": 12,
+      "baselineNativeTiming": {
+        "cd": 0.8624999999999999,
+        "signatureCd": 0.8624999999999999
+      },
+      "candidateNativeTiming": {
+        "cd": 0.8624999999999999,
+        "signatureCd": 0.8624999999999999
+      }
+    },
+    {
+      "key": "gyro-ball-lv1",
+      "baselineDamage": 2109.3799999999947,
+      "candidateDamage": 2109.3799999999947,
+      "deltaPct": 0.0,
+      "baselineCasts": 9,
+      "candidateCasts": 9,
+      "baselineNativeTiming": {
+        "cd": 1.15,
+        "signatureCd": 1.15
+      },
+      "candidateNativeTiming": {
+        "cd": 1.15,
+        "signatureCd": 1.15
+      }
+    },
+    {
+      "key": "gyro-ball-max",
+      "baselineDamage": 4151.107583999996,
+      "candidateDamage": 4151.107583999996,
+      "deltaPct": 0.0,
+      "baselineCasts": 12,
+      "candidateCasts": 12,
+      "baselineNativeTiming": {
+        "cd": 0.8624999999999999,
+        "signatureCd": 0.8624999999999999
+      },
+      "candidateNativeTiming": {
+        "cd": 0.8624999999999999,
+        "signatureCd": 0.8624999999999999
+      }
+    },
+    {
+      "key": "hail--evo-max",
+      "baselineDamage": 19407.437999999962,
+      "candidateDamage": 19407.437999999962,
+      "deltaPct": 0.0,
+      "baselineCasts": 11,
+      "candidateCasts": 11,
+      "baselineNativeTiming": {
+        "cd": 0.96,
+        "signatureCd": 0.96
+      },
+      "candidateNativeTiming": {
+        "cd": 0.96,
+        "signatureCd": 0.96
+      }
+    },
+    {
+      "key": "hail-lv1",
+      "baselineDamage": 2021.760000000004,
+      "candidateDamage": 2021.760000000004,
+      "deltaPct": 0.0,
+      "baselineCasts": 9,
+      "candidateCasts": 9,
+      "baselineNativeTiming": {
+        "cd": 1.2,
+        "signatureCd": 1.2
+      },
+      "candidateNativeTiming": {
+        "cd": 1.2,
+        "signatureCd": 1.2
+      }
+    },
+    {
+      "key": "hail-max",
+      "baselineDamage": 8456.400000000025,
+      "candidateDamage": 8456.400000000025,
+      "deltaPct": 0.0,
+      "baselineCasts": 11,
+      "candidateCasts": 11,
+      "baselineNativeTiming": {
+        "cd": 0.96,
+        "signatureCd": 0.96
+      },
+      "candidateNativeTiming": {
+        "cd": 0.96,
+        "signatureCd": 0.96
+      }
+    },
+    {
+      "key": "harden-lv1",
+      "baselineDamage": 0,
+      "candidateDamage": 0,
+      "deltaPct": 0.0,
+      "baselineCasts": 12,
+      "candidateCasts": 12,
+      "baselineNativeTiming": {
+        "cd": 0.85,
+        "dur": 7,
+        "signatureCd": 0.85
+      },
+      "candidateNativeTiming": {
+        "cd": 0.85,
+        "dur": 7,
+        "signatureCd": 0.85
+      }
+    },
+    {
+      "key": "harden-max",
+      "baselineDamage": 0,
+      "candidateDamage": 0,
+      "deltaPct": 0.0,
+      "baselineCasts": 12,
+      "candidateCasts": 12,
+      "baselineNativeTiming": {
+        "cd": 0.85,
+        "dur": 10.5,
+        "signatureCd": 0.85
+      },
+      "candidateNativeTiming": {
+        "cd": 0.85,
+        "dur": 10.5,
+        "signatureCd": 0.85
+      }
+    },
+    {
+      "key": "heat-wave--evo-max",
+      "baselineDamage": 6628.5855999999685,
+      "candidateDamage": 6628.5855999999685,
+      "deltaPct": 0.0,
+      "baselineCasts": 11,
+      "candidateCasts": 11,
+      "baselineNativeTiming": {
+        "cd": 0.9375,
+        "life": 1.1,
+        "signatureCd": 0.9375
+      },
+      "candidateNativeTiming": {
+        "cd": 0.9375,
+        "life": 1.1,
+        "signatureCd": 0.9375
+      }
+    },
+    {
+      "key": "heat-wave-lv1",
+      "baselineDamage": 883.7399999999993,
+      "candidateDamage": 883.7399999999993,
+      "deltaPct": 0.0,
+      "baselineCasts": 8,
+      "candidateCasts": 8,
+      "baselineNativeTiming": {
+        "cd": 1.25,
+        "life": 1.1,
+        "signatureCd": 1.25
+      },
+      "candidateNativeTiming": {
+        "cd": 1.25,
+        "life": 1.1,
+        "signatureCd": 1.25
+      }
+    },
+    {
+      "key": "heat-wave-max",
+      "baselineDamage": 3186.82000000001,
+      "candidateDamage": 3186.82000000001,
+      "deltaPct": 0.0,
+      "baselineCasts": 11,
+      "candidateCasts": 11,
+      "baselineNativeTiming": {
+        "cd": 0.9375,
+        "life": 1.1,
+        "signatureCd": 0.9375
+      },
+      "candidateNativeTiming": {
+        "cd": 0.9375,
+        "life": 1.1,
+        "signatureCd": 0.9375
+      }
+    },
+    {
+      "key": "hex--evo-max",
+      "baselineDamage": 1306.5415259892193,
+      "candidateDamage": 1306.5415259892188,
+      "deltaPct": -3.480542652803646e-14,
+      "baselineCasts": 15,
+      "candidateCasts": 15,
+      "baselineNativeTiming": {
+        "cd": 0.675,
+        "signatureCd": 0.675
+      },
+      "candidateNativeTiming": {
+        "cd": 0.675,
+        "signatureCd": 0.675
+      }
+    },
+    {
+      "key": "hex-lv1",
+      "baselineDamage": 243.7768125,
+      "candidateDamage": 238.08868687499987,
+      "deltaPct": -2.3333333333333908,
+      "baselineCasts": 12,
+      "candidateCasts": 12,
+      "baselineNativeTiming": {
+        "cd": 0.9,
+        "signatureCd": 0.9
+      },
+      "candidateNativeTiming": {
+        "cd": 0.9,
+        "signatureCd": 0.9
+      }
+    },
+    {
+      "key": "hex-max",
+      "baselineDamage": 743.5588093007815,
+      "candidateDamage": 743.5588093007817,
+      "deltaPct": 3.057911124165779e-14,
+      "baselineCasts": 15,
+      "candidateCasts": 15,
+      "baselineNativeTiming": {
+        "cd": 0.675,
+        "signatureCd": 0.675
+      },
+      "candidateNativeTiming": {
+        "cd": 0.675,
+        "signatureCd": 0.675
+      }
+    },
+    {
+      "key": "hydro-pump--evo-max",
+      "baselineDamage": 2532.9658499999996,
+      "candidateDamage": 2532.9658499999996,
+      "deltaPct": 0.0,
+      "baselineCasts": 11,
+      "candidateCasts": 11,
+      "baselineNativeTiming": {
+        "cd": 0.9562499999999999,
+        "signatureCd": 0.9562499999999999
+      },
+      "candidateNativeTiming": {
+        "cd": 0.9562499999999999,
+        "signatureCd": 0.9562499999999999
+      }
+    },
+    {
+      "key": "hydro-pump-lv1",
+      "baselineDamage": 225.04,
+      "candidateDamage": 225.04,
+      "deltaPct": 0.0,
+      "baselineCasts": 7,
+      "candidateCasts": 7,
+      "baselineNativeTiming": {
+        "cd": 1.5,
+        "signatureCd": 1.5
+      },
+      "candidateNativeTiming": {
+        "cd": 1.5,
+        "signatureCd": 1.5
+      }
+    },
+    {
+      "key": "hydro-pump-max",
+      "baselineDamage": 917.7412499999996,
+      "candidateDamage": 917.7412499999996,
+      "deltaPct": 0.0,
+      "baselineCasts": 9,
+      "candidateCasts": 9,
+      "baselineNativeTiming": {
+        "cd": 1.125,
+        "signatureCd": 1.125
+      },
+      "candidateNativeTiming": {
+        "cd": 1.125,
+        "signatureCd": 1.125
+      }
+    },
+    {
+      "key": "hyper-beam--evo-max",
+      "baselineDamage": 3752.5508592,
+      "candidateDamage": 3752.5508592,
+      "deltaPct": 0.0,
+      "baselineCasts": 6,
+      "candidateCasts": 6,
+      "baselineNativeTiming": {
+        "cd": 1.8399999999999999,
+        "signatureCd": 1.8399999999999999
+      },
+      "candidateNativeTiming": {
+        "cd": 1.8399999999999999,
+        "signatureCd": 1.8399999999999999
+      }
+    },
+    {
+      "key": "hyper-beam-lv1",
+      "baselineDamage": 387.9599999999999,
+      "candidateDamage": 387.9599999999999,
+      "deltaPct": 0.0,
+      "baselineCasts": 5,
+      "candidateCasts": 5,
+      "baselineNativeTiming": {
+        "cd": 2.3,
+        "signatureCd": 2.3
+      },
+      "candidateNativeTiming": {
+        "cd": 2.3,
+        "signatureCd": 2.3
+      }
+    },
+    {
+      "key": "hyper-beam-max",
+      "baselineDamage": 1827.0846879999995,
+      "candidateDamage": 1827.0846879999995,
+      "deltaPct": 0.0,
+      "baselineCasts": 6,
+      "candidateCasts": 6,
+      "baselineNativeTiming": {
+        "cd": 1.8399999999999999,
+        "signatureCd": 1.8399999999999999
+      },
+      "candidateNativeTiming": {
+        "cd": 1.8399999999999999,
+        "signatureCd": 1.8399999999999999
+      }
+    },
+    {
+      "key": "hyper-voice--evo-max",
+      "baselineDamage": 6724.300799999998,
+      "candidateDamage": 6724.300799999998,
+      "deltaPct": 0.0,
+      "baselineCasts": 12,
+      "candidateCasts": 12,
+      "baselineNativeTiming": {
+        "cd": 0.8624999999999999,
+        "life": 0.9,
+        "signatureCd": 0.8624999999999999
+      },
+      "candidateNativeTiming": {
+        "cd": 0.8624999999999999,
+        "life": 0.9,
+        "signatureCd": 0.8624999999999999
+      }
+    },
+    {
+      "key": "hyper-voice-lv1",
+      "baselineDamage": 890.4000000000013,
+      "candidateDamage": 890.4000000000013,
+      "deltaPct": 0.0,
+      "baselineCasts": 9,
+      "candidateCasts": 9,
+      "baselineNativeTiming": {
+        "cd": 1.15,
+        "life": 0.9,
+        "signatureCd": 1.15
+      },
+      "candidateNativeTiming": {
+        "cd": 1.15,
+        "life": 0.9,
+        "signatureCd": 1.15
+      }
+    },
+    {
+      "key": "hyper-voice-max",
+      "baselineDamage": 3152.015999999999,
+      "candidateDamage": 3152.015999999999,
+      "deltaPct": 0.0,
+      "baselineCasts": 12,
+      "candidateCasts": 12,
+      "baselineNativeTiming": {
+        "cd": 0.8624999999999999,
+        "life": 0.9,
+        "signatureCd": 0.8624999999999999
+      },
+      "candidateNativeTiming": {
+        "cd": 0.8624999999999999,
+        "life": 0.9,
+        "signatureCd": 0.8624999999999999
+      }
+    },
+    {
+      "key": "ice-beam--evo-max",
+      "baselineDamage": 3228.309,
+      "candidateDamage": 2985.318000000004,
+      "deltaPct": -7.526881720429994,
+      "baselineCasts": 14,
+      "candidateCasts": 14,
+      "baselineNativeTiming": {
+        "cd": 0.70125,
+        "signatureCd": 0.70125
+      },
+      "candidateNativeTiming": {
+        "cd": 0.70125,
+        "signatureCd": 0.70125
+      }
+    },
+    {
+      "key": "ice-beam-lv1",
+      "baselineDamage": 425.60000000000014,
+      "candidateDamage": 381.26666666666694,
+      "deltaPct": -10.416666666666632,
+      "baselineCasts": 10,
+      "candidateCasts": 10,
+      "baselineNativeTiming": {
+        "cd": 1.1,
+        "signatureCd": 1.1
+      },
+      "candidateNativeTiming": {
+        "cd": 1.1,
+        "signatureCd": 1.1
+      }
+    },
+    {
+      "key": "ice-beam-max",
+      "baselineDamage": 1214.9550000000002,
+      "candidateDamage": 1157.1,
+      "deltaPct": -4.761904761904781,
+      "baselineCasts": 12,
+      "candidateCasts": 12,
+      "baselineNativeTiming": {
+        "cd": 0.8250000000000001,
+        "signatureCd": 0.8250000000000001
+      },
+      "candidateNativeTiming": {
+        "cd": 0.8250000000000001,
+        "signatureCd": 0.8250000000000001
+      }
+    },
+    {
+      "key": "ice-shard--evo-max",
+      "baselineDamage": 7338.81582720003,
+      "candidateDamage": 7338.81582720003,
+      "deltaPct": 0.0,
+      "baselineCasts": 47,
+      "candidateCasts": 47,
+      "baselineNativeTiming": {
+        "cd": 0.21000000000000002,
+        "life": 1.5,
+        "signatureCd": 0.21000000000000002
+      },
+      "candidateNativeTiming": {
+        "cd": 0.21000000000000002,
+        "life": 1.5,
+        "signatureCd": 0.21000000000000002
+      }
+    },
+    {
+      "key": "ice-shard-lv1",
+      "baselineDamage": 311.03999999999974,
+      "candidateDamage": 311.03999999999974,
+      "deltaPct": 0.0,
+      "baselineCasts": 36,
+      "candidateCasts": 36,
+      "baselineNativeTiming": {
+        "cd": 0.28,
+        "life": 1.5,
+        "signatureCd": 0.28
+      },
+      "candidateNativeTiming": {
+        "cd": 0.28,
+        "life": 1.5,
+        "signatureCd": 0.28
+      }
+    },
+    {
+      "key": "ice-shard-max",
+      "baselineDamage": 2473.758143999998,
+      "candidateDamage": 2473.758143999998,
+      "deltaPct": 0.0,
+      "baselineCasts": 47,
+      "candidateCasts": 47,
+      "baselineNativeTiming": {
+        "cd": 0.21000000000000002,
+        "life": 1.5,
+        "signatureCd": 0.21000000000000002
+      },
+      "candidateNativeTiming": {
+        "cd": 0.21000000000000002,
+        "life": 1.5,
+        "signatureCd": 0.21000000000000002
+      }
+    },
+    {
+      "key": "karate-chop--evo-max",
+      "baselineDamage": 10086.975359999999,
+      "candidateDamage": 10086.975359999999,
+      "deltaPct": 0.0,
+      "baselineCasts": 27,
+      "candidateCasts": 27,
+      "baselineNativeTiming": {
+        "cd": 0.375,
+        "signatureCd": 0.375
+      },
+      "candidateNativeTiming": {
+        "cd": 0.375,
+        "signatureCd": 0.375
+      }
+    },
+    {
+      "key": "karate-chop-lv1",
+      "baselineDamage": 1324.224,
+      "candidateDamage": 1324.224,
+      "deltaPct": 0.0,
+      "baselineCasts": 20,
+      "candidateCasts": 20,
+      "baselineNativeTiming": {
+        "cd": 0.5,
+        "signatureCd": 0.5
+      },
+      "candidateNativeTiming": {
+        "cd": 0.5,
+        "signatureCd": 0.5
+      }
+    },
+    {
+      "key": "karate-chop-max",
+      "baselineDamage": 4719.052799999996,
+      "candidateDamage": 4719.052799999996,
+      "deltaPct": 0.0,
+      "baselineCasts": 27,
+      "candidateCasts": 27,
+      "baselineNativeTiming": {
+        "cd": 0.375,
+        "signatureCd": 0.375
+      },
+      "candidateNativeTiming": {
+        "cd": 0.375,
+        "signatureCd": 0.375
+      }
+    },
+    {
+      "key": "knock-off--evo-max",
+      "baselineDamage": 306,
+      "candidateDamage": 302.22720000000004,
+      "deltaPct": -1.2329411764705756,
+      "baselineCasts": 9,
+      "candidateCasts": 9,
+      "baselineNativeTiming": {
+        "cd": 1.1340000000000001,
+        "signatureCd": 1.1340000000000001
+      },
+      "candidateNativeTiming": {
+        "cd": 1.1340000000000001,
+        "signatureCd": 1.1340000000000001
+      }
+    },
+    {
+      "key": "knock-off-lv1",
+      "baselineDamage": 184,
+      "candidateDamage": 186.55999999999997,
+      "deltaPct": 1.3913043478260727,
+      "baselineCasts": 8,
+      "candidateCasts": 8,
+      "baselineNativeTiming": {
+        "cd": 1.4,
+        "signatureCd": 1.4
+      },
+      "candidateNativeTiming": {
+        "cd": 1.4,
+        "signatureCd": 1.4
+      }
+    },
+    {
+      "key": "knock-off-max",
+      "baselineDamage": 306,
+      "candidateDamage": 302.22720000000004,
+      "deltaPct": -1.2329411764705756,
+      "baselineCasts": 9,
+      "candidateCasts": 9,
+      "baselineNativeTiming": {
+        "cd": 1.1340000000000001,
+        "signatureCd": 1.1340000000000001
+      },
+      "candidateNativeTiming": {
+        "cd": 1.1340000000000001,
+        "signatureCd": 1.1340000000000001
+      }
+    },
+    {
+      "key": "leaf-storm--evo-max",
+      "baselineDamage": 0,
+      "candidateDamage": 0,
+      "deltaPct": 0.0,
+      "baselineCasts": null,
+      "candidateCasts": 1,
+      "baselineNativeTiming": {
+        "cd": 0.26,
+        "signatureCd": 0.26
+      },
+      "candidateNativeTiming": {
+        "cd": 0.26,
+        "signatureCd": 0.26
+      }
+    },
+    {
+      "key": "leaf-storm-lv1",
+      "baselineDamage": 712.32,
+      "candidateDamage": 712.32,
+      "deltaPct": 0.0,
+      "baselineCasts": null,
+      "candidateCasts": 1,
+      "baselineNativeTiming": {
+        "cd": 0.26,
+        "signatureCd": 0.26
+      },
+      "candidateNativeTiming": {
+        "cd": 0.26,
+        "signatureCd": 0.26
+      }
+    },
+    {
+      "key": "leaf-storm-max",
+      "baselineDamage": 320.8779,
+      "candidateDamage": 320.8779,
+      "deltaPct": 0.0,
+      "baselineCasts": null,
+      "candidateCasts": 1,
+      "baselineNativeTiming": {
+        "cd": 0.26,
+        "signatureCd": 0.26
+      },
+      "candidateNativeTiming": {
+        "cd": 0.26,
+        "signatureCd": 0.26
+      }
+    },
+    {
+      "key": "lick--evo-max",
+      "baselineDamage": 3959.0775000000194,
+      "candidateDamage": 3959.0775000000194,
+      "deltaPct": 0.0,
+      "baselineCasts": 28,
+      "candidateCasts": 28,
+      "baselineNativeTiming": {
+        "cd": 0.36,
+        "signatureCd": 0.36
+      },
+      "candidateNativeTiming": {
+        "cd": 0.36,
+        "signatureCd": 0.36
+      }
+    },
+    {
+      "key": "lick-lv1",
+      "baselineDamage": 288.75,
+      "candidateDamage": 288.75,
+      "deltaPct": 0.0,
+      "baselineCasts": 21,
+      "candidateCasts": 21,
+      "baselineNativeTiming": {
+        "cd": 0.48,
+        "signatureCd": 0.48
+      },
+      "candidateNativeTiming": {
+        "cd": 0.48,
+        "signatureCd": 0.48
+      }
+    },
+    {
+      "key": "lick-max",
+      "baselineDamage": 2083.725000000007,
+      "candidateDamage": 2083.725000000007,
+      "deltaPct": 0.0,
+      "baselineCasts": 28,
+      "candidateCasts": 28,
+      "baselineNativeTiming": {
+        "cd": 0.36,
+        "signatureCd": 0.36
+      },
+      "candidateNativeTiming": {
+        "cd": 0.36,
+        "signatureCd": 0.36
+      }
+    },
+    {
+      "key": "magnitude--evo-max",
+      "baselineDamage": 4570.624800000003,
+      "candidateDamage": 4570.624800000003,
+      "deltaPct": 0.0,
+      "baselineCasts": 12,
+      "candidateCasts": 12,
+      "baselineNativeTiming": {
+        "cd": 0.876,
+        "signatureCd": 0.876
+      },
+      "candidateNativeTiming": {
+        "cd": 0.876,
+        "signatureCd": 0.876
+      }
+    },
+    {
+      "key": "magnitude-lv1",
+      "baselineDamage": 695.9700000000007,
+      "candidateDamage": 695.9700000000007,
+      "deltaPct": 0.0,
+      "baselineCasts": 9,
+      "candidateCasts": 9,
+      "baselineNativeTiming": {
+        "cd": 1.2,
+        "signatureCd": 1.2
+      },
+      "candidateNativeTiming": {
+        "cd": 1.2,
+        "signatureCd": 1.2
+      }
+    },
+    {
+      "key": "magnitude-max",
+      "baselineDamage": 1623.9300000000007,
+      "candidateDamage": 1623.9300000000007,
+      "deltaPct": 0.0,
+      "baselineCasts": 12,
+      "candidateCasts": 12,
+      "baselineNativeTiming": {
+        "cd": 0.876,
+        "signatureCd": 0.876
+      },
+      "candidateNativeTiming": {
+        "cd": 0.876,
+        "signatureCd": 0.876
+      }
+    },
+    {
+      "key": "mega-signature-115-lv1",
+      "baselineDamage": 0,
+      "candidateDamage": 0,
+      "deltaPct": 0.0,
+      "baselineCasts": null,
+      "candidateCasts": 1,
+      "baselineNativeTiming": {
+        "cd": 0.5,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.5,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-115-max",
+      "baselineDamage": 0,
+      "candidateDamage": 0,
+      "deltaPct": 0.0,
+      "baselineCasts": null,
+      "candidateCasts": 1,
+      "baselineNativeTiming": {
+        "cd": 0.375,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.375,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-142-lv1",
+      "baselineDamage": 1788.2726400000008,
+      "candidateDamage": 1788.2726400000008,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.7,
+        "life": 1.4,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.7,
+        "life": 1.4,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-142-max",
+      "baselineDamage": 10371.981311999994,
+      "candidateDamage": 10371.981311999994,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.5249999999999999,
+        "life": 1.4,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.5249999999999999,
+        "life": 1.4,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-150-lv1",
+      "baselineDamage": 3301.8206896551746,
+      "candidateDamage": 3301.8206896551746,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.58,
+        "life": 1.76,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.58,
+        "life": 1.76,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-150-max",
+      "baselineDamage": 19150.56,
+      "candidateDamage": 19150.56,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.43499999999999994,
+        "life": 1.76,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.43499999999999994,
+        "life": 1.76,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-208-lv1",
+      "baselineDamage": 2158.7391999999977,
+      "candidateDamage": 2158.7391999999977,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.5,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.5,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-208-max",
+      "baselineDamage": 5961.669760000003,
+      "candidateDamage": 5961.669760000003,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.375,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.375,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-229-lv1",
+      "baselineDamage": 2700.113777777774,
+      "candidateDamage": 2700.113777777774,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.45,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.45,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-229-max",
+      "baselineDamage": 7560.318577777734,
+      "candidateDamage": 7560.318577777734,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.3375,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.3375,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-248-lv1",
+      "baselineDamage": 2632.192228571428,
+      "candidateDamage": 2632.192228571428,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.7,
+        "life": 1.4,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.7,
+        "life": 1.4,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-248-max",
+      "baselineDamage": 5022.638308571431,
+      "candidateDamage": 5022.638308571431,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.5249999999999999,
+        "life": 1.4,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.5249999999999999,
+        "life": 1.4,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-254-lv1",
+      "baselineDamage": 23614.707199999975,
+      "candidateDamage": 23614.707199999975,
+      "deltaPct": 0.0,
+      "baselineCasts": 5,
+      "candidateCasts": 5,
+      "baselineNativeTiming": {
+        "cd": 0.62,
+        "signatureCd": 2.38
+      },
+      "candidateNativeTiming": {
+        "cd": 0.62,
+        "signatureCd": 2.38
+      }
+    },
+    {
+      "key": "mega-signature-254-max",
+      "baselineDamage": 73866.31679999994,
+      "candidateDamage": 73866.31679999994,
+      "deltaPct": 0.0,
+      "baselineCasts": 5,
+      "candidateCasts": 5,
+      "baselineNativeTiming": {
+        "cd": 0.46499999999999997,
+        "signatureCd": 2.142
+      },
+      "candidateNativeTiming": {
+        "cd": 0.46499999999999997,
+        "signatureCd": 2.142
+      }
+    },
+    {
+      "key": "mega-signature-282-lv1",
+      "baselineDamage": 640.3822782499997,
+      "candidateDamage": 640.3822782499997,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.58,
+        "life": 1.76,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.58,
+        "life": 1.76,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-282-max",
+      "baselineDamage": 928.5543034625011,
+      "candidateDamage": 928.5543034625011,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.43499999999999994,
+        "life": 1.76,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.43499999999999994,
+        "life": 1.76,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-302-lv1",
+      "baselineDamage": 1311.0034285714296,
+      "candidateDamage": 1311.0034285714296,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.45,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.45,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-302-max",
+      "baselineDamage": 3616.8095999999973,
+      "candidateDamage": 3616.8095999999973,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.3375,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.3375,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-303-lv1",
+      "baselineDamage": 3561.9119999999975,
+      "candidateDamage": 3561.9119999999975,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.5,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.5,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-303-max",
+      "baselineDamage": 9966.1536,
+      "candidateDamage": 9966.1536,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.375,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.375,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-310-lv1",
+      "baselineDamage": 1070,
+      "candidateDamage": 1070,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.4,
+        "life": 1.1,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.4,
+        "life": 1.1,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-310-max",
+      "baselineDamage": 6227,
+      "candidateDamage": 6227,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.30000000000000004,
+        "life": 1.1,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.30000000000000004,
+        "life": 1.1,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-323-lv1",
+      "baselineDamage": 3479.9261538461524,
+      "candidateDamage": 3479.9261538461524,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.52,
+        "life": 1.6,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.52,
+        "life": 1.6,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-323-max",
+      "baselineDamage": 20183.571692307687,
+      "candidateDamage": 20183.571692307687,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.39,
+        "life": 1.6,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.39,
+        "life": 1.6,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-334-lv1",
+      "baselineDamage": 2319.73632,
+      "candidateDamage": 2319.73632,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 1,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 1,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-334-max",
+      "baselineDamage": 6727.235328000016,
+      "candidateDamage": 6727.235328000016,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.75,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.75,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-354-lv1",
+      "baselineDamage": 955.2059999999999,
+      "candidateDamage": 955.2059999999999,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.66,
+        "life": 1.6,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.66,
+        "life": 1.6,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-354-max",
+      "baselineDamage": 1846.7315999999996,
+      "candidateDamage": 1846.7315999999996,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.495,
+        "life": 1.6,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.495,
+        "life": 1.6,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-359-lv1",
+      "baselineDamage": 2684.9044444444453,
+      "candidateDamage": 2684.9044444444453,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.45,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.45,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-359-max",
+      "baselineDamage": 7606.953884444435,
+      "candidateDamage": 7606.953884444435,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.3375,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.3375,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-362-lv1",
+      "baselineDamage": 3546,
+      "candidateDamage": 3546,
+      "deltaPct": 0.0,
+      "baselineCasts": 3,
+      "candidateCasts": 3,
+      "baselineNativeTiming": {
+        "cd": 1.1,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 1.1,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-362-max",
+      "baselineDamage": 10278,
+      "candidateDamage": 10278,
+      "deltaPct": 0.0,
+      "baselineCasts": 3,
+      "candidateCasts": 3,
+      "baselineNativeTiming": {
+        "cd": 0.8250000000000001,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.8250000000000001,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-380-lv1",
+      "baselineDamage": 2241.043200000001,
+      "candidateDamage": 2241.043200000001,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 1,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 1,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-380-max",
+      "baselineDamage": 6499.025279999999,
+      "candidateDamage": 6499.025279999999,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.75,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.75,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-381-lv1",
+      "baselineDamage": 1214.6111999999998,
+      "candidateDamage": 1214.6111999999998,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 1,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 1,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-381-max",
+      "baselineDamage": 3522.37248,
+      "candidateDamage": 3522.37248,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.75,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.75,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-383-lv1",
+      "baselineDamage": 1440,
+      "candidateDamage": 1440,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 1.1,
+        "life": 1,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 1.1,
+        "life": 1,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-383-max",
+      "baselineDamage": 2688,
+      "candidateDamage": 2688,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.8250000000000001,
+        "life": 1,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.8250000000000001,
+        "life": 1,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-384-lv1",
+      "baselineDamage": 3024,
+      "candidateDamage": 3024,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 1,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 1,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-384-max",
+      "baselineDamage": 8799,
+      "candidateDamage": 8799,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.75,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.75,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-428-lv1",
+      "baselineDamage": 1916.0064000000013,
+      "candidateDamage": 1916.0064000000013,
+      "deltaPct": 0.0,
+      "baselineCasts": 5,
+      "candidateCasts": 5,
+      "baselineNativeTiming": {
+        "cd": 0.5,
+        "signatureCd": 2.25
+      },
+      "candidateNativeTiming": {
+        "cd": 0.5,
+        "signatureCd": 2.25
+      }
+    },
+    {
+      "key": "mega-signature-428-max",
+      "baselineDamage": 5364.817919999999,
+      "candidateDamage": 5364.817919999999,
+      "deltaPct": 0.0,
+      "baselineCasts": 5,
+      "candidateCasts": 5,
+      "baselineNativeTiming": {
+        "cd": 0.375,
+        "signatureCd": 2.25
+      },
+      "candidateNativeTiming": {
+        "cd": 0.375,
+        "signatureCd": 2.25
+      }
+    },
+    {
+      "key": "mega-signature-448-lv1",
+      "baselineDamage": 3816.8880960000024,
+      "candidateDamage": 3816.8880960000024,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.5,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.5,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-448-max",
+      "baselineDamage": 10649.486668799998,
+      "candidateDamage": 10649.486668799998,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.375,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.375,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-475-lv1",
+      "baselineDamage": 664.8513793103449,
+      "candidateDamage": 664.8513793103449,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.58,
+        "life": 1.76,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.58,
+        "life": 1.76,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-475-max",
+      "baselineDamage": 1285.379333333333,
+      "candidateDamage": 1285.379333333333,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.43499999999999994,
+        "life": 1.76,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.43499999999999994,
+        "life": 1.76,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-491-lv1",
+      "baselineDamage": 17945.141760000013,
+      "candidateDamage": 17945.141760000013,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.45,
+        "signatureCd": 2.55
+      },
+      "candidateNativeTiming": {
+        "cd": 0.45,
+        "signatureCd": 2.55
+      }
+    },
+    {
+      "key": "mega-signature-491-max",
+      "baselineDamage": 47319.292799999996,
+      "candidateDamage": 47319.292799999996,
+      "deltaPct": 0.0,
+      "baselineCasts": 5,
+      "candidateCasts": 5,
+      "baselineNativeTiming": {
+        "cd": 0.3375,
+        "signatureCd": 2.295
+      },
+      "candidateNativeTiming": {
+        "cd": 0.3375,
+        "signatureCd": 2.295
+      }
+    },
+    {
+      "key": "mega-signature-530-lv1",
+      "baselineDamage": 6360,
+      "candidateDamage": 6360,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 1.1,
+        "life": 1,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 1.1,
+        "life": 1,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-530-max",
+      "baselineDamage": 25464,
+      "candidateDamage": 25464,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.8250000000000001,
+        "life": 1,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.8250000000000001,
+        "life": 1,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-6-lv1",
+      "baselineDamage": 4783.333333333387,
+      "candidateDamage": 4783.333333333387,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.52,
+        "life": 1.6,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.52,
+        "life": 1.6,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-6-max",
+      "baselineDamage": 27726,
+      "candidateDamage": 27726,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.39,
+        "life": 1.6,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.39,
+        "life": 1.6,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-65-lv1",
+      "baselineDamage": 6440.371034482764,
+      "candidateDamage": 6440.371034482764,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.58,
+        "life": 1.76,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.58,
+        "life": 1.76,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-65-max",
+      "baselineDamage": 12455.783999999992,
+      "candidateDamage": 12455.783999999992,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.43499999999999994,
+        "life": 1.76,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.43499999999999994,
+        "life": 1.76,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-691-lv1",
+      "baselineDamage": 10329.960000000015,
+      "candidateDamage": 10329.960000000015,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.6,
+        "life": 1.5,
+        "signatureCd": 2.55
+      },
+      "candidateNativeTiming": {
+        "cd": 0.6,
+        "life": 1.5,
+        "signatureCd": 2.55
+      }
+    },
+    {
+      "key": "mega-signature-691-max",
+      "baselineDamage": 22394.610000000022,
+      "candidateDamage": 22394.610000000022,
+      "deltaPct": 0.0,
+      "baselineCasts": 5,
+      "candidateCasts": 5,
+      "baselineNativeTiming": {
+        "cd": 0.44999999999999996,
+        "life": 1.5,
+        "signatureCd": 2.295
+      },
+      "candidateNativeTiming": {
+        "cd": 0.44999999999999996,
+        "life": 1.5,
+        "signatureCd": 2.295
+      }
+    },
+    {
+      "key": "mega-signature-701-lv1",
+      "baselineDamage": 21416.428879999985,
+      "candidateDamage": 21416.428879999985,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.5,
+        "signatureCd": 2.55
+      },
+      "candidateNativeTiming": {
+        "cd": 0.5,
+        "signatureCd": 2.55
+      }
+    },
+    {
+      "key": "mega-signature-701-max",
+      "baselineDamage": 53493.95479999996,
+      "candidateDamage": 53493.95479999996,
+      "deltaPct": 0.0,
+      "baselineCasts": 5,
+      "candidateCasts": 5,
+      "baselineNativeTiming": {
+        "cd": 0.375,
+        "signatureCd": 2.295
+      },
+      "candidateNativeTiming": {
+        "cd": 0.375,
+        "signatureCd": 2.295
+      }
+    },
+    {
+      "key": "mega-signature-719-lv1",
+      "baselineDamage": 13860,
+      "candidateDamage": 13860,
+      "deltaPct": 0.0,
+      "baselineCasts": 5,
+      "candidateCasts": 5,
+      "baselineNativeTiming": {
+        "cd": 0.7,
+        "life": 1.4,
+        "signatureCd": 2.38
+      },
+      "candidateNativeTiming": {
+        "cd": 0.7,
+        "life": 1.4,
+        "signatureCd": 2.38
+      }
+    },
+    {
+      "key": "mega-signature-719-max",
+      "baselineDamage": 37958.625,
+      "candidateDamage": 37958.625,
+      "deltaPct": 0.0,
+      "baselineCasts": 5,
+      "candidateCasts": 5,
+      "baselineNativeTiming": {
+        "cd": 0.5249999999999999,
+        "life": 1.4,
+        "signatureCd": 2.142
+      },
+      "candidateNativeTiming": {
+        "cd": 0.5249999999999999,
+        "life": 1.4,
+        "signatureCd": 2.142
+      }
+    },
+    {
+      "key": "mega-signature-780-lv1",
+      "baselineDamage": 17300.18304000001,
+      "candidateDamage": 17300.18304000001,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.5,
+        "signatureCd": 2.55
+      },
+      "candidateNativeTiming": {
+        "cd": 0.5,
+        "signatureCd": 2.55
+      }
+    },
+    {
+      "key": "mega-signature-780-max",
+      "baselineDamage": 37267.53408000001,
+      "candidateDamage": 37267.53408000001,
+      "deltaPct": 0.0,
+      "baselineCasts": 5,
+      "candidateCasts": 5,
+      "baselineNativeTiming": {
+        "cd": 0.375,
+        "signatureCd": 2.295
+      },
+      "candidateNativeTiming": {
+        "cd": 0.375,
+        "signatureCd": 2.295
+      }
+    },
+    {
+      "key": "mega-signature-80-lv1",
+      "baselineDamage": 3150,
+      "candidateDamage": 3150,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.44,
+        "life": 1.5,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.44,
+        "life": 1.5,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-80-max",
+      "baselineDamage": 18200,
+      "candidateDamage": 18200,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.33,
+        "life": 1.5,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.33,
+        "life": 1.5,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-807-lv1",
+      "baselineDamage": 9112.866840000015,
+      "candidateDamage": 9112.866840000015,
+      "deltaPct": 0.0,
+      "baselineCasts": 5,
+      "candidateCasts": 5,
+      "baselineNativeTiming": {
+        "cd": 0.4,
+        "life": 1.1,
+        "signatureCd": 2.38
+      },
+      "candidateNativeTiming": {
+        "cd": 0.4,
+        "life": 1.1,
+        "signatureCd": 2.38
+      }
+    },
+    {
+      "key": "mega-signature-807-max",
+      "baselineDamage": 23861.514600000035,
+      "candidateDamage": 23861.514600000035,
+      "deltaPct": 0.0,
+      "baselineCasts": 5,
+      "candidateCasts": 5,
+      "baselineNativeTiming": {
+        "cd": 0.30000000000000004,
+        "life": 1.1,
+        "signatureCd": 2.142
+      },
+      "candidateNativeTiming": {
+        "cd": 0.30000000000000004,
+        "life": 1.1,
+        "signatureCd": 2.142
+      }
+    },
+    {
+      "key": "mega-signature-94-lv1",
+      "baselineDamage": 653.7680000000109,
+      "candidateDamage": 653.7680000000109,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.66,
+        "life": 1.6,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.66,
+        "life": 1.6,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-94-max",
+      "baselineDamage": 1197.6847999999882,
+      "candidateDamage": 1197.6847999999882,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.495,
+        "life": 1.6,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.495,
+        "life": 1.6,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "mega-signature-978-lv1",
+      "baselineDamage": 24892.467600000018,
+      "candidateDamage": 24892.467600000018,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 1,
+        "signatureCd": 2.55
+      },
+      "candidateNativeTiming": {
+        "cd": 1,
+        "signatureCd": 2.55
+      }
+    },
+    {
+      "key": "mega-signature-978-max",
+      "baselineDamage": 52353.05040000005,
+      "candidateDamage": 52353.05040000005,
+      "deltaPct": 0.0,
+      "baselineCasts": 5,
+      "candidateCasts": 5,
+      "baselineNativeTiming": {
+        "cd": 0.75,
+        "signatureCd": 2.295
+      },
+      "candidateNativeTiming": {
+        "cd": 0.75,
+        "signatureCd": 2.295
+      }
+    },
+    {
+      "key": "metal-burst--evo-max",
+      "baselineDamage": 2539,
+      "candidateDamage": 2539,
+      "deltaPct": 0.0,
+      "baselineCasts": 5,
+      "candidateCasts": 5,
+      "baselineNativeTiming": {
+        "cd": 2.43,
+        "signatureCd": 2.43
+      },
+      "candidateNativeTiming": {
+        "cd": 2.43,
+        "signatureCd": 2.43
+      }
+    },
+    {
+      "key": "metal-burst-lv1",
+      "baselineDamage": 1148,
+      "candidateDamage": 1148,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 3,
+        "signatureCd": 3
+      },
+      "candidateNativeTiming": {
+        "cd": 3,
+        "signatureCd": 3
+      }
+    },
+    {
+      "key": "metal-burst-max",
+      "baselineDamage": 1057,
+      "candidateDamage": 1057,
+      "deltaPct": 0.0,
+      "baselineCasts": 5,
+      "candidateCasts": 5,
+      "baselineNativeTiming": {
+        "cd": 2.43,
+        "signatureCd": 2.43
+      },
+      "candidateNativeTiming": {
+        "cd": 2.43,
+        "signatureCd": 2.43
+      }
+    },
+    {
+      "key": "metal-claw--evo-max",
+      "baselineDamage": 9663.381000000003,
+      "candidateDamage": 9663.381000000003,
+      "deltaPct": 0.0,
+      "baselineCasts": 27,
+      "candidateCasts": 27,
+      "baselineNativeTiming": {
+        "cd": 0.375,
+        "signatureCd": 0.375
+      },
+      "candidateNativeTiming": {
+        "cd": 0.375,
+        "signatureCd": 0.375
+      }
+    },
+    {
+      "key": "metal-claw-lv1",
+      "baselineDamage": 1074.0599999999986,
+      "candidateDamage": 1074.0599999999986,
+      "deltaPct": 0.0,
+      "baselineCasts": 20,
+      "candidateCasts": 20,
+      "baselineNativeTiming": {
+        "cd": 0.5,
+        "signatureCd": 0.5
+      },
+      "candidateNativeTiming": {
+        "cd": 0.5,
+        "signatureCd": 0.5
+      }
+    },
+    {
+      "key": "metal-claw-max",
+      "baselineDamage": 4466.825999999999,
+      "candidateDamage": 4466.825999999999,
+      "deltaPct": 0.0,
+      "baselineCasts": 27,
+      "candidateCasts": 27,
+      "baselineNativeTiming": {
+        "cd": 0.375,
+        "signatureCd": 0.375
+      },
+      "candidateNativeTiming": {
+        "cd": 0.375,
+        "signatureCd": 0.375
+      }
+    },
+    {
+      "key": "meteor-mash--evo-max",
+      "baselineDamage": 19631.65439999994,
+      "candidateDamage": 19631.65439999994,
+      "deltaPct": 0.0,
+      "baselineCasts": 9,
+      "candidateCasts": 9,
+      "baselineNativeTiming": {
+        "cd": 1.1199999999999999,
+        "signatureCd": 1.1199999999999999
+      },
+      "candidateNativeTiming": {
+        "cd": 1.1199999999999999,
+        "signatureCd": 1.1199999999999999
+      }
+    },
+    {
+      "key": "meteor-mash-lv1",
+      "baselineDamage": 2737.6800000000007,
+      "candidateDamage": 2737.6800000000007,
+      "deltaPct": 0.0,
+      "baselineCasts": 8,
+      "candidateCasts": 8,
+      "baselineNativeTiming": {
+        "cd": 1.4,
+        "signatureCd": 1.4
+      },
+      "candidateNativeTiming": {
+        "cd": 1.4,
+        "signatureCd": 1.4
+      }
+    },
+    {
+      "key": "meteor-mash-max",
+      "baselineDamage": 9623.360000000002,
+      "candidateDamage": 9623.360000000002,
+      "deltaPct": 0.0,
+      "baselineCasts": 9,
+      "candidateCasts": 9,
+      "baselineNativeTiming": {
+        "cd": 1.1199999999999999,
+        "signatureCd": 1.1199999999999999
+      },
+      "candidateNativeTiming": {
+        "cd": 1.1199999999999999,
+        "signatureCd": 1.1199999999999999
+      }
+    },
+    {
+      "key": "mirror-shot--evo-max",
+      "baselineDamage": 11787.826049999958,
+      "candidateDamage": 12215.008805999993,
+      "deltaPct": 3.6239316239319317,
+      "baselineCasts": 20,
+      "candidateCasts": 20,
+      "baselineNativeTiming": {
+        "cd": 0.511,
+        "life": 1.6,
+        "signatureCd": 0.511
+      },
+      "candidateNativeTiming": {
+        "cd": 0.511,
+        "life": 1.6,
+        "signatureCd": 0.511
+      }
+    },
+    {
+      "key": "mirror-shot-lv1",
+      "baselineDamage": 791.7799999999993,
+      "candidateDamage": 818.6199999999995,
+      "deltaPct": 3.3898305084746125,
+      "baselineCasts": 15,
+      "candidateCasts": 15,
+      "baselineNativeTiming": {
+        "cd": 0.7,
+        "life": 1.6,
+        "signatureCd": 0.7
+      },
+      "candidateNativeTiming": {
+        "cd": 0.7,
+        "life": 1.6,
+        "signatureCd": 0.7
+      }
+    },
+    {
+      "key": "mirror-shot-max",
+      "baselineDamage": 4490.600399999984,
+      "candidateDamage": 4653.336687999998,
+      "deltaPct": 3.623931623931942,
+      "baselineCasts": 20,
+      "candidateCasts": 20,
+      "baselineNativeTiming": {
+        "cd": 0.511,
+        "life": 1.6,
+        "signatureCd": 0.511
+      },
+      "candidateNativeTiming": {
+        "cd": 0.511,
+        "life": 1.6,
+        "signatureCd": 0.511
+      }
+    },
+    {
+      "key": "mist-ball--evo-max",
+      "baselineDamage": 7124.839321600013,
+      "candidateDamage": 7124.839321600013,
+      "deltaPct": 0.0,
+      "baselineCasts": 22,
+      "candidateCasts": 22,
+      "baselineNativeTiming": {
+        "cd": 0.44999999999999996,
+        "life": 2,
+        "signatureCd": 0.44999999999999996
+      },
+      "candidateNativeTiming": {
+        "cd": 0.44999999999999996,
+        "life": 2,
+        "signatureCd": 0.44999999999999996
+      }
+    },
+    {
+      "key": "mist-ball-lv1",
+      "baselineDamage": 304.64000000000016,
+      "candidateDamage": 304.64000000000016,
+      "deltaPct": 0.0,
+      "baselineCasts": 17,
+      "candidateCasts": 17,
+      "baselineNativeTiming": {
+        "cd": 0.6,
+        "life": 2,
+        "signatureCd": 0.6
+      },
+      "candidateNativeTiming": {
+        "cd": 0.6,
+        "life": 2,
+        "signatureCd": 0.6
+      }
+    },
+    {
+      "key": "mist-ball-max",
+      "baselineDamage": 2401.631231999997,
+      "candidateDamage": 2401.631231999997,
+      "deltaPct": 0.0,
+      "baselineCasts": 22,
+      "candidateCasts": 22,
+      "baselineNativeTiming": {
+        "cd": 0.44999999999999996,
+        "life": 2,
+        "signatureCd": 0.44999999999999996
+      },
+      "candidateNativeTiming": {
+        "cd": 0.44999999999999996,
+        "life": 2,
+        "signatureCd": 0.44999999999999996
+      }
+    },
+    {
+      "key": "mud-shot--evo-max",
+      "baselineDamage": 8369.222399999957,
+      "candidateDamage": 8369.222399999957,
+      "deltaPct": 0.0,
+      "baselineCasts": 12,
+      "candidateCasts": 12,
+      "baselineNativeTiming": {
+        "cd": 0.8250000000000001,
+        "life": 1,
+        "signatureCd": 0.8250000000000001
+      },
+      "candidateNativeTiming": {
+        "cd": 0.8250000000000001,
+        "life": 1,
+        "signatureCd": 0.8250000000000001
+      }
+    },
+    {
+      "key": "mud-shot-lv1",
+      "baselineDamage": 647.1299999999998,
+      "candidateDamage": 647.1299999999998,
+      "deltaPct": 0.0,
+      "baselineCasts": 10,
+      "candidateCasts": 10,
+      "baselineNativeTiming": {
+        "cd": 1.1,
+        "life": 1,
+        "signatureCd": 1.1
+      },
+      "candidateNativeTiming": {
+        "cd": 1.1,
+        "life": 1,
+        "signatureCd": 1.1
+      }
+    },
+    {
+      "key": "mud-shot-max",
+      "baselineDamage": 2902.561200000006,
+      "candidateDamage": 2902.561200000006,
+      "deltaPct": 0.0,
+      "baselineCasts": 12,
+      "candidateCasts": 12,
+      "baselineNativeTiming": {
+        "cd": 0.8250000000000001,
+        "life": 1,
+        "signatureCd": 0.8250000000000001
+      },
+      "candidateNativeTiming": {
+        "cd": 0.8250000000000001,
+        "life": 1,
+        "signatureCd": 0.8250000000000001
+      }
+    },
+    {
+      "key": "night-shade--evo-max",
+      "baselineDamage": 6946.932600000021,
+      "candidateDamage": 6946.932600000021,
+      "deltaPct": 0.0,
+      "baselineCasts": 28,
+      "candidateCasts": 28,
+      "baselineNativeTiming": {
+        "cd": 0.35,
+        "signatureCd": 0.35
+      },
+      "candidateNativeTiming": {
+        "cd": 0.35,
+        "signatureCd": 0.35
+      }
+    },
+    {
+      "key": "night-shade-lv1",
+      "baselineDamage": 1259.2799999999977,
+      "candidateDamage": 1259.2799999999977,
+      "deltaPct": 0.0,
+      "baselineCasts": 20,
+      "candidateCasts": 20,
+      "baselineNativeTiming": {
+        "cd": 0.5,
+        "signatureCd": 0.5
+      },
+      "candidateNativeTiming": {
+        "cd": 0.5,
+        "signatureCd": 0.5
+      }
+    },
+    {
+      "key": "night-shade-max",
+      "baselineDamage": 3859.4069999999865,
+      "candidateDamage": 3859.4069999999865,
+      "deltaPct": 0.0,
+      "baselineCasts": 28,
+      "candidateCasts": 28,
+      "baselineNativeTiming": {
+        "cd": 0.35,
+        "signatureCd": 0.35
+      },
+      "candidateNativeTiming": {
+        "cd": 0.35,
+        "signatureCd": 0.35
+      }
+    },
+    {
+      "key": "night-slash--evo-max",
+      "baselineDamage": 6774.584893440016,
+      "candidateDamage": 6774.584893440016,
+      "deltaPct": 0.0,
+      "baselineCasts": 12,
+      "candidateCasts": 12,
+      "baselineNativeTiming": {
+        "cd": 0.8250000000000001,
+        "signatureCd": 0.8250000000000001
+      },
+      "candidateNativeTiming": {
+        "cd": 0.8250000000000001,
+        "signatureCd": 0.8250000000000001
+      }
+    },
+    {
+      "key": "night-slash-lv1",
+      "baselineDamage": 1742.640000000003,
+      "candidateDamage": 1742.640000000003,
+      "deltaPct": 0.0,
+      "baselineCasts": 10,
+      "candidateCasts": 10,
+      "baselineNativeTiming": {
+        "cd": 1.1,
+        "signatureCd": 1.1
+      },
+      "candidateNativeTiming": {
+        "cd": 1.1,
+        "signatureCd": 1.1
+      }
+    },
+    {
+      "key": "night-slash-max",
+      "baselineDamage": 3306.1416960000106,
+      "candidateDamage": 3306.1416960000106,
+      "deltaPct": 0.0,
+      "baselineCasts": 12,
+      "candidateCasts": 12,
+      "baselineNativeTiming": {
+        "cd": 0.8250000000000001,
+        "signatureCd": 0.8250000000000001
+      },
+      "candidateNativeTiming": {
+        "cd": 0.8250000000000001,
+        "signatureCd": 0.8250000000000001
+      }
+    },
+    {
+      "key": "ominous-wind--evo-max",
+      "baselineDamage": 3160.9992960000145,
+      "candidateDamage": 3160.9992960000145,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 2.6,
+        "dur": 3.77,
+        "signatureCd": 2.6
+      },
+      "candidateNativeTiming": {
+        "cd": 2.6,
+        "dur": 3.77,
+        "signatureCd": 2.6
+      }
+    },
+    {
+      "key": "ominous-wind-lv1",
+      "baselineDamage": 426,
+      "candidateDamage": 426,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 2.6,
+        "dur": 2.6,
+        "signatureCd": 2.6
+      },
+      "candidateNativeTiming": {
+        "cd": 2.6,
+        "dur": 2.6,
+        "signatureCd": 2.6
+      }
+    },
+    {
+      "key": "ominous-wind-max",
+      "baselineDamage": 1719.673199999991,
+      "candidateDamage": 1719.673199999991,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 2.6,
+        "dur": 3.77,
+        "signatureCd": 2.6
+      },
+      "candidateNativeTiming": {
+        "cd": 2.6,
+        "dur": 3.77,
+        "signatureCd": 2.6
+      }
+    },
+    {
+      "key": "outrage--evo-max",
+      "baselineDamage": 7315.051161599992,
+      "candidateDamage": 7315.051161599992,
+      "deltaPct": 0.0,
+      "baselineCasts": 12,
+      "candidateCasts": 12,
+      "baselineNativeTiming": {
+        "cd": 0.8999999999999999,
+        "signatureCd": 0.8999999999999999
+      },
+      "candidateNativeTiming": {
+        "cd": 0.8999999999999999,
+        "signatureCd": 0.8999999999999999
+      }
+    },
+    {
+      "key": "outrage-lv1",
+      "baselineDamage": 1897.3500000000047,
+      "candidateDamage": 1897.3500000000047,
+      "deltaPct": 0.0,
+      "baselineCasts": 9,
+      "candidateCasts": 9,
+      "baselineNativeTiming": {
+        "cd": 1.2,
+        "signatureCd": 1.2
+      },
+      "candidateNativeTiming": {
+        "cd": 1.2,
+        "signatureCd": 1.2
+      }
+    },
+    {
+      "key": "outrage-max",
+      "baselineDamage": 3721.535999999988,
+      "candidateDamage": 3721.535999999988,
+      "deltaPct": 0.0,
+      "baselineCasts": 12,
+      "candidateCasts": 12,
+      "baselineNativeTiming": {
+        "cd": 0.8999999999999999,
+        "signatureCd": 0.8999999999999999
+      },
+      "candidateNativeTiming": {
+        "cd": 0.8999999999999999,
+        "signatureCd": 0.8999999999999999
+      }
+    },
+    {
+      "key": "phantom-force--evo-max",
+      "baselineDamage": 288,
+      "candidateDamage": 288,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 2.5920000000000005,
+        "signatureCd": 2.5920000000000005
+      },
+      "candidateNativeTiming": {
+        "cd": 2.5920000000000005,
+        "signatureCd": 2.5920000000000005
+      }
+    },
+    {
+      "key": "phantom-force-lv1",
+      "baselineDamage": 77,
+      "candidateDamage": 77,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 3.2,
+        "signatureCd": 3.2
+      },
+      "candidateNativeTiming": {
+        "cd": 3.2,
+        "signatureCd": 3.2
+      }
+    },
+    {
+      "key": "phantom-force-max",
+      "baselineDamage": 144,
+      "candidateDamage": 144,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 2.5920000000000005,
+        "signatureCd": 2.5920000000000005
+      },
+      "candidateNativeTiming": {
+        "cd": 2.5920000000000005,
+        "signatureCd": 2.5920000000000005
+      }
+    },
+    {
+      "key": "play-rough--evo-max",
+      "baselineDamage": 12020.87250000002,
+      "candidateDamage": 12020.87250000002,
+      "deltaPct": 0.0,
+      "baselineCasts": 23,
+      "candidateCasts": 23,
+      "baselineNativeTiming": {
+        "cd": 0.43499999999999994,
+        "signatureCd": 0.43499999999999994
+      },
+      "candidateNativeTiming": {
+        "cd": 0.43499999999999994,
+        "signatureCd": 0.43499999999999994
+      }
+    },
+    {
+      "key": "play-rough-lv1",
+      "baselineDamage": 1287.5,
+      "candidateDamage": 1287.5,
+      "deltaPct": 0.0,
+      "baselineCasts": 18,
+      "candidateCasts": 18,
+      "baselineNativeTiming": {
+        "cd": 0.58,
+        "signatureCd": 0.58
+      },
+      "candidateNativeTiming": {
+        "cd": 0.58,
+        "signatureCd": 0.58
+      }
+    },
+    {
+      "key": "play-rough-max",
+      "baselineDamage": 5515.64999999999,
+      "candidateDamage": 5515.64999999999,
+      "deltaPct": 0.0,
+      "baselineCasts": 23,
+      "candidateCasts": 23,
+      "baselineNativeTiming": {
+        "cd": 0.43499999999999994,
+        "signatureCd": 0.43499999999999994
+      },
+      "candidateNativeTiming": {
+        "cd": 0.43499999999999994,
+        "signatureCd": 0.43499999999999994
+      }
+    },
+    {
+      "key": "poison-sting--evo-max",
+      "baselineDamage": 4338.028799999994,
+      "candidateDamage": 4338.028799999994,
+      "deltaPct": 0.0,
+      "baselineCasts": 38,
+      "candidateCasts": 38,
+      "baselineNativeTiming": {
+        "cd": 0.255,
+        "life": 1,
+        "signatureCd": 0.255
+      },
+      "candidateNativeTiming": {
+        "cd": 0.255,
+        "life": 1,
+        "signatureCd": 0.255
+      }
+    },
+    {
+      "key": "poison-sting-lv1",
+      "baselineDamage": 245.9199999999999,
+      "candidateDamage": 245.9199999999999,
+      "deltaPct": 0.0,
+      "baselineCasts": 29,
+      "candidateCasts": 29,
+      "baselineNativeTiming": {
+        "cd": 0.34,
+        "life": 1,
+        "signatureCd": 0.34
+      },
+      "candidateNativeTiming": {
+        "cd": 0.34,
+        "life": 1,
+        "signatureCd": 0.34
+      }
+    },
+    {
+      "key": "poison-sting-max",
+      "baselineDamage": 1487.8160000000037,
+      "candidateDamage": 1487.8160000000037,
+      "deltaPct": 0.0,
+      "baselineCasts": 38,
+      "candidateCasts": 38,
+      "baselineNativeTiming": {
+        "cd": 0.255,
+        "life": 1,
+        "signatureCd": 0.255
+      },
+      "candidateNativeTiming": {
+        "cd": 0.255,
+        "life": 1,
+        "signatureCd": 0.255
+      }
+    },
+    {
+      "key": "powder-snow--evo-max",
+      "baselineDamage": 5716.52640000001,
+      "candidateDamage": 5716.52640000001,
+      "deltaPct": 0.0,
+      "baselineCasts": 25,
+      "candidateCasts": 25,
+      "baselineNativeTiming": {
+        "cd": 0.385,
+        "signatureCd": 0.385
+      },
+      "candidateNativeTiming": {
+        "cd": 0.385,
+        "signatureCd": 0.385
+      }
+    },
+    {
+      "key": "powder-snow-lv1",
+      "baselineDamage": 1045.439999999999,
+      "candidateDamage": 1045.439999999999,
+      "deltaPct": 0.0,
+      "baselineCasts": 18,
+      "candidateCasts": 18,
+      "baselineNativeTiming": {
+        "cd": 0.55,
+        "signatureCd": 0.55
+      },
+      "candidateNativeTiming": {
+        "cd": 0.55,
+        "signatureCd": 0.55
+      }
+    },
+    {
+      "key": "powder-snow-max",
+      "baselineDamage": 3175.847999999991,
+      "candidateDamage": 3175.847999999991,
+      "deltaPct": 0.0,
+      "baselineCasts": 25,
+      "candidateCasts": 25,
+      "baselineNativeTiming": {
+        "cd": 0.385,
+        "signatureCd": 0.385
+      },
+      "candidateNativeTiming": {
+        "cd": 0.385,
+        "signatureCd": 0.385
+      }
+    },
+    {
+      "key": "power-gem--evo-max",
+      "baselineDamage": 11468.457000000079,
+      "candidateDamage": 11988.816839999974,
+      "deltaPct": 4.537313432834879,
+      "baselineCasts": 23,
+      "candidateCasts": 23,
+      "baselineNativeTiming": {
+        "cd": 0.438,
+        "life": 1.6,
+        "signatureCd": 0.438
+      },
+      "candidateNativeTiming": {
+        "cd": 0.438,
+        "life": 1.6,
+        "signatureCd": 0.438
+      }
+    },
+    {
+      "key": "power-gem-lv1",
+      "baselineDamage": 775.199999999999,
+      "candidateDamage": 808.9439999999996,
+      "deltaPct": 4.3529411764706705,
+      "baselineCasts": 17,
+      "candidateCasts": 17,
+      "baselineNativeTiming": {
+        "cd": 0.6,
+        "life": 1.6,
+        "signatureCd": 0.6
+      },
+      "candidateNativeTiming": {
+        "cd": 0.6,
+        "life": 1.6,
+        "signatureCd": 0.6
+      }
+    },
+    {
+      "key": "power-gem-max",
+      "baselineDamage": 4368.936000000007,
+      "candidateDamage": 4567.16831999999,
+      "deltaPct": 4.53731343283542,
+      "baselineCasts": 23,
+      "candidateCasts": 23,
+      "baselineNativeTiming": {
+        "cd": 0.438,
+        "life": 1.6,
+        "signatureCd": 0.438
+      },
+      "candidateNativeTiming": {
+        "cd": 0.438,
+        "life": 1.6,
+        "signatureCd": 0.438
+      }
+    },
+    {
+      "key": "psybeam--evo-max",
+      "baselineDamage": 2896.473599999999,
+      "candidateDamage": 2953.267199999999,
+      "deltaPct": 1.96078431372549,
+      "baselineCasts": 14,
+      "candidateCasts": 14,
+      "baselineNativeTiming": {
+        "cd": 0.7331249999999999,
+        "signatureCd": 0.7331249999999999
+      },
+      "candidateNativeTiming": {
+        "cd": 0.7331249999999999,
+        "signatureCd": 0.7331249999999999
+      }
+    },
+    {
+      "key": "psybeam-lv1",
+      "baselineDamage": 282.87999999999994,
+      "candidateDamage": 290.13333333333327,
+      "deltaPct": 2.564102564102564,
+      "baselineCasts": 9,
+      "candidateCasts": 9,
+      "baselineNativeTiming": {
+        "cd": 1.15,
+        "signatureCd": 1.15
+      },
+      "candidateNativeTiming": {
+        "cd": 1.15,
+        "signatureCd": 1.15
+      }
+    },
+    {
+      "key": "psybeam-max",
+      "baselineDamage": 1135.8719999999996,
+      "candidateDamage": 1104.319999999999,
+      "deltaPct": -2.7777777777778305,
+      "baselineCasts": 12,
+      "candidateCasts": 12,
+      "baselineNativeTiming": {
+        "cd": 0.8624999999999999,
+        "signatureCd": 0.8624999999999999
+      },
+      "candidateNativeTiming": {
+        "cd": 0.8624999999999999,
+        "signatureCd": 0.8624999999999999
+      }
+    },
+    {
+      "key": "psychic--evo-max",
+      "baselineDamage": 6565.887999999966,
+      "candidateDamage": 6565.887999999966,
+      "deltaPct": 0.0,
+      "baselineCasts": 10,
+      "candidateCasts": 10,
+      "baselineNativeTiming": {
+        "cd": 1.0125000000000002,
+        "life": 1.6,
+        "signatureCd": 1.0125000000000002
+      },
+      "candidateNativeTiming": {
+        "cd": 1.0125000000000002,
+        "life": 1.6,
+        "signatureCd": 1.0125000000000002
+      }
+    },
+    {
+      "key": "psychic-lv1",
+      "baselineDamage": 1062.3999999999983,
+      "candidateDamage": 1062.3999999999983,
+      "deltaPct": 0.0,
+      "baselineCasts": 8,
+      "candidateCasts": 8,
+      "baselineNativeTiming": {
+        "cd": 1.35,
+        "life": 1.6,
+        "signatureCd": 1.35
+      },
+      "candidateNativeTiming": {
+        "cd": 1.35,
+        "life": 1.6,
+        "signatureCd": 1.35
+      }
+    },
+    {
+      "key": "psychic-max",
+      "baselineDamage": 3243.520000000008,
+      "candidateDamage": 3243.520000000008,
+      "deltaPct": 0.0,
+      "baselineCasts": 10,
+      "candidateCasts": 10,
+      "baselineNativeTiming": {
+        "cd": 1.0125000000000002,
+        "life": 1.6,
+        "signatureCd": 1.0125000000000002
+      },
+      "candidateNativeTiming": {
+        "cd": 1.0125000000000002,
+        "life": 1.6,
+        "signatureCd": 1.0125000000000002
+      }
+    },
+    {
+      "key": "psycho-cut--evo-max",
+      "baselineDamage": 4419.878399999993,
+      "candidateDamage": 4419.878399999993,
+      "deltaPct": 0.0,
+      "baselineCasts": 13,
+      "candidateCasts": 13,
+      "baselineNativeTiming": {
+        "cd": 0.8,
+        "signatureCd": 0.8
+      },
+      "candidateNativeTiming": {
+        "cd": 0.8,
+        "signatureCd": 0.8
+      }
+    },
+    {
+      "key": "psycho-cut-lv1",
+      "baselineDamage": 518.3999999999997,
+      "candidateDamage": 518.3999999999997,
+      "deltaPct": 0.0,
+      "baselineCasts": 13,
+      "candidateCasts": 13,
+      "baselineNativeTiming": {
+        "cd": 0.8,
+        "signatureCd": 0.8
+      },
+      "candidateNativeTiming": {
+        "cd": 0.8,
+        "signatureCd": 0.8
+      }
+    },
+    {
+      "key": "psycho-cut-max",
+      "baselineDamage": 1777.3056000000013,
+      "candidateDamage": 1777.3056000000013,
+      "deltaPct": 0.0,
+      "baselineCasts": 13,
+      "candidateCasts": 13,
+      "baselineNativeTiming": {
+        "cd": 0.8,
+        "signatureCd": 0.8
+      },
+      "candidateNativeTiming": {
+        "cd": 0.8,
+        "signatureCd": 0.8
+      }
+    },
+    {
+      "key": "quick-attack--evo-max",
+      "baselineDamage": 0,
+      "candidateDamage": 0,
+      "deltaPct": 0.0,
+      "baselineCasts": null,
+      "candidateCasts": 1,
+      "baselineNativeTiming": {
+        "cd": 0.45,
+        "signatureCd": 0.45
+      },
+      "candidateNativeTiming": {
+        "cd": 0.45,
+        "signatureCd": 0.45
+      }
+    },
+    {
+      "key": "quick-attack-lv1",
+      "baselineDamage": 0,
+      "candidateDamage": 0,
+      "deltaPct": 0.0,
+      "baselineCasts": null,
+      "candidateCasts": 1,
+      "baselineNativeTiming": {
+        "cd": 0.75,
+        "signatureCd": 0.75
+      },
+      "candidateNativeTiming": {
+        "cd": 0.75,
+        "signatureCd": 0.75
+      }
+    },
+    {
+      "key": "quick-attack-max",
+      "baselineDamage": 0,
+      "candidateDamage": 0,
+      "deltaPct": 0.0,
+      "baselineCasts": null,
+      "candidateCasts": 1,
+      "baselineNativeTiming": {
+        "cd": 0.5625,
+        "signatureCd": 0.5625
+      },
+      "candidateNativeTiming": {
+        "cd": 0.5625,
+        "signatureCd": 0.5625
+      }
+    },
+    {
+      "key": "rapid-spin--evo-max",
+      "baselineDamage": 5645.487411199997,
+      "candidateDamage": 5645.487411199997,
+      "deltaPct": 0.0,
+      "baselineCasts": 12,
+      "candidateCasts": 12,
+      "baselineNativeTiming": {
+        "cd": 0.8250000000000001,
+        "signatureCd": 0.8250000000000001
+      },
+      "candidateNativeTiming": {
+        "cd": 0.8250000000000001,
+        "signatureCd": 0.8250000000000001
+      }
+    },
+    {
+      "key": "rapid-spin-lv1",
+      "baselineDamage": 1452.1999999999978,
+      "candidateDamage": 1452.1999999999978,
+      "deltaPct": 0.0,
+      "baselineCasts": 10,
+      "candidateCasts": 10,
+      "baselineNativeTiming": {
+        "cd": 1.1,
+        "signatureCd": 1.1
+      },
+      "candidateNativeTiming": {
+        "cd": 1.1,
+        "signatureCd": 1.1
+      }
+    },
+    {
+      "key": "rapid-spin-max",
+      "baselineDamage": 2755.1180800000034,
+      "candidateDamage": 2755.1180800000034,
+      "deltaPct": 0.0,
+      "baselineCasts": 12,
+      "candidateCasts": 12,
+      "baselineNativeTiming": {
+        "cd": 0.8250000000000001,
+        "signatureCd": 0.8250000000000001
+      },
+      "candidateNativeTiming": {
+        "cd": 0.8250000000000001,
+        "signatureCd": 0.8250000000000001
+      }
+    },
+    {
+      "key": "razor-leaf--evo-max",
+      "baselineDamage": 3369.718799999998,
+      "candidateDamage": 3369.718799999998,
+      "deltaPct": 0.0,
+      "baselineCasts": 12,
+      "candidateCasts": 12,
+      "baselineNativeTiming": {
+        "cd": 0.9,
+        "signatureCd": 0.9
+      },
+      "candidateNativeTiming": {
+        "cd": 0.9,
+        "signatureCd": 0.9
+      }
+    },
+    {
+      "key": "razor-leaf-lv1",
+      "baselineDamage": 477.0000000000004,
+      "candidateDamage": 477.0000000000004,
+      "deltaPct": 0.0,
+      "baselineCasts": 12,
+      "candidateCasts": 12,
+      "baselineNativeTiming": {
+        "cd": 0.9,
+        "signatureCd": 0.9
+      },
+      "candidateNativeTiming": {
+        "cd": 0.9,
+        "signatureCd": 0.9
+      }
+    },
+    {
+      "key": "razor-leaf-max",
+      "baselineDamage": 1699.9220000000012,
+      "candidateDamage": 1699.9220000000012,
+      "deltaPct": 0.0,
+      "baselineCasts": 12,
+      "candidateCasts": 12,
+      "baselineNativeTiming": {
+        "cd": 0.9,
+        "signatureCd": 0.9
+      },
+      "candidateNativeTiming": {
+        "cd": 0.9,
+        "signatureCd": 0.9
+      }
+    },
+    {
+      "key": "rock-slide--evo-max",
+      "baselineDamage": 14162.903999999982,
+      "candidateDamage": 14162.903999999982,
+      "deltaPct": 0.0,
+      "baselineCasts": 10,
+      "candidateCasts": 10,
+      "baselineNativeTiming": {
+        "cd": 1.04,
+        "signatureCd": 1.04
+      },
+      "candidateNativeTiming": {
+        "cd": 1.04,
+        "signatureCd": 1.04
+      }
+    },
+    {
+      "key": "rock-slide-lv1",
+      "baselineDamage": 2130.6600000000035,
+      "candidateDamage": 2130.6600000000035,
+      "deltaPct": 0.0,
+      "baselineCasts": 8,
+      "candidateCasts": 8,
+      "baselineNativeTiming": {
+        "cd": 1.3,
+        "signatureCd": 1.3
+      },
+      "candidateNativeTiming": {
+        "cd": 1.3,
+        "signatureCd": 1.3
+      }
+    },
+    {
+      "key": "rock-slide-max",
+      "baselineDamage": 6977.312999999987,
+      "candidateDamage": 6977.312999999987,
+      "deltaPct": 0.0,
+      "baselineCasts": 10,
+      "candidateCasts": 10,
+      "baselineNativeTiming": {
+        "cd": 1.04,
+        "signatureCd": 1.04
+      },
+      "candidateNativeTiming": {
+        "cd": 1.04,
+        "signatureCd": 1.04
+      }
+    },
+    {
+      "key": "rock-throw--evo-max",
+      "baselineDamage": 3427.6607999999983,
+      "candidateDamage": 3427.6607999999983,
+      "deltaPct": 0.0,
+      "baselineCasts": 19,
+      "candidateCasts": 19,
+      "baselineNativeTiming": {
+        "cd": 0.5249999999999999,
+        "life": 1.4,
+        "signatureCd": 0.5249999999999999
+      },
+      "candidateNativeTiming": {
+        "cd": 0.5249999999999999,
+        "life": 1.4,
+        "signatureCd": 0.5249999999999999
+      }
+    },
+    {
+      "key": "rock-throw-lv1",
+      "baselineDamage": 410.40000000000015,
+      "candidateDamage": 410.40000000000015,
+      "deltaPct": 0.0,
+      "baselineCasts": 15,
+      "candidateCasts": 15,
+      "baselineNativeTiming": {
+        "cd": 0.7,
+        "life": 1.4,
+        "signatureCd": 0.7
+      },
+      "candidateNativeTiming": {
+        "cd": 0.7,
+        "life": 1.4,
+        "signatureCd": 0.7
+      }
+    },
+    {
+      "key": "rock-throw-max",
+      "baselineDamage": 1626.5520000000004,
+      "candidateDamage": 1626.5520000000004,
+      "deltaPct": 0.0,
+      "baselineCasts": 19,
+      "candidateCasts": 19,
+      "baselineNativeTiming": {
+        "cd": 0.5249999999999999,
+        "life": 1.4,
+        "signatureCd": 0.5249999999999999
+      },
+      "candidateNativeTiming": {
+        "cd": 0.5249999999999999,
+        "life": 1.4,
+        "signatureCd": 0.5249999999999999
+      }
+    },
+    {
+      "key": "rock-tomb--evo-max",
+      "baselineDamage": 7093.545338880002,
+      "candidateDamage": 7093.545338880002,
+      "deltaPct": 0.0,
+      "baselineCasts": 8,
+      "candidateCasts": 8,
+      "baselineNativeTiming": {
+        "cd": 1.35,
+        "signatureCd": 1.35
+      },
+      "candidateNativeTiming": {
+        "cd": 1.35,
+        "signatureCd": 1.35
+      }
+    },
+    {
+      "key": "rock-tomb-lv1",
+      "baselineDamage": 1316.6999999999991,
+      "candidateDamage": 1316.6999999999991,
+      "deltaPct": 0.0,
+      "baselineCasts": 6,
+      "candidateCasts": 6,
+      "baselineNativeTiming": {
+        "cd": 1.8,
+        "signatureCd": 1.8
+      },
+      "candidateNativeTiming": {
+        "cd": 1.8,
+        "signatureCd": 1.8
+      }
+    },
+    {
+      "key": "rock-tomb-max",
+      "baselineDamage": 3145.393151999999,
+      "candidateDamage": 3145.393151999999,
+      "deltaPct": 0.0,
+      "baselineCasts": 8,
+      "candidateCasts": 8,
+      "baselineNativeTiming": {
+        "cd": 1.35,
+        "signatureCd": 1.35
+      },
+      "candidateNativeTiming": {
+        "cd": 1.35,
+        "signatureCd": 1.35
+      }
+    },
+    {
+      "key": "rolling-kick--evo-max",
+      "baselineDamage": 11367.774093312004,
+      "candidateDamage": 11367.774093312004,
+      "deltaPct": 0.0,
+      "baselineCasts": 13,
+      "candidateCasts": 13,
+      "baselineNativeTiming": {
+        "cd": 0.7875000000000001,
+        "signatureCd": 0.7875000000000001
+      },
+      "candidateNativeTiming": {
+        "cd": 0.7875000000000001,
+        "signatureCd": 0.7875000000000001
+      }
+    },
+    {
+      "key": "rolling-kick-lv1",
+      "baselineDamage": 2998.6559999999936,
+      "candidateDamage": 2998.6559999999936,
+      "deltaPct": 0.0,
+      "baselineCasts": 10,
+      "candidateCasts": 10,
+      "baselineNativeTiming": {
+        "cd": 1.05,
+        "signatureCd": 1.05
+      },
+      "candidateNativeTiming": {
+        "cd": 1.05,
+        "signatureCd": 1.05
+      }
+    },
+    {
+      "key": "rolling-kick-max",
+      "baselineDamage": 5728.842547199989,
+      "candidateDamage": 5728.842547199989,
+      "deltaPct": 0.0,
+      "baselineCasts": 13,
+      "candidateCasts": 13,
+      "baselineNativeTiming": {
+        "cd": 0.7875000000000001,
+        "signatureCd": 0.7875000000000001
+      },
+      "candidateNativeTiming": {
+        "cd": 0.7875000000000001,
+        "signatureCd": 0.7875000000000001
+      }
+    },
+    {
+      "key": "rollout--evo-max",
+      "baselineDamage": 795,
+      "candidateDamage": 795,
+      "deltaPct": 0.0,
+      "baselineCasts": 6,
+      "candidateCasts": 6,
+      "baselineNativeTiming": {
+        "cd": 1.7820000000000003,
+        "life": 3,
+        "signatureCd": 1.7820000000000003
+      },
+      "candidateNativeTiming": {
+        "cd": 1.7820000000000003,
+        "life": 3,
+        "signatureCd": 1.7820000000000003
+      }
+    },
+    {
+      "key": "rollout-lv1",
+      "baselineDamage": 197,
+      "candidateDamage": 197,
+      "deltaPct": 0.0,
+      "baselineCasts": 5,
+      "candidateCasts": 5,
+      "baselineNativeTiming": {
+        "cd": 2.2,
+        "life": 3,
+        "signatureCd": 2.2
+      },
+      "candidateNativeTiming": {
+        "cd": 2.2,
+        "life": 3,
+        "signatureCd": 2.2
+      }
+    },
+    {
+      "key": "rollout-max",
+      "baselineDamage": 381,
+      "candidateDamage": 381,
+      "deltaPct": 0.0,
+      "baselineCasts": 6,
+      "candidateCasts": 6,
+      "baselineNativeTiming": {
+        "cd": 1.7820000000000003,
+        "life": 3,
+        "signatureCd": 1.7820000000000003
+      },
+      "candidateNativeTiming": {
+        "cd": 1.7820000000000003,
+        "life": 3,
+        "signatureCd": 1.7820000000000003
+      }
+    },
+    {
+      "key": "sand-tomb--evo-max",
+      "baselineDamage": 11172.468827520002,
+      "candidateDamage": 11172.468827520002,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 2.6,
+        "dur": 3.77,
+        "signatureCd": 2.6
+      },
+      "candidateNativeTiming": {
+        "cd": 2.6,
+        "dur": 3.77,
+        "signatureCd": 2.6
+      }
+    },
+    {
+      "key": "sand-tomb-lv1",
+      "baselineDamage": 1260.9600000000025,
+      "candidateDamage": 1260.9600000000025,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 2.6,
+        "dur": 2.6,
+        "signatureCd": 2.6
+      },
+      "candidateNativeTiming": {
+        "cd": 2.6,
+        "dur": 2.6,
+        "signatureCd": 2.6
+      }
+    },
+    {
+      "key": "sand-tomb-max",
+      "baselineDamage": 3804.991199999993,
+      "candidateDamage": 3804.991199999993,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 2.6,
+        "dur": 3.77,
+        "signatureCd": 2.6
+      },
+      "candidateNativeTiming": {
+        "cd": 2.6,
+        "dur": 3.77,
+        "signatureCd": 2.6
+      }
+    },
+    {
+      "key": "scale-shot--evo-max",
+      "baselineDamage": 1456,
+      "candidateDamage": 1456,
+      "deltaPct": 0.0,
+      "baselineCasts": 10,
+      "candidateCasts": 10,
+      "baselineNativeTiming": {
+        "cd": 1.0530000000000002,
+        "life": 1.5,
+        "signatureCd": 1.0530000000000002
+      },
+      "candidateNativeTiming": {
+        "cd": 1.0530000000000002,
+        "life": 1.5,
+        "signatureCd": 1.0530000000000002
+      }
+    },
+    {
+      "key": "scale-shot-lv1",
+      "baselineDamage": 486,
+      "candidateDamage": 486,
+      "deltaPct": 0.0,
+      "baselineCasts": 8,
+      "candidateCasts": 8,
+      "baselineNativeTiming": {
+        "cd": 1.3,
+        "life": 1.5,
+        "signatureCd": 1.3
+      },
+      "candidateNativeTiming": {
+        "cd": 1.3,
+        "life": 1.5,
+        "signatureCd": 1.3
+      }
+    },
+    {
+      "key": "scale-shot-max",
+      "baselineDamage": 966,
+      "candidateDamage": 966,
+      "deltaPct": 0.0,
+      "baselineCasts": 10,
+      "candidateCasts": 10,
+      "baselineNativeTiming": {
+        "cd": 1.0530000000000002,
+        "life": 1.5,
+        "signatureCd": 1.0530000000000002
+      },
+      "candidateNativeTiming": {
+        "cd": 1.0530000000000002,
+        "life": 1.5,
+        "signatureCd": 1.0530000000000002
+      }
+    },
+    {
+      "key": "seed-bomb--evo-max",
+      "baselineDamage": 11029.71869999998,
+      "candidateDamage": 11029.71869999998,
+      "deltaPct": 0.0,
+      "baselineCasts": 21,
+      "candidateCasts": 21,
+      "baselineNativeTiming": {
+        "cd": 0.4818,
+        "life": 1.6,
+        "signatureCd": 0.4818
+      },
+      "candidateNativeTiming": {
+        "cd": 0.4818,
+        "life": 1.6,
+        "signatureCd": 0.4818
+      }
+    },
+    {
+      "key": "seed-bomb-lv1",
+      "baselineDamage": 699.6,
+      "candidateDamage": 699.6,
+      "deltaPct": 0.0,
+      "baselineCasts": 15,
+      "candidateCasts": 15,
+      "baselineNativeTiming": {
+        "cd": 0.66,
+        "life": 1.6,
+        "signatureCd": 0.66
+      },
+      "candidateNativeTiming": {
+        "cd": 0.66,
+        "life": 1.6,
+        "signatureCd": 0.66
+      }
+    },
+    {
+      "key": "seed-bomb-max",
+      "baselineDamage": 4201.7976000000035,
+      "candidateDamage": 4201.7976000000035,
+      "deltaPct": 0.0,
+      "baselineCasts": 21,
+      "candidateCasts": 21,
+      "baselineNativeTiming": {
+        "cd": 0.4818,
+        "life": 1.6,
+        "signatureCd": 0.4818
+      },
+      "candidateNativeTiming": {
+        "cd": 0.4818,
+        "life": 1.6,
+        "signatureCd": 0.4818
+      }
+    },
+    {
+      "key": "shadow-ball--evo-max",
+      "baselineDamage": 2287.338750000005,
+      "candidateDamage": 2287.338750000005,
+      "deltaPct": 0.0,
+      "baselineCasts": 20,
+      "candidateCasts": 20,
+      "baselineNativeTiming": {
+        "cd": 0.495,
+        "life": 1.6,
+        "signatureCd": 0.495
+      },
+      "candidateNativeTiming": {
+        "cd": 0.495,
+        "life": 1.6,
+        "signatureCd": 0.495
+      }
+    },
+    {
+      "key": "shadow-ball-lv1",
+      "baselineDamage": 121.125,
+      "candidateDamage": 121.125,
+      "deltaPct": 0.0,
+      "baselineCasts": 15,
+      "candidateCasts": 15,
+      "baselineNativeTiming": {
+        "cd": 0.66,
+        "life": 1.6,
+        "signatureCd": 0.66
+      },
+      "candidateNativeTiming": {
+        "cd": 0.66,
+        "life": 1.6,
+        "signatureCd": 0.66
+      }
+    },
+    {
+      "key": "shadow-ball-max",
+      "baselineDamage": 754.1812499999993,
+      "candidateDamage": 754.1812499999993,
+      "deltaPct": 0.0,
+      "baselineCasts": 20,
+      "candidateCasts": 20,
+      "baselineNativeTiming": {
+        "cd": 0.495,
+        "life": 1.6,
+        "signatureCd": 0.495
+      },
+      "candidateNativeTiming": {
+        "cd": 0.495,
+        "life": 1.6,
+        "signatureCd": 0.495
+      }
+    },
+    {
+      "key": "shadow-sneak--evo-max",
+      "baselineDamage": 2846.393550000002,
+      "candidateDamage": 2846.393550000002,
+      "deltaPct": 0.0,
+      "baselineCasts": 28,
+      "candidateCasts": 28,
+      "baselineNativeTiming": {
+        "cd": 0.36,
+        "life": 1.8,
+        "signatureCd": 0.36
+      },
+      "candidateNativeTiming": {
+        "cd": 0.36,
+        "life": 1.8,
+        "signatureCd": 0.36
+      }
+    },
+    {
+      "key": "shadow-sneak-lv1",
+      "baselineDamage": 118.125,
+      "candidateDamage": 118.125,
+      "deltaPct": 0.0,
+      "baselineCasts": 21,
+      "candidateCasts": 21,
+      "baselineNativeTiming": {
+        "cd": 0.48,
+        "life": 1.8,
+        "signatureCd": 0.48
+      },
+      "candidateNativeTiming": {
+        "cd": 0.48,
+        "life": 1.8,
+        "signatureCd": 0.48
+      }
+    },
+    {
+      "key": "shadow-sneak-max",
+      "baselineDamage": 959.4585000000018,
+      "candidateDamage": 959.4585000000018,
+      "deltaPct": 0.0,
+      "baselineCasts": 28,
+      "candidateCasts": 28,
+      "baselineNativeTiming": {
+        "cd": 0.36,
+        "life": 1.8,
+        "signatureCd": 0.36
+      },
+      "candidateNativeTiming": {
+        "cd": 0.36,
+        "life": 1.8,
+        "signatureCd": 0.36
+      }
+    },
+    {
+      "key": "signal-beam--evo-max",
+      "baselineDamage": 8948.639699999985,
+      "candidateDamage": 8948.639699999985,
+      "deltaPct": 0.0,
+      "baselineCasts": 21,
+      "candidateCasts": 21,
+      "baselineNativeTiming": {
+        "cd": 0.4818,
+        "life": 1.6,
+        "signatureCd": 0.4818
+      },
+      "candidateNativeTiming": {
+        "cd": 0.4818,
+        "life": 1.6,
+        "signatureCd": 0.4818
+      }
+    },
+    {
+      "key": "signal-beam-lv1",
+      "baselineDamage": 567.5999999999997,
+      "candidateDamage": 567.5999999999997,
+      "deltaPct": 0.0,
+      "baselineCasts": 15,
+      "candidateCasts": 15,
+      "baselineNativeTiming": {
+        "cd": 0.66,
+        "life": 1.6,
+        "signatureCd": 0.66
+      },
+      "candidateNativeTiming": {
+        "cd": 0.66,
+        "life": 1.6,
+        "signatureCd": 0.66
+      }
+    },
+    {
+      "key": "signal-beam-max",
+      "baselineDamage": 3409.005599999988,
+      "candidateDamage": 3409.005599999988,
+      "deltaPct": 0.0,
+      "baselineCasts": 21,
+      "candidateCasts": 21,
+      "baselineNativeTiming": {
+        "cd": 0.4818,
+        "life": 1.6,
+        "signatureCd": 0.4818
+      },
+      "candidateNativeTiming": {
+        "cd": 0.4818,
+        "life": 1.6,
+        "signatureCd": 0.4818
+      }
+    },
+    {
+      "key": "sludge--evo-max",
+      "baselineDamage": 5895.441900000019,
+      "candidateDamage": 5895.441900000019,
+      "deltaPct": 0.0,
+      "baselineCasts": 22,
+      "candidateCasts": 22,
+      "baselineNativeTiming": {
+        "cd": 0.44999999999999996,
+        "life": 1.5,
+        "signatureCd": 0.44999999999999996
+      },
+      "candidateNativeTiming": {
+        "cd": 0.44999999999999996,
+        "life": 1.5,
+        "signatureCd": 0.44999999999999996
+      }
+    },
+    {
+      "key": "sludge-lv1",
+      "baselineDamage": 297.66999999999996,
+      "candidateDamage": 297.66999999999996,
+      "deltaPct": 0.0,
+      "baselineCasts": 17,
+      "candidateCasts": 17,
+      "baselineNativeTiming": {
+        "cd": 0.6,
+        "life": 1.5,
+        "signatureCd": 0.6
+      },
+      "candidateNativeTiming": {
+        "cd": 0.6,
+        "life": 1.5,
+        "signatureCd": 0.6
+      }
+    },
+    {
+      "key": "sludge-max",
+      "baselineDamage": 1828.0439999999999,
+      "candidateDamage": 1828.0439999999999,
+      "deltaPct": 0.0,
+      "baselineCasts": 22,
+      "candidateCasts": 22,
+      "baselineNativeTiming": {
+        "cd": 0.44999999999999996,
+        "life": 1.5,
+        "signatureCd": 0.44999999999999996
+      },
+      "candidateNativeTiming": {
+        "cd": 0.44999999999999996,
+        "life": 1.5,
+        "signatureCd": 0.44999999999999996
+      }
+    },
+    {
+      "key": "solar-beam--evo-max",
+      "baselineDamage": 3198.8958144000003,
+      "candidateDamage": 3198.8958144000003,
+      "deltaPct": 0.0,
+      "baselineCasts": 6,
+      "candidateCasts": 6,
+      "baselineNativeTiming": {
+        "cd": 1.92,
+        "signatureCd": 1.92
+      },
+      "candidateNativeTiming": {
+        "cd": 1.92,
+        "signatureCd": 1.92
+      }
+    },
+    {
+      "key": "solar-beam-lv1",
+      "baselineDamage": 344.5,
+      "candidateDamage": 344.5,
+      "deltaPct": 0.0,
+      "baselineCasts": 5,
+      "candidateCasts": 5,
+      "baselineNativeTiming": {
+        "cd": 2.4,
+        "signatureCd": 2.4
+      },
+      "candidateNativeTiming": {
+        "cd": 2.4,
+        "signatureCd": 2.4
+      }
+    },
+    {
+      "key": "solar-beam-max",
+      "baselineDamage": 1198.08832,
+      "candidateDamage": 1198.08832,
+      "deltaPct": 0.0,
+      "baselineCasts": 6,
+      "candidateCasts": 6,
+      "baselineNativeTiming": {
+        "cd": 1.92,
+        "signatureCd": 1.92
+      },
+      "candidateNativeTiming": {
+        "cd": 1.92,
+        "signatureCd": 1.92
+      }
+    },
+    {
+      "key": "spikes--evo-max",
+      "baselineDamage": 23952.023999999965,
+      "candidateDamage": 23952.023999999965,
+      "deltaPct": 0.0,
+      "baselineCasts": 12,
+      "candidateCasts": 12,
+      "baselineNativeTiming": {
+        "cd": 0.8999999999999999,
+        "dur": 8,
+        "signatureCd": 0.8999999999999999
+      },
+      "candidateNativeTiming": {
+        "cd": 0.8999999999999999,
+        "dur": 8,
+        "signatureCd": 0.8999999999999999
+      }
+    },
+    {
+      "key": "spikes-lv1",
+      "baselineDamage": 1998.0000000000014,
+      "candidateDamage": 1998.0000000000014,
+      "deltaPct": 0.0,
+      "baselineCasts": 9,
+      "candidateCasts": 9,
+      "baselineNativeTiming": {
+        "cd": 1.2,
+        "dur": 8,
+        "signatureCd": 1.2
+      },
+      "candidateNativeTiming": {
+        "cd": 1.2,
+        "dur": 8,
+        "signatureCd": 1.2
+      }
+    },
+    {
+      "key": "spikes-max",
+      "baselineDamage": 8871.120000000008,
+      "candidateDamage": 8871.120000000008,
+      "deltaPct": 0.0,
+      "baselineCasts": 12,
+      "candidateCasts": 12,
+      "baselineNativeTiming": {
+        "cd": 0.8999999999999999,
+        "dur": 8,
+        "signatureCd": 0.8999999999999999
+      },
+      "candidateNativeTiming": {
+        "cd": 0.8999999999999999,
+        "dur": 8,
+        "signatureCd": 0.8999999999999999
+      }
+    },
+    {
+      "key": "string-shot--evo-max",
+      "baselineDamage": 15766.379999999923,
+      "candidateDamage": 15766.379999999923,
+      "deltaPct": 0.0,
+      "baselineCasts": 12,
+      "candidateCasts": 12,
+      "baselineNativeTiming": {
+        "cd": 0.8250000000000001,
+        "dur": 7,
+        "signatureCd": 0.8250000000000001
+      },
+      "candidateNativeTiming": {
+        "cd": 0.8250000000000001,
+        "dur": 7,
+        "signatureCd": 0.8250000000000001
+      }
+    },
+    {
+      "key": "string-shot-lv1",
+      "baselineDamage": 1288.279999999998,
+      "candidateDamage": 1288.279999999998,
+      "deltaPct": 0.0,
+      "baselineCasts": 10,
+      "candidateCasts": 10,
+      "baselineNativeTiming": {
+        "cd": 1.1,
+        "dur": 7,
+        "signatureCd": 1.1
+      },
+      "candidateNativeTiming": {
+        "cd": 1.1,
+        "dur": 7,
+        "signatureCd": 1.1
+      }
+    },
+    {
+      "key": "string-shot-max",
+      "baselineDamage": 5363.820000000015,
+      "candidateDamage": 5363.820000000015,
+      "deltaPct": 0.0,
+      "baselineCasts": 12,
+      "candidateCasts": 12,
+      "baselineNativeTiming": {
+        "cd": 0.8250000000000001,
+        "dur": 7,
+        "signatureCd": 0.8250000000000001
+      },
+      "candidateNativeTiming": {
+        "cd": 0.8250000000000001,
+        "dur": 7,
+        "signatureCd": 0.8250000000000001
+      }
+    },
+    {
+      "key": "substitute--evo-max",
+      "baselineDamage": 3646.188000000005,
+      "candidateDamage": 3646.188000000005,
+      "deltaPct": 0.0,
+      "baselineCasts": 3,
+      "candidateCasts": 3,
+      "baselineNativeTiming": {
+        "cd": 4,
+        "dur": 9,
+        "rate": 0.2368,
+        "signatureCd": 4
+      },
+      "candidateNativeTiming": {
+        "cd": 4,
+        "dur": 9,
+        "rate": 0.2368,
+        "signatureCd": 4
+      }
+    },
+    {
+      "key": "substitute-lv1",
+      "baselineDamage": 326.4799999999999,
+      "candidateDamage": 326.4799999999999,
+      "deltaPct": 0.0,
+      "baselineCasts": 3,
+      "candidateCasts": 3,
+      "baselineNativeTiming": {
+        "cd": 4,
+        "dur": 6,
+        "rate": 0.4,
+        "signatureCd": 4
+      },
+      "candidateNativeTiming": {
+        "cd": 4,
+        "dur": 6,
+        "rate": 0.4,
+        "signatureCd": 4
+      }
+    },
+    {
+      "key": "substitute-max",
+      "baselineDamage": 1589.3639999999996,
+      "candidateDamage": 1589.3639999999996,
+      "deltaPct": 0.0,
+      "baselineCasts": 3,
+      "candidateCasts": 3,
+      "baselineNativeTiming": {
+        "cd": 4,
+        "dur": 9,
+        "rate": 0.296,
+        "signatureCd": 4
+      },
+      "candidateNativeTiming": {
+        "cd": 4,
+        "dur": 9,
+        "rate": 0.296,
+        "signatureCd": 4
+      }
+    },
+    {
+      "key": "sucker-punch--evo-max",
+      "baselineDamage": 8045.805767999993,
+      "candidateDamage": 8769.928287120018,
+      "deltaPct": 9.000000000000314,
+      "baselineCasts": 20,
+      "candidateCasts": 20,
+      "baselineNativeTiming": {
+        "cd": 0.495,
+        "life": 1.6,
+        "signatureCd": 0.495
+      },
+      "candidateNativeTiming": {
+        "cd": 0.495,
+        "life": 1.6,
+        "signatureCd": 0.495
+      }
+    },
+    {
+      "key": "sucker-punch-lv1",
+      "baselineDamage": 333.8999999999999,
+      "candidateDamage": 363.95100000000025,
+      "deltaPct": 9.000000000000101,
+      "baselineCasts": 15,
+      "candidateCasts": 15,
+      "baselineNativeTiming": {
+        "cd": 0.66,
+        "life": 1.6,
+        "signatureCd": 0.66
+      },
+      "candidateNativeTiming": {
+        "cd": 0.66,
+        "life": 1.6,
+        "signatureCd": 0.66
+      }
+    },
+    {
+      "key": "sucker-punch-max",
+      "baselineDamage": 2712.0693600000027,
+      "candidateDamage": 2969.71594920001,
+      "deltaPct": 9.500000000000263,
+      "baselineCasts": 20,
+      "candidateCasts": 20,
+      "baselineNativeTiming": {
+        "cd": 0.495,
+        "life": 1.6,
+        "signatureCd": 0.495
+      },
+      "candidateNativeTiming": {
+        "cd": 0.495,
+        "life": 1.6,
+        "signatureCd": 0.495
+      }
+    },
+    {
+      "key": "swords-dance-lv1",
+      "baselineDamage": 0,
+      "candidateDamage": 0,
+      "deltaPct": 0.0,
+      "baselineCasts": 12,
+      "candidateCasts": 12,
+      "baselineNativeTiming": {
+        "cd": 0.85,
+        "dur": 7,
+        "signatureCd": 0.85
+      },
+      "candidateNativeTiming": {
+        "cd": 0.85,
+        "dur": 7,
+        "signatureCd": 0.85
+      }
+    },
+    {
+      "key": "swords-dance-max",
+      "baselineDamage": 0,
+      "candidateDamage": 0,
+      "deltaPct": 0.0,
+      "baselineCasts": 12,
+      "candidateCasts": 12,
+      "baselineNativeTiming": {
+        "cd": 0.85,
+        "dur": 10.5,
+        "signatureCd": 0.85
+      },
+      "candidateNativeTiming": {
+        "cd": 0.85,
+        "dur": 10.5,
+        "signatureCd": 0.85
+      }
+    },
+    {
+      "key": "tackle--evo-max",
+      "baselineDamage": 4548.600000000004,
+      "candidateDamage": 4548.600000000004,
+      "deltaPct": 0.0,
+      "baselineCasts": 27,
+      "candidateCasts": 27,
+      "baselineNativeTiming": {
+        "cd": 0.375,
+        "signatureCd": 0.375
+      },
+      "candidateNativeTiming": {
+        "cd": 0.375,
+        "signatureCd": 0.375
+      }
+    },
+    {
+      "key": "tackle-lv1",
+      "baselineDamage": 714.4000000000003,
+      "candidateDamage": 714.4000000000003,
+      "deltaPct": 0.0,
+      "baselineCasts": 20,
+      "candidateCasts": 20,
+      "baselineNativeTiming": {
+        "cd": 0.5,
+        "signatureCd": 0.5
+      },
+      "candidateNativeTiming": {
+        "cd": 0.5,
+        "signatureCd": 0.5
+      }
+    },
+    {
+      "key": "tackle-max",
+      "baselineDamage": 2202.480000000002,
+      "candidateDamage": 2202.480000000002,
+      "deltaPct": 0.0,
+      "baselineCasts": 27,
+      "candidateCasts": 27,
+      "baselineNativeTiming": {
+        "cd": 0.375,
+        "signatureCd": 0.375
+      },
+      "candidateNativeTiming": {
+        "cd": 0.375,
+        "signatureCd": 0.375
+      }
+    },
+    {
+      "key": "tailwind--evo-max",
+      "baselineDamage": 396,
+      "candidateDamage": 396,
+      "deltaPct": 0.0,
+      "baselineCasts": 3,
+      "candidateCasts": 3,
+      "baselineNativeTiming": {
+        "cd": 3.645,
+        "signatureCd": 3.645
+      },
+      "candidateNativeTiming": {
+        "cd": 3.645,
+        "signatureCd": 3.645
+      }
+    },
+    {
+      "key": "tailwind-lv1",
+      "baselineDamage": 240,
+      "candidateDamage": 240,
+      "deltaPct": 0.0,
+      "baselineCasts": 3,
+      "candidateCasts": 3,
+      "baselineNativeTiming": {
+        "cd": 4.5,
+        "signatureCd": 4.5
+      },
+      "candidateNativeTiming": {
+        "cd": 4.5,
+        "signatureCd": 4.5
+      }
+    },
+    {
+      "key": "tailwind-max",
+      "baselineDamage": 352,
+      "candidateDamage": 352,
+      "deltaPct": 0.0,
+      "baselineCasts": 3,
+      "candidateCasts": 3,
+      "baselineNativeTiming": {
+        "cd": 3.645,
+        "signatureCd": 3.645
+      },
+      "candidateNativeTiming": {
+        "cd": 3.645,
+        "signatureCd": 3.645
+      }
+    },
+    {
+      "key": "thunder-shock--evo-max",
+      "baselineDamage": 5530.590000000004,
+      "candidateDamage": 5530.590000000004,
+      "deltaPct": 0.0,
+      "baselineCasts": 32,
+      "candidateCasts": 32,
+      "baselineNativeTiming": {
+        "cd": 0.30000000000000004,
+        "life": 1.1,
+        "signatureCd": 0.30000000000000004
+      },
+      "candidateNativeTiming": {
+        "cd": 0.30000000000000004,
+        "life": 1.1,
+        "signatureCd": 0.30000000000000004
+      }
+    },
+    {
+      "key": "thunder-shock-lv1",
+      "baselineDamage": 312,
+      "candidateDamage": 312,
+      "deltaPct": 0.0,
+      "baselineCasts": 24,
+      "candidateCasts": 24,
+      "baselineNativeTiming": {
+        "cd": 0.4,
+        "life": 1.1,
+        "signatureCd": 0.4
+      },
+      "candidateNativeTiming": {
+        "cd": 0.4,
+        "life": 1.1,
+        "signatureCd": 0.4
+      }
+    },
+    {
+      "key": "thunder-shock-max",
+      "baselineDamage": 1903.8499999999967,
+      "candidateDamage": 1903.8499999999967,
+      "deltaPct": 0.0,
+      "baselineCasts": 32,
+      "candidateCasts": 32,
+      "baselineNativeTiming": {
+        "cd": 0.30000000000000004,
+        "life": 1.1,
+        "signatureCd": 0.30000000000000004
+      },
+      "candidateNativeTiming": {
+        "cd": 0.30000000000000004,
+        "life": 1.1,
+        "signatureCd": 0.30000000000000004
+      }
+    },
+    {
+      "key": "thunder-wave--evo-max",
+      "baselineDamage": 3728.152063999996,
+      "candidateDamage": 3753.5136426666522,
+      "deltaPct": 0.680272108843264,
+      "baselineCasts": 8,
+      "candidateCasts": 8,
+      "baselineNativeTiming": {
+        "cd": 1.275,
+        "signatureCd": 1.275
+      },
+      "candidateNativeTiming": {
+        "cd": 1.275,
+        "signatureCd": 1.275
+      }
+    },
+    {
+      "key": "thunder-wave-lv1",
+      "baselineDamage": 874,
+      "candidateDamage": 881.6666666666654,
+      "deltaPct": 0.8771929824559929,
+      "baselineCasts": 6,
+      "candidateCasts": 6,
+      "baselineNativeTiming": {
+        "cd": 1.7,
+        "signatureCd": 1.7
+      },
+      "candidateNativeTiming": {
+        "cd": 1.7,
+        "signatureCd": 1.7
+      }
+    },
+    {
+      "key": "thunder-wave-max",
+      "baselineDamage": 2550.092799999996,
+      "candidateDamage": 2550.092799999996,
+      "deltaPct": 0.0,
+      "baselineCasts": 8,
+      "candidateCasts": 8,
+      "baselineNativeTiming": {
+        "cd": 1.275,
+        "signatureCd": 1.275
+      },
+      "candidateNativeTiming": {
+        "cd": 1.275,
+        "signatureCd": 1.275
+      }
+    },
+    {
+      "key": "thunderbolt--evo-max",
+      "baselineDamage": 3932.991431709375,
+      "candidateDamage": 3932.991431709375,
+      "deltaPct": 0.0,
+      "baselineCasts": 14,
+      "candidateCasts": 14,
+      "baselineNativeTiming": {
+        "cd": 0.7124999999999999,
+        "signatureCd": 0.7124999999999999
+      },
+      "candidateNativeTiming": {
+        "cd": 0.7124999999999999,
+        "signatureCd": 0.7124999999999999
+      }
+    },
+    {
+      "key": "thunderbolt-lv1",
+      "baselineDamage": 736.110375,
+      "candidateDamage": 736.110375,
+      "deltaPct": 0.0,
+      "baselineCasts": 11,
+      "candidateCasts": 11,
+      "baselineNativeTiming": {
+        "cd": 0.95,
+        "signatureCd": 0.95
+      },
+      "candidateNativeTiming": {
+        "cd": 0.95,
+        "signatureCd": 0.95
+      }
+    },
+    {
+      "key": "thunderbolt-max",
+      "baselineDamage": 2272.356087684375,
+      "candidateDamage": 2272.356087684375,
+      "deltaPct": 0.0,
+      "baselineCasts": 14,
+      "candidateCasts": 14,
+      "baselineNativeTiming": {
+        "cd": 0.7124999999999999,
+        "signatureCd": 0.7124999999999999
+      },
+      "candidateNativeTiming": {
+        "cd": 0.7124999999999999,
+        "signatureCd": 0.7124999999999999
+      }
+    },
+    {
+      "key": "toxic--evo-max",
+      "baselineDamage": 3221.46720000001,
+      "candidateDamage": 3221.46720000001,
+      "deltaPct": 0.0,
+      "baselineCasts": 32,
+      "candidateCasts": 32,
+      "baselineNativeTiming": {
+        "cd": 0.3,
+        "dur": 5.459999999999999,
+        "signatureCd": 0.3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.3,
+        "dur": 5.459999999999999,
+        "signatureCd": 0.3
+      }
+    },
+    {
+      "key": "toxic-lv1",
+      "baselineDamage": 292.56000000000034,
+      "candidateDamage": 292.56000000000034,
+      "deltaPct": 0.0,
+      "baselineCasts": 32,
+      "candidateCasts": 32,
+      "baselineNativeTiming": {
+        "cd": 0.3,
+        "dur": 3,
+        "signatureCd": 0.3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.3,
+        "dur": 3,
+        "signatureCd": 0.3
+      }
+    },
+    {
+      "key": "toxic-max",
+      "baselineDamage": 1642.7879999999996,
+      "candidateDamage": 1642.7879999999996,
+      "deltaPct": 0.0,
+      "baselineCasts": 32,
+      "candidateCasts": 32,
+      "baselineNativeTiming": {
+        "cd": 0.3,
+        "dur": 4.199999999999999,
+        "signatureCd": 0.3
+      },
+      "candidateNativeTiming": {
+        "cd": 0.3,
+        "dur": 4.199999999999999,
+        "signatureCd": 0.3
+      }
+    },
+    {
+      "key": "toxic-spikes--evo-max",
+      "baselineDamage": 9790.901999999993,
+      "candidateDamage": 9790.901999999993,
+      "deltaPct": 0.0,
+      "baselineCasts": 12,
+      "candidateCasts": 12,
+      "baselineNativeTiming": {
+        "cd": 0.8250000000000001,
+        "dur": 8,
+        "signatureCd": 0.8250000000000001
+      },
+      "candidateNativeTiming": {
+        "cd": 0.8250000000000001,
+        "dur": 8,
+        "signatureCd": 0.8250000000000001
+      }
+    },
+    {
+      "key": "toxic-spikes-lv1",
+      "baselineDamage": 862.8399999999996,
+      "candidateDamage": 862.8399999999996,
+      "deltaPct": 0.0,
+      "baselineCasts": 10,
+      "candidateCasts": 10,
+      "baselineNativeTiming": {
+        "cd": 1.1,
+        "dur": 8,
+        "signatureCd": 1.1
+      },
+      "candidateNativeTiming": {
+        "cd": 1.1,
+        "dur": 8,
+        "signatureCd": 1.1
+      }
+    },
+    {
+      "key": "toxic-spikes-max",
+      "baselineDamage": 3655.4099999999808,
+      "candidateDamage": 3655.4099999999808,
+      "deltaPct": 0.0,
+      "baselineCasts": 12,
+      "candidateCasts": 12,
+      "baselineNativeTiming": {
+        "cd": 0.8250000000000001,
+        "dur": 8,
+        "signatureCd": 0.8250000000000001
+      },
+      "candidateNativeTiming": {
+        "cd": 0.8250000000000001,
+        "dur": 8,
+        "signatureCd": 0.8250000000000001
+      }
+    },
+    {
+      "key": "u-turn--evo-max",
+      "baselineDamage": 0,
+      "candidateDamage": 0,
+      "deltaPct": 0.0,
+      "baselineCasts": null,
+      "candidateCasts": 1,
+      "baselineNativeTiming": {
+        "cd": 0.396,
+        "signatureCd": 0.396
+      },
+      "candidateNativeTiming": {
+        "cd": 0.396,
+        "signatureCd": 0.396
+      }
+    },
+    {
+      "key": "u-turn-lv1",
+      "baselineDamage": 0,
+      "candidateDamage": 0,
+      "deltaPct": 0.0,
+      "baselineCasts": null,
+      "candidateCasts": 1,
+      "baselineNativeTiming": {
+        "cd": 0.66,
+        "signatureCd": 0.66
+      },
+      "candidateNativeTiming": {
+        "cd": 0.66,
+        "signatureCd": 0.66
+      }
+    },
+    {
+      "key": "u-turn-max",
+      "baselineDamage": 0,
+      "candidateDamage": 0,
+      "deltaPct": 0.0,
+      "baselineCasts": null,
+      "candidateCasts": 1,
+      "baselineNativeTiming": {
+        "cd": 0.495,
+        "signatureCd": 0.495
+      },
+      "candidateNativeTiming": {
+        "cd": 0.495,
+        "signatureCd": 0.495
+      }
+    },
+    {
+      "key": "vacuum-wave--evo-max",
+      "baselineDamage": 2114.7485183999997,
+      "candidateDamage": 2114.7485183999997,
+      "deltaPct": 0.0,
+      "baselineCasts": 5,
+      "candidateCasts": 5,
+      "baselineNativeTiming": {
+        "cd": 0.8855,
+        "signatureCd": 0.8855
+      },
+      "candidateNativeTiming": {
+        "cd": 0.8855,
+        "signatureCd": 0.8855
+      }
+    },
+    {
+      "key": "vacuum-wave-lv1",
+      "baselineDamage": 722.304,
+      "candidateDamage": 722.304,
+      "deltaPct": 0.0,
+      "baselineCasts": 7,
+      "candidateCasts": 7,
+      "baselineNativeTiming": {
+        "cd": 1.15,
+        "signatureCd": 1.15
+      },
+      "candidateNativeTiming": {
+        "cd": 1.15,
+        "signatureCd": 1.15
+      }
+    },
+    {
+      "key": "vacuum-wave-max",
+      "baselineDamage": 1240.1303039999993,
+      "candidateDamage": 1240.1303039999993,
+      "deltaPct": 0.0,
+      "baselineCasts": 7,
+      "candidateCasts": 7,
+      "baselineNativeTiming": {
+        "cd": 0.8855,
+        "signatureCd": 0.8855
+      },
+      "candidateNativeTiming": {
+        "cd": 0.8855,
+        "signatureCd": 0.8855
+      }
+    },
+    {
+      "key": "venoshock--evo-max",
+      "baselineDamage": 372,
+      "candidateDamage": 372,
+      "deltaPct": 0.0,
+      "baselineCasts": 6,
+      "candidateCasts": 6,
+      "baselineNativeTiming": {
+        "cd": 1.9440000000000002,
+        "signatureCd": 1.9440000000000002
+      },
+      "candidateNativeTiming": {
+        "cd": 1.9440000000000002,
+        "signatureCd": 1.9440000000000002
+      }
+    },
+    {
+      "key": "venoshock-lv1",
+      "baselineDamage": 200,
+      "candidateDamage": 200,
+      "deltaPct": 0.0,
+      "baselineCasts": 5,
+      "candidateCasts": 5,
+      "baselineNativeTiming": {
+        "cd": 2.4,
+        "signatureCd": 2.4
+      },
+      "candidateNativeTiming": {
+        "cd": 2.4,
+        "signatureCd": 2.4
+      }
+    },
+    {
+      "key": "venoshock-max",
+      "baselineDamage": 372,
+      "candidateDamage": 372,
+      "deltaPct": 0.0,
+      "baselineCasts": 6,
+      "candidateCasts": 6,
+      "baselineNativeTiming": {
+        "cd": 1.9440000000000002,
+        "signatureCd": 1.9440000000000002
+      },
+      "candidateNativeTiming": {
+        "cd": 1.9440000000000002,
+        "signatureCd": 1.9440000000000002
+      }
+    },
+    {
+      "key": "vine-whip--evo-max",
+      "baselineDamage": 11089.486799999964,
+      "candidateDamage": 11089.486799999964,
+      "deltaPct": 0.0,
+      "baselineCasts": 22,
+      "candidateCasts": 22,
+      "baselineNativeTiming": {
+        "cd": 0.46499999999999997,
+        "signatureCd": 0.46499999999999997
+      },
+      "candidateNativeTiming": {
+        "cd": 0.46499999999999997,
+        "signatureCd": 0.46499999999999997
+      }
+    },
+    {
+      "key": "vine-whip-lv1",
+      "baselineDamage": 584.0599999999997,
+      "candidateDamage": 584.0599999999997,
+      "deltaPct": 0.0,
+      "baselineCasts": 16,
+      "candidateCasts": 16,
+      "baselineNativeTiming": {
+        "cd": 0.62,
+        "signatureCd": 0.62
+      },
+      "candidateNativeTiming": {
+        "cd": 0.62,
+        "signatureCd": 0.62
+      }
+    },
+    {
+      "key": "vine-whip-max",
+      "baselineDamage": 4948.397999999994,
+      "candidateDamage": 4948.397999999994,
+      "deltaPct": 0.0,
+      "baselineCasts": 22,
+      "candidateCasts": 22,
+      "baselineNativeTiming": {
+        "cd": 0.46499999999999997,
+        "signatureCd": 0.46499999999999997
+      },
+      "candidateNativeTiming": {
+        "cd": 0.46499999999999997,
+        "signatureCd": 0.46499999999999997
+      }
+    },
+    {
+      "key": "water-gun--evo-max",
+      "baselineDamage": 5706.451800000001,
+      "candidateDamage": 5703.229636363615,
+      "deltaPct": -0.05646527385696362,
+      "baselineCasts": 30,
+      "candidateCasts": 30,
+      "baselineNativeTiming": {
+        "cd": 0.33,
+        "life": 1.5,
+        "signatureCd": 0.33
+      },
+      "candidateNativeTiming": {
+        "cd": 0.33,
+        "life": 1.5,
+        "signatureCd": 0.33
+      }
+    },
+    {
+      "key": "water-gun-lv1",
+      "baselineDamage": 312.34000000000003,
+      "candidateDamage": 312.33999999999986,
+      "deltaPct": -5.459763609605687e-14,
+      "baselineCasts": 23,
+      "candidateCasts": 23,
+      "baselineNativeTiming": {
+        "cd": 0.44,
+        "life": 1.5,
+        "signatureCd": 0.44
+      },
+      "candidateNativeTiming": {
+        "cd": 0.44,
+        "life": 1.5,
+        "signatureCd": 0.44
+      }
+    },
+    {
+      "key": "water-gun-max",
+      "baselineDamage": 1910.0270000000019,
+      "candidateDamage": 1940.9700000000068,
+      "deltaPct": 1.6200294550812608,
+      "baselineCasts": 30,
+      "candidateCasts": 30,
+      "baselineNativeTiming": {
+        "cd": 0.33,
+        "life": 1.5,
+        "signatureCd": 0.33
+      },
+      "candidateNativeTiming": {
+        "cd": 0.33,
+        "life": 1.5,
+        "signatureCd": 0.33
+      }
+    },
+    {
+      "key": "whirlpool--evo-max",
+      "baselineDamage": 8754.72028704003,
+      "candidateDamage": 8754.72028704003,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 2.6,
+        "dur": 3.77,
+        "signatureCd": 2.6
+      },
+      "candidateNativeTiming": {
+        "cd": 2.6,
+        "dur": 3.77,
+        "signatureCd": 2.6
+      }
+    },
+    {
+      "key": "whirlpool-lv1",
+      "baselineDamage": 950.5999999999983,
+      "candidateDamage": 950.5999999999983,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 2.6,
+        "dur": 2.6,
+        "signatureCd": 2.6
+      },
+      "candidateNativeTiming": {
+        "cd": 2.6,
+        "dur": 2.6,
+        "signatureCd": 2.6
+      }
+    },
+    {
+      "key": "whirlpool-max",
+      "baselineDamage": 2818.930967999987,
+      "candidateDamage": 2818.930967999987,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 2.6,
+        "dur": 3.77,
+        "signatureCd": 2.6
+      },
+      "candidateNativeTiming": {
+        "cd": 2.6,
+        "dur": 3.77,
+        "signatureCd": 2.6
+      }
+    },
+    {
+      "key": "whirlwind--evo-max",
+      "baselineDamage": 1190.89152,
+      "candidateDamage": 1190.89152,
+      "deltaPct": 0.0,
+      "baselineCasts": 4,
+      "candidateCasts": 4,
+      "baselineNativeTiming": {
+        "cd": 0.9625,
+        "signatureCd": 0.9625
+      },
+      "candidateNativeTiming": {
+        "cd": 0.9625,
+        "signatureCd": 0.9625
+      }
+    },
+    {
+      "key": "whirlwind-lv1",
+      "baselineDamage": 374.4000000000001,
+      "candidateDamage": 374.4000000000001,
+      "deltaPct": 0.0,
+      "baselineCasts": 6,
+      "candidateCasts": 6,
+      "baselineNativeTiming": {
+        "cd": 1.25,
+        "signatureCd": 1.25
+      },
+      "candidateNativeTiming": {
+        "cd": 1.25,
+        "signatureCd": 1.25
+      }
+    },
+    {
+      "key": "whirlwind-max",
+      "baselineDamage": 785.6576,
+      "candidateDamage": 785.6576,
+      "deltaPct": 0.0,
+      "baselineCasts": 6,
+      "candidateCasts": 6,
+      "baselineNativeTiming": {
+        "cd": 0.9625,
+        "signatureCd": 0.9625
+      },
+      "candidateNativeTiming": {
+        "cd": 0.9625,
+        "signatureCd": 0.9625
+      }
+    },
+    {
+      "key": "will-o-wisp--evo-max",
+      "baselineDamage": 3153.6539999999977,
+      "candidateDamage": 3153.6539999999977,
+      "deltaPct": 0.0,
+      "baselineCasts": 3,
+      "candidateCasts": 3,
+      "baselineNativeTiming": {
+        "cd": 3.5,
+        "dur": 9,
+        "rate": 0.32560000000000006,
+        "signatureCd": 3.5
+      },
+      "candidateNativeTiming": {
+        "cd": 3.5,
+        "dur": 9,
+        "rate": 0.32560000000000006,
+        "signatureCd": 3.5
+      }
+    },
+    {
+      "key": "will-o-wisp-lv1",
+      "baselineDamage": 262.6499999999999,
+      "candidateDamage": 262.6499999999999,
+      "deltaPct": 0.0,
+      "baselineCasts": 3,
+      "candidateCasts": 3,
+      "baselineNativeTiming": {
+        "cd": 3.5,
+        "dur": 6,
+        "rate": 0.55,
+        "signatureCd": 3.5
+      },
+      "candidateNativeTiming": {
+        "cd": 3.5,
+        "dur": 6,
+        "rate": 0.55,
+        "signatureCd": 3.5
+      }
+    },
+    {
+      "key": "will-o-wisp-max",
+      "baselineDamage": 1265.3550000000002,
+      "candidateDamage": 1265.3550000000002,
+      "deltaPct": 0.0,
+      "baselineCasts": 3,
+      "candidateCasts": 3,
+      "baselineNativeTiming": {
+        "cd": 3.5,
+        "dur": 9,
+        "rate": 0.40700000000000003,
+        "signatureCd": 3.5
+      },
+      "candidateNativeTiming": {
+        "cd": 3.5,
+        "dur": 9,
+        "rate": 0.40700000000000003,
+        "signatureCd": 3.5
+      }
+    },
+    {
+      "key": "wing-attack--evo-max",
+      "baselineDamage": 9346.974000000007,
+      "candidateDamage": 9346.974000000007,
+      "deltaPct": 0.0,
+      "baselineCasts": 24,
+      "candidateCasts": 24,
+      "baselineNativeTiming": {
+        "cd": 0.41250000000000003,
+        "signatureCd": 0.41250000000000003
+      },
+      "candidateNativeTiming": {
+        "cd": 0.41250000000000003,
+        "signatureCd": 0.41250000000000003
+      }
+    },
+    {
+      "key": "wing-attack-lv1",
+      "baselineDamage": 1215.5,
+      "candidateDamage": 1215.5,
+      "deltaPct": 0.0,
+      "baselineCasts": 18,
+      "candidateCasts": 18,
+      "baselineNativeTiming": {
+        "cd": 0.55,
+        "signatureCd": 0.55
+      },
+      "candidateNativeTiming": {
+        "cd": 0.55,
+        "signatureCd": 0.55
+      }
+    },
+    {
+      "key": "wing-attack-max",
+      "baselineDamage": 4223.309999999995,
+      "candidateDamage": 4223.309999999995,
+      "deltaPct": 0.0,
+      "baselineCasts": 24,
+      "candidateCasts": 24,
+      "baselineNativeTiming": {
+        "cd": 0.41250000000000003,
+        "signatureCd": 0.41250000000000003
+      },
+      "candidateNativeTiming": {
+        "cd": 0.41250000000000003,
+        "signatureCd": 0.41250000000000003
+      }
+    }
+  ]
+}

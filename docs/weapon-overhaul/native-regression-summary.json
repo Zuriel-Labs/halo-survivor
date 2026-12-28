@@ -1,0 +1,118 @@
+{
+  "runtimeSource": "461c5f8f05d61a2a65ca4a41d9e57256268dee98",
+  "runtimeTree": "24fd59c291772992240102a7f6e2229219ae44ee",
+  "appVersion": "0.3.27-alpha",
+  "scope": "Isolated actual source entry point; no real player save or live deployment.",
+  "tests": [
+    {
+      "name": "halo-weapon-mechanics",
+      "pass": true,
+      "cases": 14
+    },
+    {
+      "name": "halo-arsenal",
+      "pass": true,
+      "locales": 12,
+      "base": 114,
+      "refits": 109,
+      "rawSignatures": 39
+    },
+    {
+      "name": "halo-weapon-manual",
+      "pass": true,
+      "base": 114,
+      "upgrades": 456,
+      "refits": 109,
+      "rawSignatures": 39,
+      "passives": 65
+    },
+    {
+      "name": "halo-weapon-identity-browser",
+      "pass": true,
+      "profiles": 3,
+      "stableSlottedForms": 258,
+      "actualChangedRoleFacts": 15,
+      "hostileRasterHashesUnchanged": true
+    },
+    {
+      "name": "halo-pulse-carbine-browser",
+      "pass": true,
+      "profiles": 2
+    },
+    {
+      "name": "halo-hardlight-blade-browser",
+      "pass": true,
+      "profiles": 2,
+      "note": "Intermittent old fixture allowed live auto-cast projectile during awaited decode; test-only clear before synchronous native two-blade sample, all original trajectory/spin/images assertions preserved."
+    },
+    {
+      "name": "halo-healing-vfx-browser",
+      "pass": true
+    },
+    {
+      "name": "halo-ravager-carpet-browser",
+      "pass": true
+    },
+    {
+      "name": "halo-weapon-card-browser",
+      "pass": true,
+      "note": "Updated obsolete no-projectile Skewer assertion to actual approved physical spike, range, same-direction kill continuation and projectile speed/lifetime; legacy level-up/recovery checks retained."
+    },
+    {
+      "name": "halo-weapon-descriptions-browser",
+      "pass": true,
+      "locales": 12
+    },
+    {
+      "name": "halo-terrain-browser",
+      "pass": true
+    },
+    {
+      "name": "halo-native-coop-browser",
+      "pass": true,
+      "note": "Actual isolated localhost backend and independent authenticated browser contexts, pinned ws8.23.4 verified existing identical lock; first isolated launch lacked dependency. Successful retry includes distinct-account rejection/recovery, create/join/ready/commit, actual shared run with keyboard/touch and enemy replication, reconnect, distinct account save/Cryo and no cross-account change."
+    },
+    {
+      "name": "native 407-case 10-second role budget",
+      "pass": true,
+      "cases": 407,
+      "maxAbsoluteVariancePct": 14.666666666666526,
+      "bothZero": 27
+    },
+    {
+      "name": "native manual dash parity",
+      "pass": true,
+      "cases": 12,
+      "exactDamageAndCastCounts": true
+    },
+    {
+      "name": "native transformed passive progress",
+      "pass": true,
+      "cases": 5
+    },
+    {
+      "name": "native SoloRunCodec encode/gzip/decode/restore/replay",
+      "pass": true,
+      "cases": 9
+    },
+    {
+      "name": "native direct gear and conditional signature",
+      "pass": true,
+      "gear": 4,
+      "conditionalSignature": 1
+    },
+    {
+      "name": "native Atlas full media decode",
+      "pass": true,
+      "entries": 262,
+      "frames": 21059,
+      "minDistinctFrames": 67
+    },
+    {
+      "name": "native Atlas viewer",
+      "pass": true,
+      "profiles": 5,
+      "caseCount": 55
+    }
+  ]
+}
