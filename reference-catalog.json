@@ -3,7 +3,7 @@
   "categories": {
     "CD": {
       "name": "Command Deck",
-      "next": 316
+      "next": 335
     },
     "TFA": {
       "name": "Title & First-time Activation",
@@ -11,27 +11,27 @@
     },
     "BH": {
       "name": "Battlefield & HUD",
-      "next": 300
+      "next": 302
     },
     "SR": {
       "name": "Selections & Rewards",
-      "next": 374
+      "next": 517
     },
     "AAP": {
       "name": "Armory & Account Progression",
-      "next": 1858
+      "next": 2004
     },
     "RT": {
       "name": "Requisition Terminal",
-      "next": 461
+      "next": 483
     },
     "SIR": {
       "name": "Settings, Intel & Records",
-      "next": 1483
+      "next": 1595
     },
     "CO": {
       "name": "Co-op",
-      "next": 139
+      "next": 150
     }
   },
   "chapters": [
@@ -127,7 +127,12 @@
         "SR338",
         "SR127",
         "SR140",
-        "SR270"
+        "SR270",
+        "SR418",
+        "SR419",
+        "SR469",
+        "SR470",
+        "SR507"
       ]
     },
     {
@@ -906,7 +911,9 @@
         "BH050",
         "BH051",
         "BH052",
-        "BH053"
+        "BH053",
+        "BH300",
+        "BH301"
       ]
     },
     "BH054": {
@@ -1154,7 +1161,30 @@
         "SR088",
         "SR089",
         "SR090",
-        "SR091"
+        "SR091",
+        "SR374",
+        "SR375",
+        "SR376",
+        "SR377",
+        "SR378",
+        "SR379",
+        "SR380",
+        "SR381",
+        "SR382",
+        "SR383",
+        "SR384",
+        "SR385",
+        "SR386",
+        "SR387",
+        "SR388",
+        "SR389",
+        "SR390",
+        "SR391",
+        "SR392",
+        "SR393",
+        "SR394",
+        "SR395",
+        "SR396"
       ]
     },
     "SR092": {
@@ -1257,7 +1287,11 @@
         "SR136",
         "SR137",
         "SR138",
-        "SR139"
+        "SR139",
+        "SR513",
+        "SR514",
+        "SR515",
+        "SR516"
       ]
     },
     "SR140": {
@@ -2296,7 +2330,19 @@
         "AAP1435",
         "AAP1436",
         "AAP1437",
-        "AAP1438"
+        "AAP1438",
+        "AAP1858",
+        "AAP1859",
+        "AAP1860",
+        "AAP1861",
+        "AAP1862",
+        "AAP1863",
+        "AAP1864",
+        "AAP1865",
+        "AAP1866",
+        "AAP1867",
+        "AAP1868",
+        "AAP1869"
       ]
     },
     "AAP017": {
@@ -2326,7 +2372,26 @@
         "AAP212",
         "AAP213",
         "AAP214",
-        "AAP215"
+        "AAP215",
+        "AAP1870",
+        "AAP1871",
+        "AAP1872",
+        "AAP1873",
+        "AAP1874",
+        "AAP1875",
+        "AAP1876",
+        "AAP1877",
+        "AAP1878",
+        "AAP1879",
+        "AAP1880",
+        "AAP1881",
+        "AAP1882",
+        "AAP1883",
+        "AAP1884",
+        "AAP1885",
+        "AAP1886",
+        "AAP1887",
+        "AAP1888"
       ]
     },
     "AAP033": {
@@ -2428,7 +2493,16 @@
         "AAP069",
         "AAP070",
         "AAP071",
-        "AAP072"
+        "AAP072",
+        "AAP1889",
+        "AAP1890",
+        "AAP1891",
+        "AAP1892",
+        "AAP1893",
+        "AAP1894",
+        "AAP1895",
+        "AAP1896",
+        "AAP1897"
       ]
     },
     "AAP073": {
@@ -2479,7 +2553,24 @@
         "AAP369",
         "AAP370",
         "AAP371",
-        "AAP372"
+        "AAP372",
+        "AAP1898",
+        "AAP1899",
+        "AAP1900",
+        "AAP1901",
+        "AAP1902",
+        "AAP1903",
+        "AAP1904",
+        "AAP1905",
+        "AAP1906",
+        "AAP1907",
+        "AAP1908",
+        "AAP1909",
+        "AAP1910",
+        "AAP1911",
+        "AAP1912",
+        "AAP1913",
+        "AAP1914"
       ]
     },
     "AAP092": {
@@ -2502,7 +2593,16 @@
         "AAP101",
         "AAP102",
         "AAP103",
-        "AAP104"
+        "AAP104",
+        "AAP1915",
+        "AAP1916",
+        "AAP1917",
+        "AAP1918",
+        "AAP1919",
+        "AAP1920",
+        "AAP1921",
+        "AAP1922",
+        "AAP1923"
       ]
     },
     "AAP105": {
@@ -2728,7 +2828,28 @@
         "RT194",
         "RT195",
         "RT196",
-        "RT197"
+        "RT197",
+        "RT461",
+        "RT462",
+        "RT463",
+        "RT464",
+        "RT465",
+        "RT466",
+        "RT467",
+        "RT468",
+        "RT469",
+        "RT470",
+        "RT471",
+        "RT472",
+        "RT473",
+        "RT474",
+        "RT475",
+        "RT476",
+        "RT477",
+        "RT478",
+        "RT479",
+        "RT480",
+        "RT481"
       ]
     },
     "RT017": {
@@ -3576,7 +3697,31 @@
         "SIR418",
         "SIR419",
         "SIR420",
-        "SIR421"
+        "SIR421",
+        "SIR1483",
+        "SIR1484",
+        "SIR1485",
+        "SIR1486",
+        "SIR1487",
+        "SIR1488",
+        "SIR1489",
+        "SIR1490",
+        "SIR1491",
+        "SIR1492",
+        "SIR1493",
+        "SIR1494",
+        "SIR1495",
+        "SIR1496",
+        "SIR1497",
+        "SIR1498",
+        "SIR1499",
+        "SIR1500",
+        "SIR1501",
+        "SIR1502",
+        "SIR1503",
+        "SIR1504",
+        "SIR1505",
+        "SIR1506"
       ]
     },
     "SIR069": {
@@ -3670,7 +3815,8 @@
         "SIR496",
         "SIR497",
         "SIR498",
-        "SIR499"
+        "SIR499",
+        "SIR1507"
       ]
     },
     "SIR083": {
@@ -3686,7 +3832,32 @@
         "SIR085",
         "SIR086",
         "SIR087",
-        "SIR088"
+        "SIR088",
+        "SIR1508",
+        "SIR1509",
+        "SIR1510",
+        "SIR1511",
+        "SIR1512",
+        "SIR1513",
+        "SIR1514",
+        "SIR1515",
+        "SIR1516",
+        "SIR1517",
+        "SIR1518",
+        "SIR1519",
+        "SIR1520",
+        "SIR1521",
+        "SIR1522",
+        "SIR1523",
+        "SIR1524",
+        "SIR1525",
+        "SIR1526",
+        "SIR1527",
+        "SIR1528",
+        "SIR1529",
+        "SIR1530",
+        "SIR1531",
+        "SIR1532"
       ]
     },
     "SIR089": {
@@ -3752,7 +3923,19 @@
         "SIR538",
         "SIR539",
         "SIR540",
-        "SIR541"
+        "SIR541",
+        "SIR1533",
+        "SIR1534",
+        "SIR1535",
+        "SIR1536",
+        "SIR1537",
+        "SIR1538",
+        "SIR1539",
+        "SIR1540",
+        "SIR1541",
+        "SIR1542",
+        "SIR1543",
+        "SIR1544"
       ]
     },
     "SIR107": {
@@ -3841,7 +4024,21 @@
         "CD135",
         "CD136",
         "CD309",
-        "CD310"
+        "CD310",
+        "CD321",
+        "CD322",
+        "CD323",
+        "CD324",
+        "CD325",
+        "CD326",
+        "CD327",
+        "CD328",
+        "CD329",
+        "CD330",
+        "CD331",
+        "CD332",
+        "CD333",
+        "CD334"
       ]
     },
     "CD137": {
@@ -3956,7 +4153,8 @@
         "CD226",
         "CD227",
         "CD228",
-        "CD313"
+        "CD313",
+        "CD316"
       ]
     },
     "CD229": {
@@ -4013,7 +4211,11 @@
         "CD307",
         "CD312",
         "CD314",
-        "CD315"
+        "CD315",
+        "CD317",
+        "CD318",
+        "CD319",
+        "CD320"
       ]
     },
     "BH089": {
@@ -4092,7 +4294,18 @@
         "CO011",
         "CO012",
         "CO013",
-        "CO014"
+        "CO014",
+        "CO139",
+        "CO140",
+        "CO141",
+        "CO142",
+        "CO143",
+        "CO144",
+        "CO145",
+        "CO146",
+        "CO147",
+        "CO148",
+        "CO149"
       ]
     },
     "CO015": {
@@ -5930,7 +6143,8 @@
         "RT457",
         "RT458",
         "RT459",
-        "RT460"
+        "RT460",
+        "RT482"
       ]
     },
     "SIR167": {
@@ -6074,7 +6288,45 @@
         "AAP1718",
         "AAP1719",
         "AAP1720",
-        "AAP1721"
+        "AAP1721",
+        "AAP1924",
+        "AAP1925",
+        "AAP1926",
+        "AAP1927",
+        "AAP1928",
+        "AAP1929",
+        "AAP1930",
+        "AAP1931",
+        "AAP1932",
+        "AAP1933",
+        "AAP1934",
+        "AAP1935",
+        "AAP1936",
+        "AAP1937",
+        "AAP1938",
+        "AAP1939",
+        "AAP1940",
+        "AAP1941",
+        "AAP1942",
+        "AAP1943",
+        "AAP1944",
+        "AAP1945",
+        "AAP1946",
+        "AAP1947",
+        "AAP1948",
+        "AAP1949",
+        "AAP1950",
+        "AAP1951",
+        "AAP1952",
+        "AAP1953",
+        "AAP1954",
+        "AAP1955",
+        "AAP1956",
+        "AAP1957",
+        "AAP1958",
+        "AAP1959",
+        "AAP1960",
+        "AAP1961"
       ]
     },
     "AAP253": {
@@ -6129,7 +6381,24 @@
         "AAP1616",
         "AAP1617",
         "AAP1618",
-        "AAP1619"
+        "AAP1619",
+        "AAP1962",
+        "AAP1963",
+        "AAP1964",
+        "AAP1965",
+        "AAP1966",
+        "AAP1967",
+        "AAP1968",
+        "AAP1969",
+        "AAP1970",
+        "AAP1971",
+        "AAP1972",
+        "AAP1973",
+        "AAP1974",
+        "AAP1975",
+        "AAP1976",
+        "AAP1977",
+        "AAP1978"
       ]
     },
     "AAP272": {
@@ -6205,7 +6474,25 @@
         "AAP1712",
         "AAP1713",
         "AAP1714",
-        "AAP1715"
+        "AAP1715",
+        "AAP1979",
+        "AAP1980",
+        "AAP1981",
+        "AAP1982",
+        "AAP1983",
+        "AAP1984",
+        "AAP1985",
+        "AAP1986",
+        "AAP1987",
+        "AAP1988",
+        "AAP1989",
+        "AAP1990",
+        "AAP1991",
+        "AAP1992",
+        "AAP1993",
+        "AAP1994",
+        "AAP1995",
+        "AAP1996"
       ]
     },
     "AAP281": {
@@ -6253,7 +6540,14 @@
         "AAP1635",
         "AAP1636",
         "AAP1637",
-        "AAP1638"
+        "AAP1638",
+        "AAP1997",
+        "AAP1998",
+        "AAP1999",
+        "AAP2000",
+        "AAP2001",
+        "AAP2002",
+        "AAP2003"
       ]
     },
     "SIR193": {
@@ -6387,7 +6681,32 @@
         "SIR1459",
         "SIR1460",
         "SIR1461",
-        "SIR1462"
+        "SIR1462",
+        "SIR1545",
+        "SIR1546",
+        "SIR1547",
+        "SIR1548",
+        "SIR1549",
+        "SIR1550",
+        "SIR1551",
+        "SIR1552",
+        "SIR1553",
+        "SIR1554",
+        "SIR1555",
+        "SIR1556",
+        "SIR1557",
+        "SIR1558",
+        "SIR1559",
+        "SIR1560",
+        "SIR1561",
+        "SIR1562",
+        "SIR1563",
+        "SIR1564",
+        "SIR1565",
+        "SIR1566",
+        "SIR1567",
+        "SIR1568",
+        "SIR1569"
       ]
     },
     "SIR224": {
@@ -6462,7 +6781,25 @@
         "SIR1475",
         "SIR1476",
         "SIR1477",
-        "SIR1478"
+        "SIR1478",
+        "SIR1570",
+        "SIR1571",
+        "SIR1572",
+        "SIR1573",
+        "SIR1574",
+        "SIR1575",
+        "SIR1576",
+        "SIR1577",
+        "SIR1578",
+        "SIR1579",
+        "SIR1580",
+        "SIR1581",
+        "SIR1582",
+        "SIR1583",
+        "SIR1584",
+        "SIR1585",
+        "SIR1586",
+        "SIR1587"
       ]
     },
     "SIR238": {
@@ -6505,7 +6842,13 @@
         "SIR1479",
         "SIR1480",
         "SIR1481",
-        "SIR1482"
+        "SIR1482",
+        "SIR1588",
+        "SIR1589",
+        "SIR1590",
+        "SIR1591",
+        "SIR1592",
+        "SIR1593"
       ]
     },
     "SR263": {
@@ -7055,7 +7398,8 @@
         "SIR1426",
         "SIR1427",
         "SIR1428",
-        "SIR1450"
+        "SIR1450",
+        "SIR1594"
       ]
     },
     "SIR569": {
@@ -7298,7 +7642,28 @@
         "SR326",
         "SR327",
         "SR328",
-        "SR329"
+        "SR329",
+        "SR397",
+        "SR398",
+        "SR399",
+        "SR400",
+        "SR401",
+        "SR402",
+        "SR403",
+        "SR404",
+        "SR405",
+        "SR406",
+        "SR407",
+        "SR408",
+        "SR409",
+        "SR410",
+        "SR411",
+        "SR412",
+        "SR413",
+        "SR414",
+        "SR415",
+        "SR416",
+        "SR417"
       ]
     },
     "SR330": {
@@ -7617,6 +7982,146 @@
         "AAP1855",
         "AAP1856",
         "AAP1857"
+      ]
+    },
+    "SR418": {
+      "id": "SR418",
+      "category": "SR",
+      "chapter": "menus",
+      "name": "Bond · Choose second weapon",
+      "variant": "Full",
+      "indexLabel": "Bond · Second Weapon",
+      "references": [
+        "SR420",
+        "SR421",
+        "SR422",
+        "SR423",
+        "SR424",
+        "SR425",
+        "SR426",
+        "SR427",
+        "SR428",
+        "SR429",
+        "SR430",
+        "SR431",
+        "SR432",
+        "SR433",
+        "SR434",
+        "SR435",
+        "SR436",
+        "SR437",
+        "SR438",
+        "SR439",
+        "SR440",
+        "SR441",
+        "SR442",
+        "SR443",
+        "SR444",
+        "SR445"
+      ]
+    },
+    "SR419": {
+      "id": "SR419",
+      "category": "SR",
+      "chapter": "menus",
+      "name": "Bond · Choose second weapon",
+      "variant": "Mobile/Tablet",
+      "indexLabel": "Bond · Second Weapon Touch",
+      "references": [
+        "SR446",
+        "SR447",
+        "SR448",
+        "SR449",
+        "SR450",
+        "SR451",
+        "SR452",
+        "SR453",
+        "SR454",
+        "SR455",
+        "SR456",
+        "SR457",
+        "SR458",
+        "SR459",
+        "SR460",
+        "SR461",
+        "SR462",
+        "SR463",
+        "SR464",
+        "SR465",
+        "SR466",
+        "SR467",
+        "SR468"
+      ]
+    },
+    "SR469": {
+      "id": "SR469",
+      "category": "SR",
+      "chapter": "menus",
+      "name": "Bond · Add to linked weapons",
+      "variant": "Full",
+      "indexLabel": "Bond · Add Weapon",
+      "references": [
+        "SR471",
+        "SR472",
+        "SR473",
+        "SR474",
+        "SR475",
+        "SR476",
+        "SR477",
+        "SR478",
+        "SR479",
+        "SR480",
+        "SR481",
+        "SR482",
+        "SR483",
+        "SR484",
+        "SR485",
+        "SR486",
+        "SR487",
+        "SR488",
+        "SR489"
+      ]
+    },
+    "SR470": {
+      "id": "SR470",
+      "category": "SR",
+      "chapter": "menus",
+      "name": "Bond · Add to linked weapons",
+      "variant": "Mobile/Tablet",
+      "indexLabel": "Bond · Add Weapon Touch",
+      "references": [
+        "SR490",
+        "SR491",
+        "SR492",
+        "SR493",
+        "SR494",
+        "SR495",
+        "SR496",
+        "SR497",
+        "SR498",
+        "SR499",
+        "SR500",
+        "SR501",
+        "SR502",
+        "SR503",
+        "SR504",
+        "SR505",
+        "SR506"
+      ]
+    },
+    "SR507": {
+      "id": "SR507",
+      "category": "SR",
+      "chapter": "menus",
+      "name": "Rotate phone",
+      "variant": "Phone Portrait",
+      "indexLabel": "Rotate Phone",
+      "references": [
+        "SR508",
+        "SR509",
+        "SR510",
+        "SR511",
+        "SR512"
       ]
     }
   },
@@ -54144,6 +54649,3962 @@
       "title": "Back",
       "desc": "Actual native save comparison control or evidence line. Synthetic fixture values are examples, not owner data.",
       "aliases": []
+    },
+    "SR374": {
+      "id": "SR374",
+      "screen": "SR083",
+      "kind": "element",
+      "title": "First Weapon Description",
+      "desc": "First Weapon Description in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR375": {
+      "id": "SR375",
+      "screen": "SR083",
+      "kind": "element",
+      "title": "First Weapon Icon",
+      "desc": "First Weapon Icon in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR376": {
+      "id": "SR376",
+      "screen": "SR083",
+      "kind": "element",
+      "title": "First Weapon Choice Key",
+      "desc": "First Weapon Choice Key in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR377": {
+      "id": "SR377",
+      "screen": "SR083",
+      "kind": "element",
+      "title": "First Weapon Rank",
+      "desc": "First Weapon Rank in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR378": {
+      "id": "SR378",
+      "screen": "SR083",
+      "kind": "element",
+      "title": "Second Weapon Description",
+      "desc": "Second Weapon Description in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR379": {
+      "id": "SR379",
+      "screen": "SR083",
+      "kind": "element",
+      "title": "Second Weapon Icon",
+      "desc": "Second Weapon Icon in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR380": {
+      "id": "SR380",
+      "screen": "SR083",
+      "kind": "element",
+      "title": "Second Weapon Choice Key",
+      "desc": "Second Weapon Choice Key in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR381": {
+      "id": "SR381",
+      "screen": "SR083",
+      "kind": "element",
+      "title": "Second Weapon Name",
+      "desc": "Second Weapon Name in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR382": {
+      "id": "SR382",
+      "screen": "SR083",
+      "kind": "element",
+      "title": "Second Weapon Rank",
+      "desc": "Second Weapon Rank in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR383": {
+      "id": "SR383",
+      "screen": "SR083",
+      "kind": "element",
+      "title": "Third Weapon Description",
+      "desc": "Third Weapon Description in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR384": {
+      "id": "SR384",
+      "screen": "SR083",
+      "kind": "element",
+      "title": "Third Weapon Icon",
+      "desc": "Third Weapon Icon in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR385": {
+      "id": "SR385",
+      "screen": "SR083",
+      "kind": "element",
+      "title": "Third Weapon Choice Key",
+      "desc": "Third Weapon Choice Key in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR386": {
+      "id": "SR386",
+      "screen": "SR083",
+      "kind": "element",
+      "title": "Third Weapon Name",
+      "desc": "Third Weapon Name in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR387": {
+      "id": "SR387",
+      "screen": "SR083",
+      "kind": "element",
+      "title": "Third Weapon Rank",
+      "desc": "Third Weapon Rank in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR388": {
+      "id": "SR388",
+      "screen": "SR083",
+      "kind": "element",
+      "title": "Fourth Weapon Card",
+      "desc": "Fourth Weapon Card in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR389": {
+      "id": "SR389",
+      "screen": "SR083",
+      "kind": "element",
+      "title": "Fourth Weapon Description",
+      "desc": "Fourth Weapon Description in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR390": {
+      "id": "SR390",
+      "screen": "SR083",
+      "kind": "element",
+      "title": "Fourth Weapon Icon",
+      "desc": "Fourth Weapon Icon in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR391": {
+      "id": "SR391",
+      "screen": "SR083",
+      "kind": "element",
+      "title": "Fourth Weapon Choice Key",
+      "desc": "Fourth Weapon Choice Key in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR392": {
+      "id": "SR392",
+      "screen": "SR083",
+      "kind": "element",
+      "title": "Fourth Weapon Name",
+      "desc": "Fourth Weapon Name in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR393": {
+      "id": "SR393",
+      "screen": "SR083",
+      "kind": "element",
+      "title": "Fourth Weapon Rank",
+      "desc": "Fourth Weapon Rank in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR394": {
+      "id": "SR394",
+      "screen": "SR083",
+      "kind": "element",
+      "title": "Bond Decision Controls",
+      "desc": "Bond Decision Controls in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR395": {
+      "id": "SR395",
+      "screen": "SR083",
+      "kind": "element",
+      "title": "Weapon Choice Grid",
+      "desc": "Weapon Choice Grid in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR396": {
+      "id": "SR396",
+      "screen": "SR083",
+      "kind": "element",
+      "title": "Current Bond Step",
+      "desc": "Current Bond Step in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR397": {
+      "id": "SR397",
+      "screen": "SR323",
+      "kind": "element",
+      "title": "First Weapon Description",
+      "desc": "First Weapon Description in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR398": {
+      "id": "SR398",
+      "screen": "SR323",
+      "kind": "element",
+      "title": "First Weapon Icon",
+      "desc": "First Weapon Icon in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR399": {
+      "id": "SR399",
+      "screen": "SR323",
+      "kind": "element",
+      "title": "First Weapon Rank",
+      "desc": "First Weapon Rank in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR400": {
+      "id": "SR400",
+      "screen": "SR323",
+      "kind": "element",
+      "title": "Second Weapon Description",
+      "desc": "Second Weapon Description in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR401": {
+      "id": "SR401",
+      "screen": "SR323",
+      "kind": "element",
+      "title": "Second Weapon Icon",
+      "desc": "Second Weapon Icon in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR402": {
+      "id": "SR402",
+      "screen": "SR323",
+      "kind": "element",
+      "title": "Second Weapon Name",
+      "desc": "Second Weapon Name in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR403": {
+      "id": "SR403",
+      "screen": "SR323",
+      "kind": "element",
+      "title": "Second Weapon Rank",
+      "desc": "Second Weapon Rank in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR404": {
+      "id": "SR404",
+      "screen": "SR323",
+      "kind": "element",
+      "title": "Third Weapon Card",
+      "desc": "Third Weapon Card in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR405": {
+      "id": "SR405",
+      "screen": "SR323",
+      "kind": "element",
+      "title": "Third Weapon Description",
+      "desc": "Third Weapon Description in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR406": {
+      "id": "SR406",
+      "screen": "SR323",
+      "kind": "element",
+      "title": "Third Weapon Icon",
+      "desc": "Third Weapon Icon in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR407": {
+      "id": "SR407",
+      "screen": "SR323",
+      "kind": "element",
+      "title": "Third Weapon Name",
+      "desc": "Third Weapon Name in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR408": {
+      "id": "SR408",
+      "screen": "SR323",
+      "kind": "element",
+      "title": "Third Weapon Rank",
+      "desc": "Third Weapon Rank in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR409": {
+      "id": "SR409",
+      "screen": "SR323",
+      "kind": "element",
+      "title": "Fourth Weapon Card",
+      "desc": "Fourth Weapon Card in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR410": {
+      "id": "SR410",
+      "screen": "SR323",
+      "kind": "element",
+      "title": "Fourth Weapon Description",
+      "desc": "Fourth Weapon Description in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR411": {
+      "id": "SR411",
+      "screen": "SR323",
+      "kind": "element",
+      "title": "Fourth Weapon Icon",
+      "desc": "Fourth Weapon Icon in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR412": {
+      "id": "SR412",
+      "screen": "SR323",
+      "kind": "element",
+      "title": "Fourth Weapon Name",
+      "desc": "Fourth Weapon Name in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR413": {
+      "id": "SR413",
+      "screen": "SR323",
+      "kind": "element",
+      "title": "Fourth Weapon Rank",
+      "desc": "Fourth Weapon Rank in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR414": {
+      "id": "SR414",
+      "screen": "SR323",
+      "kind": "element",
+      "title": "Bond Decision Controls",
+      "desc": "Bond Decision Controls in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR415": {
+      "id": "SR415",
+      "screen": "SR323",
+      "kind": "element",
+      "title": "Weapon Choice Grid",
+      "desc": "Weapon Choice Grid in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR416": {
+      "id": "SR416",
+      "screen": "SR323",
+      "kind": "element",
+      "title": "Bond Instructions",
+      "desc": "Bond Instructions in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR417": {
+      "id": "SR417",
+      "screen": "SR323",
+      "kind": "element",
+      "title": "Current Bond Step",
+      "desc": "Current Bond Step in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR418": {
+      "id": "SR418",
+      "screen": "SR418",
+      "kind": "screen",
+      "title": "Whole screen",
+      "desc": "Bond · Choose second weapon",
+      "aliases": []
+    },
+    "SR419": {
+      "id": "SR419",
+      "screen": "SR419",
+      "kind": "screen",
+      "title": "Whole screen",
+      "desc": "Bond · Choose second weapon",
+      "aliases": []
+    },
+    "SR420": {
+      "id": "SR420",
+      "screen": "SR418",
+      "kind": "element",
+      "title": "Back",
+      "desc": "Back in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR421": {
+      "id": "SR421",
+      "screen": "SR418",
+      "kind": "element",
+      "title": "First Weapon Card",
+      "desc": "First Weapon Card in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR422": {
+      "id": "SR422",
+      "screen": "SR418",
+      "kind": "element",
+      "title": "First Weapon Description",
+      "desc": "First Weapon Description in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR423": {
+      "id": "SR423",
+      "screen": "SR418",
+      "kind": "element",
+      "title": "First Weapon Icon",
+      "desc": "First Weapon Icon in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR424": {
+      "id": "SR424",
+      "screen": "SR418",
+      "kind": "element",
+      "title": "First Weapon Choice Key",
+      "desc": "First Weapon Choice Key in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR425": {
+      "id": "SR425",
+      "screen": "SR418",
+      "kind": "element",
+      "title": "First Weapon Name",
+      "desc": "First Weapon Name in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR426": {
+      "id": "SR426",
+      "screen": "SR418",
+      "kind": "element",
+      "title": "First Weapon Rank",
+      "desc": "First Weapon Rank in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR427": {
+      "id": "SR427",
+      "screen": "SR418",
+      "kind": "element",
+      "title": "Second Weapon Card",
+      "desc": "Second Weapon Card in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR428": {
+      "id": "SR428",
+      "screen": "SR418",
+      "kind": "element",
+      "title": "Second Weapon Description",
+      "desc": "Second Weapon Description in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR429": {
+      "id": "SR429",
+      "screen": "SR418",
+      "kind": "element",
+      "title": "Second Weapon Icon",
+      "desc": "Second Weapon Icon in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR430": {
+      "id": "SR430",
+      "screen": "SR418",
+      "kind": "element",
+      "title": "Second Weapon Choice Key",
+      "desc": "Second Weapon Choice Key in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR431": {
+      "id": "SR431",
+      "screen": "SR418",
+      "kind": "element",
+      "title": "Second Weapon Name",
+      "desc": "Second Weapon Name in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR432": {
+      "id": "SR432",
+      "screen": "SR418",
+      "kind": "element",
+      "title": "Second Weapon Rank",
+      "desc": "Second Weapon Rank in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR433": {
+      "id": "SR433",
+      "screen": "SR418",
+      "kind": "element",
+      "title": "Third Weapon Card",
+      "desc": "Third Weapon Card in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR434": {
+      "id": "SR434",
+      "screen": "SR418",
+      "kind": "element",
+      "title": "Third Weapon Description",
+      "desc": "Third Weapon Description in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR435": {
+      "id": "SR435",
+      "screen": "SR418",
+      "kind": "element",
+      "title": "Third Weapon Icon",
+      "desc": "Third Weapon Icon in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR436": {
+      "id": "SR436",
+      "screen": "SR418",
+      "kind": "element",
+      "title": "Third Weapon Choice Key",
+      "desc": "Third Weapon Choice Key in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR437": {
+      "id": "SR437",
+      "screen": "SR418",
+      "kind": "element",
+      "title": "Third Weapon Name",
+      "desc": "Third Weapon Name in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR438": {
+      "id": "SR438",
+      "screen": "SR418",
+      "kind": "element",
+      "title": "Third Weapon Rank",
+      "desc": "Third Weapon Rank in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR439": {
+      "id": "SR439",
+      "screen": "SR418",
+      "kind": "element",
+      "title": "Bond Decision Controls",
+      "desc": "Bond Decision Controls in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR440": {
+      "id": "SR440",
+      "screen": "SR418",
+      "kind": "element",
+      "title": "Weapon Choice Grid",
+      "desc": "Weapon Choice Grid in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR441": {
+      "id": "SR441",
+      "screen": "SR418",
+      "kind": "element",
+      "title": "Bond Heading",
+      "desc": "Bond Heading in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR442": {
+      "id": "SR442",
+      "screen": "SR418",
+      "kind": "element",
+      "title": "Bond Instructions",
+      "desc": "Bond Instructions in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR443": {
+      "id": "SR443",
+      "screen": "SR418",
+      "kind": "element",
+      "title": "Current Bond Step",
+      "desc": "Current Bond Step in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR444": {
+      "id": "SR444",
+      "screen": "SR418",
+      "kind": "element",
+      "title": "Bond Panel",
+      "desc": "Bond Panel in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR445": {
+      "id": "SR445",
+      "screen": "SR418",
+      "kind": "element",
+      "title": "Not Now",
+      "desc": "Not Now in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR446": {
+      "id": "SR446",
+      "screen": "SR419",
+      "kind": "element",
+      "title": "Back",
+      "desc": "Back in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR447": {
+      "id": "SR447",
+      "screen": "SR419",
+      "kind": "element",
+      "title": "First Weapon Card",
+      "desc": "First Weapon Card in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR448": {
+      "id": "SR448",
+      "screen": "SR419",
+      "kind": "element",
+      "title": "First Weapon Description",
+      "desc": "First Weapon Description in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR449": {
+      "id": "SR449",
+      "screen": "SR419",
+      "kind": "element",
+      "title": "First Weapon Icon",
+      "desc": "First Weapon Icon in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR450": {
+      "id": "SR450",
+      "screen": "SR419",
+      "kind": "element",
+      "title": "First Weapon Name",
+      "desc": "First Weapon Name in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR451": {
+      "id": "SR451",
+      "screen": "SR419",
+      "kind": "element",
+      "title": "First Weapon Rank",
+      "desc": "First Weapon Rank in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR452": {
+      "id": "SR452",
+      "screen": "SR419",
+      "kind": "element",
+      "title": "Second Weapon Card",
+      "desc": "Second Weapon Card in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR453": {
+      "id": "SR453",
+      "screen": "SR419",
+      "kind": "element",
+      "title": "Second Weapon Description",
+      "desc": "Second Weapon Description in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR454": {
+      "id": "SR454",
+      "screen": "SR419",
+      "kind": "element",
+      "title": "Second Weapon Icon",
+      "desc": "Second Weapon Icon in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR455": {
+      "id": "SR455",
+      "screen": "SR419",
+      "kind": "element",
+      "title": "Second Weapon Name",
+      "desc": "Second Weapon Name in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR456": {
+      "id": "SR456",
+      "screen": "SR419",
+      "kind": "element",
+      "title": "Second Weapon Rank",
+      "desc": "Second Weapon Rank in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR457": {
+      "id": "SR457",
+      "screen": "SR419",
+      "kind": "element",
+      "title": "Third Weapon Card",
+      "desc": "Third Weapon Card in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR458": {
+      "id": "SR458",
+      "screen": "SR419",
+      "kind": "element",
+      "title": "Third Weapon Description",
+      "desc": "Third Weapon Description in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR459": {
+      "id": "SR459",
+      "screen": "SR419",
+      "kind": "element",
+      "title": "Third Weapon Icon",
+      "desc": "Third Weapon Icon in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR460": {
+      "id": "SR460",
+      "screen": "SR419",
+      "kind": "element",
+      "title": "Third Weapon Name",
+      "desc": "Third Weapon Name in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR461": {
+      "id": "SR461",
+      "screen": "SR419",
+      "kind": "element",
+      "title": "Third Weapon Rank",
+      "desc": "Third Weapon Rank in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR462": {
+      "id": "SR462",
+      "screen": "SR419",
+      "kind": "element",
+      "title": "Bond Decision Controls",
+      "desc": "Bond Decision Controls in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR463": {
+      "id": "SR463",
+      "screen": "SR419",
+      "kind": "element",
+      "title": "Weapon Choice Grid",
+      "desc": "Weapon Choice Grid in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR464": {
+      "id": "SR464",
+      "screen": "SR419",
+      "kind": "element",
+      "title": "Bond Heading",
+      "desc": "Bond Heading in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR465": {
+      "id": "SR465",
+      "screen": "SR419",
+      "kind": "element",
+      "title": "Bond Instructions",
+      "desc": "Bond Instructions in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR466": {
+      "id": "SR466",
+      "screen": "SR419",
+      "kind": "element",
+      "title": "Current Bond Step",
+      "desc": "Current Bond Step in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR467": {
+      "id": "SR467",
+      "screen": "SR419",
+      "kind": "element",
+      "title": "Bond Panel",
+      "desc": "Bond Panel in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR468": {
+      "id": "SR468",
+      "screen": "SR419",
+      "kind": "element",
+      "title": "Not Now",
+      "desc": "Not Now in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR469": {
+      "id": "SR469",
+      "screen": "SR469",
+      "kind": "screen",
+      "title": "Whole screen",
+      "desc": "Bond · Add to linked weapons",
+      "aliases": []
+    },
+    "SR470": {
+      "id": "SR470",
+      "screen": "SR470",
+      "kind": "screen",
+      "title": "Whole screen",
+      "desc": "Bond · Add to linked weapons",
+      "aliases": []
+    },
+    "SR471": {
+      "id": "SR471",
+      "screen": "SR469",
+      "kind": "element",
+      "title": "First Weapon Card",
+      "desc": "First Weapon Card in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR472": {
+      "id": "SR472",
+      "screen": "SR469",
+      "kind": "element",
+      "title": "First Weapon Description",
+      "desc": "First Weapon Description in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR473": {
+      "id": "SR473",
+      "screen": "SR469",
+      "kind": "element",
+      "title": "First Weapon Icon",
+      "desc": "First Weapon Icon in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR474": {
+      "id": "SR474",
+      "screen": "SR469",
+      "kind": "element",
+      "title": "First Weapon Choice Key",
+      "desc": "First Weapon Choice Key in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR475": {
+      "id": "SR475",
+      "screen": "SR469",
+      "kind": "element",
+      "title": "First Weapon Name",
+      "desc": "First Weapon Name in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR476": {
+      "id": "SR476",
+      "screen": "SR469",
+      "kind": "element",
+      "title": "First Weapon Rank",
+      "desc": "First Weapon Rank in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR477": {
+      "id": "SR477",
+      "screen": "SR469",
+      "kind": "element",
+      "title": "Second Weapon Card",
+      "desc": "Second Weapon Card in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR478": {
+      "id": "SR478",
+      "screen": "SR469",
+      "kind": "element",
+      "title": "Second Weapon Description",
+      "desc": "Second Weapon Description in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR479": {
+      "id": "SR479",
+      "screen": "SR469",
+      "kind": "element",
+      "title": "Second Weapon Icon",
+      "desc": "Second Weapon Icon in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR480": {
+      "id": "SR480",
+      "screen": "SR469",
+      "kind": "element",
+      "title": "Second Weapon Choice Key",
+      "desc": "Second Weapon Choice Key in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR481": {
+      "id": "SR481",
+      "screen": "SR469",
+      "kind": "element",
+      "title": "Second Weapon Name",
+      "desc": "Second Weapon Name in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR482": {
+      "id": "SR482",
+      "screen": "SR469",
+      "kind": "element",
+      "title": "Second Weapon Rank",
+      "desc": "Second Weapon Rank in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR483": {
+      "id": "SR483",
+      "screen": "SR469",
+      "kind": "element",
+      "title": "Bond Decision Controls",
+      "desc": "Bond Decision Controls in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR484": {
+      "id": "SR484",
+      "screen": "SR469",
+      "kind": "element",
+      "title": "Weapon Choice Grid",
+      "desc": "Weapon Choice Grid in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR485": {
+      "id": "SR485",
+      "screen": "SR469",
+      "kind": "element",
+      "title": "Bond Heading",
+      "desc": "Bond Heading in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR486": {
+      "id": "SR486",
+      "screen": "SR469",
+      "kind": "element",
+      "title": "Bond Instructions",
+      "desc": "Bond Instructions in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR487": {
+      "id": "SR487",
+      "screen": "SR469",
+      "kind": "element",
+      "title": "Current Bond Step",
+      "desc": "Current Bond Step in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR488": {
+      "id": "SR488",
+      "screen": "SR469",
+      "kind": "element",
+      "title": "Bond Panel",
+      "desc": "Bond Panel in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR489": {
+      "id": "SR489",
+      "screen": "SR469",
+      "kind": "element",
+      "title": "Not Now",
+      "desc": "Not Now in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR490": {
+      "id": "SR490",
+      "screen": "SR470",
+      "kind": "element",
+      "title": "First Weapon Card",
+      "desc": "First Weapon Card in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR491": {
+      "id": "SR491",
+      "screen": "SR470",
+      "kind": "element",
+      "title": "First Weapon Description",
+      "desc": "First Weapon Description in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR492": {
+      "id": "SR492",
+      "screen": "SR470",
+      "kind": "element",
+      "title": "First Weapon Icon",
+      "desc": "First Weapon Icon in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR493": {
+      "id": "SR493",
+      "screen": "SR470",
+      "kind": "element",
+      "title": "First Weapon Name",
+      "desc": "First Weapon Name in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR494": {
+      "id": "SR494",
+      "screen": "SR470",
+      "kind": "element",
+      "title": "First Weapon Rank",
+      "desc": "First Weapon Rank in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR495": {
+      "id": "SR495",
+      "screen": "SR470",
+      "kind": "element",
+      "title": "Second Weapon Card",
+      "desc": "Second Weapon Card in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR496": {
+      "id": "SR496",
+      "screen": "SR470",
+      "kind": "element",
+      "title": "Second Weapon Description",
+      "desc": "Second Weapon Description in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR497": {
+      "id": "SR497",
+      "screen": "SR470",
+      "kind": "element",
+      "title": "Second Weapon Icon",
+      "desc": "Second Weapon Icon in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR498": {
+      "id": "SR498",
+      "screen": "SR470",
+      "kind": "element",
+      "title": "Second Weapon Name",
+      "desc": "Second Weapon Name in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR499": {
+      "id": "SR499",
+      "screen": "SR470",
+      "kind": "element",
+      "title": "Second Weapon Rank",
+      "desc": "Second Weapon Rank in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR500": {
+      "id": "SR500",
+      "screen": "SR470",
+      "kind": "element",
+      "title": "Bond Decision Controls",
+      "desc": "Bond Decision Controls in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR501": {
+      "id": "SR501",
+      "screen": "SR470",
+      "kind": "element",
+      "title": "Weapon Choice Grid",
+      "desc": "Weapon Choice Grid in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR502": {
+      "id": "SR502",
+      "screen": "SR470",
+      "kind": "element",
+      "title": "Bond Heading",
+      "desc": "Bond Heading in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR503": {
+      "id": "SR503",
+      "screen": "SR470",
+      "kind": "element",
+      "title": "Bond Instructions",
+      "desc": "Bond Instructions in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR504": {
+      "id": "SR504",
+      "screen": "SR470",
+      "kind": "element",
+      "title": "Current Bond Step",
+      "desc": "Current Bond Step in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR505": {
+      "id": "SR505",
+      "screen": "SR470",
+      "kind": "element",
+      "title": "Bond Panel",
+      "desc": "Bond Panel in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR506": {
+      "id": "SR506",
+      "screen": "SR470",
+      "kind": "element",
+      "title": "Not Now",
+      "desc": "Not Now in this exact Bond stage.",
+      "aliases": []
+    },
+    "SR507": {
+      "id": "SR507",
+      "screen": "SR507",
+      "kind": "screen",
+      "title": "Whole screen",
+      "desc": "Rotate phone",
+      "aliases": []
+    },
+    "SR508": {
+      "id": "SR508",
+      "screen": "SR507",
+      "kind": "element",
+      "title": "Rotation Gate Panel",
+      "desc": "Actual native portrait rotation gate.",
+      "aliases": []
+    },
+    "SR509": {
+      "id": "SR509",
+      "screen": "SR507",
+      "kind": "element",
+      "title": "↻",
+      "desc": "Actual native portrait rotation gate element.",
+      "aliases": []
+    },
+    "SR510": {
+      "id": "SR510",
+      "screen": "SR507",
+      "kind": "element",
+      "title": "Rotate your phone",
+      "desc": "Actual native portrait rotation gate element.",
+      "aliases": []
+    },
+    "SR511": {
+      "id": "SR511",
+      "screen": "SR507",
+      "kind": "element",
+      "title": "Play in landscape.",
+      "desc": "Actual native portrait rotation gate element.",
+      "aliases": []
+    },
+    "SR512": {
+      "id": "SR512",
+      "screen": "SR507",
+      "kind": "element",
+      "title": "Play fullscreen",
+      "desc": "Actual native portrait rotation gate element.",
+      "aliases": []
+    },
+    "BH300": {
+      "id": "BH300",
+      "screen": "BH038",
+      "kind": "element",
+      "title": "On",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:38#scr-pause/div:0/div:5#pause-cast/div:2/div:1/button:0|On"
+    },
+    "BH301": {
+      "id": "BH301",
+      "screen": "BH038",
+      "kind": "element",
+      "title": "Off",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:38#scr-pause/div:0/div:5#pause-cast/div:2/div:1/button:1|Off"
+    },
+    "SR513": {
+      "id": "SR513",
+      "screen": "SR127",
+      "kind": "element",
+      "title": "Replicator · Shield Siphon Module Uncommon 1/10",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "replicator-fixture:34a7f22ae983c0fb19b9b2d4465bf580050bbdb2bac85b6e54d160cadee9a46b"
+    },
+    "SR514": {
+      "id": "SR514",
+      "screen": "SR127",
+      "kind": "element",
+      "title": "Replicator · Suppressor Module Uncommon 1/10",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "replicator-fixture:2878959790f3eadc6239c53dd1c2fed9b0e6bee1e1aa4b19502ab6dff721fe9d"
+    },
+    "SR515": {
+      "id": "SR515",
+      "screen": "SR127",
+      "kind": "element",
+      "title": "Replicator · Reactive Spike Module Uncommon 1/5",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "replicator-fixture:b95d36ee115dbf70f53141fe7863fb53bf0052115fe60091ab2090f6a06e49e7"
+    },
+    "SR516": {
+      "id": "SR516",
+      "screen": "SR127",
+      "kind": "element",
+      "title": "Replicator · Emergency Biofoam Uncommon 1/3",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "replicator-fixture:446da997fcf0ef408923ad9b7c5a56f53dc7bc4c65469da904a74cfebe088e7d"
+    },
+    "AAP1858": {
+      "id": "AAP1858",
+      "screen": "AAP000",
+      "kind": "element",
+      "title": "Daily gift",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:daily-gift"
+    },
+    "AAP1859": {
+      "id": "AAP1859",
+      "screen": "AAP000",
+      "kind": "element",
+      "title": "What’s new",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-news"
+    },
+    "AAP1860": {
+      "id": "AAP1860",
+      "screen": "AAP000",
+      "kind": "element",
+      "title": "Sound",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-sound"
+    },
+    "AAP1861": {
+      "id": "AAP1861",
+      "screen": "AAP000",
+      "kind": "element",
+      "title": "Fullscreen",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-full"
+    },
+    "AAP1862": {
+      "id": "AAP1862",
+      "screen": "AAP000",
+      "kind": "element",
+      "title": "Community service",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-discord"
+    },
+    "AAP1863": {
+      "id": "AAP1863",
+      "screen": "AAP000",
+      "kind": "element",
+      "title": "Language",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-globe"
+    },
+    "AAP1864": {
+      "id": "AAP1864",
+      "screen": "AAP000",
+      "kind": "element",
+      "title": "About & credits",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-contact"
+    },
+    "AAP1865": {
+      "id": "AAP1865",
+      "screen": "AAP000",
+      "kind": "element",
+      "title": "Settings",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-settings"
+    },
+    "AAP1866": {
+      "id": "AAP1866",
+      "screen": "AAP000",
+      "kind": "element",
+      "title": "Return to sign-in",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-logout"
+    },
+    "AAP1867": {
+      "id": "AAP1867",
+      "screen": "AAP000",
+      "kind": "element",
+      "title": "Missing",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:29#scr-dex/div:0/div:4/div:0/div:0#dex-filters/button:2|Missing"
+    },
+    "AAP1868": {
+      "id": "AAP1868",
+      "screen": "AAP000",
+      "kind": "element",
+      "title": "Equipped",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:29#scr-dex/div:0/div:4/div:1#dex-detail/button:7|Equipped"
+    },
+    "AAP1869": {
+      "id": "AAP1869",
+      "screen": "AAP000",
+      "kind": "element",
+      "title": "Invest a copy",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:st-invest"
+    },
+    "AAP1870": {
+      "id": "AAP1870",
+      "screen": "AAP017",
+      "kind": "element",
+      "title": "Daily gift",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:daily-gift"
+    },
+    "AAP1871": {
+      "id": "AAP1871",
+      "screen": "AAP017",
+      "kind": "element",
+      "title": "What’s new",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-news"
+    },
+    "AAP1872": {
+      "id": "AAP1872",
+      "screen": "AAP017",
+      "kind": "element",
+      "title": "Sound",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-sound"
+    },
+    "AAP1873": {
+      "id": "AAP1873",
+      "screen": "AAP017",
+      "kind": "element",
+      "title": "Fullscreen",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-full"
+    },
+    "AAP1874": {
+      "id": "AAP1874",
+      "screen": "AAP017",
+      "kind": "element",
+      "title": "Community service",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-discord"
+    },
+    "AAP1875": {
+      "id": "AAP1875",
+      "screen": "AAP017",
+      "kind": "element",
+      "title": "Language",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-globe"
+    },
+    "AAP1876": {
+      "id": "AAP1876",
+      "screen": "AAP017",
+      "kind": "element",
+      "title": "About & credits",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-contact"
+    },
+    "AAP1877": {
+      "id": "AAP1877",
+      "screen": "AAP017",
+      "kind": "element",
+      "title": "Settings",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-settings"
+    },
+    "AAP1878": {
+      "id": "AAP1878",
+      "screen": "AAP017",
+      "kind": "element",
+      "title": "Return to sign-in",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-logout"
+    },
+    "AAP1879": {
+      "id": "AAP1879",
+      "screen": "AAP017",
+      "kind": "element",
+      "title": "Purchase Vitality",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "purchase:Vitality"
+    },
+    "AAP1880": {
+      "id": "AAP1880",
+      "screen": "AAP017",
+      "kind": "element",
+      "title": "Purchase Weapon damage",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "purchase:Weapon damage"
+    },
+    "AAP1881": {
+      "id": "AAP1881",
+      "screen": "AAP017",
+      "kind": "element",
+      "title": "Purchase Thrusters",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "purchase:Thrusters"
+    },
+    "AAP1882": {
+      "id": "AAP1882",
+      "screen": "AAP017",
+      "kind": "element",
+      "title": "Purchase Reload cycle",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "purchase:Reload cycle"
+    },
+    "AAP1883": {
+      "id": "AAP1883",
+      "screen": "AAP017",
+      "kind": "element",
+      "title": "Purchase Armor plating",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "purchase:Armor plating"
+    },
+    "AAP1884": {
+      "id": "AAP1884",
+      "screen": "AAP017",
+      "kind": "element",
+      "title": "Purchase Biofoam Regeneration",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "purchase:Biofoam Regeneration"
+    },
+    "AAP1885": {
+      "id": "AAP1885",
+      "screen": "AAP017",
+      "kind": "element",
+      "title": "Purchase Salvage Magnet",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "purchase:Salvage Magnet"
+    },
+    "AAP1886": {
+      "id": "AAP1886",
+      "screen": "AAP017",
+      "kind": "element",
+      "title": "Purchase Combat telemetry",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "purchase:Combat telemetry"
+    },
+    "AAP1887": {
+      "id": "AAP1887",
+      "screen": "AAP017",
+      "kind": "element",
+      "title": "Purchase Salvage yield",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "purchase:Salvage yield"
+    },
+    "AAP1888": {
+      "id": "AAP1888",
+      "screen": "AAP017",
+      "kind": "element",
+      "title": "Purchase Targeting calibration",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "purchase:Targeting calibration"
+    },
+    "AAP1889": {
+      "id": "AAP1889",
+      "screen": "AAP064",
+      "kind": "element",
+      "title": "Daily gift",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:daily-gift"
+    },
+    "AAP1890": {
+      "id": "AAP1890",
+      "screen": "AAP064",
+      "kind": "element",
+      "title": "What’s new",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-news"
+    },
+    "AAP1891": {
+      "id": "AAP1891",
+      "screen": "AAP064",
+      "kind": "element",
+      "title": "Sound",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-sound"
+    },
+    "AAP1892": {
+      "id": "AAP1892",
+      "screen": "AAP064",
+      "kind": "element",
+      "title": "Fullscreen",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-full"
+    },
+    "AAP1893": {
+      "id": "AAP1893",
+      "screen": "AAP064",
+      "kind": "element",
+      "title": "Community service",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-discord"
+    },
+    "AAP1894": {
+      "id": "AAP1894",
+      "screen": "AAP064",
+      "kind": "element",
+      "title": "Language",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-globe"
+    },
+    "AAP1895": {
+      "id": "AAP1895",
+      "screen": "AAP064",
+      "kind": "element",
+      "title": "About & credits",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-contact"
+    },
+    "AAP1896": {
+      "id": "AAP1896",
+      "screen": "AAP064",
+      "kind": "element",
+      "title": "Settings",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-settings"
+    },
+    "AAP1897": {
+      "id": "AAP1897",
+      "screen": "AAP064",
+      "kind": "element",
+      "title": "Return to sign-in",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-logout"
+    },
+    "AAP1898": {
+      "id": "AAP1898",
+      "screen": "AAP073",
+      "kind": "element",
+      "title": "Spartan Mark V",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:546#scr-pc/div:0/div:4#pc-body/div:0#pc-grid/article:0/h3:2/button:0|Spartan Mark V"
+    },
+    "AAP1899": {
+      "id": "AAP1899",
+      "screen": "AAP073",
+      "kind": "element",
+      "title": "Normal ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:546#scr-pc/div:0/div:4#pc-body/div:0#pc-grid/article:0/div:5/button:0|Normal ×1"
+    },
+    "AAP1900": {
+      "id": "AAP1900",
+      "screen": "AAP073",
+      "kind": "element",
+      "title": "Service variant ×0",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:546#scr-pc/div:0/div:4#pc-body/div:0#pc-grid/article:0/div:5/button:1|Service variant ×0"
+    },
+    "AAP1901": {
+      "id": "AAP1901",
+      "screen": "AAP073",
+      "kind": "element",
+      "title": "Favorite",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:546#scr-pc/div:0/div:4#pc-body/div:0#pc-grid/article:0/div:6/button:0|Favorite"
+    },
+    "AAP1902": {
+      "id": "AAP1902",
+      "screen": "AAP073",
+      "kind": "element",
+      "title": "Loadout",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:546#scr-pc/div:0/div:4#pc-body/div:0#pc-grid/article:0/div:6/button:1|Loadout"
+    },
+    "AAP1903": {
+      "id": "AAP1903",
+      "screen": "AAP073",
+      "kind": "element",
+      "title": "Upgrades",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:546#scr-pc/div:0/div:4#pc-body/div:0#pc-grid/article:0/div:7/button:0|Upgrades"
+    },
+    "AAP1904": {
+      "id": "AAP1904",
+      "screen": "AAP073",
+      "kind": "element",
+      "title": "Spartan Mark VI MOD",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:546#scr-pc/div:0/div:4#pc-body/div:0#pc-grid/article:1/h3:2/button:0|Spartan Mark VI MOD"
+    },
+    "AAP1905": {
+      "id": "AAP1905",
+      "screen": "AAP073",
+      "kind": "element",
+      "title": "Normal ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:546#scr-pc/div:0/div:4#pc-body/div:0#pc-grid/article:1/div:5/button:0|Normal ×1"
+    },
+    "AAP1906": {
+      "id": "AAP1906",
+      "screen": "AAP073",
+      "kind": "element",
+      "title": "Service variant ×0",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:546#scr-pc/div:0/div:4#pc-body/div:0#pc-grid/article:1/div:5/button:1|Service variant ×0"
+    },
+    "AAP1907": {
+      "id": "AAP1907",
+      "screen": "AAP073",
+      "kind": "element",
+      "title": "Favorite",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:546#scr-pc/div:0/div:4#pc-body/div:0#pc-grid/article:1/div:6/button:0|Favorite"
+    },
+    "AAP1908": {
+      "id": "AAP1908",
+      "screen": "AAP073",
+      "kind": "element",
+      "title": "Loadout",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:546#scr-pc/div:0/div:4#pc-body/div:0#pc-grid/article:1/div:6/button:1|Loadout"
+    },
+    "AAP1909": {
+      "id": "AAP1909",
+      "screen": "AAP073",
+      "kind": "element",
+      "title": "Upgrades",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:546#scr-pc/div:0/div:4#pc-body/div:0#pc-grid/article:1/div:7/button:0|Upgrades"
+    },
+    "AAP1910": {
+      "id": "AAP1910",
+      "screen": "AAP073",
+      "kind": "element",
+      "title": "♡ Favorite",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:546#scr-pc/div:0/div:4#pc-body/aside:1#pc-panel/div:2/button:0|♡ Favorite"
+    },
+    "AAP1911": {
+      "id": "AAP1911",
+      "screen": "AAP073",
+      "kind": "element",
+      "title": "Upgrade",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:546#scr-pc/div:0/div:4#pc-body/aside:1#pc-panel/section:6/div:1/button:1|Upgrade"
+    },
+    "AAP1912": {
+      "id": "AAP1912",
+      "screen": "AAP073",
+      "kind": "element",
+      "title": "Choose as loadout",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:546#scr-pc/div:0/div:4#pc-body/aside:1#pc-panel/div:11/button:1|Choose as loadout"
+    },
+    "AAP1913": {
+      "id": "AAP1913",
+      "screen": "AAP073",
+      "kind": "element",
+      "title": "Atlas",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:546#scr-pc/div:0/div:4#pc-body/aside:1#pc-panel/button:10|Atlas"
+    },
+    "AAP1914": {
+      "id": "AAP1914",
+      "screen": "AAP073",
+      "kind": "element",
+      "title": "Spartan Mark V",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:546#scr-pc/div:0/div:4#pc-body/div:0#pc-grid/article:1/h3:2/button:0|Spartan Mark V"
+    },
+    "RT461": {
+      "id": "RT461",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "No target",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-none"
+    },
+    "RT462": {
+      "id": "RT462",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-1"
+    },
+    "RT463": {
+      "id": "RT463",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-2"
+    },
+    "RT464": {
+      "id": "RT464",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "Spartan Mark VI MOD · ★★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-3"
+    },
+    "RT465": {
+      "id": "RT465",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "Spartan Mark V · ★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-4"
+    },
+    "RT466": {
+      "id": "RT466",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-5"
+    },
+    "RT467": {
+      "id": "RT467",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-6"
+    },
+    "RT468": {
+      "id": "RT468",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "Spartan Mark VI MOD · ★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-7"
+    },
+    "RT469": {
+      "id": "RT469",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "Spartan Mark V · ★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-8"
+    },
+    "RT470": {
+      "id": "RT470",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★★★★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-9"
+    },
+    "RT471": {
+      "id": "RT471",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "Spartan Mark VI · ★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-10"
+    },
+    "RT472": {
+      "id": "RT472",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "Spartan Mark VI MOD · ★",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:gacha-target-choice-11"
+    },
+    "RT473": {
+      "id": "RT473",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "Daily gift",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:daily-gift"
+    },
+    "RT474": {
+      "id": "RT474",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "What’s new",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-news"
+    },
+    "RT475": {
+      "id": "RT475",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "Sound",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-sound"
+    },
+    "RT476": {
+      "id": "RT476",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "Fullscreen",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-full"
+    },
+    "RT477": {
+      "id": "RT477",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "Community service",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-discord"
+    },
+    "RT478": {
+      "id": "RT478",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "Language",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-globe"
+    },
+    "RT479": {
+      "id": "RT479",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "About & credits",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-contact"
+    },
+    "RT480": {
+      "id": "RT480",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "Settings",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-settings"
+    },
+    "RT481": {
+      "id": "RT481",
+      "screen": "RT000",
+      "kind": "element",
+      "title": "Return to sign-in",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-logout"
+    },
+    "AAP1915": {
+      "id": "AAP1915",
+      "screen": "AAP092",
+      "kind": "element",
+      "title": "Daily gift",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:daily-gift"
+    },
+    "AAP1916": {
+      "id": "AAP1916",
+      "screen": "AAP092",
+      "kind": "element",
+      "title": "What’s new",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-news"
+    },
+    "AAP1917": {
+      "id": "AAP1917",
+      "screen": "AAP092",
+      "kind": "element",
+      "title": "Sound",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-sound"
+    },
+    "AAP1918": {
+      "id": "AAP1918",
+      "screen": "AAP092",
+      "kind": "element",
+      "title": "Fullscreen",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-full"
+    },
+    "AAP1919": {
+      "id": "AAP1919",
+      "screen": "AAP092",
+      "kind": "element",
+      "title": "Community service",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-discord"
+    },
+    "AAP1920": {
+      "id": "AAP1920",
+      "screen": "AAP092",
+      "kind": "element",
+      "title": "Language",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-globe"
+    },
+    "AAP1921": {
+      "id": "AAP1921",
+      "screen": "AAP092",
+      "kind": "element",
+      "title": "About & credits",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-contact"
+    },
+    "AAP1922": {
+      "id": "AAP1922",
+      "screen": "AAP092",
+      "kind": "element",
+      "title": "Settings",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-settings"
+    },
+    "AAP1923": {
+      "id": "AAP1923",
+      "screen": "AAP092",
+      "kind": "element",
+      "title": "Return to sign-in",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-logout"
+    },
+    "SIR1483": {
+      "id": "SIR1483",
+      "screen": "SIR051",
+      "kind": "element",
+      "title": "All classes 149",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:41#scr-atlas/div:0#atlas-shell/div:2#atlas-panel/nav:0#atlas-types/button:0|All classes 149"
+    },
+    "SIR1484": {
+      "id": "SIR1484",
+      "screen": "SIR051",
+      "kind": "element",
+      "title": "MJOLNIR Overcharge 35",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:41#scr-atlas/div:0#atlas-shell/div:2#atlas-panel/nav:0#atlas-types/button:1|MJOLNIR Overcharge 35"
+    },
+    "SIR1485": {
+      "id": "SIR1485",
+      "screen": "SIR051",
+      "kind": "element",
+      "title": "General-purpose 13",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:41#scr-atlas/div:0#atlas-shell/div:2#atlas-panel/nav:0#atlas-types/button:2|General-purpose 13"
+    },
+    "SIR1486": {
+      "id": "SIR1486",
+      "screen": "SIR051",
+      "kind": "element",
+      "title": "Plasma 8",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:41#scr-atlas/div:0#atlas-shell/div:2#atlas-panel/nav:0#atlas-types/button:3|Plasma 8"
+    },
+    "SIR1487": {
+      "id": "SIR1487",
+      "screen": "SIR051",
+      "kind": "element",
+      "title": "Kinetic 7",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:41#scr-atlas/div:0#atlas-shell/div:2#atlas-panel/nav:0#atlas-types/button:4|Kinetic 7"
+    },
+    "SIR1488": {
+      "id": "SIR1488",
+      "screen": "SIR051",
+      "kind": "element",
+      "title": "Recon 8",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:41#scr-atlas/div:0#atlas-shell/div:2#atlas-panel/nav:0#atlas-types/button:5|Recon 8"
+    },
+    "SIR1489": {
+      "id": "SIR1489",
+      "screen": "SIR051",
+      "kind": "element",
+      "title": "Arc 8",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:41#scr-atlas/div:0#atlas-shell/div:2#atlas-panel/nav:0#atlas-types/button:6|Arc 8"
+    },
+    "SIR1490": {
+      "id": "SIR1490",
+      "screen": "SIR051",
+      "kind": "element",
+      "title": "Cryogenic 7",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:41#scr-atlas/div:0#atlas-shell/div:2#atlas-panel/nav:0#atlas-types/button:7|Cryogenic 7"
+    },
+    "SIR1491": {
+      "id": "SIR1491",
+      "screen": "SIR051",
+      "kind": "element",
+      "title": "CQB 8",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:41#scr-atlas/div:0#atlas-shell/div:2#atlas-panel/nav:0#atlas-types/button:8|CQB 8"
+    },
+    "SIR1492": {
+      "id": "SIR1492",
+      "screen": "SIR051",
+      "kind": "element",
+      "title": "Biohazard 7",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:41#scr-atlas/div:0#atlas-shell/div:2#atlas-panel/nav:0#atlas-types/button:9|Biohazard 7"
+    },
+    "SIR1493": {
+      "id": "SIR1493",
+      "screen": "SIR051",
+      "kind": "element",
+      "title": "Demolition 8",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:41#scr-atlas/div:0#atlas-shell/div:2#atlas-panel/nav:0#atlas-types/button:10|Demolition 8"
+    },
+    "SIR1494": {
+      "id": "SIR1494",
+      "screen": "SIR051",
+      "kind": "element",
+      "title": "Air support 6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:41#scr-atlas/div:0#atlas-shell/div:2#atlas-panel/nav:0#atlas-types/button:11|Air support 6"
+    },
+    "SIR1495": {
+      "id": "SIR1495",
+      "screen": "SIR051",
+      "kind": "element",
+      "title": "Signal 10",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:41#scr-atlas/div:0#atlas-shell/div:2#atlas-panel/nav:0#atlas-types/button:12|Signal 10"
+    },
+    "SIR1496": {
+      "id": "SIR1496",
+      "screen": "SIR051",
+      "kind": "element",
+      "title": "Swarm 6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:41#scr-atlas/div:0#atlas-shell/div:2#atlas-panel/nav:0#atlas-types/button:13|Swarm 6"
+    },
+    "SIR1497": {
+      "id": "SIR1497",
+      "screen": "SIR051",
+      "kind": "element",
+      "title": "Heavy ordnance 9",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:41#scr-atlas/div:0#atlas-shell/div:2#atlas-panel/nav:0#atlas-types/button:14|Heavy ordnance 9"
+    },
+    "SIR1498": {
+      "id": "SIR1498",
+      "screen": "SIR051",
+      "kind": "element",
+      "title": "Stealth 8",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:41#scr-atlas/div:0#atlas-shell/div:2#atlas-panel/nav:0#atlas-types/button:15|Stealth 8"
+    },
+    "SIR1499": {
+      "id": "SIR1499",
+      "screen": "SIR051",
+      "kind": "element",
+      "title": "Siege 12",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:41#scr-atlas/div:0#atlas-shell/div:2#atlas-panel/nav:0#atlas-types/button:16|Siege 12"
+    },
+    "SIR1500": {
+      "id": "SIR1500",
+      "screen": "SIR051",
+      "kind": "element",
+      "title": "Covert 10",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:41#scr-atlas/div:0#atlas-shell/div:2#atlas-panel/nav:0#atlas-types/button:17|Covert 10"
+    },
+    "SIR1501": {
+      "id": "SIR1501",
+      "screen": "SIR051",
+      "kind": "element",
+      "title": "Armored 8",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:41#scr-atlas/div:0#atlas-shell/div:2#atlas-panel/nav:0#atlas-types/button:18|Armored 8"
+    },
+    "SIR1502": {
+      "id": "SIR1502",
+      "screen": "SIR051",
+      "kind": "element",
+      "title": "Support 6",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:41#scr-atlas/div:0#atlas-shell/div:2#atlas-panel/nav:0#atlas-types/button:19|Support 6"
+    },
+    "SIR1503": {
+      "id": "SIR1503",
+      "screen": "SIR051",
+      "kind": "element",
+      "title": "Back to catalog",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:atlas-all-moves"
+    },
+    "SIR1504": {
+      "id": "SIR1504",
+      "screen": "SIR051",
+      "kind": "element",
+      "title": "See refitted weapon",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:atlas-version"
+    },
+    "SIR1505": {
+      "id": "SIR1505",
+      "screen": "SIR051",
+      "kind": "element",
+      "title": "Pause demo",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:atlas-demo-toggle"
+    },
+    "SIR1506": {
+      "id": "SIR1506",
+      "screen": "SIR051",
+      "kind": "element",
+      "title": "Can acquire the base weapon Starts a run with the base weapon May retain through s…",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:atlas-access"
+    },
+    "SIR1507": {
+      "id": "SIR1507",
+      "screen": "SIR069",
+      "kind": "element",
+      "title": "Back to catalog",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:atlas-item-close"
+    },
+    "SIR1508": {
+      "id": "SIR1508",
+      "screen": "SIR083",
+      "kind": "element",
+      "title": "Can upgrade during a run Start the run with Spartan Mark V. Spartan Mark V → Spart…",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:0/div:1/div:1#menu-partner-name/button:1|Can upgrade during a run Start the run with Spartan Mark V. Spartan Mark V → Spart…"
+    },
+    "SIR1509": {
+      "id": "SIR1509",
+      "screen": "SIR083",
+      "kind": "element",
+      "title": "Weapons",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:btn-partner-moves"
+    },
+    "SIR1510": {
+      "id": "SIR1510",
+      "screen": "SIR083",
+      "kind": "element",
+      "title": "Run history",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:history-entry"
+    },
+    "SIR1511": {
+      "id": "SIR1511",
+      "screen": "SIR083",
+      "kind": "element",
+      "title": "Play Enter the field",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:0/div:1/div:1/div:0/button:0|Play Enter the field"
+    },
+    "SIR1512": {
+      "id": "SIR1512",
+      "screen": "SIR083",
+      "kind": "element",
+      "title": "Co-op Sign in with Google to create or join a private co-op room.",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:0/div:1/div:1/div:1/button:1|Co-op Sign in with Google to create or join a private co-op room."
+    },
+    "SIR1513": {
+      "id": "SIR1513",
+      "screen": "SIR083",
+      "kind": "element",
+      "title": "Endless Waves until you fall",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:0/div:1/div:2/button:2|Endless Waves until you fall"
+    },
+    "SIR1514": {
+      "id": "SIR1514",
+      "screen": "SIR083",
+      "kind": "element",
+      "title": "Armory 1 / 1001",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:1/div:1/button:0|Armory 1 / 1001"
+    },
+    "SIR1515": {
+      "id": "SIR1515",
+      "screen": "SIR083",
+      "kind": "element",
+      "title": "Armor upgrades Upgrade all Spartan armor",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:1/div:1/button:1|Armor upgrades Upgrade all Spartan armor"
+    },
+    "SIR1516": {
+      "id": "SIR1516",
+      "screen": "SIR083",
+      "kind": "element",
+      "title": "Armory lab Make every run stronger",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:1/div:1/button:2|Armory lab Make every run stronger"
+    },
+    "SIR1517": {
+      "id": "SIR1517",
+      "screen": "SIR083",
+      "kind": "element",
+      "title": "Cryo recovery Recover equipment by defeating enemies",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:1/div:1/button:3|Cryo recovery Recover equipment by defeating enemies"
+    },
+    "SIR1518": {
+      "id": "SIR1518",
+      "screen": "SIR083",
+      "kind": "element",
+      "title": "Social Friends, chat, Discord",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:social-entry"
+    },
+    "SIR1519": {
+      "id": "SIR1519",
+      "screen": "SIR083",
+      "kind": "element",
+      "title": "Requisition 9 missions · equipment and service variants",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:2/div:1/button:1|Requisition 9 missions · equipment and service variants"
+    },
+    "SIR1520": {
+      "id": "SIR1520",
+      "screen": "SIR083",
+      "kind": "element",
+      "title": "Field atlas Intelligence, weapons and maps",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:2/div:1/button:5|Field atlas Intelligence, weapons and maps"
+    },
+    "SIR1521": {
+      "id": "SIR1521",
+      "screen": "SIR083",
+      "kind": "element",
+      "title": "Field manual Game guide",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:2/div:1/button:6|Field manual Game guide"
+    },
+    "SIR1522": {
+      "id": "SIR1522",
+      "screen": "SIR083",
+      "kind": "element",
+      "title": "Equipment storage Manage your collection",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:2/div:1/button:7|Equipment storage Manage your collection"
+    },
+    "SIR1523": {
+      "id": "SIR1523",
+      "screen": "SIR083",
+      "kind": "element",
+      "title": "Missions Missions, achievements and profile",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:2/div:1/button:8|Missions Missions, achievements and profile"
+    },
+    "SIR1524": {
+      "id": "SIR1524",
+      "screen": "SIR083",
+      "kind": "element",
+      "title": "Daily gift",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:daily-gift"
+    },
+    "SIR1525": {
+      "id": "SIR1525",
+      "screen": "SIR083",
+      "kind": "element",
+      "title": "What’s new",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-news"
+    },
+    "SIR1526": {
+      "id": "SIR1526",
+      "screen": "SIR083",
+      "kind": "element",
+      "title": "Sound",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-sound"
+    },
+    "SIR1527": {
+      "id": "SIR1527",
+      "screen": "SIR083",
+      "kind": "element",
+      "title": "Fullscreen",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-full"
+    },
+    "SIR1528": {
+      "id": "SIR1528",
+      "screen": "SIR083",
+      "kind": "element",
+      "title": "Community service",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-discord"
+    },
+    "SIR1529": {
+      "id": "SIR1529",
+      "screen": "SIR083",
+      "kind": "element",
+      "title": "About & credits",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-contact"
+    },
+    "SIR1530": {
+      "id": "SIR1530",
+      "screen": "SIR083",
+      "kind": "element",
+      "title": "Settings",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-settings"
+    },
+    "SIR1531": {
+      "id": "SIR1531",
+      "screen": "SIR083",
+      "kind": "element",
+      "title": "Return to sign-in",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-logout"
+    },
+    "SIR1532": {
+      "id": "SIR1532",
+      "screen": "SIR083",
+      "kind": "element",
+      "title": "Legal notice",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:a:body:1/div:11#credits-line/a:2|Legal notice"
+    },
+    "SIR1533": {
+      "id": "SIR1533",
+      "screen": "SIR096",
+      "kind": "element",
+      "title": "Patch December 28, 2026 Operation: Bond layout Bond choices use wider cards on large screens, adapt to smaller viewports and keep Back and Not Now within reach.",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "patch-note:halo-0.3.26-alpha"
+    },
+    "SIR1534": {
+      "id": "SIR1534",
+      "screen": "SIR096",
+      "kind": "element",
+      "title": "Patch December 27, 2026 Operation: Save Conflict Recovery Fixed the repeated save comparison and safely synchronized the selected account progress without combi",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "patch-note:halo-0.3.25-alpha"
+    },
+    "SIR1535": {
+      "id": "SIR1535",
+      "screen": "SIR096",
+      "kind": "element",
+      "title": "Patch December 27, 2026 Operation: Armory and HUD refinement Unified Holo Vouchers, Data Chips, clearer activation and battlefield HUD. Existing economy and gam",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "patch-note:halo-0.3.24-alpha"
+    },
+    "SIR1536": {
+      "id": "SIR1536",
+      "screen": "SIR096",
+      "kind": "element",
+      "title": "Daily gift",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:daily-gift"
+    },
+    "SIR1537": {
+      "id": "SIR1537",
+      "screen": "SIR096",
+      "kind": "element",
+      "title": "What’s new",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-news"
+    },
+    "SIR1538": {
+      "id": "SIR1538",
+      "screen": "SIR096",
+      "kind": "element",
+      "title": "Sound",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-sound"
+    },
+    "SIR1539": {
+      "id": "SIR1539",
+      "screen": "SIR096",
+      "kind": "element",
+      "title": "Fullscreen",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-full"
+    },
+    "SIR1540": {
+      "id": "SIR1540",
+      "screen": "SIR096",
+      "kind": "element",
+      "title": "Community service",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-discord"
+    },
+    "SIR1541": {
+      "id": "SIR1541",
+      "screen": "SIR096",
+      "kind": "element",
+      "title": "Language",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-globe"
+    },
+    "SIR1542": {
+      "id": "SIR1542",
+      "screen": "SIR096",
+      "kind": "element",
+      "title": "About & credits",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-contact"
+    },
+    "SIR1543": {
+      "id": "SIR1543",
+      "screen": "SIR096",
+      "kind": "element",
+      "title": "Settings",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-settings"
+    },
+    "SIR1544": {
+      "id": "SIR1544",
+      "screen": "SIR096",
+      "kind": "element",
+      "title": "Return to sign-in",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-logout"
+    },
+    "RT482": {
+      "id": "RT482",
+      "screen": "RT143",
+      "kind": "element",
+      "title": "Other",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:v2-topbar-more"
+    },
+    "AAP1924": {
+      "id": "AAP1924",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Silent Cartographer 049",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Silent Cartographer:49"
+    },
+    "AAP1925": {
+      "id": "AAP1925",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Silent Cartographer 050",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Silent Cartographer:50"
+    },
+    "AAP1926": {
+      "id": "AAP1926",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Silent Cartographer 051",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Silent Cartographer:51"
+    },
+    "AAP1927": {
+      "id": "AAP1927",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Silent Cartographer 052",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Silent Cartographer:52"
+    },
+    "AAP1928": {
+      "id": "AAP1928",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Silent Cartographer 053",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Silent Cartographer:53"
+    },
+    "AAP1929": {
+      "id": "AAP1929",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Silent Cartographer 054",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Silent Cartographer:54"
+    },
+    "AAP1930": {
+      "id": "AAP1930",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Silent Cartographer 055",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Silent Cartographer:55"
+    },
+    "AAP1931": {
+      "id": "AAP1931",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Silent Cartographer 056",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Silent Cartographer:56"
+    },
+    "AAP1932": {
+      "id": "AAP1932",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Silent Cartographer 057",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Silent Cartographer:57"
+    },
+    "AAP1933": {
+      "id": "AAP1933",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Silent Cartographer 058",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Silent Cartographer:58"
+    },
+    "AAP1934": {
+      "id": "AAP1934",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Silent Cartographer 059",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Silent Cartographer:59"
+    },
+    "AAP1935": {
+      "id": "AAP1935",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Silent Cartographer 060",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Silent Cartographer:60"
+    },
+    "AAP1936": {
+      "id": "AAP1936",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Silent Cartographer 103",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Silent Cartographer:103"
+    },
+    "AAP1937": {
+      "id": "AAP1937",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Silent Cartographer 104",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Silent Cartographer:104"
+    },
+    "AAP1938": {
+      "id": "AAP1938",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Silent Cartographer 105",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Silent Cartographer:105"
+    },
+    "AAP1939": {
+      "id": "AAP1939",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Silent Cartographer 106",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Silent Cartographer:106"
+    },
+    "AAP1940": {
+      "id": "AAP1940",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Silent Cartographer 107",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Silent Cartographer:107"
+    },
+    "AAP1941": {
+      "id": "AAP1941",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Installation 04 073",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Installation 04:73"
+    },
+    "AAP1942": {
+      "id": "AAP1942",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Installation 04 074",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Installation 04:74"
+    },
+    "AAP1943": {
+      "id": "AAP1943",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Installation 04 075",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Installation 04:75"
+    },
+    "AAP1944": {
+      "id": "AAP1944",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Installation 04 076",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Installation 04:76"
+    },
+    "AAP1945": {
+      "id": "AAP1945",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Spartan Mark V · Installation 04 077",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Installation 04:77"
+    },
+    "AAP1946": {
+      "id": "AAP1946",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · Installation 04 078",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:Installation 04:78"
+    },
+    "AAP1947": {
+      "id": "AAP1947",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · High Charity 001",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:High Charity:1"
+    },
+    "AAP1948": {
+      "id": "AAP1948",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · High Charity 002",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:High Charity:2"
+    },
+    "AAP1949": {
+      "id": "AAP1949",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · High Charity 003",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:High Charity:3"
+    },
+    "AAP1950": {
+      "id": "AAP1950",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · High Charity 004",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:High Charity:4"
+    },
+    "AAP1951": {
+      "id": "AAP1951",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · High Charity 005",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:High Charity:5"
+    },
+    "AAP1952": {
+      "id": "AAP1952",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · High Charity 006",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:High Charity:6"
+    },
+    "AAP1953": {
+      "id": "AAP1953",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Spartan Mark V · High Charity 007",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:High Charity:7"
+    },
+    "AAP1954": {
+      "id": "AAP1954",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · High Charity 008",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:High Charity:8"
+    },
+    "AAP1955": {
+      "id": "AAP1955",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · High Charity 009",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:High Charity:9"
+    },
+    "AAP1956": {
+      "id": "AAP1956",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · High Charity 010",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:High Charity:10"
+    },
+    "AAP1957": {
+      "id": "AAP1957",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · High Charity 011",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:High Charity:11"
+    },
+    "AAP1958": {
+      "id": "AAP1958",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · High Charity 012",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:High Charity:12"
+    },
+    "AAP1959": {
+      "id": "AAP1959",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · High Charity 013",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:High Charity:13"
+    },
+    "AAP1960": {
+      "id": "AAP1960",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · High Charity 014",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:High Charity:14"
+    },
+    "AAP1961": {
+      "id": "AAP1961",
+      "screen": "AAP236",
+      "kind": "element",
+      "title": "Undiscovered armor · High Charity 015",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "armor-slot:High Charity:15"
+    },
+    "AAP1962": {
+      "id": "AAP1962",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Spartan Mark V",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:546#scr-pc/div:0/div:4#pc-body/div:0#pc-grid/article:0/h3:2/button:0|Spartan Mark V"
+    },
+    "AAP1963": {
+      "id": "AAP1963",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Spartan Mark V",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:546#scr-pc/div:0/div:4#pc-body/div:0#pc-grid/article:1/h3:2/button:0|Spartan Mark V"
+    },
+    "AAP1964": {
+      "id": "AAP1964",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Recycle",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:546#scr-pc/div:0/div:4#pc-body/aside:1#pc-panel/div:11/button:0|Recycle"
+    },
+    "AAP1965": {
+      "id": "AAP1965",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Choose as loadout",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:546#scr-pc/div:0/div:4#pc-body/aside:1#pc-panel/div:11/button:1|Choose as loadout"
+    },
+    "AAP1966": {
+      "id": "AAP1966",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Normal ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:546#scr-pc/div:0/div:4#pc-body/div:0#pc-grid/article:0/div:5/button:0|Normal ×1"
+    },
+    "AAP1967": {
+      "id": "AAP1967",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Service variant ×0",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:546#scr-pc/div:0/div:4#pc-body/div:0#pc-grid/article:0/div:5/button:1|Service variant ×0"
+    },
+    "AAP1968": {
+      "id": "AAP1968",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Favorite",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:546#scr-pc/div:0/div:4#pc-body/div:0#pc-grid/article:0/div:6/button:0|Favorite"
+    },
+    "AAP1969": {
+      "id": "AAP1969",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Spartan Mark VI MOD",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:546#scr-pc/div:0/div:4#pc-body/div:0#pc-grid/article:1/h3:2/button:0|Spartan Mark VI MOD"
+    },
+    "AAP1970": {
+      "id": "AAP1970",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Normal ×1",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:546#scr-pc/div:0/div:4#pc-body/div:0#pc-grid/article:1/div:5/button:0|Normal ×1"
+    },
+    "AAP1971": {
+      "id": "AAP1971",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Service variant ×0",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:546#scr-pc/div:0/div:4#pc-body/div:0#pc-grid/article:1/div:5/button:1|Service variant ×0"
+    },
+    "AAP1972": {
+      "id": "AAP1972",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Favorite",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:546#scr-pc/div:0/div:4#pc-body/div:0#pc-grid/article:1/div:6/button:0|Favorite"
+    },
+    "AAP1973": {
+      "id": "AAP1973",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "♡ Favorite",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:546#scr-pc/div:0/div:4#pc-body/aside:1#pc-panel/div:2/button:0|♡ Favorite"
+    },
+    "AAP1974": {
+      "id": "AAP1974",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Atlas",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:546#scr-pc/div:0/div:4#pc-body/aside:1#pc-panel/button:10|Atlas"
+    },
+    "AAP1975": {
+      "id": "AAP1975",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Loadout",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:546#scr-pc/div:0/div:4#pc-body/div:0#pc-grid/article:0/div:6/button:1|Loadout"
+    },
+    "AAP1976": {
+      "id": "AAP1976",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Upgrades",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:546#scr-pc/div:0/div:4#pc-body/div:0#pc-grid/article:0/div:7/button:0|Upgrades"
+    },
+    "AAP1977": {
+      "id": "AAP1977",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Loadout",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:546#scr-pc/div:0/div:4#pc-body/div:0#pc-grid/article:1/div:6/button:1|Loadout"
+    },
+    "AAP1978": {
+      "id": "AAP1978",
+      "screen": "AAP253",
+      "kind": "element",
+      "title": "Upgrades",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:546#scr-pc/div:0/div:4#pc-body/div:0#pc-grid/article:1/div:7/button:0|Upgrades"
+    },
+    "AAP1979": {
+      "id": "AAP1979",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "General-purpose",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:1"
+    },
+    "AAP1980": {
+      "id": "AAP1980",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Plasma",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:2"
+    },
+    "AAP1981": {
+      "id": "AAP1981",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Kinetic",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:3"
+    },
+    "AAP1982": {
+      "id": "AAP1982",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Recon",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:4"
+    },
+    "AAP1983": {
+      "id": "AAP1983",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Arc",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:5"
+    },
+    "AAP1984": {
+      "id": "AAP1984",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Signal",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:6"
+    },
+    "AAP1985": {
+      "id": "AAP1985",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Cryogenic",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:7"
+    },
+    "AAP1986": {
+      "id": "AAP1986",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "CQB",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:8"
+    },
+    "AAP1987": {
+      "id": "AAP1987",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Biohazard",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:9"
+    },
+    "AAP1988": {
+      "id": "AAP1988",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Demolition",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:10"
+    },
+    "AAP1989": {
+      "id": "AAP1989",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Air support",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:11"
+    },
+    "AAP1990": {
+      "id": "AAP1990",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Swarm",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:12"
+    },
+    "AAP1991": {
+      "id": "AAP1991",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Heavy ordnance",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:13"
+    },
+    "AAP1992": {
+      "id": "AAP1992",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Stealth",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:14"
+    },
+    "AAP1993": {
+      "id": "AAP1993",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Siege",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:15"
+    },
+    "AAP1994": {
+      "id": "AAP1994",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Covert",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:16"
+    },
+    "AAP1995": {
+      "id": "AAP1995",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Armored",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:17"
+    },
+    "AAP1996": {
+      "id": "AAP1996",
+      "screen": "AAP272",
+      "kind": "element",
+      "title": "Support",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "field-collection-observed:18"
+    },
+    "AAP1997": {
+      "id": "AAP1997",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "MJOLNIR Overcharge · Spartan Mark V Reach",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "overcharge-observed:mm-row-16"
+    },
+    "AAP1998": {
+      "id": "AAP1998",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "Loading model Loading model MJOLNIR Overcharge · Spartan Mark VI Reach",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "overcharge-observed:mm-row-17"
+    },
+    "AAP1999": {
+      "id": "AAP1999",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "Loading model Loading model MJOLNIR Overcharge · Spartan Mark VI MOD Reach",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "overcharge-observed:mm-row-18"
+    },
+    "AAP2000": {
+      "id": "AAP2000",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "Loading model Loading model MJOLNIR Overcharge · Spartan Mark VI Reach",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "overcharge-observed:mm-row-19"
+    },
+    "AAP2001": {
+      "id": "AAP2001",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "Loading model Loading model MJOLNIR Overcharge · Spartan Mark V Delta Halo",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "overcharge-observed:mm-row-32"
+    },
+    "AAP2002": {
+      "id": "AAP2002",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "Loading model Loading model MJOLNIR Overcharge · Spartan Mark VI MOD Delta Halo",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "overcharge-observed:mm-row-33"
+    },
+    "AAP2003": {
+      "id": "AAP2003",
+      "screen": "AAP281",
+      "kind": "element",
+      "title": "Loading model Loading model MJOLNIR Overcharge · Spartan Mark VI Requiem",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "overcharge-observed:mm-row-34"
+    },
+    "SIR1545": {
+      "id": "SIR1545",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Pursuit Rocket",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:068ba01517c062352d1aae02fcc4e08bc135894b3793c8ee3e21f2237c55a9d4"
+    },
+    "SIR1546": {
+      "id": "SIR1546",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Boltshot",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:2d0d9dd0915335fdc519d9fd80577b716ed08422f140738cfce591037ce8ff67"
+    },
+    "SIR1547": {
+      "id": "SIR1547",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Binary Rifle",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:8abef5fa1eca378d3260856150011f21544e3435949356e22b8f5bd43e24f259"
+    },
+    "SIR1548": {
+      "id": "SIR1548",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Dynamo Grenade",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:22b21a785ceda5989df102b400c51658e25ce8114387854d2dbdafe0ae786ac0"
+    },
+    "SIR1549": {
+      "id": "SIR1549",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Arcing Disruptor Charge",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:89ef383635cc91ea9e34e914201f3052f7434e3dc761a84cbf3d6dff76c29a62"
+    },
+    "SIR1550": {
+      "id": "SIR1550",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Repulsor",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:cb13bc26be9fb6c11d5be040ea96462b2ee061740a1996a7f3c2b5e0faaec7fd"
+    },
+    "SIR1551": {
+      "id": "SIR1551",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Shroud Screen Charge",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:183c9b2533fe74e7817837538cda0b705a0ef9abba6d23c23e8d6b9c568d8038"
+    },
+    "SIR1552": {
+      "id": "SIR1552",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Infusion Rebound",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:1c524926c8b27315081e7271483dbb4bbd984b08f82a524b6dd1e901769f0485"
+    },
+    "SIR1553": {
+      "id": "SIR1553",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Grav Lift Containment",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:979cc2756348782588c3c417e92d19763781d38b03565039f1449300ecedf2ab"
+    },
+    "SIR1554": {
+      "id": "SIR1554",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Seismic Strike",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:fdea9dbbb6ca0b24141c41e3a195997aa34f72b9c5ece89b85f2c8e3172c3006"
+    },
+    "SIR1555": {
+      "id": "SIR1555",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Grav Hammer Pulse",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:4f0979db82b3cd25469a0f636ffcd4adbbd1401a9fa1cd8776e75e3e3c36290f"
+    },
+    "SIR1556": {
+      "id": "SIR1556",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Hydra",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:e0160fb838c93e9997c3d2f3f0957d79f27deefd501d272017954ca3aadf9bce"
+    },
+    "SIR1557": {
+      "id": "SIR1557",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Scatterbound Heatwave",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:4ff204676e1367d77fdbc9049420dcf4761affe099d6d1d401a02791efddc8d7"
+    },
+    "SIR1558": {
+      "id": "SIR1558",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Evade Strike",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:30c45213653ecd62f48a2810488f1a945a1d6c6b999ee53dc05b6ef046c365c9"
+    },
+    "SIR1559": {
+      "id": "SIR1559",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Frag Grenade",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:3e4e03bc869665d5a88d380b9c57402f270eeb9ce61a9544b42f4763155655b5"
+    },
+    "SIR1560": {
+      "id": "SIR1560",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Promethean Escort",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:ae4e47c6706a264efb08a7e4d8b93b3e4c12df026b122f1a81738b7718f5a37c"
+    },
+    "SIR1561": {
+      "id": "SIR1561",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Overcharge · Banished Burrowing Drill",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:b3d12e550c8e1b7567b34a09a8f4e8ca18fc767467fa2f91f82bf2801a29cef4"
+    },
+    "SIR1562": {
+      "id": "SIR1562",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Overcharge · Ravager Thermal Eruption",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:eb5fefa110421e7cec6eb869fa2a304f0b6719fb3326417bf5719d3ba0e80fb2"
+    },
+    "SIR1563": {
+      "id": "SIR1563",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Overcharge · Energy Blade Phase Dash",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:b0f69af9202a758fe1b07eab74a6bff44d70c287c2e0479ba422428172c5933a"
+    },
+    "SIR1564": {
+      "id": "SIR1564",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Overcharge · Containment Singularity",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:4daeec4812989674823cb67a6bb8345eb334e42b7bb0e7497db1c21a0b978543"
+    },
+    "SIR1565": {
+      "id": "SIR1565",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Overcharge · Concussive Barrage",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:a512c9138dc6d2a1d5b112e754226908005fd4c895751d27f8b7668f984f6d22"
+    },
+    "SIR1566": {
+      "id": "SIR1566",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Overcharge · Shock Gauntlet Blitz",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:c6a2517ac0c27eca201554e895e9b9e24969228f23ae0e6c6b058de3e6d45ee6"
+    },
+    "SIR1567": {
+      "id": "SIR1567",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Overcharge · Infusion Storm",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:d6fb8b99b5c0cb189218b25973bac926e29f24ed4c816264ef747983f932dc11"
+    },
+    "SIR1568": {
+      "id": "SIR1568",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Overcharge · Holographic Decoy Cluster",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:1a50e31f54c38198dbfd47d6b28b83d2b96c9c76d0aff209c562f4b578a88619"
+    },
+    "SIR1569": {
+      "id": "SIR1569",
+      "screen": "SIR206",
+      "kind": "element",
+      "title": "Overcharge · Banshee Diving Strike",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-weapons:ec08bfad90f9b35e9552eea0b2e8a83001a0dee5ba08fd2b0d787025b78faec7"
+    },
+    "SIR1570": {
+      "id": "SIR1570",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 53",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:1f9e770c85e13074930bc78104cbad08dad74d6446027b776f44abfe6795b173"
+    },
+    "SIR1571": {
+      "id": "SIR1571",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 54",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:8d36741aa3349305f9f1daf90480a51775655a066a52c5091d6b56298f57d4d6"
+    },
+    "SIR1572": {
+      "id": "SIR1572",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 55",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:b6314d0c2bf61ea964c4633595ca0c9c12683a1a5ab1ba4b4662a82c62a8d896"
+    },
+    "SIR1573": {
+      "id": "SIR1573",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 56",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:c948f4b61c1622f19de29e5c2d3b3a51009b7c2f571e9e553317c610a0c7acff"
+    },
+    "SIR1574": {
+      "id": "SIR1574",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 57",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:d77acd20df8d85b2384709e92707d894f6e16d67a5fd85b8161e4930efef32fb"
+    },
+    "SIR1575": {
+      "id": "SIR1575",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 58",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:df4295a7777d806215e321647445e618f7485c751f241a3fca87e7cc595f6ef9"
+    },
+    "SIR1576": {
+      "id": "SIR1576",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 59",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:e22fa90ae724ae8fdbcd2390a5d681f86325a7e0b367bd98ec7e0bc364c869dc"
+    },
+    "SIR1577": {
+      "id": "SIR1577",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 60",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:b9415edc6f936abeeef3fad74dba898234be42d5682149099f8243cdd0749a57"
+    },
+    "SIR1578": {
+      "id": "SIR1578",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 61",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:0d1a57c2a3304a5d6d50ef4e98ea8c0a18bde2aa9300e18329b15b97753500f8"
+    },
+    "SIR1579": {
+      "id": "SIR1579",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 62",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:4c71f31f5b97e6530d2e52a00e72fcb06d78c3f1371ce9ea5d6530c7faa64718"
+    },
+    "SIR1580": {
+      "id": "SIR1580",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 63",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:35f89a54e7df6a7a000b2e98830f7ec2dd58b25ce0067bb564e6ef1a83f56a51"
+    },
+    "SIR1581": {
+      "id": "SIR1581",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 64",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:71e8a83533a93544092bb1169c3e4cbe28f05c9682dc62748ac309b047c29662"
+    },
+    "SIR1582": {
+      "id": "SIR1582",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 65",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:6d58ea4bec004d557bf5a079ca155d1266467bd89ce7f9b15d354ee1eab2c559"
+    },
+    "SIR1583": {
+      "id": "SIR1583",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 66",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:64650d0bbd5313b29d3a9c8e58c9bcbb0994cce58977d98a35ffe716fd673752"
+    },
+    "SIR1584": {
+      "id": "SIR1584",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 67",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:e809204ff0c0dc41161cc2ddd627d5adbdb6789a163be6dec9198a7ead026435"
+    },
+    "SIR1585": {
+      "id": "SIR1585",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 68",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:51cb73afdb693f34855a45b63e8b7d6e52fa3d8532882ad160c1461d9b381ca3"
+    },
+    "SIR1586": {
+      "id": "SIR1586",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 69",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:5efb10c48c1e62f060339f7838d4faa6dea274bbb2b474bc2f220e31bf91c7ce"
+    },
+    "SIR1587": {
+      "id": "SIR1587",
+      "screen": "SIR224",
+      "kind": "element",
+      "title": "Undiscovered item 70",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "atlas-items:36047d931b777ff4812f9ae18f928d71231e1ba32f54dd69c9e02664a7d8fc76"
+    },
+    "SIR1588": {
+      "id": "SIR1588",
+      "screen": "SIR238",
+      "kind": "element",
+      "title": "Patch December 28, 2026 Operation: Bond layout Bond choices use wider cards on large screens, adapt to smaller viewports and keep Back and Not Now within reach.",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "patch-note:halo-0.3.26-alpha"
+    },
+    "SIR1589": {
+      "id": "SIR1589",
+      "screen": "SIR238",
+      "kind": "element",
+      "title": "Patch December 27, 2026 Operation: Save Conflict Recovery Fixed the repeated save comparison and safely synchronized the selected account progress without combi",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "patch-note:halo-0.3.25-alpha"
+    },
+    "SIR1590": {
+      "id": "SIR1590",
+      "screen": "SIR238",
+      "kind": "element",
+      "title": "Patch December 27, 2026 Operation: Armory and HUD refinement Unified Holo Vouchers, Data Chips, clearer activation and battlefield HUD. Existing economy and gam",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "patch-note:halo-0.3.24-alpha"
+    },
+    "SIR1591": {
+      "id": "SIR1591",
+      "screen": "SIR238",
+      "kind": "element",
+      "title": "Patch December 23, 2026 Operation: Arsenal terminology Supply cache and equipment descriptions now u",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "patch-note:halo-0.2.1-alpha"
+    },
+    "SIR1592": {
+      "id": "SIR1592",
+      "screen": "SIR238",
+      "kind": "element",
+      "title": "New December 23, 2026 Operation: Cryo Awakening Six frosted cryo pods open to reveal the original Sp",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "patch-note:halo-0.2.0-alpha"
+    },
+    "SIR1593": {
+      "id": "SIR1593",
+      "screen": "SIR238",
+      "kind": "element",
+      "title": "Patch December 23, 2026 Initial Halo alpha Original survival gameplay and nine mission slots retaine",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "patch-note:halo-0.1-alpha"
+    },
+    "SIR1594": {
+      "id": "SIR1594",
+      "screen": "SIR565",
+      "kind": "element",
+      "title": "Can upgrade during a run Start the run with Spartan Mark VI. Spartan Mark VI → Spa…",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:0/div:1/div:1#menu-partner-name/button:1|Can upgrade during a run Start the run with Spartan Mark VI. Spartan Mark VI → Spa…"
+    },
+    "CD316": {
+      "id": "CD316",
+      "screen": "CD181",
+      "kind": "element",
+      "title": "Legal notice",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:a:body:1/div:11#credits-line/a:2|Legal notice"
+    },
+    "CD317": {
+      "id": "CD317",
+      "screen": "CD229",
+      "kind": "element",
+      "title": "Legal notice",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:a:body:1/div:11#credits-line/a:2|Legal notice"
+    },
+    "CD318": {
+      "id": "CD318",
+      "screen": "CD229",
+      "kind": "element",
+      "title": "What's new",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/div:1/button:0|What's new"
+    },
+    "CD319": {
+      "id": "CD319",
+      "screen": "CD229",
+      "kind": "element",
+      "title": "Missions Missions, achievements and profile",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/div:1/button:1|Missions Missions, achievements and profile"
+    },
+    "CD320": {
+      "id": "CD320",
+      "screen": "CD229",
+      "kind": "element",
+      "title": "Discord",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/div:4/button:1|Discord"
+    },
+    "CD321": {
+      "id": "CD321",
+      "screen": "CD091",
+      "kind": "element",
+      "title": "Weapons",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:btn-partner-moves"
+    },
+    "CD322": {
+      "id": "CD322",
+      "screen": "CD091",
+      "kind": "element",
+      "title": "Play Enter the field",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:0/div:1/div:1/div:0/button:0|Play Enter the field"
+    },
+    "CD323": {
+      "id": "CD323",
+      "screen": "CD091",
+      "kind": "element",
+      "title": "Endless Waves until you fall",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:0/div:1/div:2/button:2|Endless Waves until you fall"
+    },
+    "CD324": {
+      "id": "CD324",
+      "screen": "CD091",
+      "kind": "element",
+      "title": "Armory 1 / 1001",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:1/div:1/button:0|Armory 1 / 1001"
+    },
+    "CD325": {
+      "id": "CD325",
+      "screen": "CD091",
+      "kind": "element",
+      "title": "Armor upgrades Upgrade all Spartan armor",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:1/div:1/button:1|Armor upgrades Upgrade all Spartan armor"
+    },
+    "CD326": {
+      "id": "CD326",
+      "screen": "CD091",
+      "kind": "element",
+      "title": "Armory lab Make every run stronger",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:1/div:1/button:2|Armory lab Make every run stronger"
+    },
+    "CD327": {
+      "id": "CD327",
+      "screen": "CD091",
+      "kind": "element",
+      "title": "Cryo recovery Recover equipment by defeating enemies",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:1/div:1/button:3|Cryo recovery Recover equipment by defeating enemies"
+    },
+    "CD328": {
+      "id": "CD328",
+      "screen": "CD091",
+      "kind": "element",
+      "title": "Requisition 9 missions · equipment and service variants",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:2/div:1/button:1|Requisition 9 missions · equipment and service variants"
+    },
+    "CD329": {
+      "id": "CD329",
+      "screen": "CD091",
+      "kind": "element",
+      "title": "Field atlas Intelligence, weapons and maps",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:2/div:1/button:5|Field atlas Intelligence, weapons and maps"
+    },
+    "CD330": {
+      "id": "CD330",
+      "screen": "CD091",
+      "kind": "element",
+      "title": "Field manual Game guide",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:2/div:1/button:6|Field manual Game guide"
+    },
+    "CD331": {
+      "id": "CD331",
+      "screen": "CD091",
+      "kind": "element",
+      "title": "Equipment storage Manage your collection",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:2/div:1/button:7|Equipment storage Manage your collection"
+    },
+    "CD332": {
+      "id": "CD332",
+      "screen": "CD091",
+      "kind": "element",
+      "title": "Missions Missions, achievements and profile",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:2/div:1/button:8|Missions Missions, achievements and profile"
+    },
+    "CD333": {
+      "id": "CD333",
+      "screen": "CD091",
+      "kind": "element",
+      "title": "Field collection Frames, titles and gear",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:8#scr-menu/div:1/div:0/section:2/div:1/button:9|Field collection Frames, titles and gear"
+    },
+    "CD334": {
+      "id": "CD334",
+      "screen": "CD091",
+      "kind": "element",
+      "title": "Legal notice",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:a:body:1/div:11#credits-line/a:2|Legal notice"
+    },
+    "CO139": {
+      "id": "CO139",
+      "screen": "CO000",
+      "kind": "element",
+      "title": "Daily gift",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:daily-gift"
+    },
+    "CO140": {
+      "id": "CO140",
+      "screen": "CO000",
+      "kind": "element",
+      "title": "What’s new",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-news"
+    },
+    "CO141": {
+      "id": "CO141",
+      "screen": "CO000",
+      "kind": "element",
+      "title": "Sound",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-sound"
+    },
+    "CO142": {
+      "id": "CO142",
+      "screen": "CO000",
+      "kind": "element",
+      "title": "Fullscreen",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-full"
+    },
+    "CO143": {
+      "id": "CO143",
+      "screen": "CO000",
+      "kind": "element",
+      "title": "Community service",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-discord"
+    },
+    "CO144": {
+      "id": "CO144",
+      "screen": "CO000",
+      "kind": "element",
+      "title": "Language",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-globe"
+    },
+    "CO145": {
+      "id": "CO145",
+      "screen": "CO000",
+      "kind": "element",
+      "title": "About & credits",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-contact"
+    },
+    "CO146": {
+      "id": "CO146",
+      "screen": "CO000",
+      "kind": "element",
+      "title": "Settings",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-settings"
+    },
+    "CO147": {
+      "id": "CO147",
+      "screen": "CO000",
+      "kind": "element",
+      "title": "Return to sign-in",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "toolbar:btn-logout"
+    },
+    "CO148": {
+      "id": "CO148",
+      "screen": "CO000",
+      "kind": "element",
+      "title": "Legal notice",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:a:body:1/div:11#credits-line/a:2|Legal notice"
+    },
+    "CO149": {
+      "id": "CO149",
+      "screen": "CO000",
+      "kind": "element",
+      "title": "Copy diagnostics",
+      "desc": "",
+      "aliases": [],
+      "semanticKey": "native-control:button:body:1/section:548/div:6/button:3|Copy diagnostics"
     }
   }
 }

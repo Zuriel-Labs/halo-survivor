@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id);
 import {adaptCatalog,pickReference} from './catalog-resolver.js?v=a9001200cefb';
-const [catalog,index]=await Promise.all(['reference-catalog.json?v=b09ed4c253bd','guide.json?v=69d8fbb19f31'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error(r.status);return r.json()})));
+const [catalog,index]=await Promise.all(['reference-catalog.json?v=4c0a61fb501c','guide.json?v=84d3255cf024'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error(r.status);return r.json()})));
 const data=adaptCatalog(catalog,index);
 document.getElementById('guideBadge').textContent='Guide '+index.guideVersion;
 const buildSelect=$('build'),legacySelect=$('legacy'),nav=$('navigation'),search=$('search'),chapter=$('chapter');
@@ -39,9 +39,10 @@ function sourceLabel(screenId,asset){
  return viewMode==='Full'&&short&&short!=='Full'?'Full · '+short:short||viewMode;
 }
 
-function groupTerms(g){const settings=activeAsset(g.id)||{},all=captureOptions(g.id),primary=all[0]||settings;const terms=g.terms.filter(t=>!settings.hideTerms?.includes(t.id)).map(t=>({...t,...settings.termOverrides?.[t.id]}));const preferred=viewMode==='Full'&&!/^Tablet (Portrait|Native Target Choices)/.test(settings.captureLabel||'')?(primary.order||settings.order):(settings.order||primary.order);if(preferred){const order=new Map(preferred.map((id,i)=>[id,i]));terms.sort((a,b)=>(order.get(a.id)??1e9)-(order.get(b.id)??1e9))}return currentIds.has(build.id)?terms.filter(t=>t.verified===true&&t.bounds):terms}
+function groupTerms(g){const settings=activeAsset(g.id)||{},all=captureOptions(g.id),primary=all[0]||settings;const terms=g.terms.filter(t=>!settings.hideTerms?.includes(t.id)).map(t=>({...t,...settings.termOverrides?.[t.id]}));const preferred=currentIds.has(build.id)?(settings.order||primary.order):(viewMode==='Full'&&!/^Tablet (Portrait|Native Target Choices)/.test(settings.captureLabel||'')?(primary.order||settings.order):(settings.order||primary.order));if(preferred){const order=new Map(preferred.map((id,i)=>[id,i]));terms.sort((a,b)=>(order.get(a.id)??1e9)-(order.get(b.id)??1e9))}return currentIds.has(build.id)?terms.filter(t=>t.verified===true&&t.bounds):terms}
 function targetAvailable(id,screenId){return id===screenId||(currentIds.has(build.id)?allCurrentViews(screenId):captureOptions(screenId)).some(v=>v.termOverrides?.[id]?.verified===true&&v.termOverrides[id].bounds)}
-function previewReference(id,s,screenId){const current=activeAsset(screenId);if(id===screenId||current?.termOverrides?.[id]?.verified===true)return false;const alternate=captureOptions(screenId).find(v=>v.termOverrides?.[id]?.verified===true&&v.termOverrides[id].bounds);if(!alternate)return false;captureSelection.set(captureKey(screenId),alternate.captureId);refreshCaptureCard(s,screenId,id);return true}
+function preferredMeasuredPage(views,id,whole=false){if(whole)return views[0];const measured=views.filter(v=>v.termOverrides?.[id]?.verified===true&&v.termOverrides[id].bounds);return measured.find(v=>!v.termOverrides[id].partial&&v.termOverrides[id].hitTarget!==false)||measured.find(v=>!v.termOverrides[id].partial)||measured.find(v=>v.termOverrides[id].hitTarget!==false)||measured[0]}
+function previewReference(id,s,screenId){const current=activeAsset(screenId);if(id===screenId||current?.termOverrides?.[id]?.verified===true)return false;const alternate=currentIds.has(build.id)?preferredMeasuredPage(captureOptions(screenId),id):captureOptions(screenId).find(v=>v.termOverrides?.[id]?.verified===true&&v.termOverrides[id].bounds);if(!alternate)return false;captureSelection.set(captureKey(screenId),alternate.captureId);refreshCaptureCard(s,screenId,id);return true}
 
 export function wholeScreenId(setId,screenId){
  return screenId;
@@ -91,7 +92,7 @@ function toggleTerm(t,s,screenId){
 }
 function chooseReference(t,s,screenId){
  if(currentIds.has(build.id)&&!t.whole&&!targetAvailable(t.id,screenId))return;
- if(search.value.trim()&&t.sectionId){section=t.sectionId;screenFilter=t.group;search.value="";const target=sectionsById.get(section);if(currentIds.has(build.id)){const profile=profilesFor(viewMode)?.[t.group],profilePages=profile?.pages||[profile].filter(Boolean),match=profilePages.find(v=>t.whole||v.termOverrides?.[t.id]?.verified===true&&!v.termOverrides[t.id].partial)||profilePages.find(v=>v.termOverrides?.[t.id]?.verified===true);if(viewMode==="Full"||!match){viewMode="Full";const alternate=build.fullViews?.[t.group]?.find(v=>v.termOverrides?.[t.id]?.verified===true);if(alternate)captureSelection.set(captureKey(t.group),alternate.captureId)}else captureSelection.set(captureKey(t.group),match.captureId)}toggleTerm({...t,...activeAsset(t.group)?.termOverrides?.[t.id]},target,t.group);layout();return}
+ if(search.value.trim()&&t.sectionId){section=t.sectionId;screenFilter=t.group;search.value="";const target=sectionsById.get(section);if(currentIds.has(build.id)){const profile=profilesFor(viewMode)?.[t.group],profilePages=profile?.pages||[profile].filter(Boolean),match=preferredMeasuredPage(profilePages,t.id,t.whole);if(viewMode==="Full"||!match){viewMode="Full";const alternate=preferredMeasuredPage(build.fullViews?.[t.group]||[],t.id,t.whole);if(alternate)captureSelection.set(captureKey(t.group),alternate.captureId)}else captureSelection.set(captureKey(t.group),match.captureId)}toggleTerm({...t,...activeAsset(t.group)?.termOverrides?.[t.id]},target,t.group);layout();return}
  previewReference(t.id,s,screenId);toggleTerm(t,s,screenId);
 }
 
