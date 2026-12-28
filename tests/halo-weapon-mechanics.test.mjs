@@ -15,11 +15,12 @@ function fixture(base=false){
    return null;
  };
  G.World.clearShot=(ax,ay,bx,by,ignore=null)=>!G.World.traceSolid(ax,ay,bx,by,0,ignore);
+ G.World.isFree=(x,y,r)=>!wall?.(x,y,r);
  const ctx=vm.createContext({G,console});
  for(const f of ['js/entities/projectile.js','js/systems/combat.js']){
    const code=base?globalThis.baseline[f]:fs.readFileSync(f,'utf8');vm.runInContext(code,ctx);
  }
- const enemy=(x,y,hp=1000)=>{const e={id:enemies.length+1,x,y,r:12,bodyH:24,hp,dead:false,types:['normal'],cy(){return this.y},hurt(d){this.hp-=d;log.push(['hit',this.id,d]);if(this.hp<=0)this.dead=true;},applySlow(){log.push(['slow',this.id])},applyBurn:noop,applyPoison:noop};enemies.push(e);return e};
+ const enemy=(x,y,hp=1000)=>{const e={id:enemies.length+1,x,y,r:12,bodyH:24,hp,maxHp:hp,dead:false,types:['normal'],cy(){return this.y},hurt(d){this.hp-=d;log.push(['hit',this.id,d]);if(this.hp<=0)this.dead=true;},applySlow(){log.push(['slow',this.id])},applyBurn:noop,applyPoison:noop};enemies.push(e);return e};
  let now=0;const step=(dt)=>{now+=dt;G.Projectiles.update(dt,pl,enemies);G.Combat.resolve(dt,pl,now);};
  const shoot=(mid,o={})=>G.Projectiles.spawn({mid,mtype:G.Moves.BY_ID[mid]?.type||'normal',x:0,y:0,vx:100,vy:0,dmg:10,r:6,life:2,hits:new Set(),friendly:true,owner:pl,...o});
  return {G,enemy,shoot,step,log,fx,props,pl,wall:f=>wall=f};
@@ -93,4 +94,17 @@ test('Visible Skewer spike applies existing low-health bonus, with bounded forwa
  f.shoot('water-gun',{vx:300,haloSkewer:{remaining:2,threshold:.3,executeK:2,bossK:1.5,extraXp:false}});
  f.step(.1);assert.equal(a.dead,true);f.step(.12);assert.equal(b.hp,990);
  f.step(.5);assert.equal(b.hp,990);assert.equal(f.G.Projectiles.all().length,0);
+});
+
+test("Selected hardlight ricochet reflects at solid cover and consumes only existing bounce capacity",()=>{
+ const f=fixture();f.wall(x=>x>=25&&x<=30?"wall":null);
+ const p=f.shoot("water-gun",{vx:300,bounce:1,haloRicochet:"power-gem",vis:{proj:"halo-attack-cindershot",pal:"halo_attack_cindershot"}});
+ f.step(.10);assert.equal(p.bounce,0);assert.ok(p.vx<0);assert.ok(p.x<25);
+ f.step(.02);assert.ok(p.x<25);assert.equal(f.G.Projectiles.all().length,1);
+});
+test("Cindershot-like fictional player impact budget has only bounded additional nearby splash",()=>{
+ const f=fixture(),a=f.enemy(30,0),b=f.enemy(32,20);
+ f.shoot("water-gun",{vx:300,haloRicochet:"power-gem",vis:{proj:"halo-attack-cindershot",pal:"halo_attack_cindershot"}});
+ f.step(.10);assert.equal(a.hp,990);assert.ok(Math.abs(b.hp-999.2)<1e-8);
+ f.step(.1);assert.equal(a.hp,990);
 });

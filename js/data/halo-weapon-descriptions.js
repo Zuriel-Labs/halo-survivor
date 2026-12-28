@@ -65,7 +65,7 @@ substitute|Deploys a holographic decoy that remains behind and fires automatical
 aerial-ace|Thrusts ahead and strikes everything along the route.
 flame-wheel|Leaves damaging thermal patches along your movement path; they burn hostiles and linger for a limited time.
 bubble-beam|Fires a close-range fan of shotgun pellets that slow targets on impact.
-hex|An arc charge jumps between hostiles and deals extra damage to targets already burned, poisoned or slowed.
+hex|An arc charge jumps between hostiles, releasing part of each hit as a delayed electrical burst. Targets already burned, poisoned or slowed take extra damage.
 hyper-beam|After a brief wind-up, a broad Spartan Laser beam cuts through targets in its path.
 rapid-spin|Each rotary sweep strikes every target within reach.
 flame-charge|Rushes ahead and hits hostiles along the route, inflicting a burn.
@@ -73,7 +73,7 @@ whirlpool|A vortex pulls hostiles to its center and damages them in pulses.
 seed-bomb|After impact, the charge seeks another hostile. Each target can be hit once.
 energy-ball|Hardlight rounds curve toward nearby targets.
 solar-beam|After a brief wind-up, a broad precision hardlight beam cuts through targets in its path.
-thunder-wave|A marked Arc impact zone detonates once after a short warning, damaging and briefly immobilizing ordinary targets. This is a fixed-impact survivor adaptation of the Dynamo Grenade, not a repeating shock field.
+thunder-wave|An incoming dynamo charge emits three brief electric damage pulses. The first impact briefly immobilizes ordinary targets.
 electro-ball|After impact, the arc charge seeks another hostile. Each target can be hit once.
 extrasensory|A sensor shockwave damages nearby targets and knocks them back.
 mist-ball|A shroud-themed guided disruption charge curves toward hostiles and slows them on impact. It does not obscure vision.
@@ -82,11 +82,11 @@ sand-tomb|An entrapment field draws hostiles to the center and damages them in p
 magnitude|Successive seismic pulses travel ahead, damaging hostiles and destructible objects.
 whirlwind|A repulsor burst damages nearby hostiles and knocks them back.
 air-slash|Launches guided micro-missiles that curve toward hostiles and detonate on contact.
-signal-beam|After impact, the signal charge seeks another hostile. Each target can be hit once.
+signal-beam|After a surface ricochet or hostile impact, hardlight rounds seek another visible hostile. Each direct target is hit once.
 u-turn|Rushes ahead, striking hostiles along the route.
 rock-tomb|A marked ordnance strike detonates after a short warning, damaging and briefly immobilizing ordinary targets. This is a fixed-impact survivor adaptation of the Frag Grenade.
 ancient-power|Orbiting Forerunner charges strike nearby targets.
-power-gem|A hardlight charge ricochets to a different hostile after impact. Each target is hit once; the current attack does not add a separate splash explosion.
+power-gem|A hardlight charge ricochets from walls or seeks another hostile after impact, releasing a small bounded splash. Each direct target is hit once.
 ice-shard|Cryogenic shards curve toward nearby targets.
 freeze-dry|A marked cryogenic impact detonates after a brief delay, damaging and immobilizing ordinary targets briefly.
 rolling-kick|Each rotary strike hits every hostile within reach.
@@ -100,7 +100,7 @@ outrage|Each siege sweep strikes every target within reach.
 draining-kiss|Homing rounds curve toward nearby targets. A hit restores health.
 play-rough|A sweeping breach strike hits hostiles in an arc ahead.
 disarming-voice|A repulsion pulse damages nearby hostiles and knocks them back. It does not disable their weapons.
-mirror-shot|A plasma charge ricochets to a different hostile after impact. Each target can be hit once.
+mirror-shot|A plasma charge ricochets from walls or between hostiles, releasing a brief plasma burst on each direct impact.
 gyro-ball|Each gyro rotation hits every hostile within reach.
 sucker-punch|Launches a guided rocket toward a nearby hostile, detonating on contact with bounded splash damage.
 night-slash|Each covert blade sweep strikes any hostile within reach.`.split('\n').map(s=>s.split('|')));
@@ -184,6 +184,7 @@ night-slash|Each covert blade sweep strikes any hostile within reach.`.split('\n
   strings["halo.weapon.shotInterval"]="Shot / pulse interval";
   strings["halo.weapon.splashRadius"]="Splash radius";
   strings["halo.weapon.ticks"]="Damage pulses";
+  strings["halo.weapon.detonationDelay"]="Detonation delay";
   for(const lang of locales)G.HaloLocales.extend(lang,strings);
   for(const id of Object.keys(descriptions)){
     if(G.Moves.BY_ID[id])G.Moves.BY_ID[id].desc=G.L('halo.weapon.'+id+'.desc');

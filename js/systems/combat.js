@@ -218,7 +218,7 @@ G.Combat = (() => {
         x: pl.x + Math.cos(a) * 3, y: pl.y + Math.sin(a) * 3,
         vx: Math.cos(a) * m.speed, vy: Math.sin(a) * m.speed,
         dmg: m.dmg * pl.atk * (ordnance?.power??1), r: m.size, life: m.life,
-        pierce: m.pierce | 0, color: ordnance?.color||col, haloImpact:ordnance, homing: m.homing || 0,
+        pierce: m.pierce | 0, color: ordnance?.color||col, haloImpact:ordnance, haloRicochet:G.Moves.specialPattern(m)?.ricochet?m.id:null, homing: m.homing || 0,
         hits: new Set(), vis, ghost, owner: pl
       }, payload(m), mega));
     }
@@ -389,7 +389,12 @@ G.Combat = (() => {
       if (!ghost) {
         // Hex gains damage against targets already suffering a status.
         const hex = m.hex && (cur.burn > 0 || cur.poison > 0 || cur.slow > 0) ? m.hex : 1;
-        hit(pl, cur, m.dmg * pl.atk * k * hex, col, tx - fx, ty - fy, 0, m);
+        const damage=m.dmg*pl.atk*k*hex,pattern=G.Moves.specialPattern(m);
+        if(pattern?.delay){
+          hit(pl,cur,damage*pattern.immediate,col,tx-fx,ty-fy,0,m,{procScale:pattern.immediate});
+          if(!cur.dead)fields.push({kind:"calcine-charge",owner:pl,enemy:cur,m,vis,col,x:cur.x,y:cur.y,
+            dmg:damage*pattern.delayed,t:0,delay:pattern.delay,procScale:pattern.delayed,ghost:false});
+        }else hit(pl,cur,damage,col,tx-fx,ty-fy,0,m);
       }
       k *= 0.85;
       fx = tx; fy = ty;
@@ -536,7 +541,7 @@ G.Combat = (() => {
     switch (kind) {
       case 'stun': {
         const target = spotFor(owner, move);
-        if (target) fields.push({ ...fx, kind: 'stunzone', x: target.x, y: target.y, delay: 0.45, r: radius, dmg: damage });
+        if (target) fields.push({ ...fx, kind: 'stunzone', x: target.x, y: target.y, delay: 0.45, r: radius, dmg: damage, pulses:G.Moves.specialPattern(move)?.pulses||1,pulseInterval:G.Moves.specialPattern(move)?.interval||0,sent:0 });
         return;
       }
       case 'vortex': {
@@ -580,10 +585,10 @@ G.Combat = (() => {
     }
   }
 
-  function strikeArea(field, radius, damage, push, stun = false) {
+  function strikeArea(field, radius, damage, push, stun = false,procScale=1) {
     for (const enemy of G.EnemyMgr.queryCircle(field.x, field.y, radius)) {
       if(!G.World.clearShot(field.x,field.y,enemy.x,enemy.y))continue;
-      hit(field.owner, enemy, damage, field.col, enemy.x - field.x, enemy.y - field.y, push, field.m);
+      hit(field.owner, enemy, damage, field.col, enemy.x - field.x, enemy.y - field.y, push, field.m,{procScale});
       if (stun && !enemy.dead) {
         const duration = field.m.stun || 1;
         enemy.applyStun(enemy.boss || enemy.judge ? duration * 0.35 : duration);
@@ -614,14 +619,65 @@ G.Combat = (() => {
     return true;
   }
 
+  function surfaceRicochet(p,sx,sy,solid){
+    if(!p.haloRicochet||!(p.bounce>0)||solid.block!=="wall")return false;
+    const speed=Math.hypot(p.vx,p.vy);if(!(speed>0))return false;
+    const dx=p.vx/speed,dy=p.vy/speed;
+    const x=solid.x-dx*3,y=solid.y-dy*3;
+    if(!G.World.isFree(x,y,p.r))return false;
+    let vx=-p.vx,vy=-p.vy;
+    // Determine the free axis using the existing exact solid trace, not a new collision model.
+    const blockX=G.World.traceSolid(x,y,x+dx*8,y,p.r),
+          blockY=G.World.traceSolid(x,y,x,y+dy*8,p.r);
+    if(blockX&&!blockY){vx=-p.vx;vy=p.vy;}
+    else if(blockY&&!blockX){vx=p.vx;vy=-p.vy;}
+    if(p.haloRicochet==="signal-beam"){
+      const next=G.EnemyMgr.queryCircle(x,y,220).filter(e=>!e.dead&&!p.hits.has(e.id)&&G.World.clearShot(x,y,e.x,e.y))
+        .sort((a,b)=>G.U.dist2(x,y,a.x,a.y)-G.U.dist2(x,y,b.x,b.y))[0];
+      if(next){const [nx,ny]=G.U.norm(next.x-x,next.y-y);vx=nx*speed;vy=ny*speed;}
+    }
+    Object.assign(p,{x,y,vx,vy,bounce:p.bounce-1,t:Math.max(0,p.t-.25)});
+    G.FX.spark(x,y-G.LIFT,p.color,vx/speed,vy/speed,4);return true;
+  }
+
+  function ricochetImpact(p,primary,owner){
+    if(!p.haloRicochet||p.haloRicochet==="signal-beam")return;
+    const ravager=p.haloRicochet==="mirror-shot",pattern=G.Moves.specialPattern?.({id:p.haloRicochet}),r=pattern?.splashRadius??(ravager?22:28),share=pattern?.splashShare??.08,color=ravager?"#ff7557":"#ffd37a";
+    G.FX.burst(primary.x,primary.y-G.LIFT,color,ravager?10:8,100);
+    G.FX.sp(p.vis.proj,p.vis.pal,primary.x,primary.y-G.LIFT,{life:.23,scale:1.6});
+    if(p.ghost||owner.dead)return;
+    const others=G.EnemyMgr.queryCircle(primary.x,primary.y,r).filter(e=>e!==primary&&!e.dead&&
+      !G.Moves12Combat?.control(e)&&G.World.clearShot(primary.x,primary.y,e.x,e.y));
+    if(others.length){
+      const m={...G.Moves.BY_ID[p.mid],...p,id:p.mid,type:p.mtype};
+      for(const e of others)hit(owner,e,p.dmg*share/others.length,color,e.x-primary.x,e.y-primary.y,0,m,{procScale:.08});
+    }
+  }
+
   const areaUpdates = {
     stunzone(field) {
-      if (field.t < field.delay) return false;
-      const { x, y, r, col } = field;
-      G.FX.ring(x, y, 4, r, col, 0.35, 4);
-      G.FX.burst(x, y - 6, col, 12, 160);
-      if (G.Camera.sees(x, y, 40)) G.Audio.sfx('break');
-      if (!field.ghost) strikeArea(field, r, field.dmg, 0, true);
+      const pulses=field.pulses||1,sent=field.sent||0;
+      if(field.t<field.delay+sent*(field.pulseInterval||0))return false;
+      const {x,y,r,col}=field;
+      if(pulses>1){
+        G.FX.sp(field.vis.proj,field.vis.pal,x,y-6,{life:.2,scale:1.1});
+        G.FX.burst(x,y-6,"#72dcff",7,110);
+      }else{
+        G.FX.ring(x,y,4,r,col,.35,4);
+        G.FX.burst(x,y-6,col,12,160);
+      }
+      if(G.Camera.sees(x,y,40))G.Audio.sfx("break");
+      if(!field.ghost)strikeArea(field,r,field.dmg/pulses,0,sent===0,1/pulses);
+      field.sent=sent+1;return field.sent>=pulses;
+    },
+    "calcine-charge"(field){
+      const e=field.enemy;
+      if(!e||e.dead)return true;
+      field.x=e.x;field.y=e.y;
+      if(field.t<field.delay)return false;
+      G.FX.sp("halo-attack-calcine-arc","halo_attack_calcine-arc",e.x,e.y-G.LIFT,{life:.22,scale:1.3});
+      G.FX.burst(e.x,e.y-G.LIFT,"#ffa5ec",6,90);
+      if(!field.ghost&&!field.owner.dead)hit(field.owner,e,field.dmg,field.col,e.x-field.owner.x,e.y-field.owner.y,0,field.m,{procScale:field.procScale});
       return true;
     },
 
@@ -1287,6 +1343,7 @@ G.Combat = (() => {
 
         // A teammate ghost projectile collides visually but deals no damage.
         if (p.ghost) {
+          if(p.haloRicochet)ricochetImpact(p,e,p.owner||pl);
           if (redirectShot(p, e)) break;
           G.FX.sp('impact', p.vis ? p.vis.pal : 'normal', e.x, e.y - e.bodyH * 0.5, { life: 0.12, scale: 1 });
           if (p.pierce > 0) { p.pierce--; continue; }
@@ -1324,6 +1381,7 @@ G.Combat = (() => {
         itemStatus(pl, e, p.haloProcScale ?? 1);
         if (passive) G.MegaPassives.finishHit(passive);
 
+        if(p.haloRicochet)ricochetImpact(p,e,p.owner||pl);
         if(p.haloSkewer&&e.dead){
           if(p.haloSkewer.extraXp&&!p.owner?.remote)G.Pickups.dropXp(e.x,e.y,1);
           if(--p.haloSkewer.remaining>0)continue;
@@ -1339,6 +1397,7 @@ G.Combat = (() => {
         }
       }
       if(solid&&projectiles.includes(p)&&p.x===solid.x&&p.y===solid.y){
+        if(surfaceRicochet(p,sx,sy,solid))continue;
         const prop=solid.block;
         let stop=true;
         if(prop!=='wall'&&prop.destructible){

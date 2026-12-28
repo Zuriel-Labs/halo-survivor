@@ -55,7 +55,8 @@ G.LevelUp = (() => {
     ['charge', 'card.charge', m => fix(m.charge, 2)+'s'],
     ['shotInterval','halo.weapon.shotInterval',m=>fix(m.shotInterval,3)+'s'],
     ['splashRadius','halo.weapon.splashRadius',m=>fix(m.splashRadius,0)],
-    ['ticks','halo.weapon.ticks',m=>fix(m.ticks,0)]
+    ['ticks','halo.weapon.ticks',m=>fix(m.ticks,0)],
+    ['detonationDelay','halo.weapon.detonationDelay',m=>fix(m.detonationDelay,2)+'s']
   ];
   function moveRows(pl, before, after) {
     const rows = [];

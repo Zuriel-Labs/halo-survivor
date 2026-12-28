@@ -725,6 +725,14 @@
     const count=Math.max(1,m.count|0),rounds=Math.ceil(count/7),ordnance=ordnanceProfile(m);
     return {count,rounds,ordnance,perShot:m.dmg*count*ordnance.power/rounds};
   }
+  const SPECIAL_PATTERNS=Object.freeze({
+    hex:Object.freeze({delay:.28,immediate:.72,delayed:.28}),
+    "thunder-wave":Object.freeze({pulses:3,interval:.17}),
+    "power-gem":Object.freeze({ricochet:true,splashRadius:28,splashShare:.08}),
+    "mirror-shot":Object.freeze({ricochet:true,splashRadius:22,splashShare:.08}),
+    "signal-beam":Object.freeze({ricochet:true,seekAfterSurface:true})
+  });
+  function specialPattern(m){return m&&!m.megaSignature?SPECIAL_PATTERNS[m.id]||null:null;}
   // Read-only presentation facts from the exact same native attack adapters.
   function attackFacts(m){
     const stream=projectileStream(m),fuel=fuelRodCast(m),beam=beamStream(m);
@@ -735,8 +743,12 @@
     if(o)return {...m,dmg:m.dmg*o.power,splashRadius:o.radius,pierce:0};
     if(beam)return {...m,ticks:beam.shots,shotInterval:beam.interval};
     if(m?.id==="knock-off"&&!m.megaSignature)return {...m,speed:620,life:m.radius/620};
+    const special=specialPattern(m);
+    if(special?.pulses)return {...m,ticks:special.pulses,shotInterval:special.interval};
+    if(special?.delay)return {...m,detonationDelay:special.delay};
+    if(special?.splashRadius)return {...m,splashRadius:special.splashRadius};
     return m;
   }
-  G.Moves = { pulseBurst, projectileStream, ordnanceProfile, beamStream, fuelRodCast, attackFacts, ALL: RAW, BY_ID, POOL, poolFor, instance, levelUp, nextUpText, startFor, registerPack,
+  G.Moves = { pulseBurst, projectileStream, ordnanceProfile, beamStream, fuelRodCast, specialPattern, attackFacts, ALL: RAW, BY_ID, POOL, poolFor, instance, levelUp, nextUpText, startFor, registerPack,
               EVO, NEED_NAME, evoInfo, evolve };
 })();
