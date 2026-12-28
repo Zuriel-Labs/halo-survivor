@@ -724519,7 +724519,7 @@
       390
     ]
   },
-  "guideVersion": "0.3.39",
+  "guideVersion": "0.3.40",
   "viewportProfiles": {
     "Full": {
       "description": "Complete verified native view or sequential native scroll pages; default."

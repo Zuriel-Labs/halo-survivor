@@ -1,0 +1,38 @@
+/* Preserve the verified Guide visual system; the atlas is deliberately a separate, current-only index. */
+.weapon-atlas header{position:relative;padding-top:24px;padding-bottom:24px}
+.weapon-atlas h1{margin-top:10px}
+.weapon-atlas .return-link{float:right;color:var(--aqua);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:8px 12px;border:1px solid #537876;border-radius:5px;background:#142e32;font-weight:650}
+.weapon-atlas .return-link:hover,.weapon-atlas .return-link:focus-visible{color:var(--gold);border-color:var(--gold)}
+.atlas-release{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}.atlas-release label{color:var(--muted);font-size:.85rem;margin-left:9px}
+.atlas-subtitle{margin-top:14px;font-size:.95rem}
+.atlas-shell{display:grid;grid-template-columns:minmax(245px,320px) minmax(0,1fr);gap:22px;align-items:start}
+#atlas-load-status:empty{display:none}#atlas-load-status{grid-column:1/-1;color:var(--muted)}
+.atlas-browser{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.filter-controls{display:grid;gap:8px;padding:14px 14px 10px}.filter-controls label{display:block;color:var(--muted);font-size:.84rem;font-weight:600}
+.filter-controls input,.filter-controls select{width:100%;min-height:44px;min-width:0}.filter-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.filter-pair label{margin-bottom:6px}
+#atlas-result-count{font-size:.82rem;color:var(--muted);padding:0 14px 10px}
+#atlas-weapon-list{max-height:min(68vh,800px);overflow:auto;scrollbar-width:thin;border-top:1px solid var(--line);overscroll-behavior:contain}
+.weapon-row{width:100%;display:grid;grid-template-columns:40px minmax(0,1fr);text-align:left;align-items:center;gap:10px;border:0;border-bottom:1px solid #2c4848;border-radius:0;background:#14282d;padding:10px 13px;min-height:66px}
+.weapon-row:hover,.weapon-row:focus-visible{background:#20393e;color:#fff}.weapon-row[aria-pressed=true]{background:#273e42;border-left:4px solid var(--gold);padding-left:9px}.weapon-row img{width:40px;height:40px;object-fit:contain;image-rendering:pixelated;background:#102128;border-radius:5px}.weapon-row strong{font-size:.94rem;display:block;line-height:1.3}.weapon-row small{display:block;color:var(--muted);margin-top:3px;font-size:.74rem}
+.atlas-detail-head{display:flex;justify-content:space-between;align-items:start;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:16px}
+.atlas-title h2{margin:0 0 8px;font-size:clamp(1.35rem,2.3vw,2.05rem);letter-spacing:-.025em}.atlas-title .atlas-kind{color:var(--aqua);font-size:.8rem;font-weight:700;letter-spacing:.05em}.atlas-title .atlas-description{max-width:62ch;margin:7px 0 0}
+.ref-copy{min-height:44px;white-space:nowrap;font-size:.9rem}
+.atlas-panels{display:grid;grid-template-columns:minmax(140px,190px) minmax(0,1fr);gap:14px;align-items:start}
+.atlas-static{display:grid;gap:12px}.atlas-visual-card{background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:12px;min-width:0}.atlas-visual-card h3,.atlas-motion h3{font-size:.96rem;margin:0 0 10px}.atlas-visual-card p{font-size:.8rem;margin:7px 0 0;line-height:1.4}.sprite-mat{min-height:116px;display:grid;place-items:center;background:#0e1b20;border:1px solid #36504d;border-radius:5px}.sprite-mat img{width:96px;height:96px;object-fit:contain;image-rendering:pixelated}.sprite-mat.projectile img{width:112px;height:112px}
+.atlas-motion{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.atlas-motion h3{padding:12px 14px 0}.atlas-motion video{display:block;width:100%;aspect-ratio:5/3;background:#0e1b20;object-fit:contain;image-rendering:pixelated}
+.motion-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 14px;color:var(--muted);font-size:.8rem}.motion-meta p{margin:0;font-size:.8rem}
+.atlas-uncertainty{font-size:.85rem;color:var(--muted);padding:12px 14px;background:#1a2c30;border-top:1px solid var(--line)}
+.atlas-provenance{margin-top:15px;background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:12px 15px;color:var(--muted);font-size:.85rem}.atlas-provenance summary{cursor:pointer;color:var(--aqua);font-weight:650;min-height:32px;display:list-item;padding:7px 0}.atlas-provenance dl{display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px;margin:12px 0;line-height:1.45}.atlas-provenance dt{font-weight:650;color:#e8f2ed}.atlas-provenance dd{margin:0;overflow-wrap:anywhere}.atlas-provenance a{color:var(--aqua)}
+#atlas-copy-status{min-height:1.45em;font-size:.85rem;color:var(--aqua);margin-top:8px}
+.atlas-footer{grid-column:1/-1;font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+.weapon-atlas :focus-visible{outline:2px solid var(--aqua);outline-offset:2px}
+@media(max-width:950px){.atlas-shell{grid-template-columns:235px minmax(0,1fr);gap:14px}.atlas-panels{grid-template-columns:1fr}.atlas-static{grid-template-columns:repeat(2,minmax(0,1fr))}.atlas-visual-card p{font-size:.78rem}}
+@media(max-width:670px){.weapon-atlas header{padding:18px 16px}.weapon-atlas .return-link{float:none;display:inline-flex;margin:10px 0 0}.weapon-atlas h1{font-size:2rem}.atlas-release label{margin-left:0}.atlas-shell{grid-template-columns:1fr;padding:14px 12px 24px;gap:14px}#atlas-weapon-list{max-height:24vh;min-height:88px}.weapon-row{min-height:58px}.atlas-title h2{font-size:1.45rem}.atlas-detail-head{padding-bottom:9px;margin-bottom:10px}.atlas-visual-card{padding:10px}.sprite-mat{min-height:98px}.sprite-mat img{width:80px;height:80px}.sprite-mat.projectile img{width:96px;height:96px}.atlas-provenance dl{grid-template-columns:92px minmax(0,1fr)}.atlas-motion video{max-height:60vh}.atlas-footer{font-size:.78rem}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+.motion-controls{display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid var(--line);background:#14282d}.motion-play{min-height:44px;white-space:nowrap;color:var(--gold);font-weight:700}.motion-seek{display:flex;flex:1;align-items:center;min-width:0;gap:8px}.motion-seek input{padding:0;width:100%;min-width:32px;min-height:44px;accent-color:var(--aqua);cursor:pointer}.motion-seek input:disabled{cursor:default;opacity:.5}.motion-time{font-size:.76rem;color:var(--muted);white-space:nowrap}.atlas-motion video{height:auto;max-width:100%}@media(max-width:670px){.motion-controls{gap:8px;padding:8px 10px}.motion-play{padding:8px 10px;font-size:.88rem}.motion-time{font-size:.68rem}}
+
+.sprite-mat.effect{min-height:88px;padding:0;overflow:hidden}.sprite-mat.effect img{width:100%;height:auto;max-height:140px;aspect-ratio:5/3;object-fit:contain;image-rendering:pixelated}@media(min-width:671px) and (max-width:950px){.filter-pair{grid-template-columns:1fr}}
+
+.reference-target{outline:2px solid var(--gold);outline-offset:3px}

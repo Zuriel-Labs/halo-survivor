@@ -127,3 +127,5 @@ header h1{margin:10px 0 0}
 .orientation-note{align-self:center;color:var(--muted);font-size:.85rem;padding:0 4px}
 
 #openReleaseNotes{min-height:44px;text-decoration:none;background:#1b363b;border:1px solid #537876;border-radius:5px;padding:11px 15px}#openReleaseNotes:hover,#openReleaseNotes:focus-visible{border-color:var(--gold);color:var(--gold)}#openReleaseNotes:focus-visible{outline:2px solid var(--aqua);outline-offset:2px}.release-note-list{padding-inline-start:1.4em;margin:8px 0;color:var(--muted);line-height:1.6}.release-note-list li+li{margin-top:8px}
+
+.atlas-guide-link{display:inline-flex;align-items:center;min-height:44px;padding:10px 15px;border:1px solid #537876;border-radius:5px;color:var(--aqua);background:#1b363b;text-decoration:none;font-weight:650}.atlas-guide-link:hover,.atlas-guide-link:focus-visible{border-color:var(--gold);color:var(--gold);outline:2px solid var(--aqua);outline-offset:2px}
