@@ -286,8 +286,11 @@
 };
  for(const [locale,message] of Object.entries(lowerRankCopy))G.HaloLocales.extend(locale,{'halo.save.lowerRanks':message});
  G.HaloWalletLocaleApply?.();
- G.PUBLIC_VERSION='0.3.25-alpha';
- const changelog=[{version:G.PUBLIC_VERSION,date:'2026-12-27',fix:['halo.release.0325.conflict']},
+ const release0326={"en":["Operation: Bond layout","Bond choices use wider cards on large screens, adapt to smaller viewports and keep Back and Not Now within reach."],"es":["Operación: Diseño de vínculo","Las opciones de vínculo usan tarjetas más anchas en pantallas grandes, se adaptan a pantallas pequeñas y mantienen Atrás y Ahora no al alcance."],"pt-BR":["Operação: Layout de vínculo","As opções de vínculo usam cartões mais largos em telas grandes, adaptam-se a telas menores e mantêm Voltar e Agora não ao alcance."],"fr":["Opération : Disposition des liens","Les choix de lien utilisent des cartes plus larges sur grand écran, s’adaptent aux petits écrans et gardent Retour et Pas maintenant accessibles."],"de":["Operation: Bindungslayout","Bindungsoptionen nutzen breitere Karten auf großen Bildschirmen, passen sich kleineren Ansichten an und halten Zurück und Nicht jetzt erreichbar."],"it":["Operazione: Layout del legame","Le scelte di legame usano schede più ampie sugli schermi grandi, si adattano agli schermi piccoli e mantengono Indietro e Non ora accessibili."],"tr":["Operasyon: Bağ düzeni","Bağ seçenekleri büyük ekranlarda daha geniş kartlar kullanır, küçük ekranlara uyum sağlar ve Geri ile Şimdi değil seçeneklerini erişilebilir tutar."],"vi":["Chiến dịch: Bố cục liên kết","Các lựa chọn liên kết dùng thẻ rộng hơn trên màn hình lớn, thích ứng với màn hình nhỏ và giữ Quay lại và Để sau trong tầm với."],"ru":["Операция: Компоновка связи","Карточки выбора связи шире на больших экранах, адаптируются к малым экранам и сохраняют доступ к кнопкам Назад и Не сейчас."],"zh":["行动：连结布局","连结选项在大屏幕上使用更宽的卡片，适配较小的屏幕，并保持返回和暂不选择按钮可访问。"],"zh-Hant":["行動：連結版面","連結選項在大螢幕上使用更寬的卡片，適應較小的螢幕，並保持返回和暫不選擇按鈕可使用。"],"ja":["作戦：ボンドのレイアウト","ボンドの選択肢は大画面で幅広いカードを使用し、小画面にも対応します。戻る・今はしないボタンも操作できます。"]};
+ for(const [locale,v] of Object.entries(release0326))G.HaloLocales.extend(locale,{'halo.release.0326.title':v[0],'halo.release.0326.bond':v[1]});
+ G.PUBLIC_VERSION='0.3.26-alpha';
+ const changelog=[{version:G.PUBLIC_VERSION,date:'2026-12-28',fix:['halo.release.0326.bond']},
+  {version:'0.3.25-alpha',date:'2026-12-27',fix:['halo.release.0325.conflict']},
   {version:'0.3.24-alpha',date:'2026-12-27',chg:['halo.release.0324.ux']},
   {version:'0.3.23-alpha',date:'2026-12-25',chg:['halo.release.0323.account']},
   {version:'0.3.22-alpha',date:'2026-12-25',chg:['halo.release.0322.glow']},
@@ -317,7 +320,8 @@
   {version:'0.2.0-alpha',date:'2026-12-23',new:['halo.release.new'],chg:['halo.release.change'],fix:['halo.release.fix','halo.release.pending']},
   {version:'0.1-alpha',date:'2026-12-23',new:['halo.release.priorNew'],chg:['halo.release.priorChange'],fix:['halo.release.priorFix']}];
  G.HALO_CHANGELOG=changelog;
- const articles=[{id:'halo-0.3.25-alpha',tag:'patch',date:'2026-12-27',title:'halo.release.0325.title',items:['halo.release.0325.conflict']},
+ const articles=[{id:'halo-0.3.26-alpha',tag:'patch',date:'2026-12-28',title:'halo.release.0326.title',items:['halo.release.0326.bond']},
+  {id:'halo-0.3.25-alpha',tag:'patch',date:'2026-12-27',title:'halo.release.0325.title',items:['halo.release.0325.conflict']},
   {id:'halo-0.3.24-alpha',tag:'patch',date:'2026-12-27',title:'halo.release.0324.title',items:['halo.release.0324.ux']},
   {id:'halo-0.3.23-alpha',tag:'patch',date:'2026-12-25',title:'halo.release.0323.title',items:['halo.release.0323.account']},
   {id:'halo-0.3.22-alpha',tag:'patch',date:'2026-12-25',title:'halo.release.0322.title',items:['halo.release.0322.glow']},
