@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id);
 import {adaptCatalog,pickReference} from './catalog-resolver.js?v=a9001200cefb';
-const [catalog,index]=await Promise.all(['reference-catalog.json?v=4c0a61fb501c','guide.json?v=84d3255cf024'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error(r.status);return r.json()})));
+const [catalog,index]=await Promise.all(['reference-catalog.json?v=4c0a61fb501c','guide.json?v=c368f8f00dd0'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error(r.status);return r.json()})));
 const data=adaptCatalog(catalog,index);
 document.getElementById('guideBadge').textContent='Guide '+index.guideVersion;
 const buildSelect=$('build'),legacySelect=$('legacy'),nav=$('navigation'),search=$('search'),chapter=$('chapter');
@@ -15,7 +15,7 @@ function semver(s){return (s.label.match(/\d+\.\d+\.\d+/)?.[0]||'0.0.0').split('
 const legacySets=data.sets.filter(s=>!currentIds.has(s.id)).sort((a,b)=>{const x=semver(a),y=semver(b);for(let i=0;i<3;i++)if(x[i]!==y[i])return y[i]-x[i];const prod=s=>/production/i.test(s.label)&&!/canary/i.test(s.label)?0:1;return prod(a)-prod(b)});
 for(const s of data.sets.filter(s=>currentIds.has(s.id)))addOption(buildSelect,s.id,s.label)
 for(const s of legacySets)addOption(legacySelect,s.id,s.label)
-function syncSelectors(){buildSelect.value=currentIds.has(build.id)?build.id:'';legacySelect.value=currentIds.has(build.id)?'':build.id}
+function syncSelectors(){buildSelect.value=currentIds.has(build.id)?build.id:'';legacySelect.value=currentIds.has(build.id)?'':build.id;const atlasLink=document.getElementById('weapon-atlas-link');if(atlasLink)atlasLink.href='weapon-atlas.html?env='+(build.environment==='Canary'?'canary-0326':'prod-0326')}
 syncSelectors();
 function node(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
 function button(label,action,cls=''){const b=node('button',cls,label);b.type='button';b.onclick=action;return b}
