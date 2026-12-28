@@ -72,3 +72,25 @@ test('Upgraded sticky grenade keeps the direct hit cap, with diminishing pierce 
  f.step(.69);assert.deepEqual(targets.map(t=>+(1000-t.hp).toFixed(3)),[6,6,6]);
  f.step(1);assert.deepEqual(targets.map(t=>+(1000-t.hp).toFixed(3)),[6,6,6]);
 });
+
+test('New fictional player guided impact shares a bounded splash and never hits twice',()=>{
+ const f=fixture(),primary=f.enemy(35,0),secondary=f.enemy(40,20),far=f.enemy(80,0);
+ const p=f.shoot('water-gun',{vx:300,haloImpact:{radius:26,color:'#ffba70',art:'rocket-hydra'},life:1});
+ f.step(.1);assert.ok(p.haloFuse);assert.equal(primary.hp,1000);
+ f.step(.02);assert.equal(primary.hp,990);assert.equal(secondary.hp,998.5);assert.equal(far.hp,1000);
+ f.step(.2);assert.equal(primary.hp,990);assert.equal(secondary.hp,998.5);
+ assert.equal(f.G.Projectiles.all().length,0);
+});
+test('New player ordnance cannot damage through a solid wall or ghost cast',()=>{
+ const f=fixture(),e=f.enemy(55,0);f.wall(x=>x>=25&&x<=30?'wall':null);
+ f.shoot('water-gun',{vx:300,haloImpact:{radius:36,color:'#82e75f',art:'fuel-rod'}});
+ f.step(.1);f.step(.02);assert.equal(e.hp,1000);
+ const g=fixture(),a=g.enemy(30,0);g.shoot('water-gun',{vx:300,ghost:true,haloImpact:{radius:36,color:'#82e75f',art:'fuel-rod'}});
+ g.step(.1);g.step(.02);assert.equal(a.hp,1000);
+});
+test('Visible Skewer spike applies existing low-health bonus, with bounded forward continuation',()=>{
+ const f=fixture(),a=f.enemy(30,0,10),b=f.enemy(65,0,1000);a.maxHp=100;b.maxHp=1000;
+ f.shoot('water-gun',{vx:300,haloSkewer:{remaining:2,threshold:.3,executeK:2,bossK:1.5,extraXp:false}});
+ f.step(.1);assert.equal(a.dead,true);f.step(.12);assert.equal(b.hp,990);
+ f.step(.5);assert.equal(b.hp,990);assert.equal(f.G.Projectiles.all().length,0);
+});

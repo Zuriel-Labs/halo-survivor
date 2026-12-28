@@ -934,33 +934,22 @@ G.Combat = (() => {
       const alpha = G.Settings.attackAlpha(true, !!f.owner && f.owner !== G.Game.player);
       if (!G.Camera.sees(f.x, f.y, 60)) continue;
       ctx.save();
-      const explicitOpacity = G.Settings.get(f.owner && f.owner !== G.Game.player ? 'allyAttackOpacity' : 'ownAttackOpacity') !== 'inherit';
-      const extraAlpha = explicitOpacity ? alpha : 1;
-      if (f.kind === 'vortex' || f.kind === 'stunzone') {
-        const vortex = f.kind === 'vortex';
-        const progress = vortex ? Math.min(1, (f.life - f.t) * 2, f.t * 6) : G.U.clamp(f.t / f.delay, 0, 1);
-        const fillRadius = vortex ? f.r : f.r * progress;
-        const ellipse = (radius, start, end) => {
-          ctx.beginPath();
-          ctx.ellipse(f.x, f.y, radius, radius * 0.6, 0, start, end);
-        };
-        ctx.globalAlpha = extraAlpha * (vortex ? 0.22 * progress : 0.15 + 0.25 * progress);
-        ctx.fillStyle = f.col;
-        ellipse(fillRadius, 0, 6.2832);
-        ctx.fill();
-        ctx.globalAlpha = extraAlpha * (vortex ? 0.6 * progress : 0.8);
-        ctx.strokeStyle = f.col;
-        ctx.lineWidth = 2;
-        if (vortex) {
-          for (let band = 0; band < 3; band++) {
-            const start = now * (3 - band * 0.6) + band * 2;
-            ellipse(f.r * (0.35 + band * 0.28), start, start + 3.4);
-            ctx.stroke();
-          }
-        } else {
-          ellipse(f.r, 0, 6.2832);
-          ctx.stroke();
-        }
+      const extraAlpha = alpha;
+      if (f.kind === "vortex") {
+        const progress=Math.min(1,(f.life-f.t)*2,f.t*6);
+        const ellipse=(radius,start,end)=>{ctx.beginPath();ctx.ellipse(f.x,f.y,radius,radius*.6,0,start,end);};
+        ctx.globalAlpha=extraAlpha*.22*progress;ctx.fillStyle=f.col;ellipse(f.r,0,6.2832);ctx.fill();
+        ctx.globalAlpha=extraAlpha*.6*progress;ctx.strokeStyle=f.col;ctx.lineWidth=2;
+        for(let band=0;band<3;band++){const start=now*(3-band*.6)+band*2;ellipse(f.r*(.35+band*.28),start,start+3.4);ctx.stroke();}
+      } else if(f.kind==="stunzone"){
+        // Friendly incoming ordnance is represented by the actual device
+        // descending onto a soft neutral shadow rather than a threat outline.
+        const progress=G.U.clamp(f.t/f.delay,0,1);
+        ctx.globalAlpha=(.16+.16*progress)*alpha;ctx.fillStyle="#101b24";
+        ctx.beginPath();ctx.ellipse(f.x,f.y,9+5*progress,4+3*progress,0,0,6.2832);ctx.fill();
+        ctx.globalAlpha=alpha;
+        G.VFX.draw(ctx,f.vis.proj,f.vis.pal,f.x,f.y-4-(1-progress)*22,
+          {scale:1,angle:progress*4,alpha:.65+.35*progress,frame:Math.floor(now*12)});
       } else if (f.kind === 'patch') {
         const a = Math.min(1, (f.life - f.t) * 2, f.t * 6);
         ctx.globalAlpha = 0.32 * a * alpha;
@@ -981,9 +970,7 @@ G.Combat = (() => {
         ctx.globalAlpha = (0.2 + k * 0.3) * alpha;
         ctx.fillStyle = '#000';
         ctx.beginPath(); ctx.ellipse(f.x, f.y, f.r * (0.3 + k * 0.7), f.r * 0.6 * (0.3 + k * 0.7), 0, 0, 6.2832); ctx.fill();
-        ctx.globalAlpha = 0.6 * alpha;
-        ctx.strokeStyle = f.col; ctx.lineWidth = 1.5; ctx.setLineDash([4, 4]);
-        ctx.beginPath(); ctx.ellipse(f.x, f.y, f.r, f.r * 0.6, 0, 0, 6.2832); ctx.stroke();
+        // A falling friendly projectile plus its soft shadow is not an enemy warning ring.
       } else if (f.kind === 'turret') {
         ctx.globalAlpha = 0.3 * alpha;
         ctx.fillStyle = '#000';
