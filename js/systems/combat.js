@@ -179,7 +179,7 @@ G.Combat = (() => {
   }
 
   function fireProjectiles(pl, m) {
-    const burst = G.Moves.pulseBurst(m);
+    const burst = G.Moves.projectileStream(m);
     if (burst) {
       const n = Math.max(1, m.count | 0), spread = n === 1 ? 0 : (m.spread || 0) * n;
       // Keep aim at cast time; do not track or retarget during the burst.
@@ -209,12 +209,12 @@ G.Combat = (() => {
   }
 
   function pulseShot(f) {
-    const pl = f.owner, m = f.m, a = f.aim + f.offsets[f.sent++] + G.U.rand(-0.03,0.03), color = "#53dfff";
+    const pl = f.owner, m = f.m, a = f.aim + f.offsets[f.sent++] + G.U.rand(-0.03,0.03), color = f.burst.color;
     G.Projectiles.spawn(Object.assign({
       x: pl.x + Math.cos(a)*3, y: pl.y + Math.sin(a)*3,
       vx: Math.cos(a)*m.speed, vy: Math.sin(a)*m.speed,
-      dmg: f.dmg, r: m.size, life: m.life, pierce: m.pierce | 0,
-      color, homing: 0, hits: new Set(), vis: G.VFX.forMove(m), ghost: f.ghost, owner: pl,
+      dmg: f.dmg, r: m.size, life: f.burst.ballistic?Math.max(m.life,6):m.life, pierce: m.pierce | 0,
+      color, haloBallistic:!!f.burst.ballistic, homing: 0, hits: new Set(), vis: G.VFX.forMove(m), ghost: f.ghost, owner: pl,
       haloProcScale: Math.min(1, Math.max(1, m.count | 0) / f.burst.shots)
     }, payload(m)));
     G.FX.spark(pl.x + Math.cos(a)*pl.r, pl.y-G.LIFT+Math.sin(a)*pl.r, color, Math.cos(a), Math.sin(a), 2);

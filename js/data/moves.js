@@ -693,6 +693,20 @@
     return { shots, damage: m.dmg * count, perShot: m.dmg * count / shots, interval: 0.05 };
   }
 
-  G.Moves = { pulseBurst, ALL: RAW, BY_ID, POOL, poolFor, instance, levelUp, nextUpText, startFor, registerPack,
+  // Original cast budgets remain intact: full-auto rhythm is a sequence,
+  // not extra damage. These timings are Survivor-normalized presentation and
+  // balance choices, not asserted measurements from a Halo FPS.
+  function projectileStream(m) {
+    const pulse=pulseBurst(m);
+    if(pulse)return {...pulse,color:"#53dfff",untracked:true};
+    if(m?.megaSignature||!["water-gun","ember"].includes(m?.id))return null;
+    const count=Math.max(1,m.count|0),shots=Math.min(16,count*2+1);
+    return {shots,damage:m.dmg*count,perShot:m.dmg*count/shots,
+      interval:Math.min(m.id==="water-gun"?.095:.11,m.cd*.76/(shots-1)),
+      color:m.id==="water-gun"?"#e8aa38":"#62e5d6",
+      untracked:true,ballistic:m.id==="water-gun"};
+  }
+
+  G.Moves = { pulseBurst, projectileStream, ALL: RAW, BY_ID, POOL, poolFor, instance, levelUp, nextUpText, startFor, registerPack,
               EVO, NEED_NAME, evoInfo, evolve };
 })();
