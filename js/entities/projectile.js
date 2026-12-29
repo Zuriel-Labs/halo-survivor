@@ -88,8 +88,22 @@ G.Projectiles = (() => {
         }
       }
 
+      // The selected plume raster is owner-anchored even while moving.
+      // Keep its invisible game-only collision samples aligned; rebase the
+      // segment at the current origin, never sweep through lateral movement.
+      if(p.haloFlameSample){
+        const o=p.owner;
+        if(!o||o.dead){list.splice(i,1);continue;}
+        if(o.x!==p.haloFlameOwnerX||o.y!==p.haloFlameOwnerY){
+          p.x+=o.x-p.haloFlameOwnerX;p.y+=o.y-p.haloFlameOwnerY;
+          p.haloFlameOwnerX=o.x;p.haloFlameOwnerY=o.y;
+          // A player movement/teleport must not carry an already emitted
+          // sample through solid cover into an unseen target.
+          if(G.World.traceSolid(o.x,o.y,p.x,p.y,p.r)){list.splice(i,1);continue;}
+        }
+      }
       p.px = p.x; p.py = p.y;          // Previous position supports swept collision in combat.js.
-      if (p.vis && p.vis.trail && G.Camera.sees(p.x, p.y, 20)) {
+      if (!p.haloFlameSample && p.vis && p.vis.trail && G.Camera.sees(p.x, p.y, 20)) {
         p.trailT = (p.trailT || 0) - dt;
         if (p.trailT <= 0) { p.trailT = 0.04; G.FX.withAlly(p.friendly && !!p.owner && p.owner !== G.Game.player, () => G.FX.trail(p.vis.trail, p.vis.pal, p.x, p.y - G.LIFT, p.vx, p.vy)); }
       }
@@ -134,6 +148,7 @@ G.Projectiles = (() => {
     // Draw all shadows first.
     ctx.fillStyle = 'rgba(0,0,0,.25)';
     for (const p of list) {
+      if(p.haloFlameSample)continue;
       ctx.save(); ctx.globalAlpha *= G.Settings.attackAlpha(p.friendly, !!p.owner && p.owner !== G.Game.player);
       ctx.beginPath(); ctx.ellipse(p.x, p.y, p.r * 0.9, p.r * 0.38, 0, 0, 6.2832); ctx.fill();
       ctx.restore();
@@ -145,6 +160,7 @@ G.Projectiles = (() => {
       ctx.beginPath(); ctx.ellipse(p.x, p.y, p.r * 1.5, p.r * 0.6, 0, 0, 6.2832); ctx.fill();
     }
     for (const p of list) {
+      if(p.haloFlameSample)continue;
       const v = p.vis || G.VFX.forType('normal');
       const shape = v.proj;
       const a = p.orb || p.haloFuse || (p.friendly && p.haloBallistic) ? 1 : Math.min(1, (p.life - p.t) * 4);

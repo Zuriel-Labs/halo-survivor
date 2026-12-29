@@ -85,7 +85,7 @@ G.Combat = (() => {
 
   function moveCooldown(pl, move) {
     const solo = G.MegaPassives?.FLAG === true ? G.MegaPassives.modifiers?.(pl)?.cdMul ?? 1 : 1;
-    const ordinary = Math.max(0.05, move.cd * pl.cdMul * solo);
+    const ordinary = G.Moves.flameSweep?.(move,pl.cdMul*solo)?.interval ?? Math.max(0.05, move.cd * pl.cdMul * solo);
     return G.MegaSignatures?.cooldown(pl, move, ordinary) ?? ordinary;
   }
 
@@ -499,7 +499,32 @@ G.Combat = (() => {
   }
 
   /* Short cone of fast, limited-range projectiles. */
+  // One native visual field per sweep. Raster lobes never create extra
+  // game damage; each timed sample retains the existing projectile collision,
+  // hit-set and passive path. The fixed facing is captured exactly once.
+  function flameCast(pl,m){
+    const solo=G.MegaPassives?.FLAG===true?G.MegaPassives.modifiers?.(pl)?.cdMul??1:1;
+    const sweep=G.Moves.flameSweep(m,(pl.cdMul||1)*solo);
+    const f={kind:'flame-sweep',owner:pl,m:{...m},ghost,x:pl.x,y:pl.y,aim:pl.aim,attack:pl.atk,t:0,
+      life:sweep.duration+.42,sweep,sent:0,col:G.U.TYPE_COLOR[m.type],vis:G.VFX.forMove(m)};
+    fields.push(f);
+    if(!f.ghost)flamePacket(f);
+  }
+  function flamePacket(f){
+    const time=f.sent*f.sweep.duration/f.sweep.packets;
+    const a=G.Moves.flameSweepAngle(f.aim,time),pl=f.owner,m=f.m;
+    const weight=f.sent===f.sweep.packets-1?f.sweep.lastWeight:1;
+    f.sent++;
+    // Samples follow the same authored front arc. Keep the former game
+    // reach, burn, pierce and status semantics; the art is a separate sheet.
+    const life=.35,sp=f.sweep.reach/life;
+    G.Projectiles.spawn(Object.assign({x:pl.x+Math.cos(a)*4,y:pl.y+Math.sin(a)*4,
+      vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,dmg:m.dmg*weight*f.attack,
+      r:m.size,life,pierce:m.pierce|0,color:f.col,hits:new Set(),vis:f.vis,
+      haloFlameSample:true,haloFlameOwnerX:pl.x,haloFlameOwnerY:pl.y,haloProcScale:weight,owner:pl,ghost:false},payload(m)));
+  }
   function cone(pl, m) {
+    if(m.id==='flamethrower'&&!m.megaSignature){flameCast(pl,m);return;}
     if(m.id==="dragon-breath"&&!m.megaSignature){
       const {count,rounds,ordnance}=G.Moves.fuelRodCast(m);
       const offsets=fan(pl,rounds,Math.min(.33,(m.arc||.9)*.25));
@@ -798,6 +823,12 @@ G.Combat = (() => {
       G.FX.withAlly(!!f.owner && f.owner !== G.Game.player, () => {
       f.t += dt;
       if (f.gone || !f.owner || (f.life && f.t >= f.life && f.kind !== 'mine')) { fields.splice(i, 1); return; }
+      if(f.kind==='flame-sweep'){
+        if(f.owner.dead){fields.splice(i,1);return;}
+        f.x=f.owner.x;f.y=f.owner.y;
+        if(!f.ghost)while(f.sent<f.sweep.packets&&f.t+1e-9>=f.sent*f.sweep.duration/f.sweep.packets)flamePacket(f);
+        return;
+      }
       if (f.kind === 'pulse-burst') {
         if (f.owner.dead) { fields.splice(i,1); return; }
         while (f.sent < f.burst.shots && f.t + 1e-9 >= f.sent * f.burst.interval) pulseShot(f);
@@ -992,7 +1023,7 @@ G.Combat = (() => {
     G.Moves12Bridge?.draw(ctx,false);
     const now = performance.now() / 1000;
     for (const f of fields) {
-      if (f.kind === "pulse-burst" || f.kind === "beam-stream" || isScorchedField(f)) continue;
+      if (f.kind === "pulse-burst" || f.kind === "beam-stream" || f.kind === "flame-sweep" || isScorchedField(f)) continue;
       const alpha = G.Settings.attackAlpha(true, !!f.owner && f.owner !== G.Game.player);
       if (!G.Camera.sees(f.x, f.y, 60)) continue;
       ctx.save();
@@ -1054,6 +1085,10 @@ G.Combat = (() => {
       if (f.kind === "pulse-burst" || f.kind === "beam-stream") continue;
       const alpha = G.Settings.attackAlpha(true, !!f.owner && f.owner !== G.Game.player);
       if (!G.Camera.sees(f.x, f.y, 200)) continue;
+      if(f.kind==='flame-sweep'){
+        if(!G.Settings.get('hideAttacks')||f.owner!==G.Game.player)G.HaloFlameSweepArt?.draw(ctx,f,alpha);
+        continue;
+      }
       if (f.kind === 'meteor' && f.t > 0) {
         const k = G.U.clamp(f.t / f.fall, 0, 1);
         G.VFX.draw(ctx, f.vis.proj, f.vis.pal, f.x + (1 - k) * 40, f.y - (1 - k) * 170 - 6,
@@ -1361,7 +1396,7 @@ G.Combat = (() => {
         }
       }
       if (consumed) {
-        G.FX.burst(p.x, p.y - G.LIFT, p.color, 5, 80);
+        if(!p.haloFlameSample)G.FX.burst(p.x, p.y - G.LIFT, p.color, 5, 80);
         projectiles.splice(i, 1);
         continue;
       }
@@ -1416,7 +1451,7 @@ G.Combat = (() => {
         const apply=()=>e.hurt(damage,p.color,p.vx||(e.x-pl.x),p.vy||(e.y-pl.y),p.knock,
                crit?'crit':p.mtype?G.Types.label(G.Types.mult(p.mtype,e.types)):null);
         if(G.Moves12Bridge)G.Moves12Bridge.withHit({owner:pl,move:G.Moves.BY_ID[p.mid],source:'primary'},apply);else apply();
-        if (G.U.fxRandom() < 0.5) G.FX.sp('impact', p.vis ? p.vis.pal : 'normal', e.x, e.y - e.bodyH * 0.5, { life: 0.12, scale: 1 });
+        if (!p.haloFlameSample && G.U.fxRandom() < 0.5) G.FX.sp('impact', p.vis ? p.vis.pal : 'normal', e.x, e.y - e.bodyH * 0.5, { life: 0.12, scale: 1 });
         pl.dmgDealt += damage;
         pl.onDealt(damage);
         if (pl === G.Game.player) G.RunStats?.damage(p.sid || p.mid, damage);
@@ -1437,7 +1472,7 @@ G.Combat = (() => {
         if (!p.orb) {
           if (p.pierce > 0) { p.pierce--; }
           else {
-            G.FX.burst(p.x, p.y - G.LIFT, p.color, 5, 80);
+            if(!p.haloFlameSample)G.FX.burst(p.x, p.y - G.LIFT, p.color, 5, 80);
             projectiles.splice(i, 1);
             break;
           }
@@ -1451,7 +1486,7 @@ G.Combat = (() => {
           if(!p.phits.has(prop.id)){p.phits.add(prop.id);if(!p.ghost)G.World.damageProp(prop,p.dmg,p.color);}
           if(p.pierce>0){p.pierce--;stop=prop.hp>0;}
         }
-        if(stop){G.FX.burst(p.x,p.y-G.LIFT,p.color,5,80);G.Projectiles.remove(p);}
+        if(stop){if(!p.haloFlameSample)G.FX.burst(p.x,p.y-G.LIFT,p.color,5,80);G.Projectiles.remove(p);}
       }
     }
 
@@ -1494,7 +1529,7 @@ G.Combat = (() => {
   }
 
   return { captureSolo() { return {fields}; },
-    restoreSolo(s) { ({fields}=s); },  duelCheckpoint(s) { if (s) ({ fields } = s); return { fields }; },  tick, castManual, resolve, ghostCast, ghostOrbit, updateFields, drawScorchedFields, drawGroundFields, drawAirFields, clearFields, contextFor, packHit, targetReach,
+    restoreSolo(s) { ({fields}=s); },  duelCheckpoint(s) { if (s) ({ fields } = s); return { fields }; },  tick, castManual, resolve, ghostCast, ghostOrbit, updateFields, drawScorchedFields, drawGroundFields, drawAirFields, clearFields, contextFor, packHit, targetReach, moveCooldown,
            get ghosting(){return ghost;},
            get fieldCount() { return fields.length; } };
 })();

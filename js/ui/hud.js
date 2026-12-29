@@ -932,7 +932,7 @@ G.HUD = (() => {
     const sy = h - S - 18 - (touch ? Math.min(28, G.Touch.safeArea().bottom) : 0);
     lastSlots = { x: sx, y: sy, w: totalW, h: S };   // read by js/ui/chat-hud.js to keep the chat button clear of the slots
     const BOND = '#ff8ad8';
-    const cdOf = m => m.kind === 'orbit' ? 0 : G.U.clamp(m.t / (m.cd * pl.cdMul), 0, 1);
+    const cdOf = m => m.kind === 'orbit' ? 0 : G.U.clamp(m.t / (G.Moves.flameSweep(m)?G.Combat.moveCooldown(pl,m):m.cd * pl.cdMul), 0, 1);
 
     for (let i = 0; i < n; i++) {
       const g = pl.slots[i] || [];

@@ -78,7 +78,7 @@ G.MovesUI = (() => {
         + `<p class="mv-desc">${esc(d.desc || '')}</p>`
         + `<div class="mv-facts"><span>${G.UI.typeChips([d.type])}</span><span>${esc(G.L('life.moves.kind'))}: <b>${esc(kindName(d.kind))}</b></span>`
         + (actual.dmg != null ? `<span>${esc(G.L('life.moves.dmg'))}: <b>${Math.round(actual.dmg)}</b></span>` : '')
-        + (d.cd != null ? `<span>${esc(G.L('life.moves.cd'))}: <b>${G.L('life.moves.sec', pct(d.cd))}</b></span>` : '')
+        + (d.cd != null ? `<span>${esc(G.L('life.moves.cd'))}: <b>${G.L('life.moves.sec', pct(actual.cd))}</b></span>` : '')
         + '</div>'
         + table
         + (evo ? `<p class="mv-evo">${G.L('life.moves.evo', esc(evo[0]), esc(G.Moves.NEED_NAME[evo[1]] || evo[1]))}</p>` : '')

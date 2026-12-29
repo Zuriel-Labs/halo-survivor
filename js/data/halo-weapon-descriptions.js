@@ -8,7 +8,7 @@ swords-dance|Deals no direct damage. Builds temporary weapon-damage stacks.
 agility|Deals no damage: builds movement-speed stacks while active; this is a sustained thruster boost, not a directional dash.
 harden|Deals no damage: builds temporary armor protection. This sustained armor-lock adaptation does not grant invulnerability.
 ember|Fires rapid plasma bolts toward the nearest hostile; each volley shares its total damage.
-flamethrower|Projects a short cone of flame that burns hostiles.
+flamethrower|Sweeps a continuous white-hot flame across the front arc. The firing-start facing is fixed, upgrades lengthen the alternating sweep and shorten its interval.
 fire-spin|Plasma charges orbit your armor and repeatedly damage hostiles they touch. They do not block incoming attacks.
 heat-wave|Fires plasma bolts outward in every direction.
 water-gun|Fires a rapid sequence of piercing golden tracers. Upgrades increase volleys and piercing; the damage budget is shared across the shots.
@@ -180,12 +180,16 @@ night-slash|Each covert blade sweep strikes any hostile within reach.`.split('\n
   for(const [id,key] of Object.entries(directDescriptionKeys))strings[key]=strings['halo.weapon.'+id+'.desc'];
   for(const id of Object.keys(descriptions))if(!moveSourceKeys[id])strings['moves38.'+id+'.desc']=strings['halo.weapon.'+id+'.desc'];
   strings["halo.weapon.burstShots"]="Bolts per burst";
+  strings["halo.weapon.sweepSamples"]="Damage samples per sweep";
+  strings["halo.weapon.sweepDamage"]="Sweep damage budget";
   strings["halo.weapon.burstDamage"]="Burst damage";
   strings["halo.weapon.shotInterval"]="Shot / pulse interval";
   strings["halo.weapon.splashRadius"]="Splash radius";
   strings["halo.weapon.ticks"]="Damage pulses";
   strings["halo.weapon.detonationDelay"]="Detonation delay";
   for(const lang of locales)G.HaloLocales.extend(lang,strings);
+  const sweepLocales={"es":["UNSC · Barre el arco frontal con una llama blanca continua. La orientación se fija al comenzar; las mejoras prolongan el barrido alterno y acortan su intervalo. Aplica una acumulación de quemadura por impacto.","Muestras de daño por barrido","Presupuesto de daño por barrido"],"pt-BR":["UNSC · Varre o arco frontal com uma chama branca contínua. A direção inicial fica fixa; melhorias prolongam a varredura alternada e reduzem o intervalo. Aplica uma carga de queimadura por acerto.","Amostras de dano por varredura","Dano total por varredura"],"fr":["UNSC · Balaye un arc frontal avec une flamme blanche continue. La direction initiale reste fixe ; les améliorations prolongent le balayage alterné et réduisent son intervalle. Applique une charge de brûlure par coup.","Impacts de dégâts par balayage","Budget de dégâts par balayage"],"de":["UNSC · Schwenkt eine durchgehende weißglühende Flamme über den Frontbogen. Die Anfangsrichtung bleibt fest; Aufwertungen verlängern den wechselnden Schwenk und verkürzen das Intervall. Jeder Treffer fügt eine Brandladung hinzu.","Schadensimpulse je Schwenk","Schadensbudget je Schwenk"],"it":["UNSC · Spazza l’arco frontale con una fiamma bianca continua. La direzione iniziale resta fissa; gli aggiornamenti prolungano la spazzata alternata e riducono l’intervallo. Applica una carica di bruciatura per colpo.","Campioni di danno per spazzata","Budget danni per spazzata"],"tr":["UNSC · Ön yayı sürekli akkor alevle süpürür. Başlangıç yönü sabit kalır; yükseltmeler gidip gelen süpürmeyi uzatır ve aralığını kısaltır. Her hasarlı vuruşta bir yanma yükü uygular.","Süpürme başına hasar örneği","Süpürme hasar bütçesi"],"vi":["UNSC · Quét cung trước bằng luồng lửa trắng liên tục. Hướng lúc bắt đầu được cố định; nâng cấp kéo dài lượt quét qua lại và rút ngắn khoảng cách giữa lượt. Mỗi đòn trúng gây một cộng dồn bỏng.","Mẫu sát thương mỗi lượt quét","Tổng sát thương mỗi lượt quét"],"ru":["UNSC · Ведёт непрерывную белую струю по передней дуге. Начальное направление фиксируется; улучшения продлевают качание и сокращают интервал. Каждый удар добавляет один эффект горения.","Импульсы урона за проход","Бюджет урона за проход"],"zh":["UNSC · 持续的白热火焰扫过前方弧线。起始朝向固定；升级延长往返横扫并缩短间隔。每次伤害命中施加一层燃烧。","每次横扫的伤害采样","每次横扫的伤害预算"],"zh-Hant":["UNSC · 持續的白熱火焰掃過前方弧線。起始朝向固定；升級延長往返橫掃並縮短間隔。每次傷害命中施加一層燃燒。","每次橫掃的傷害取樣","每次橫掃的傷害預算"],"ja":["UNSC · 白熱の連続炎で前方の弧を掃射する。開始時の向きは固定され、強化で往復時間が延び、間隔が短くなる。ダメージ命中ごとに燃焼を1段階付与する。","スイープごとのダメージ判定","スイープのダメージ総量"]};
+  for(const [lang,copy] of Object.entries(sweepLocales)) G.HaloLocales.extend(lang,{'halo.weapon.flamethrower.desc':copy[0],'text.94f1083be7':copy[0],'halo.weapon.sweepSamples':copy[1],'halo.weapon.sweepDamage':copy[2]});
   for(const id of Object.keys(descriptions)){
     if(G.Moves.BY_ID[id])G.Moves.BY_ID[id].desc=G.L('halo.weapon.'+id+'.desc');
   }
@@ -212,6 +216,8 @@ night-slash|Each covert blade sweep strikes any hostile within reach.`.split('\n
   };
   const countLabel={orbit:'orbiting charges',boomerang:'returning projectiles',chain:'maximum targets',mine:'mines per deployment',meteor:'bombardment payloads',turret:'maximum active turrets',spin:'sweeps',quake:'seismic pulses'};
   function fieldLabel(m,k){
+    if(m.sweep&&k==='count')return 'damage samples per sweep';
+    if(m.sweep&&k==='dmg')return 'sweep damage budget';
     if(G.Moves.projectileStream(m)&&k==='count')return 'bolts per burst';
     if(G.Moves.projectileStream(m)&&k==='dmg')return 'burst damage';
     if(k==='count')return countLabel[m.kind]||label.count;

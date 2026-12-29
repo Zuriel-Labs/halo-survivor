@@ -52,9 +52,11 @@ G.Atlas = (() => {
       'duration','bounce','pull','knock','stun','charge','homing','drain','shotInterval','splashRadius','ticks','detonationDelay'].filter(k=>typeof m[k]==='number').map(key=>{
       let label='atlas.param.'+(key==='duration'?'dur':key),unit='';   // the duration field shares the dur label
       if (key==='cd'&&m.kind==='orbit') label='atlas.param.rehit';
-      if (key==='radius'&&['beam','dash','boomerang'].includes(m.kind)) label='atlas.param.reach';
-      if (key==='count') label=burst?'halo.weapon.burstShots':'atlas.count.'+m.kind;
+      if (key==='radius'&&(m.sweep||['beam','dash','boomerang'].includes(m.kind))) label='atlas.param.reach';
+      if(key==='count'&&m.sweep)label='halo.weapon.sweepSamples';
+      else if (key==='count') label=burst?'halo.weapon.burstShots':'atlas.count.'+m.kind;
       if (key==='dmg'&&burst) label='halo.weapon.burstDamage';
+      if(key==='dmg'&&m.sweep)label='halo.weapon.sweepDamage';
       if(['shotInterval','splashRadius','ticks','detonationDelay'].includes(key))label='halo.weapon.'+key;
       if (key==='amount') label='atlas.buff.'+m.stat;
       if (['cd','dur','life','rate','duration','stun','charge','shotInterval','detonationDelay'].includes(key)) unit=G.L('atlas.seconds');
