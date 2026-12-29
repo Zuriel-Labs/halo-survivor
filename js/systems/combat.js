@@ -346,6 +346,12 @@ G.Combat = (() => {
 
   function buff(pl, m) {
     pl.addBuff(m.stat, m.amount, m.dur, m.stacks | 0);
+    if(m.id==='swords-dance' && !m.megaSignature){
+      // Replace this presentation only, maintaining the six previous RNG draws
+      // even if an arrow pulse is throttled or attack opacity hides it.
+      for(let i=0;i<3;i++){G.U.fxRand(-pl.r*1.4,pl.r*1.4);G.U.fxRand(0,pl.bodyH*.8);}
+      G.FX.damageBoost(pl);return;
+    }
     const col = G.U.TYPE_COLOR[m.type];
     G.FX.ring(pl.x, pl.y, pl.r * 2.4, pl.r * 1.1, col, 0.35, 2.5);
     const vis = G.VFX.forMove(m);

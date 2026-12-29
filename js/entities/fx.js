@@ -8,8 +8,8 @@ G.FX = (() => {
   const q = () => G.Settings.fx;
   // Baked sheet effects (fx-sheets.js): at most this many at once per quality, and per sheet name when listed.
   const CAP_SHEETS = [8, 18, 32], CAP_SHEET = { crit: [0, 4, 8], strong: [0, 3, 6], popxp: [2, 4, 6], popcoin: [2, 4, 6], zap: [2, 6, 10], darkburst: [1, 2, 3] };
-  let parts = [], sprites = [], texts = [], rings = [], slashes = [], beams = [], sheets = [], bolts = [], pulses = [], heals = [];
-  let healClock = 0, lastHeal = new WeakMap(), lastRepairHeal = new WeakMap();
+  let parts = [], sprites = [], texts = [], rings = [], slashes = [], beams = [], sheets = [], bolts = [], pulses = [], heals = [], boosts = [];
+  let healClock = 0, lastHeal = new WeakMap(), lastRepairHeal = new WeakMap(), lastBoost = new WeakMap();
   // Effects created while the local player's attacks run are marked so "Hide my attacks" can skip them.
   // Damage numbers are never marked.
   let own = false, ally = false;
@@ -22,7 +22,7 @@ G.FX = (() => {
     : G.Settings.attackAlpha(effect.own);
   function owned(v) { own = !!v; }
 
-  function clear() { parts = []; sprites = []; texts = []; rings = []; slashes = []; beams = []; sheets = []; bolts = []; pulses = []; heals = []; healClock = 0; lastHeal = new WeakMap(); lastRepairHeal = new WeakMap(); G.MegaPack2Moves?.clear(); }
+  function clear() { parts = []; sprites = []; texts = []; rings = []; slashes = []; beams = []; sheets = []; bolts = []; pulses = []; heals = []; boosts = []; healClock = 0; lastHeal = new WeakMap(); lastRepairHeal = new WeakMap(); lastBoost = new WeakMap(); G.MegaPack2Moves?.clear(); }
 
   const snap = v => Math.round(v / PX) * PX;
 
@@ -94,6 +94,29 @@ G.FX = (() => {
     if (!entity || entity.dead || healClock-(lastRepairHeal.get(entity) ?? -Infinity)<.7) return;
     lastRepairHeal.set(entity,healClock);
     healingAt(entity.x,entity.y-(entity.bodyH||G.LIFT*2)*.55,true);
+  }
+  // V-0028: the approved original raster arrow uses the restorative rise/fade
+  // timing, but starts around ground/feet rather than the armor center. A
+  // separate visual-only clock/cap means neither plus channel is displaced.
+  const boostArrow = new Image();
+  boostArrow.src = 'assets/halo/attacks/damage-boost-standard-arrow.png';
+  function damageBoost(entity) {
+    if (!entity || entity.dead || !G.Camera.sees(entity.x,entity.y,60) || healClock-(lastBoost.get(entity) ?? -Infinity)<.7) return;
+    lastBoost.set(entity,healClock);
+    const concurrent = healClock-(lastHeal.get(entity) ?? -Infinity)<.7 || healClock-(lastRepairHeal.get(entity) ?? -Infinity)<.7;
+    for (const [dx,dy,delay,alpha,size] of HEAL_POSES) {
+      if (boosts.length >= CAP_SPRITES[q()]) break;
+      boosts.push({own,ally,x:entity.x+dx,y:entity.y+dy*.2,t:-delay-(concurrent ? .44 : 0),life:.46,alpha,size});
+    }
+  }
+  function drawBoost(ctx,h) {
+    if(h.t<0 || !boostArrow.complete || !boostArrow.naturalWidth)return;
+    if(G.Settings.get('hideAttacks') && h.own)return;
+    const x=Math.round(h.x),y=Math.round(h.y-58*h.t),s=h.size*PX+6;
+    ctx.save();ctx.globalAlpha*=h.alpha*Math.pow(1-h.t/h.life,1.45)*effectAlpha(h);
+    ctx.imageSmoothingEnabled=false;
+    ctx.drawImage(boostArrow,Math.round(x-s/2),Math.round(y-s/2),s,s);
+    ctx.restore();
   }
   function drawHeal(ctx,h) {
     if(h.t<0)return;
@@ -240,7 +263,7 @@ G.FX = (() => {
       if (s.t >= s.life || (s.follow && s.follow.dead)) { sheets.splice(i, 1); continue; }
       if (s.follow) { s.x = s.follow.x; s.y = s.follow.y; }
     }
-    for (const arr of [rings, slashes, beams, bolts, pulses, heals]) {
+    for (const arr of [rings, slashes, beams, bolts, pulses, heals, boosts]) {
       for (let i = arr.length - 1; i >= 0; i--) {
         arr[i].t += dt;
         if (arr[i].t >= arr[i].life) arr.splice(i, 1);
@@ -412,7 +435,7 @@ G.FX = (() => {
     for (const s of sheets) if (!(hide && s.own)) drawSheet(ctx, s, true);
   }
 
-  function drawHealing(ctx) { for (const h of heals) drawHeal(ctx,h); }
+  function drawHealing(ctx) { for (const h of heals) drawHeal(ctx,h); for (const h of boosts) drawBoost(ctx,h); }
 
   function draw(ctx, includeHealing=true) {
     G.MegaPack2Moves?.draw(ctx);
@@ -477,6 +500,6 @@ G.FX = (() => {
     }
   }
 
-  return { owned, withAlly, clear, px, burst, spark, sp, twinkle, healing, healingAt, repairHealing, trail, dmgText, ring, explosion, slash, beam, sheet, bolt, pulse,
-           update, draw, drawUnder, drawHealing, get count() { return parts.length + sprites.length + texts.length + heals.length; } };
+  return { owned, withAlly, clear, px, burst, spark, sp, twinkle, healing, healingAt, repairHealing, damageBoost, trail, dmgText, ring, explosion, slash, beam, sheet, bolt, pulse,
+           update, draw, drawUnder, drawHealing, get count() { return parts.length + sprites.length + texts.length + heals.length + boosts.length; } };
 })();
