@@ -39,6 +39,13 @@ test('historical inherited pre-1.1 paid Repertoire is 1500; zero Lab has zero re
  const capped={created:3,coins:2,labV:1,lab:{hp:1000,unknown:99},armorUpg:{hp:1000}};
  A.migrate(capped);assert.equal(capped.armoryMigration.refund,A.spent('hp',10));assert.deepEqual(capped.armorUpg,{hp:10});
 });
+test('pre-1.1 duplicate inherited purchases refund actual historic price exactly once across both migrations',()=>{
+ const old={created:31,updated:1,coins:40,labV:0,lab:{},pupg:{4:{moves:1,hp:2},7:{moves:1,hp:1}},armorUpg:{hp:5}};
+ const actuallySpent=1500*2+A.spent('hp',2)+A.spent('hp',1);
+ A.migrate(old);assert.equal(old.coins,40+actuallySpent);
+ assert.equal(old.labRefund,1500+A.spent('hp',1));assert.equal(old.armoryMigration.refund,1500+A.spent('hp',2));
+ assert.deepEqual(old.armorUpg,{hp:5});const saved=structuredClone(old);A.migrate(old);assert.deepEqual(old,saved);
+});
 test('SQLite migrates exact old canonical row atomically; two devices/stale compared writes/rollback fenced',()=>{
  const dir=mkdtempSync(join(tmpdir(),'halo-armory-'));const path=join(dir,'save.sqlite');
  try{
