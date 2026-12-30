@@ -31,7 +31,7 @@ G.Net = (() => {
   const nativeStateWindow = [];
   let nativeStateBytes = 0;
   function reserveNativeState(serialized) {
-    const now = performance.now(), bytes = serialized.length * 4 + 256;
+    const now = performance.now(), bytes = serialized.length * 3 + 256;
     while (nativeStateWindow.length && now - nativeStateWindow[0].at >= 1000) nativeStateBytes -= nativeStateWindow.shift().bytes;
     if (nativeStateWindow.length >= NATIVE_STATE_MAX || nativeStateBytes + bytes > NATIVE_STATE_BYTES) return false;
     nativeStateWindow.push({ at: now, bytes }); nativeStateBytes += bytes; return true;

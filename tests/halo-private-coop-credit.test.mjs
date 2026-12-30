@@ -7,6 +7,7 @@ import vm from 'node:vm';
 // isolated VM; no server accounts, storage, or gameplay secrets.
 const coop=readFileSync(new URL('../js/net/coop.js',import.meta.url),'utf8');
 const game=readFileSync(new URL('../js/game.js',import.meta.url),'utf8');
+const net=readFileSync(new URL('../js/net/net.js',import.meta.url),'utf8');
 const take=(s,a,b)=>s.slice(s.indexOf(a),s.indexOf(b,s.indexOf(a)));
 const map=new Map(),id='a'.repeat(32),room='b'.repeat(32);
 const host='fixture-host',guest='fixture-guest';
@@ -44,13 +45,43 @@ test('invalid identity, room, uncommitted or mismatched run cannot fall back to 
   cfg.megaBinding={run:id};assert.equal(key(),undefined);delete cfg.megaBinding;
   G.Cloud.coopRewards=true;assert.equal(key(),undefined);
 });
-test('relay gets 4 Hz while existing direct, slow and TURN rates remain native',()=>{
+test('healthy native relay gets 8 Hz, congested native falls back to 4 Hz, direct/slow/TURN unchanged',()=>{
  const {G,ctx}=fixture();
- assert.equal(vm.runInContext("rateFor('other')",ctx),.25);
+ assert.equal(vm.runInContext("rateFor('other')",ctx),1/8);
+ G.Net.info=()=>({rtt:189,transport:'websocket',stateBuf:0});assert.equal(vm.runInContext("rateFor('other')",ctx),1/8);
+ G.Net.info=()=>({rtt:501,transport:'websocket',stateBuf:0});assert.equal(vm.runInContext("rateFor('other')",ctx),1/4);
+ G.Net.info=()=>({rtt:189,transport:'websocket',stateBuf:16385});assert.equal(vm.runInContext("rateFor('other')",ctx),1/4);
  G.Net.info=()=>({rtt:1,transport:'webrtc'});assert.equal(vm.runInContext("rateFor('other')",ctx),1/15);
  G.Net.slow=()=>true;assert.equal(vm.runInContext("rateFor('other')",ctx),1/3);
  G.Net.slow=()=>false;G.Net.viaTurn=()=>true;assert.equal(vm.runInContext("rateFor('other')",ctx),1/4);
  vm.runInContext('relay8hz=true',ctx);assert.equal(vm.runInContext("rateFor('other')",ctx),1/8);
+});
+test('native whole-state rolling count and conservative byte reservations leave control headroom',()=>{
+ let now=0;const ctx=vm.createContext({performance:{now:()=>now}});
+ vm.runInContext(take(net,'  const NATIVE_STATE_MAX','  const cfg'),ctx);
+ for(let i=0;i<40;i++)assert.equal(ctx.reserveNativeState('x'),true);
+ assert.equal(ctx.reserveNativeState('x'),false);
+ now=999;assert.equal(ctx.reserveNativeState('x'),false);
+ now=1000;assert.equal(ctx.reserveNativeState('x'),true);
+ now=2000;const large='x'.repeat(150000);
+ assert.equal(ctx.reserveNativeState(large),true);assert.equal(ctx.reserveNativeState(large),true);
+ assert.equal(ctx.reserveNativeState(large),false);
+ now=3000;assert.equal(ctx.reserveNativeState('x'.repeat(262144)),true,'one legal maximum native state payload fits');
+});
+test('native source-clock motion never replaces raw receipt positions and epoch reset fences prediction',()=>{
+ let now=1000;const ctx=vm.createContext({wall:()=>now,host:false});
+ vm.runInContext(take(coop,'  const replicaMotion','  // Render poses'),ctx);
+ const o={};
+ ctx.bufferPosition(o,0,0,false,1000,900);
+ now=1300;ctx.bufferPosition(o,20,0,false,1100,1000);
+ assert.equal(o.positions[0].at,1000);assert.equal(o.positions[1].at,1300);
+ assert.equal(ctx.bufferedPosition(o,1050,true).x,30,'source-time velocity, not the 300ms arrival gap');
+ assert.ok(Math.abs(ctx.bufferedPosition(o,1050,false).x-20/6)<1e-8,'simulation retains receipt interpolation');
+ now=1400;ctx.bufferPosition(o,30,0,false,1200,950);
+ assert.equal(o.positions.length,3,'render clock rebase does not clear raw simulation history');
+ assert.equal(ctx.bufferedPosition(o,1450,true).x,30,'rebased render track never predicts through the discontinuity');
+ vm.runInContext('replicaEpoch++',ctx);now=1500;ctx.bufferPosition(o,50,0,false,1300,1400);
+ assert.equal(o.positions.length,1);assert.equal(ctx.bufferedPosition(o,1600,true).x,50,'prior generation velocity fenced');
 });
 test('actual end-of-run guard rejects changed save or binding; private full refresh never reaches orphan reconciliation',()=>{
  const {G,ctx,key}=fixture();
