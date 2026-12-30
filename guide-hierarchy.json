@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "guideVersion": "0.3.50",
   "baseCaptureManifestVersion": "0.3.49",
-  "captureManifestSHA256": "0992792620d159f73c4848b8a865e3560834cc071d6ecc8a532e6de71333bbd0",
-  "catalogSHA256": "5044672d9cce77e73427fa317c797f730e56a6ee05092866b24711d57066d097",
+  "captureManifestSHA256": "ecd025209963b46959441d695fe48028efe2a01fd6a2ea67f181a6f700d81064",
+  "catalogSHA256": "51ff486a3d8f009b42932296139b79441992ba91bda94ea4897cd2c2964f6dce",
   "currentSource": "3e68c932f0d7807eb79adb8b16e0a1a7a38e0a61",
   "screens": {
     "CD000": {
@@ -1028,6 +1028,70 @@
       "variant": "",
       "basis": "Verified Current Catalog And Route"
     },
+    "SIR2205": {
+      "chapter": "settings-0323",
+      "panel": "Missions And Achievements",
+      "view": "Achievements — Survival",
+      "variant": "",
+      "basis": "Verified Current Catalog And Route"
+    },
+    "SIR2217": {
+      "chapter": "settings-0323",
+      "panel": "Missions And Achievements",
+      "view": "Achievements — Combat",
+      "variant": "",
+      "basis": "Verified Current Catalog And Route"
+    },
+    "SIR2229": {
+      "chapter": "settings-0323",
+      "panel": "Missions And Achievements",
+      "view": "Achievements — Rift Operations",
+      "variant": "",
+      "basis": "Verified Current Catalog And Route"
+    },
+    "SIR2241": {
+      "chapter": "settings-0323",
+      "panel": "Missions And Achievements",
+      "view": "Achievements — Hostile Commanders",
+      "variant": "",
+      "basis": "Verified Current Catalog And Route"
+    },
+    "SIR2254": {
+      "chapter": "settings-0323",
+      "panel": "Missions And Achievements",
+      "view": "Achievements — Service Record",
+      "variant": "",
+      "basis": "Verified Current Catalog And Route"
+    },
+    "SIR2266": {
+      "chapter": "settings-0323",
+      "panel": "Missions And Achievements",
+      "view": "Profile — Choose Armor",
+      "variant": "",
+      "basis": "Verified Current Catalog And Route"
+    },
+    "SIR2275": {
+      "chapter": "settings-0323",
+      "panel": "Missions And Achievements",
+      "view": "Profile — Choose Overcharge Armor",
+      "variant": "",
+      "basis": "Verified Current Catalog And Route"
+    },
+    "AAP3004": {
+      "chapter": "armory-0323",
+      "panel": "Equipment Storage",
+      "view": "Bulk Rank Confirmation",
+      "variant": "",
+      "basis": "Verified Current Catalog And Route"
+    },
+    "AAP3012": {
+      "chapter": "armory-0323",
+      "panel": "Equipment Storage",
+      "view": "Recycle Unavailable",
+      "variant": "",
+      "basis": "Verified Current Catalog And Route",
+      "exception": "Current exact source: Recycle is disabled after eligible copies are selected because the deployed page lacks the app.min.js version fingerprint required by its current-version check. Confirmation and pending/Undo are unavailable through the actual current route; no downstream capture is claimed."
+    },
     "AAP045": {
       "chapter": "armory-0323",
       "panel": "Armory Lab (Historical)",
@@ -1860,6 +1924,36 @@
     "AAP2901": "AAP2895",
     "AAP2951": "AAP114",
     "AAP2952": "AAP2895",
-    "AAP2953": "AAP2895"
+    "AAP2953": "AAP2895",
+    "SIR2206": "SIR193",
+    "SIR2208": "SIR193",
+    "SIR2209": "SIR2183",
+    "SIR2210": "SIR2195",
+    "SIR2218": "SIR193",
+    "SIR2220": "SIR193",
+    "SIR2221": "SIR2183",
+    "SIR2222": "SIR2195",
+    "SIR2230": "SIR193",
+    "SIR2232": "SIR193",
+    "SIR2233": "SIR2183",
+    "SIR2234": "SIR2195",
+    "SIR2242": "SIR193",
+    "SIR2244": "SIR193",
+    "SIR2245": "SIR2183",
+    "SIR2246": "SIR2195",
+    "SIR2255": "SIR193",
+    "SIR2257": "SIR193",
+    "SIR2258": "SIR2183",
+    "SIR2259": "SIR2195",
+    "SIR2267": "SIR193",
+    "SIR2269": "SIR193",
+    "SIR2270": "SIR2183",
+    "SIR2271": "SIR2195",
+    "SIR2276": "SIR193",
+    "SIR2278": "SIR193",
+    "SIR2279": "SIR2183",
+    "SIR2280": "SIR2195",
+    "AAP3021": "AAP073",
+    "AAP3022": "AAP2772"
   }
 }
