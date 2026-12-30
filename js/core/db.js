@@ -117,22 +117,29 @@ G.DB = (() => {
   // A small per-profile journal is written first. If the canonical save write fails,
   // the planned entry is not authoritative; a later load reconciles against the
   // captured old bytes. Rollback clients cannot silently erase the migration.
-  const armoryJournal=k=>'halo.armory.v1.journal.'+k;
+  const armoryJournal=(k,profile)=>'halo.armory.v1.journal.'+k+'.'+profile;
+  const economyCopy=s=>s?Object.fromEntries(['created','updated','coins','armorUpg','speciesUpg','lab','labV','labRefund','armoryMigration'].filter(k=>Object.hasOwn(s,k)).map(k=>[k,s[k]])):null;
+  const sameEconomy=(x,y)=>sameProgress(economyCopy(x),economyCopy(y));
+  const samePaidEconomy=(x,y)=>x.coins===y.coins&&G.ArmoryEconomy.ids.every(id=>G.ArmoryEconomy.level(G.ArmoryEconomy.accountLevels(x),id)===G.ArmoryEconomy.level(G.ArmoryEconomy.accountLevels(y),id));
   function protectedCopy(k,stored) {
     if(!stored||!canonical(k))return stored;
-    const j=read(armoryJournal(k));
+    const j=read(armoryJournal(k,stored.created));
     if(!j||j.profile!==stored.created||!j.after?.armoryMigration)return stored;
     const A=G.ArmoryEconomy;
-    if(j.pending&&sameProgress(stored,j.before))return stored;
-    if(migrationCompatible(j.after,stored)&&!A.hasLab(stored))return stored;
+    if(j.pending&&sameEconomy(stored,j.before))return stored;
+    if(j.pending&&sameEconomy(stored,j.after))return stored;
+    // A failed canonical write cannot authorize a newer economic state.
+    const recovered=j.pending?j.last:j.after;
+    if(!recovered?.armoryMigration)return stored;
+    if(A.sameReceipt(recovered,stored)&&migrationCompatible(recovered,stored)&&!A.hasLab(stored))return stored;
     // Preserve the rollback/stale copy; return the last exact migrated economic
     // snapshot rather than guessing how to combine its wallet with old ranks.
-    const backup=armoryJournal(k)+'.conflict';
+    const backup=armoryJournal(k,stored.created)+'.conflict';
     try {
       const content=JSON.stringify(stored);
       if(localStorage.getItem(backup)!==content)localStorage.setItem(backup,content);
-      const repaired={...stored,coins:j.after.coins,armorUpg:j.after.armorUpg,
-        armoryMigration:j.after.armoryMigration,lab:{},labV:j.after.labV,labRefund:j.after.labRefund};
+      const repaired={...stored,coins:recovered.coins,armorUpg:recovered.armorUpg,
+        armoryMigration:recovered.armoryMigration,lab:{},labV:recovered.labV,labRefund:recovered.labRefund};
       return repaired;
     }catch{throw Error('armory-migration-storage');}
   }
@@ -142,20 +149,20 @@ G.DB = (() => {
     // memory (migrate drops it), so it is never uploaded; another tab uses it to tell whether the write built on its own.
     const ownCanonical=canonical(k)&&v?.armoryMigration;
     const before=ownCanonical?read(k):null;
-    if(ownCanonical&&!serverAuthority&&!migrationCompatible(before,v)&&!migrationCompatible(protectedCopy(k,before),v))return false;
+    if(ownCanonical&&!serverAuthority&&!migrationCompatible(protectedCopy(k,before),v))return false;
     if(ownCanonical){
-      const oldJournal=read(armoryJournal(k));
+      const oldJournal=read(armoryJournal(k,v.created));
       const beforeSafe=oldJournal?.profile===v.created&&oldJournal.after&& !oldJournal.pending ? oldJournal.after:before;
-      const planned={profile:v.created,before,after:v,pending:true};
+      const planned={profile:v.created,before:economyCopy(before),after:economyCopy(v),pending:true};
       // Keep the last committed snapshot even if the new canonical write fails.
-      if(beforeSafe)planned.last=beforeSafe;
-      localStorage.setItem(armoryJournal(k),JSON.stringify(planned));
+      if(beforeSafe)planned.last=economyCopy(beforeSafe);
+      localStorage.setItem(armoryJournal(k,v.created),JSON.stringify(planned));
     }
     const s = JSON.stringify(k === saveKey() && v && typeof v === 'object' ? { ...v, base: seen } : v);
     // This tab's own stored write is never "another tab". The stamp moves only once the write is stored: after a refused
     // write the stored copy still carries the old stamp, and the next commit must not take it for another tab's.
     const own = k === saveKey();
-    try { localStorage.setItem(k, s); if(ownCanonical){try{localStorage.setItem(armoryJournal(k),JSON.stringify({profile:v.created,after:v,pending:false}));}catch{} } if (own) { seen = v && v.updated; expectedRaw = s; } return true; }
+    try { localStorage.setItem(k, s); if(ownCanonical){try{localStorage.setItem(armoryJournal(k,v.created),JSON.stringify({profile:v.created,after:economyCopy(v),pending:false}));}catch{} } if (own) { seen = v && v.updated; expectedRaw = s; } return true; }
     catch (e) {
       // If browser storage is full, discard expendable ranking caches and retry.
       // Do not silently lose the current local save
@@ -165,7 +172,7 @@ G.DB = (() => {
           const key = localStorage.key(i);
           if (key && /^ps\.rk\.c\./.test(key)) localStorage.removeItem(key);
         }
-        localStorage.setItem(k, s); if(ownCanonical){try{localStorage.setItem(armoryJournal(k),JSON.stringify({profile:v.created,after:v,pending:false}));}catch{} } if (own) { seen = v && v.updated; expectedRaw = s; } return true;
+        localStorage.setItem(k, s); if(ownCanonical){try{localStorage.setItem(armoryJournal(k,v.created),JSON.stringify({profile:v.created,after:economyCopy(v),pending:false}));}catch{} } if (own) { seen = v && v.updated; expectedRaw = s; } return true;
       } catch (e2) { storageOk = false; return false; }
     }
     } catch (e) { storageOk = false; return false; }
@@ -500,11 +507,11 @@ G.DB = (() => {
     if (!backupTabChoice(save)) return { ok: false, reason: 'storage' };
     const guard = internalGuard(saveKey());
     let candidate;
-    try { if(!migrationCompatible(save,chosen))return {ok:false,reason:'changed'}; candidate = migrate(clone(chosen), chosen.name || user); }
+    try { candidate = migrate(clone(chosen), chosen.name || user); }
     catch (e) { return { ok: false, reason: 'storage' }; }
     if (!guardValid(guard) || !sameSession(token) || !sameProgress(save, expected) ||
         !sameProgress(read(saveKey()), expected) || foreign || heldCopy()) return { ok: false, reason: 'changed' };
-    if (!write(saveKey(), candidate)) return { ok: false, reason: 'storage' };
+    if (!write(saveKey(), candidate, true)) return { ok: false, reason: 'storage' };
     for (const x of Object.keys(save)) if (!(x in candidate)) delete save[x];
     Object.assign(save, candidate); user = save.name; wrote = save.updated; foreign = false; loadedState(); findHeld();
     return { ok: true, chosen: clone(save) };
@@ -668,7 +675,8 @@ G.DB = (() => {
     if (!a) return b;
     if (!b) return a;
     if(a.created===b.created&&(a.armoryMigration||b.armoryMigration)&&(!G.ArmoryEconomy.sameReceipt(a,b)||
-      G.ArmoryEconomy.hasLab(a)||G.ArmoryEconomy.hasLab(b)))throw Error('armory-migration-save-conflict');
+      G.ArmoryEconomy.hasLab(a)||G.ArmoryEconomy.hasLab(b)||
+      (a.armoryMigration?.refund>0&&!samePaidEconomy(a,b))))throw Error('armory-migration-save-conflict');
     const newer = (a.updated || 0) >= (b.updated || 0) ? a : b;
     const older = newer === a ? b : a;
     const receiptIds = s => Array.isArray(s.campaignGifts) ? s.campaignGifts.filter(id => Number.isSafeInteger(id) && id > 0) : [];
@@ -1207,10 +1215,11 @@ G.DB = (() => {
   function playLocal() {
     mode = 'local'; key = 'halo-pristine-local'; guest = false; uid = null;
     const stored = protectedCopy(K_SAVE+key,read(K_SAVE + key) || read(K_SAVE + 'halo-survivor-local'));
-    save = stored ? migrate(stored, 'Player') : G.ArmoryEconomy.migrate(newSave('Player'));
+    save = stored ? migrate(clone(stored), 'Player') : G.ArmoryEconomy.migrate(newSave('Player'));
     seen = save.updated; foreign = false;
     findHeld();
-    user = save.name; loadedState(); commit();
+    user = save.name; loadedState();
+    if(!commit()){save=stored||null;throw Error('Armory save could not be stored');}
     return { ok: true, isNew: !save.partner };
   }
 

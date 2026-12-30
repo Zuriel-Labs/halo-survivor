@@ -1,6 +1,5 @@
-/* Lab upgrades (1.1): permanent, account-wide, bought with stardust between runs (save.lab). The first 13 keep
- * the ids and maximums of 1.0 and its prices, except Repertoire (raised after the owner's playtest; the 1.0 price
- * is in PRICE_10); perks() returns the lab group for systems/stats.js plus run allowances. */
+/* Shared permanent upgrade labels and effects. Armor consolidation retires
+ * legacy Lab purchases and uses the same price/cap table for all eighteen. */
 G.Upgrades = (() => {
   const LIST = [
     { id: 'hp',     icon: 'heart', name: G.L('text.ef2e3da5a9'),      unit: G.L('text.7e2fcfe509') },

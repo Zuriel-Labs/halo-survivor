@@ -347,7 +347,7 @@ G.HaloAccount = (() => {
         return;
       }
       if(remote?.signedIn!==false)throw Error('unavailable');
-    }catch{scope=null;}
+    }catch(e){if(scope)throw e;scope=null;}
     G.DB.playLocal();
     visible('halo-signin',available);
     status(available?'Local progress · sign in to start your own account save':'Playing locally · Google sync unavailable');

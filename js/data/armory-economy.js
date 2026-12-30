@@ -35,7 +35,7 @@
   // Only an attested retained pre-1.1 pupg rank supports the 1500 exception.
   function inheritedRepertoire(save){return save.labV>=1&&Object.values(save.pupg||{}).some(m=>level(m,'moves')===1);}
   function validReceipt(r,created){
-    if(!r||r.version!==1||r.profile!==created||!Number.isSafeInteger(r.beforeCoins)||r.beforeCoins<0||!Number.isSafeInteger(r.refund))return false;
+    if(!r||r.version!==1||r.profile!==created||!Number.isSafeInteger(created)||created<0||!r.retired||typeof r.retired!=='object'||Array.isArray(r.retired)||!Number.isSafeInteger(r.beforeCoins)||r.beforeCoins<0||!Number.isSafeInteger(r.refund))return false;
     const clean=ranks(r.retired);
     return Object.keys(r.retired||{}).length===Object.keys(clean).length&&ids.every(id=>(r.retired?.[id]||0)===(clean[id]||0))&&typeof r.legacyRepertoire==='boolean'&&r.refund===refundFor(clean,r.legacyRepertoire)&&r.beforeCoins+r.refund<=Number.MAX_SAFE_INTEGER;
   }

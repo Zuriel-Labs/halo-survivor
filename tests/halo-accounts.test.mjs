@@ -115,18 +115,24 @@ test('SQLite account save survives close/reopen without changing another account
 test('explicit compared conflict CAS is exact and keeps ordinary paid armor protection',async()=>{
  const store=openStore(':memory:'),api=createApi(config,store),now=Date.now();
  const session=async label=>{const account=await googleIdentity(label,config.idSecret),sid=randomBytes(32).toString('hex'),e=now+60000;store.createSession(createHash('sha256').update(sid).digest('hex'),account,e,now);const cookie='__Host-halo_session='+await seal(config.sessionSecret,'session',{a:account,sid,e});const state=await(await api(new Request(origin+'/api/save',{headers:{Cookie:cookie}}))).json();return {cookie,scope:state.scope,account}};
- const put=(u,rev,save,resolution,scope=u.scope,from=origin)=>api(new Request(origin+'/api/save',{method:'PUT',headers:{Cookie:u.cookie,Origin:from,'Content-Type':'application/json','X-Halo-Account':scope},body:JSON.stringify({rev,save,...(resolution===undefined?{}:{resolution})})}));
+ const put=(u,rev,save,resolution,scope=u.scope,from=origin)=>api(new Request(origin+'/api/save',{method:'PUT',headers:{Cookie:u.cookie,Origin:from,'Content-Type':'application/json','X-Halo-Account':scope,'X-Halo-Armory-Version':'1'},body:JSON.stringify({rev,save,...(resolution===undefined?{}:{resolution})})}));
  const digest=save=>createHash('sha256').update(JSON.stringify(save)).digest('hex');
  try{
   const a=await session('tab-exact-a'),b=await session('tab-exact-b');
   const high={v:3,created:10,updated:20,armorUpg:{atk:5},speciesUpg:{4:{atk:5}},tickets:{t1:5,t10:1},stats:{runs:4}},low={...high,updated:21,armorUpg:{atk:1},speciesUpg:{4:{atk:1}},tickets:{t1:2,t10:3},stats:{runs:2}};
   assert.equal((await put(a,0,high)).status,200);assert.equal((await put(b,0,{...high,created:99})).status,200);
-  assert.equal((await put(a,1,low)).status,200);const existing=store.read(a.account);assert.equal(existing.save.armorUpg.atk,5);assert.equal(existing.save.speciesUpg[4].atk,5);
-  assert.equal((await put(a,2,low,{mode:'replace-compared',previous:'0'.repeat(64)})).status,409);
+  const original=store.read(a.account),other=store.read(b.account);
+  // Existing exact approval never authorizes restoring lower paid ranks.
+  const lower={...original.save,updated:21,armorUpg:{atk:1},speciesUpg:{4:{atk:1}},tickets:low.tickets,stats:low.stats};
+  assert.equal((await put(a,1,lower)).status,409);
+  const existing=store.read(a.account);
+  assert.equal((await put(a,1,lower,{mode:'replace-compared',previous:'0'.repeat(64)})).status,409);
   const exact={mode:'replace-compared',previous:digest(existing.save)};
-  assert.equal((await put(a,1,low,exact)).status,409);assert.equal((await put(b,1,low,exact,a.scope)).status,409);assert.equal((await put(a,2,low,exact,a.scope,'https://other.invalid')).status,403);assert.equal((await put(a,2,low,{mode:'wrong',previous:exact.previous})).status,400);
-  assert.deepEqual(store.read(a.account),existing);assert.equal((await put(a,2,low,exact)).status,200);
-  const selected=await(await api(new Request(origin+'/api/save',{headers:{Cookie:a.cookie}}))).json();assert.deepEqual(selected.save,low);assert.equal(selected.rev,3);assert.deepEqual(store.read(b.account).save,{...high,created:99});
-  assert.equal((await put(a,3,{...low,updated:22,armorUpg:{atk:0}})).status,200);assert.equal(store.read(a.account).save.armorUpg.atk,1);
+  const selectedCopy={...existing.save,updated:22,tickets:low.tickets,stats:low.stats};
+  assert.equal((await put(a,0,selectedCopy,exact)).status,409);assert.equal((await put(b,1,selectedCopy,exact,a.scope)).status,409);assert.equal((await put(a,1,selectedCopy,exact,a.scope,'https://other.invalid')).status,403);assert.equal((await put(a,1,selectedCopy,{mode:'wrong',previous:exact.previous})).status,400);
+  assert.deepEqual(store.read(a.account),existing);assert.equal((await put(a,1,lower,exact)).status,409);assert.equal((await put(a,1,selectedCopy,exact)).status,200);
+  const selected=await(await api(new Request(origin+'/api/save',{headers:{Cookie:a.cookie}}))).json();assert.deepEqual(selected.save,selectedCopy);assert.equal(selected.rev,2);assert.deepEqual(store.read(b.account),other);
+  assert.equal((await put(a,2,{...selectedCopy,updated:23,armorUpg:{atk:0}})).status,200);assert.equal(store.read(a.account).save.armorUpg.atk,5);
+
  }finally{store.close()}
 });

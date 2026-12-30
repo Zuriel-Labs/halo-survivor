@@ -138,7 +138,7 @@ G.UpgradesUI = (() => {
       grid.appendChild(card);
     }
     const bought = G.SpeciesUpgrades.LIST.filter(u => G.SpeciesUpgrades.level(levels, u.id) > 0);
-    side.innerHTML = `<b>${esc(G.L('halo.upg.global'))}</b>
+    side.innerHTML = `<b>${esc(G.L('halo.upg.global'))}</b>${s.armoryMigration?.refund>0?`<p class="sub">${esc(G.L('halo.upg.refunded'))}: <b>${dust(s.armoryMigration.refund)}</b></p>`:''}
       ${bought.length ? `<ul>${bought.map(u => { const l = G.SpeciesUpgrades.level(levels, u.id); return `<li>${u.name} · ${G.L('lab.level', l, u.max)} · <b>${EFFECT[u.id](l)}</b></li>`; }).join('')}</ul>`
         : `<p class="sub">${esc(G.L('upg.none'))}</p>`}`;
   }

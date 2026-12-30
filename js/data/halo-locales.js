@@ -9100,3 +9100,7 @@ for(const [locale,v] of Object.entries({
 
 // Unified Armory current labels; historic release entries remain intact.
 for(const [locale,label,sub] of [['en','Purchased Upgrades','Upgrade Your Armor'],['es','Mejoras adquiridas','Mejora tu armadura'],['pt-BR','Melhorias adquiridas','Melhore sua armadura'],['fr','Améliorations acquises','Améliorez votre armure'],['de','Erworbene Verbesserungen','Rüste deine Rüstung auf'],['it','Potenziamenti acquistati','Potenzia la tua armatura'],['tr','Satın alınan yükseltmeler','Zırhını yükselt'],['vi','Nâng cấp đã mua','Nâng cấp giáp'],['ru','Купленные улучшения','Улучшить броню'],['zh','已购买强化','强化装甲'],['zh-Hant','已購買強化','強化裝甲'],['ja','購入済みの強化','アーマーを強化']])G.HaloLocales.extend(locale,{'halo.upg.global':label,'halo.upg.scope':'','upg.stack':'','halo.upg.labScope':'','menu.speciesUpgradesSub':sub});
+
+for(const [locale,label] of Object.entries({en:'Refunded Stardust',es:'Polvo estelar reembolsado','pt-BR':'Poeira estelar devolvida',fr:'Poussière stellaire remboursée',de:'Erstatteter Sternenstaub',it:'Polvere stellare rimborsata',tr:'İade edilen yıldız tozu',vi:'Bụi sao hoàn trả',ru:'Возвращённая звёздная пыль',zh:'已退还星尘','zh-Hant':'已退還星塵',ja:'返還されたほしのすな'}))G.HaloLocales.extend(locale,{'halo.upg.refunded':label});
+
+G.HaloLocales.extend('en',{'halo.armory.storageBlocked':'Your progress could not be safely loaded or saved. Your existing copy has not been replaced. Free storage if needed, then retry.','halo.armory.retry':'Retry'});

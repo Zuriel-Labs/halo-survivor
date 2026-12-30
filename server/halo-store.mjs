@@ -6,6 +6,7 @@ import { MAX_SAVE_BYTES } from './halo-google.mjs';
 import A from '../js/data/armory-economy.js';
 // Preserve the account-wide field when a same-profile pre-0.3.18 client
 // writes a freshly revisioned save. Reset/new profile identity is not merged.
+const hasProfile=s=>!!s&&['lab','labV','pupg','speciesUpg','armorUpg','armoryMigration'].some(k=>Object.hasOwn(s,k));
 const ARMOR_CAPS=Object.fromEntries(A.ids.map(id=>[id,A.by[id].max]));
 function preserveArmor(save,previous){
   if(!previous||previous.created!==save.created||!previous.armorUpg)return save;
@@ -63,6 +64,7 @@ export function openStore(path) {
   function migrateRow(account,row){
     if(!row)return row;
     const previous=JSON.parse(row.save);
+    if(!hasProfile(previous))return row;
     if(previous.armoryMigration){if(!remember(account,previous)||A.hasLab(previous))throw Error('armory-receipt-conflict');return row;}
     const saved=A.migrate(previous);const serialized=JSON.stringify(saved);
     if(Buffer.byteLength(serialized)>MAX_SAVE_BYTES||!remember(account,saved))throw Error('armory-migration-storage');
@@ -71,7 +73,11 @@ export function openStore(path) {
   }
   return {
     read(account) {
-      const row=transaction(()=>migrateRow(account,read.get(account)));
+      let row=read.get(account);const saved=row?JSON.parse(row.save):null;
+      if(hasProfile(saved)){
+        if(saved.armoryMigration&&receipt.get(account,saved.created)?.receipt===A.receiptKey(saved.armoryMigration)&&A.validReceipt(saved.armoryMigration,saved.created)&&!A.hasLab(saved)){}
+        else row=transaction(()=>migrateRow(account,read.get(account)));
+      }
       return row ? {save:JSON.parse(row.save),rev:row.rev,updatedAt:row.updated_at} : {save:null,rev:0,updatedAt:0};
     },
     write(account,save,expected,now,comparedDigest=null) {
@@ -80,7 +86,7 @@ export function openStore(path) {
         if(expected>0&&prior?.rev!==expected)return false;
         if(expected===0&&read.get(account))return false;
         const previous=prior?JSON.parse(prior.save):null;
-        if(previous&&!previous.armoryMigration){
+        if(previous&&hasProfile(previous)&&!previous.armoryMigration){
           // The actual old canonical save must be migrated, not the incoming
           // browser's stale copy. Commit that credit on GET and compare anew.
           return false;
@@ -89,9 +95,13 @@ export function openStore(path) {
         // A previously migrated profile cannot be recreated with another
         // refund; old/no-receipt/changed-receipt/lower-rank copies fail closed.
         let next=structuredClone(save);
-        if(previous?.created===save.created){
+        if(!hasProfile(next)&&!hasProfile(previous)){
+          const serialized=JSON.stringify(next);if(Buffer.byteLength(serialized)>MAX_SAVE_BYTES)return false;
+          return (expected===0?insert.run(account,serialized,now):update.run(serialized,now,account,expected)).changes===1;
+        }
+        if(previous?.created===save.created&&previous.armoryMigration){
           if(!A.sameReceipt(previous,next)||A.hasLab(next)||!A.nondecreasing(previous,next))return false;
-          if(comparedDigest!==null&&(next.coins!==previous.coins||JSON.stringify(A.accountLevels(next))!==JSON.stringify(A.accountLevels(previous))))return false;
+          if(comparedDigest!==null&&previous.armoryMigration.refund>0&&(next.coins!==previous.coins||A.ids.some(id=>A.level(A.accountLevels(next),id)!==A.level(A.accountLevels(previous),id))))return false;
           next=preserveArmor(next,previous);
         }else{
           if(receipt.get(account,next.created))return false;
