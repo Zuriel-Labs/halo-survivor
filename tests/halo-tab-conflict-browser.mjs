@@ -55,7 +55,7 @@ async function fixture(viewport=desktop,account='a'){
   try{const f=p==='/'?'index.html':decodeURIComponent(p).slice(1);return route.fulfill({status:200,contentType:mime[extname(f)]||'application/octet-stream',body:await readFile(resolve(root,f))})}catch{return route.fulfill({status:404,body:''})}
  });
  const page=async()=>{const p=await ctx.newPage();p.on('pageerror',e=>errors.push(e.message));return p};
- const boot=async p=>{await p.goto(origin);await p.waitForFunction(()=>window.haloReady&&G.PUBLIC_VERSION==='0.3.25-alpha',{},{timeout:40000});if(await p.locator('#tap-start').isVisible())await p.click('#tap-start');if(await p.locator('#btn-guest').isVisible())await p.click('#btn-guest');
+ const boot=async p=>{await p.goto(origin);await p.waitForFunction(()=>window.haloReady&&G.PUBLIC_VERSION==='0.3.34-alpha',{},{timeout:40000});if(await p.locator('#tap-start').isVisible())await p.click('#tap-start');if(await p.locator('#btn-guest').isVisible())await p.click('#btn-guest');
   if(await p.locator('#first-begin').isVisible()){await p.click('#first-begin');for(let i=0;i<3;i++)await p.locator('.first-egg').first().click();await p.click('#first-confirm')}
   await p.locator('#scr-menu').waitFor({state:'visible'});if(await p.locator('#cl-close').isVisible())await p.click('#cl-close')};
  const waitSynced=async p=>p.waitForFunction(()=>G.HaloAccount.canPlay()&&G.HaloAccount.statusText.includes('progress synced')&&!document.querySelector('.tab-choice'),{},{timeout:20000});

@@ -187,12 +187,9 @@ G.UIV2 = (() => {
     const menu = $('scr-menu');
     directory = menu.querySelector('.mg-other .mg-grid');
     const order = [
-      'dex', 'species-upgrades', 'upgrades',
-      'atlas', 'goals', 'notebook',
-      'gacha', 'wiki', 'pc',
-      'eggs', 'social', 'mega'
+      'atlas', 'goals', 'notebook', 'wiki', 'social'
     ];
-    directory.prepend(...order.map(go => menu.querySelector(`[data-go="${go}"]`)));
+    directory.prepend(...order.map(go => menu.querySelector(`[data-go="${go}"]`)).filter(Boolean));
   }
 
   function mountHubShortcuts() {
@@ -240,7 +237,7 @@ G.UIV2 = (() => {
   function fitHubTiles() {
     if (!$('scr-menu').getClientRects().length) return;
     const landscape = matchMedia('(orientation: landscape) and (max-height: 520px)').matches;
-    for (const tile of directory.querySelectorAll('.menu-item:has(> .v2-tile-status)')) {
+    for (const tile of $('scr-menu').querySelectorAll('.mg-pokemon .menu-item:has(> .v2-tile-status), .mg-other .menu-item:has(> .v2-tile-status)')) {
       if (!tile.getClientRects().length) continue;
       const label = tile.querySelector(':scope > span:not(.mi-ico)');
       tile.classList.remove('v2-tile-stacked');
@@ -268,8 +265,7 @@ G.UIV2 = (() => {
     }
     missionStatus.textContent = missions ? count(missions) + G.L(missions === 1 ? 'ui.37d115709f' : 'ui.a12b733ff9') : G.L('ui.89ed5412f5');
     const tiles = {
-      dex: owned + '/' + total, 'species-upgrades': count(baseOwned),
-      upgrades: '<span class="dust-ic"></span> ' + count(save.coins), eggs: slotsUsed(save.eggs),
+      dex: owned + '/' + total, 'species-upgrades': '<span class="dust-ic"></span> ' + count(save.coins), eggs: slotsUsed(save.eggs),
       gacha: G.Gacha.walletHTML(save.tickets,14),
       atlas: count(G.Atlas.moveCount()), wiki: esc(G.L('uiV2.open')), pc: count(baseOwned),
       goals: count(missions), notebook: esc(G.L('online.frames')),

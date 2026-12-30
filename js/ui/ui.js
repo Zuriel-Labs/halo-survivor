@@ -4,7 +4,7 @@ G.UI = (() => {
   let markTopbar = () => {};
   let topbarBottom = null;
   const SCREENS = ['scr-regions', 'scr-atlas', 'scr-rift-intro', 'scr-eggs', 'scr-login', 'scr-test', 'scr-menu',
-                   'scr-dex', 'scr-upgrades', 'scr-gacha', 'scr-levelup', 'scr-pause', 'scr-over',
+                   'scr-dex', 'scr-gacha', 'scr-levelup', 'scr-pause', 'scr-over',
                    'scr-nick', 'scr-friends', 'scr-lobby', 'scr-rank', 'scr-item', 'scr-goals', 'scr-bond', 'scr-mod', 'scr-pick'];
 
   function show(id, keepMenu = false) {
@@ -631,7 +631,7 @@ G.SelectionKeys=(()=>{
   };
   const back={
     'scr-bond':'#bond-back, #bond-skip','scr-regions':'#regions-back',
-    'scr-dex':'[data-back]','scr-upgrades':'[data-back]','scr-gacha':'[data-back]',
+    'scr-dex':'[data-back]','scr-gacha':'[data-back]',
     'scr-goals':'[data-back]','scr-news':'#news-close','scr-over':'#btn-over-menu'
   };
   // Keep one underlying native card/action per offer. Pagination only hides DOM

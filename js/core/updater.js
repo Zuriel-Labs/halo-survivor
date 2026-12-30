@@ -19,7 +19,7 @@ G.Updater = (() => {
   /* Whether reload can proceed without interrupting an interaction. */
   function safe() {
     if (!G.Game || G.Game.state !== 'ui') return false;                   // An active run or its results screen.
-    if (['scr-gacha', 'scr-upgrades', 'scr-species', 'scr-settings'].some(id => document.getElementById(id) && G.UI.isOpen(id))) return false;
+    if (['scr-gacha', 'scr-species', 'scr-settings'].some(id => document.getElementById(id) && G.UI.isOpen(id))) return false;
     const fx = document.getElementById('pull-fx');
     if (fx && !fx.classList.contains('hidden')) return false;             // A gacha reveal is still running.
     const a = document.activeElement;

@@ -188,12 +188,12 @@ html.ui-v2 {
 }
 .ui-v2 #scr-menu .mg-unavail-row .menu-item { --v2-button: #263248; }
 /* UI v2 moves the existing directory buttons into one grid so keyboard and visual order agree. */
-.ui-v2 #scr-menu .mg-pokemon { display: none; }
-.ui-v2 #scr-menu .mg-other .mg-grid {
+.ui-v2 #scr-menu .mg-pokemon { display: block; }
+.ui-v2 #scr-menu :is(.mg-other,.mg-pokemon) .mg-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-auto-flow: row;
 }
-.ui-v2 #scr-menu .mg-other .mg-grid > .menu-item { grid-column: auto; }
+.ui-v2 #scr-menu :is(.mg-other,.mg-pokemon) .mg-grid > .menu-item { grid-column: auto; }
 .ui-v2 #scr-menu .menu-item[data-go="goals"] { --v2-button: #285963; }
 .ui-v2 #scr-menu .menu-item:is([data-go="mega"], [data-go="endless"]) { --v2-button: #463965; }
 .ui-v2 #scr-menu .menu-item:is([data-go="upgrades"], [data-go="atlas"], [data-go="notebook"]) { --v2-button: #294a6b; }
@@ -1134,17 +1134,17 @@ html.ui-v2 {
   word-break: normal;
   line-height: 1.22;
 }
-.ui-v2 #scr-menu .mg-other .menu-item:has(> .v2-tile-status):not([hidden]) {
+.ui-v2 #scr-menu :is(.mg-other,.mg-pokemon) .menu-item:has(> .v2-tile-status):not([hidden]) {
   grid-template-columns: 20px minmax(0, 1fr) max-content;
   gap: 4px;
   padding-inline: 5px;
   text-align: start;
 }
-.ui-v2 #scr-menu .mg-other .menu-item > .mi-ico,
-.ui-v2 #scr-menu .mg-other .menu-item .mi-ico :is(img, svg) { width: 20px; height: 20px; }
-.ui-v2 #scr-menu .mg-other .menu-item:has(> .v2-tile-status) > :is(span, .v2-tile-status) { grid-row: 1; }
-.ui-v2 #scr-menu .mg-other .menu-item:has(> .v2-tile-status) > span:not(.mi-ico) { white-space: nowrap; }
-.ui-v2 #scr-menu .mg-other .menu-item > .v2-tile-status {
+.ui-v2 #scr-menu :is(.mg-other,.mg-pokemon) .menu-item > .mi-ico,
+.ui-v2 #scr-menu :is(.mg-other,.mg-pokemon) .menu-item .mi-ico :is(img, svg) { width: 20px; height: 20px; }
+.ui-v2 #scr-menu :is(.mg-other,.mg-pokemon) .menu-item:has(> .v2-tile-status) > :is(span, .v2-tile-status) { grid-row: 1; }
+.ui-v2 #scr-menu :is(.mg-other,.mg-pokemon) .menu-item:has(> .v2-tile-status) > span:not(.mi-ico) { white-space: nowrap; }
+.ui-v2 #scr-menu :is(.mg-other,.mg-pokemon) .menu-item > .v2-tile-status {
   display: flex;
   grid-column: 3;
   align-items: center;
@@ -1253,17 +1253,17 @@ html.ui-v2 {
 }
 
 @media (orientation: landscape) and (max-height: 520px) {
-  .ui-v2 #scr-menu .mg-other .menu-item.v2-tile-stacked:not([hidden]) {
+  .ui-v2 #scr-menu :is(.mg-other,.mg-pokemon) .menu-item.v2-tile-stacked:not([hidden]) {
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     align-content: center;
     gap: 0;
     text-align: center;
   }
-  .ui-v2 #scr-menu .mg-other .menu-item.v2-tile-stacked > :is(span, small) { grid-column: 1; }
-  .ui-v2 #scr-menu .mg-other .menu-item.v2-tile-stacked :is(.mi-ico, .mi-ico img, .mi-ico svg) { width: 16px; height: 16px; }
-  .ui-v2 #scr-menu .mg-other .menu-item.v2-tile-stacked:has(> .v2-tile-status) > span:not(.mi-ico) { grid-row: 2; white-space: normal; }
-  .ui-v2 #scr-menu .mg-other .menu-item.v2-tile-stacked:has(> .v2-tile-status) > .v2-tile-status { grid-row: 3; }
+  .ui-v2 #scr-menu :is(.mg-other,.mg-pokemon) .menu-item.v2-tile-stacked > :is(span, small) { grid-column: 1; }
+  .ui-v2 #scr-menu :is(.mg-other,.mg-pokemon) .menu-item.v2-tile-stacked :is(.mi-ico, .mi-ico img, .mi-ico svg) { width: 16px; height: 16px; }
+  .ui-v2 #scr-menu :is(.mg-other,.mg-pokemon) .menu-item.v2-tile-stacked:has(> .v2-tile-status) > span:not(.mi-ico) { grid-row: 2; white-space: normal; }
+  .ui-v2 #scr-menu :is(.mg-other,.mg-pokemon) .menu-item.v2-tile-stacked:has(> .v2-tile-status) > .v2-tile-status { grid-row: 3; }
   .ui-v2 #scr-menu .menu-group .menu-item small:not([hidden]),
   .ui-v2 #scr-menu .menu-stats,
   .ui-v2 #daily-gift .dg-cap { font-size: 12.5px; }
@@ -1444,7 +1444,7 @@ html.ui-v2 {
   --plate-depth: 2px;
 }
 .ui-v2 #desktop-download { --plate-tone: var(--plate-secondary); }
-.ui-v2 #scr-menu .mg-other .menu-item { --plate-face: color-mix(in srgb, var(--plate-paper), var(--plate-tone) 10%); }
+.ui-v2 #scr-menu :is(.mg-other,.mg-pokemon) .menu-item { --plate-face: color-mix(in srgb, var(--plate-paper), var(--plate-tone) 10%); }
 .ui-v2 #scr-menu :is([data-go="gacha"], [data-go="notebook"], [data-go="goals"]) { --plate-tone: var(--plate-collect); }
 .ui-v2 #scr-menu :is([data-go="mega"], [data-go="atlas"], [data-go="social"]) { --plate-tone: var(--plate-secondary); }
 
@@ -1454,11 +1454,11 @@ html.ui-v2 {
   place-content: center;
   box-shadow: inset 0 1px var(--plate-foil);
 }
-.ui-v2 #scr-menu .mg-other .mi-ico :is(img, svg) { width: 15px; height: 15px; }
+.ui-v2 #scr-menu :is(.mg-other,.mg-pokemon) .mi-ico :is(img, svg) { width: 15px; height: 15px; }
 /* T126: :is(.menu-group .menu-item) lifts this above the older dark-tile rule (.menu-group .menu-item small = --v2-muted,
    a light grey), which painted the subtitles of Daily, Leaderboard, Daily rewards, Clans and Endless light on light plates. */
 .ui-v2 #scr-menu :is(.menu-item, .menu-group .menu-item) small { color: var(--plate-subtitle, var(--plate-muted)); }
-.ui-v2 #scr-menu .mg-other .menu-item > .v2-tile-status { color: var(--plate-muted); }
+.ui-v2 #scr-menu :is(.mg-other,.mg-pokemon) .menu-item > .v2-tile-status { color: var(--plate-muted); }
 /* T126: text that kept its dark-theme colour on a light plate. Plate colours stay; only the ink changes. */
 .ui-v2 #scr-menu .pt-duel-entry .mg-label { color: #7a5200; }
 .ui-v2 #scr-menu .mg-unavail-row .menu-item.pt-duel-entry .mg-sub { color: var(--plate-muted); }
@@ -1521,7 +1521,7 @@ html.ui-v2 {
 .ui-v2 :is(#scr-menu .menu-item, #scr-menu .partner-card, #history-entry, #topbar, #v2-topbar-actions) { font-family: var(--plate-font); }
 .ui-v2 :is(#scr-menu .menu-item, #history-entry) { font-weight: 900; }
 .ui-v2 :is(#scr-menu .menu-item small, #topbar, #v2-topbar-actions) { font-weight: 800; }
-.ui-v2 #scr-menu .mg-other .menu-item > span:not(.mi-ico) { line-height: 1.48; }
+.ui-v2 #scr-menu :is(.mg-other,.mg-pokemon) .menu-item > span:not(.mi-ico) { line-height: 1.48; }
 .ui-v2 #scr-menu :is(.partner-card .nm, .menu-stats b) { color: var(--plate-text) !important; text-shadow: none; }
 .ui-v2 #daily-gift .dg-cap { color: var(--plate-reward-ink); text-shadow: none; }
 
@@ -1547,9 +1547,9 @@ html.ui-v2 {
 }
 .ui-v2 #daily-gift :is(.dg-ico, .dg-cap) { flex-shrink: 0; }
 .ui-v2 #daily-gift .dg-cap { font-size: 11px; line-height: 1.25; }
-.ui-v2 #scr-menu .mg-other .menu-item { --plate-base: color-mix(in srgb, var(--plate-tone) 72%, var(--plate-lip)); }
-.ui-v2 #scr-menu .mg-other .menu-item:nth-child(3n + 2) { --plate-tone: var(--plate-secondary); }
-.ui-v2 #scr-menu .mg-other .menu-item:nth-child(3n) { --plate-tone: var(--plate-collect); }
+.ui-v2 #scr-menu :is(.mg-other,.mg-pokemon) .menu-item { --plate-base: color-mix(in srgb, var(--plate-tone) 72%, var(--plate-lip)); }
+.ui-v2 #scr-menu :is(.mg-other,.mg-pokemon) .menu-item:nth-child(3n + 2) { --plate-tone: var(--plate-secondary); }
+.ui-v2 #scr-menu :is(.mg-other,.mg-pokemon) .menu-item:nth-child(3n) { --plate-tone: var(--plate-collect); }
 .ui-v2 #scr-menu .menu-group .menu-item small:not([hidden]) { line-height: 1.3; }
 .ui-v2 #scr-menu .mg-unavail-row .menu-item small { color: var(--plate-hero-ink); }
 .ui-v2 #scr-menu #history-entry {
@@ -1614,7 +1614,7 @@ html.ui-v2 {
 }
 .ui-v2 #scr-menu .partner-card .nm { font-weight: 900; }
 .ui-v2 #scr-menu .partner-card .lv { text-shadow: none; }
-.ui-v2 #scr-menu .mg-other .menu-item > .v2-tile-status { overflow: visible; }
+.ui-v2 #scr-menu :is(.mg-other,.mg-pokemon) .menu-item > .v2-tile-status { overflow: visible; }
 
 @media (min-height: 521px) {
   .ui-v2:has(#scr-menu:not(.hidden)) #topbar {
@@ -1662,7 +1662,7 @@ html.ui-v2 {
     gap: var(--v2-gap);
   }
   /* The row shortcut owns Missions here. The original tile stays available on phones. */
-  .ui-v2 #scr-menu .mg-other [data-go="goals"] { display: none; }
+  .ui-v2 #scr-menu :is(.mg-other,.mg-pokemon) [data-go="goals"] { display: none; }
   .ui-v2 #scr-menu .v2-hub-updates [data-shortcut] {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
@@ -1743,8 +1743,8 @@ html.ui-v2 {
   .ui-v2 #scr-menu .mg-play .menu-item.play:not([hidden]) { --plate-inset: inset 0 0 0 2px var(--plate-hero-rim); }
   .ui-v2 #scr-menu .logo { gap: 2px 5px; }
   .ui-v2 #scr-menu .v2-hub-version { font-size: 10px; padding: 0 4px; }
-  .ui-v2 #scr-menu .mg-other .menu-item small:not([hidden]) { line-height: 1.16; }
-  .ui-v2 #scr-menu .mg-other .menu-item > :is(span[data-i18n], .v2-tile-status) {
+  .ui-v2 #scr-menu :is(.mg-other,.mg-pokemon) .menu-item small:not([hidden]) { line-height: 1.16; }
+  .ui-v2 #scr-menu :is(.mg-other,.mg-pokemon) .menu-item > :is(span[data-i18n], .v2-tile-status) {
     font-size: max(12px, calc(11px / var(--v2-zoom)));
   }
 }

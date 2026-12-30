@@ -9097,3 +9097,10 @@ for(const [locale,v] of Object.entries({
  'zh-Hant':['每位合作玩家都需要不同的 Google 帳號。','此 Google 帳號已在房間中。另一位玩家請使用不同帳號。如需恢復自己建立的房間，請選擇建立房間。訪客關閉舊分頁後可重新加入。'],
  ja:['協力プレイではプレイヤーごとに異なる Google アカウントが必要です。','この Google アカウントはすでにルームに参加しています。別のプレイヤーは別のアカウントを使用してください。自分が作成したルームを復元するにはルーム作成を選択してください。ゲストは古いタブを閉じてから再参加できます。']
 }))G.HaloLocales.extend(locale,{'coop.ui.distinctAccountHint':v[0],'coop.ui.distinctAccount':v[1]});
+
+// Unified Armory current labels; historic release entries remain intact.
+for(const [locale,label,sub] of [['en','Purchased Upgrades','Upgrade Your Armor'],['es','Mejoras adquiridas','Mejora tu armadura'],['pt-BR','Melhorias adquiridas','Melhore sua armadura'],['fr','Améliorations acquises','Améliorez votre armure'],['de','Erworbene Verbesserungen','Rüste deine Rüstung auf'],['it','Potenziamenti acquistati','Potenzia la tua armatura'],['tr','Satın alınan yükseltmeler','Zırhını yükselt'],['vi','Nâng cấp đã mua','Nâng cấp giáp'],['ru','Купленные улучшения','Улучшить броню'],['zh','已购买强化','强化装甲'],['zh-Hant','已購買強化','強化裝甲'],['ja','購入済みの強化','アーマーを強化']])G.HaloLocales.extend(locale,{'halo.upg.global':label,'halo.upg.scope':'','upg.stack':'','halo.upg.labScope':'','menu.speciesUpgradesSub':sub});
+
+for(const [locale,label] of Object.entries({en:'Refunded Stardust',es:'Polvo estelar reembolsado','pt-BR':'Poeira estelar devolvida',fr:'Poussière stellaire remboursée',de:'Erstatteter Sternenstaub',it:'Polvere stellare rimborsata',tr:'İade edilen yıldız tozu',vi:'Bụi sao hoàn trả',ru:'Возвращённая звёздная пыль',zh:'已退还星尘','zh-Hant':'已退還星塵',ja:'返還されたほしのすな'}))G.HaloLocales.extend(locale,{'halo.upg.refunded':label});
+
+G.HaloLocales.extend('en',{'halo.armory.storageBlocked':'Your progress could not be safely loaded or saved. Your existing copy has not been replaced. Free storage if needed, then retry.','halo.armory.retry':'Retry'});

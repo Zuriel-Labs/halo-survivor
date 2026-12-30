@@ -9,7 +9,7 @@ G.PCBulk = (() => {
       let advanced;
       do {
         advanced = false;
-        for (const u of G.SpeciesUpgrades.LIST) {
+        for (const u of G.SpeciesUpgrades.LIST.filter(x=>G.ArmoryEconomy.statIds.includes(x.id))) {
           const before = G.SpeciesUpgrades.level(G.SpeciesUpgrades.accountLevels(save), u.id);
           const result = buySpecies(save, request.dex, u.id);
           if (result.ok) {

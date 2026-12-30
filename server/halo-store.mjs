@@ -3,9 +3,12 @@
 import { createHash } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 import { MAX_SAVE_BYTES } from './halo-google.mjs';
+import '../js/data/armory-economy.js';
+const A=globalThis[Symbol.for('halo.armory.economy.v1')];
 // Preserve the account-wide field when a same-profile pre-0.3.18 client
 // writes a freshly revisioned save. Reset/new profile identity is not merged.
-const ARMOR_CAPS={hp:10,atk:10,spd:8,cd:8,def:8,regen:5,magnet:6,xp:8,coins:8,crit:10};
+const hasProfile=s=>!!s&&['lab','labV','pupg','speciesUpg','armorUpg','armoryMigration'].some(k=>Object.hasOwn(s,k));
+const ARMOR_CAPS=Object.fromEntries(A.ids.map(id=>[id,A.by[id].max]));
 function preserveArmor(save,previous){
   if(!previous||previous.created!==save.created||!previous.armorUpg)return save;
   const armorUpg={};
@@ -30,26 +33,90 @@ export function openStore(path) {
   db.exec('PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON;');
   db.exec(`CREATE TABLE IF NOT EXISTS saves(account_id TEXT PRIMARY KEY,save TEXT NOT NULL,rev INTEGER NOT NULL,updated_at INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS halo_sessions(session_hash TEXT PRIMARY KEY,account_id TEXT NOT NULL,expires_at INTEGER NOT NULL);
-    CREATE INDEX IF NOT EXISTS halo_sessions_expiry ON halo_sessions(expires_at);`);
+    CREATE INDEX IF NOT EXISTS halo_sessions_expiry ON halo_sessions(expires_at);
+    CREATE TABLE IF NOT EXISTS halo_armory_receipts(account_id TEXT NOT NULL,profile INTEGER NOT NULL,receipt TEXT NOT NULL,PRIMARY KEY(account_id,profile));
+    CREATE TABLE IF NOT EXISTS halo_armory_write_permit(account_id TEXT PRIMARY KEY,rev INTEGER NOT NULL);
+    -- Old rollback binaries cannot acquire this transactional permit. They may
+    -- read an already migrated save but may not overwrite it or its receipt.
+    CREATE TRIGGER IF NOT EXISTS halo_armory_fence BEFORE UPDATE ON saves
+      WHEN json_extract(OLD.save,'$.armoryMigration.version')=1
+        AND NOT EXISTS(SELECT 1 FROM halo_armory_write_permit WHERE account_id=OLD.account_id AND rev=OLD.rev)
+      BEGIN SELECT RAISE(ABORT,'armory upgrade requires current server'); END;`);
   const q=sql=>db.prepare(sql);
   const read=q('SELECT save,rev,updated_at FROM saves WHERE account_id=?');
   const insert=q('INSERT INTO saves VALUES (?, ?, 1, ?) ON CONFLICT(account_id) DO NOTHING');
   const update=q('UPDATE saves SET save=?, rev=rev+1, updated_at=? WHERE account_id=? AND rev=?');
+  const permit=q('INSERT INTO halo_armory_write_permit VALUES (?,?)');
+  const revoke=q('DELETE FROM halo_armory_write_permit WHERE account_id=?');
+  const receipt=q('SELECT receipt FROM halo_armory_receipts WHERE account_id=? AND profile=?');
+  const addReceipt=q('INSERT INTO halo_armory_receipts VALUES (?,?,?) ON CONFLICT DO NOTHING');
+  function remember(account,save){
+    if(!A.validReceipt(save.armoryMigration,save.created))return false;
+    const key=A.receiptKey(save.armoryMigration);addReceipt.run(account,save.created,key);
+    return receipt.get(account,save.created)?.receipt===key;
+  }
+  // Read/write are synchronous; SQLite serializes account mutation and the
+  // migration's economic receipt, balance and zeroed Lab ranks in one tx.
+  function transaction(fn){
+    db.exec('BEGIN IMMEDIATE');
+    try{const result=fn();db.exec(result===false?'ROLLBACK':'COMMIT');return result;}
+    catch(e){db.exec('ROLLBACK');throw e;}
+  }
+  function migrateRow(account,row){
+    if(!row)return row;
+    const previous=JSON.parse(row.save);
+    if(!hasProfile(previous))return row;
+    if(previous.armoryMigration){if(!remember(account,previous)||A.hasLab(previous))throw Error('armory-receipt-conflict');return row;}
+    const saved=A.migrate(previous);const serialized=JSON.stringify(saved);
+    if(Buffer.byteLength(serialized)>MAX_SAVE_BYTES||!remember(account,saved))throw Error('armory-migration-storage');
+    if(update.run(serialized,row.updated_at,account,row.rev).changes!==1)throw Error('armory-migration-cas');
+    return {save:serialized,rev:row.rev+1,updated_at:row.updated_at};
+  }
   return {
-    read(account) { const row=read.get(account); return row ? {save:JSON.parse(row.save),rev:row.rev,updatedAt:row.updated_at} : {save:null,rev:0,updatedAt:0}; },
-    write(account,save,expected,now,comparedDigest=null) {
-      const prior=expected>0?read.get(account):null;
-      // Ordinary writes retain existing monotonic paid armor compatibility. Only an
-      // expressly compared exact replacement may bypass that compatibility merge;
-      // bind it to the exact current bytes and existing atomic revision CAS.
-      if(comparedDigest!==null){
-        if((prior?.rev||0)!==expected||createHash('sha256').update(prior?.save||'null').digest('hex')!==comparedDigest)return false;
+    read(account) {
+      let row=read.get(account);const saved=row?JSON.parse(row.save):null;
+      if(hasProfile(saved)){
+        if(saved.armoryMigration&&receipt.get(account,saved.created)?.receipt===A.receiptKey(saved.armoryMigration)&&A.validReceipt(saved.armoryMigration,saved.created)&&!A.hasLab(saved)){}
+        else row=transaction(()=>migrateRow(account,read.get(account)));
       }
-      const next=comparedDigest===null&&prior?.rev===expected?preserveArmor(save,JSON.parse(prior.save)):save;
-      const serialized=JSON.stringify(next);
-      if(Buffer.byteLength(serialized)>MAX_SAVE_BYTES)return false; // Keep the existing saved-data cap after compatibility merge.
-      const result=expected===0?insert.run(account,serialized,now):update.run(serialized,now,account,expected);
-      return result.changes===1;
+      return row ? {save:JSON.parse(row.save),rev:row.rev,updatedAt:row.updated_at} : {save:null,rev:0,updatedAt:0};
+    },
+    write(account,save,expected,now,comparedDigest=null) {
+      return transaction(()=>{
+        const prior=expected>0?read.get(account):null;
+        if(expected>0&&prior?.rev!==expected)return false;
+        if(expected===0&&read.get(account))return false;
+        const previous=prior?JSON.parse(prior.save):null;
+        if(previous&&hasProfile(previous)&&!previous.armoryMigration){
+          // The actual old canonical save must be migrated, not the incoming
+          // browser's stale copy. Commit that credit on GET and compare anew.
+          return false;
+        }
+        if(comparedDigest!==null&&((prior?.rev||0)!==expected||createHash('sha256').update(prior?.save||'null').digest('hex')!==comparedDigest))return false;
+        // A previously migrated profile cannot be recreated with another
+        // refund; old/no-receipt/changed-receipt/lower-rank copies fail closed.
+        let next=structuredClone(save);
+        if(!hasProfile(next)&&!hasProfile(previous)){
+          const serialized=JSON.stringify(next);if(Buffer.byteLength(serialized)>MAX_SAVE_BYTES)return false;
+          return (expected===0?insert.run(account,serialized,now):update.run(serialized,now,account,expected)).changes===1;
+        }
+        if(previous?.created===save.created&&previous.armoryMigration){
+          if(!A.sameReceipt(previous,next)||A.hasLab(next))return false;
+          if(previous.armoryMigration.refund>0&&!A.nondecreasing(previous,next))return false;
+          if(comparedDigest!==null&&previous.armoryMigration.refund>0&&(next.coins!==previous.coins||A.ids.some(id=>A.level(A.accountLevels(next),id)!==A.level(A.accountLevels(previous),id))))return false;
+          if(comparedDigest===null)next=preserveArmor(next,previous);
+        }else{
+          if(receipt.get(account,next.created))return false;
+          if(!next.armoryMigration)next=A.migrate(next);
+        }
+        if(!remember(account,next)||A.hasLab(next))return false;
+        const serialized=JSON.stringify(next);
+        if(Buffer.byteLength(serialized)>MAX_SAVE_BYTES)return false;
+        if(expected>0)permit.run(account,expected);
+        const result=expected===0?insert.run(account,serialized,now):update.run(serialized,now,account,expected);
+        if(expected>0)revoke.run(account);
+        return result.changes===1;
+      });
     },
     createSession(hash,account,expires,now) {
       q('DELETE FROM halo_sessions WHERE expires_at<=?').run(now);

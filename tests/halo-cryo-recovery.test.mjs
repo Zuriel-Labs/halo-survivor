@@ -83,7 +83,7 @@ test('current Halo API persists a real settled recovery payload under synthetic 
   const cookie=login.headers.getSetCookie().map(x=>x.split(';')[0]).join('; ');
   const read=async()=>await (await get('/api/save',cookie)).json(),profile=await read();
   assert.equal(profile.signedIn,true);assert.equal(profile.rev,0);
-  const put=(save,rev)=>api(new Request(origin+'/api/save',{method:'PUT',headers:{Cookie:cookie,Origin:origin,'X-Halo-Account':profile.scope,'Content-Type':'application/json'},body:JSON.stringify({save,rev})}));
+  const put=(save,rev)=>api(new Request(origin+'/api/save',{method:'PUT',headers:{Cookie:cookie,Origin:origin,'X-Halo-Account':profile.scope,'X-Halo-Armory-Version':'1','Content-Type':'application/json'},body:JSON.stringify({save,rev})}));
   const save=blank({slots:[{tier:'common',steps:1990,fixedDex:25,fixedShiny:false},{tier:'rare',steps:1000}],hatched:[],waiting:[]});
   save.created=now;save.updated=now;
   assert.equal((await put(save,0)).status,200);

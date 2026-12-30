@@ -1098,7 +1098,7 @@ G.Game = (() => {
     if (G.UI.isOpen('scr-bond') || G.UI.isOpen('scr-item')) return;
     if (state === 'ui') {
       // Esc returns from a menu sub-screen to the main menu.
-      if (G.Input.tap('escape') && !G.UI.isOpen('scr-profile') && ['scr-dex', 'scr-upgrades', 'scr-gacha', 'scr-friends', 'scr-rank', 'scr-goals'].some(G.UI.isOpen)
+      if (G.Input.tap('escape') && !G.UI.isOpen('scr-profile') && ['scr-dex', 'scr-gacha', 'scr-friends', 'scr-rank', 'scr-goals'].some(G.UI.isOpen)
           && document.getElementById('pull-fx').classList.contains('hidden')) {
         if (G.UI_V2_ENABLED !== true || !G.UIV2.leavePicker()) G.MenuUI.open();
       }
@@ -1848,6 +1848,14 @@ return {
       if (restored && G.Coop.restoreBeforeTap?.()) { setTimeout(() => this.restoreBeforeTap(), 0); return; }
       setTimeout(() => this.tapToStart(() => { if (restored) this.afterLogin(); else this.toLogin(); }), 0);
       window.haloReady=true;
+    }).catch(error=>{
+      // Do not continue with an unpersisted migration or silently switch accounts.
+      const boot=document.getElementById('boot'), box=boot?.querySelector('.boot-in');
+      if(!box)return;
+      const panel=document.createElement('div');panel.id='armory-storage-block';panel.setAttribute('role','alert');
+      const message=document.createElement('p');message.textContent=G.L('halo.armory.storageBlocked');
+      const retry=document.createElement('button');retry.className='btn gold';retry.textContent=G.L('halo.armory.retry');retry.onclick=()=>location.reload();
+      panel.append(message,retry);box.replaceChildren(panel);boot.classList.remove('hidden');
     });
   },
   /* 1.1a: loading bar on the boot screen. Resolves when the sprites are in or after 5 s. */

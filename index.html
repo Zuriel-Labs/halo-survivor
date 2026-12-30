@@ -112,7 +112,7 @@ if (screen.orientation && screen.orientation.addEventListener) screen.orientatio
 <link rel="preload" as="image" href="assets/ui/menu-calendar.png">
 <link rel="preload" as="image" href="assets/clan-emblems/emblem-06-crown.png">
 <link rel="stylesheet" href="css/mega-pack2.css">
-<link rel="stylesheet" href="css/ui-v2.css">
+<link rel="stylesheet" href="css/ui-v2.css?v=halo-0334-1">
 <link rel="stylesheet" href="css/halo-alpha.css?v=halo-0326-1">
 </head>
 <body>
@@ -254,8 +254,12 @@ if(url.origin!==location.origin||(url.pathname.startsWith('/api/')&&!haloAccount
         <div class="mg-grid">
           <button class="menu-item" data-go="dex"><span data-i18n="html.b830ade1e7"></span><small id="menu-dex-count"><span data-i18n="html.7665c91c77"></span></small></button>
           <button class="menu-item" data-go="species-upgrades" hidden><span class="mg-label"></span><small class="mg-sub"></small></button>
-          <button class="menu-item" data-go="upgrades"><span data-i18n="html.c03c292772"></span><small><span data-i18n="html.20ae41c105"></span></small></button>
+
           <button class="menu-item" data-go="eggs"><span data-i18n="eggs.title"></span><small data-i18n="eggs.subtitle"></small></button>
+          <button class="menu-item" data-go="gacha"><span data-i18n="html.fd93f13b5a"></span><small><span data-i18n="html.4c5acac78c"></span></small><small id="menu-gacha-limited" class="mi-limited" hidden></small></button>
+          <button class="menu-item" id="mega-menu-entry" data-go="mega" aria-haspopup="dialog"
+                  data-i18n-title="megaMenu.entryNote"><span data-i18n="megaMenu.title"></span><small data-i18n="megaMenu.entrySub"></small></button>
+          <button class="menu-item" data-go="pc"><span data-i18n="pc.title"></span><small data-i18n="menu.pcSub"></small></button>
         </div>
       </section>
       <section class="menu-group mg-other" aria-labelledby="mg-other-title">
@@ -263,13 +267,13 @@ if(url.origin!==location.origin||(url.pathname.startsWith('/api/')&&!haloAccount
         <!-- 2x3: Gacha, Trades / Atlas, Missions / Collectibles (data-go and the save keep "notebook"), Discord. -->
         <div class="mg-grid">
           <button class="menu-item" id="social-entry" data-go="social" type="button" style="display:none" hidden><span data-i18n="menu.social"></span><small data-i18n="menu.socialSub"></small></button>
-          <button class="menu-item" data-go="gacha"><span data-i18n="html.fd93f13b5a"></span><small><span data-i18n="html.4c5acac78c"></span></small><small id="menu-gacha-limited" class="mi-limited" hidden></small></button>
+
           <button class="menu-item mg-social-src" data-go="trade" style="display:none"><span data-i18n="trade.title"></span><small data-i18n="trade.menuSub"></small></button>
           <button class="menu-item mg-social-src" data-go="friendlist" style="display:none"><span data-i18n="friends.title"></span><small data-i18n="friends.menuSub"></small></button>
           <button class="menu-item mg-social-src" data-go="friends"><span data-i18n="html.bceee15371"></span><small id="menu-friends-sub"><span data-i18n="html.006b2099a7"></span></small></button>
           <button class="menu-item" data-go="atlas"><span data-i18n="atlas.title"></span><small data-i18n="atlas.menuHint"></small></button>
           <button class="menu-item" data-go="wiki" type="button"><span data-i18n="menu.wiki"></span><small data-i18n="menu.wikiSub"></small></button>
-          <button class="menu-item" data-go="pc"><span data-i18n="pc.title"></span><small data-i18n="menu.pcSub"></small></button>
+
           <button class="menu-item" data-go="goals"><span data-i18n="html.996d6c0434"></span><small id="menu-goals-sub"><span data-i18n="html.89ed5412f5"></span></small></button>
           <button class="menu-item" data-go="notebook"><span data-i18n="online.notebook"></span><small data-i18n="online.notebookSub"></small></button>
           <button class="menu-item mg-social-src" data-go="discord" data-i18n-title="contact.discordLabel"><span data-i18n="contact.discord"></span><small class="mi-discord-sub"></small></button>
@@ -280,8 +284,7 @@ if(url.origin!==location.origin||(url.pathname.startsWith('/api/')&&!haloAccount
           <!-- Preview 9 R2: the Mega collection is an ordinary tile (icon and subtitle from js/ui/menu.js and the
                catalogs; G.MegaMenu.open() opens it). It takes the free cell of the last row, as the cave tile did; an
                explicit column would fill the right one first and add a row once Trades, the friend list and Daily show. -->
-          <button class="menu-item" id="mega-menu-entry" data-go="mega" aria-haspopup="dialog"
-                  data-i18n-title="megaMenu.entryNote"><span data-i18n="megaMenu.title"></span><small data-i18n="megaMenu.entrySub"></small></button>
+
           <!-- 1.43 menu fix: Daily rewards, Chat and Clans are ordinary tiles here, hidden until their module shows them, so
                js/ui/menu.js hands out their icons and fitMenu measures them. Their modules never append a tile from JS. -->
           <button class="menu-item" id="daily-calendar-menu" data-go="calendar" type="button" style="display:none" hidden><span class="dc-cap"></span><small class="dc-sub"></small></button>
@@ -516,15 +519,6 @@ if(url.origin!==location.origin||(url.pathname.startsWith('/api/')&&!haloAccount
   </div>
 </section>
 
-<!-- Upgrades. -->
-<section id="scr-upgrades" class="scr dim hidden">
-  <div class="box wide lab-box">
-    <div class="row between"><h2><span data-i18n="lab.title"></span></h2><b id="lab-dust" class="lab-dust"></b><button class="btn small ghost" data-back><span data-i18n="html.84a715a785"></span></button></div>
-    <div class="tabs" id="lab-tabs"><button class="gen-tab on" data-tab="up"><span data-i18n="lab.tabUp"></span></button><button class="gen-tab" data-tab="items"><span data-i18n="lab.tabItems"></span></button></div>
-    <div id="lab-body" class="lab-list"></div>
-    <div id="lab-tour" class="lab-tour hidden"></div>
-  </div>
-</section>
 
 <!-- Gacha. -->
 <section id="scr-gacha" class="scr dim hidden">
@@ -702,7 +696,7 @@ if(url.origin!==location.origin||(url.pathname.startsWith('/api/')&&!haloAccount
 <script defer src="js/core/util.js"></script>
 <script defer src="js/core/proto-config.js?v=halo-0.3.1-alpha-1"></script>
 <script defer src="js/core/i18n.js"></script>
-<script defer src="js/data/halo-locales.js?v=halo-0323-1"></script>
+<script defer src="js/data/halo-locales.js?v=halo-0334-1"></script>
 <script defer src="js/data/halo-wallet-locales.js?v=halo-0324-1"></script>
 <script defer src="js/data/halo-combat-locales.js?v=halo-039-1"></script>
 <script defer src="js/data/lang-en.js"></script>
@@ -793,9 +787,9 @@ if(url.origin!==location.origin||(url.pathname.startsWith('/api/')&&!haloAccount
 <script defer src="js/data/sprites-sc-forms.js"></script>
 <!-- Core modules. -->
 <script defer src="js/core/firebase-config.js"></script>
-<script defer src="js/core/db.js?v=halo-0325-1"></script>
+<script defer src="js/core/db.js?v=halo-0334-1"></script>
 <script defer src="js/ui/w3-11-password-account.js"></script>
-<script defer src="js/core/cloud.js?v=halo-0325-1"></script>
+<script defer src="js/core/cloud.js?v=halo-0334-1"></script>
 <script defer src="js/ui/extraction-loader.js"></script>
 <script defer src="js/core/account-link.js"></script>
 <script defer src="js/ui/discord-link-ui.js"></script>
@@ -815,7 +809,7 @@ if(url.origin!==location.origin||(url.pathname.startsWith('/api/')&&!haloAccount
 <script defer src="js/data/evolutions.js"></script>
 <script defer src="js/ui/evolution-hint.js?v=halo-035-1"></script>
 <script defer src="js/ui/w3-13-evolution-info.js"></script>
-<script defer src="js/data/atlas.js?v=halo-0329-1"></script>
+<script defer src="js/data/atlas.js?v=halo-0334-1"></script>
 <script defer src="js/data/eggs.js?v=halo-034-1"></script>
 <script defer src="js/data/enemies.js?v=halo-0.3.1-alpha-1"></script>
 <script defer src="js/data/event-halloween.js"></script>
@@ -828,8 +822,9 @@ if(url.origin!==location.origin||(url.pathname.startsWith('/api/')&&!haloAccount
 <script defer src="js/data/limited-mega-pack2.js"></script>
 <script defer src="js/data/limited-mega.js"></script>
 <script defer src="js/data/mega-region-pools.js"></script>
-<script defer src="js/data/upgrades.js"></script>
-<script defer src="js/data/species-upgrades.js?v=halo-0318-1"></script>
+<script defer src="js/data/armory-economy.js?v=halo-0334-1"></script>
+<script defer src="js/data/upgrades.js?v=halo-0334-1"></script>
+<script defer src="js/data/species-upgrades.js?v=halo-0334-1"></script>
 <script defer src="js/data/items.js"></script>
 <script defer src="js/data/item-art.js"></script>
 <script defer src="js/data/missions.js"></script>
@@ -1008,8 +1003,8 @@ if(url.origin!==location.origin||(url.pathname.startsWith('/api/')&&!haloAccount
 <script defer src="js/systems/limited-clock.js"></script>
 <script defer src="js/systems/eggs.js?v=halo-034-1"></script>
 <script defer src="js/systems/interact.js?v=halo-036-1"></script>
-<script defer src="js/systems/economy.js?v=halo-034-1"></script>
-<script defer src="js/systems/run-items.js"></script>
+<script defer src="js/systems/economy.js?v=halo-0334-1"></script>
+<script defer src="js/systems/run-items.js?v=halo-0334-1"></script>
 <script defer src="js/systems/research.js?v=halo-034-1"></script>
 <script defer src="js/data/c8-mega-locales.js"></script>
 <script defer src="js/data/lang-en-gift.js"></script>
@@ -1022,7 +1017,7 @@ if(url.origin!==location.origin||(url.pathname.startsWith('/api/')&&!haloAccount
 <script defer src="js/systems/ko-mega.js"></script>
 <script defer src="js/ui/mega-mode-ui.js?v=halo-035-1"></script>
 <script defer src="js/systems/c8-coop-mega-client.js"></script>
-<script defer src="js/systems/c8-mega-ledger-adapter.js?v=halo-0318-1"></script>
+<script defer src="js/systems/c8-mega-ledger-adapter.js?v=halo-0334-1"></script>
 <script defer src="js/systems/mega-collection.js"></script>
 <script defer src="js/systems/mega-region-client.js"></script>
 <script defer src="js/ui/mega-visual-assets.js"></script>
@@ -1080,7 +1075,7 @@ if(url.origin!==location.origin||(url.pathname.startsWith('/api/')&&!haloAccount
 <script defer src="js/ui/sc-fusion-tab.js?v=halo-0324-1"></script>
 <!-- Interface. -->
 <script defer src="js/ui/icons.js"></script>
-<script defer src="js/ui/ui.js?v=halo-0324-1"></script>
+<script defer src="js/ui/ui.js?v=halo-0334-1"></script>
 <script defer src="js/ui/top3-badge.js"></script>
 <script defer src="js/ui/cast-ui.js?v=halo-0319-1"></script>
 <script defer src="js/ui/hud-band.js"></script>
@@ -1093,11 +1088,11 @@ if(url.origin!==location.origin||(url.pathname.startsWith('/api/')&&!haloAccount
 <script defer src="js/ui/item-icons.js"></script>
 <script defer src="js/ui/pick-ui.js?v=halo-0320-1"></script>
 <script defer src="js/systems/evo-branch.js"></script>
-<script defer src="js/ui/lab-ui.js?v=halo-0318-1"></script>
+<script defer src="js/ui/lab-ui.js?v=halo-0334-1"></script>
 <script defer src="js/ui/start-move-ui.js"></script>
-<script defer src="js/systems/w4-8-pc-bulk.js?v=halo-0318-1"></script>
+<script defer src="js/systems/w4-8-pc-bulk.js?v=halo-0334-1"></script>
 <script defer src="js/ui/w4-8-pc-bulk-ui.js?v=halo-0318-1"></script>
-<script defer src="js/ui/upgrades-ui.js?v=halo-0318-1"></script>
+<script defer src="js/ui/upgrades-ui.js?v=halo-0334-1"></script>
 <script defer src="js/ui/research-ui.js"></script>
 <script defer src="js/ui/login.js?v=pristine-02"></script>
 <script defer src="js/ui/w3-11-password-ui.js"></script>
@@ -1105,8 +1100,8 @@ if(url.origin!==location.origin||(url.pathname.startsWith('/api/')&&!haloAccount
 <script defer src="js/ui/w3-5-event-dex.js"></script>
 <script defer src="js/ui/w3-10-researched.js"></script>
 <script defer src="js/ui/mega-dex-ui.js"></script>
-<script defer src="js/ui/menu.js?v=halo-038-1"></script>
-<script defer src="js/ui/ui-v2.js?v=halo-0324-1"></script>
+<script defer src="js/ui/menu.js?v=halo-0334-1"></script>
+<script defer src="js/ui/ui-v2.js?v=halo-0334-1"></script>
 <script defer src="js/ui/slots.js?v=halo-0314-1"></script>
 <script defer src="js/ui/w4-3-target-ui.js"></script>
 <script defer src="js/ui/w4-11-gacha-info.js?v=halo-0324-1"></script>
@@ -1120,7 +1115,7 @@ if(url.origin!==location.origin||(url.pathname.startsWith('/api/')&&!haloAccount
 <script defer src="js/ui/atlas-ui.js?v=halo-0318-1"></script>
 <script defer src="js/data/lang-en-w4-7-pc.js"></script>
 <script defer src="js/data/lang-en-pc-d6.js"></script>
-<script defer src="js/systems/w4-7-pc-details.js?v=halo-0318-1"></script>
+<script defer src="js/systems/w4-7-pc-details.js?v=halo-0334-1"></script>
 <script defer src="js/ui/pc-ui.js?v=halo-0318-1"></script>
 <script defer src="js/ui/regions-ui.js?v=pristine-02"></script>
 <script defer src="js/ui/w4-6-damage-report.js"></script>
@@ -1169,7 +1164,7 @@ if(url.origin!==location.origin||(url.pathname.startsWith('/api/')&&!haloAccount
 <script defer src="js/ui/contact-ui.js?v=halo-033-1"></script>
 <script defer src="js/ui/lang-menu.js"></script>
 <script defer src="js/ui/moves-ui.js?v=halo-0329-1"></script>
-<script defer src="js/core/updater.js"></script>
+<script defer src="js/core/updater.js?v=halo-0334-1"></script>
 <!-- Co-op interface: the optional lobby, its projections and the entry button. The transport (js/net/coop.js)
      is loaded with the network modules; these files only present what it exposes and add no simulation. -->
 <script defer src="js/ui/coop-i18n.js"></script>
@@ -1206,15 +1201,15 @@ if(url.origin!==location.origin||(url.pathname.startsWith('/api/')&&!haloAccount
 <script defer src="js/data/halo-arsenal-icons.js?v=halo-0327-1"></script>
 <script defer src="js/data/halo-item-descriptions.js?v=description-01"></script>
 <script defer src="js/data/halo-weapon-descriptions.js?v=halo-0329-1"></script>
-<script defer src="js/data/halo-release.js?v=halo-0333-1"></script>
+<script defer src="js/data/halo-release.js?v=halo-0334-1"></script>
 <script defer src="js/entities/halo-attack-art.js?v=halo-0327-1"></script>
 <script defer src="js/entities/halo-flame-sweep-art.js?v=halo-0329-1"></script>
 <script defer src="js/entities/halo-turret-art.js?v=halo-0.3.1-alpha-1"></script>
 <script defer src="js/ui/halo-support-art.js?v=support-02"></script>
-<script defer src="js/game.js?v=halo-0333-1"></script>
+<script defer src="js/game.js?v=halo-0334-1"></script>
 <script defer src="js/systems/solo-run-codec.js"></script>
 <script defer src="js/systems/solo-run.js"></script>
-<script defer src="js/halo-account.js?v=halo-0325-1"></script>
+<script defer src="js/halo-account.js?v=halo-0334-1"></script>
 <script defer src="js/main.js?v=halo-0323-1"></script>
 <!-- scripts:end -->
 </body>
