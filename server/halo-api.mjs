@@ -45,6 +45,7 @@ export function createApi(cfg,store,{fetchImpl=globalThis.fetch,now=()=>Date.now
           typeof r.previous!=='string'||!/^[0-9a-f]{64}$/.test(r.previous))return fail('bad-resolution',400);
         comparedDigest=r.previous;
       }
+      if(request.headers.get('X-Halo-Armory-Version')!=='1'&&store.read(identity.account).save?.armoryMigration)return json({error:'armory-update-required'},409);
       const stamp=now();
       if (!store.write(identity.account,save,rev,stamp,comparedDigest)) return json({error:'conflict',rev:store.read(identity.account).rev},409);
       return json({rev:rev+1,updatedAt:stamp});

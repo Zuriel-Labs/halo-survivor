@@ -76,7 +76,7 @@ G.HaloAccount = (() => {
     const sentStamp=snapshot.updated;
     const task=(async()=>{
       try{
-        const r=await request('/api/save',{method:'PUT',headers:{'Content-Type':'application/json','X-Halo-Account':scope},body:JSON.stringify({rev,save:snapshot})});
+        const r=await request('/api/save',{method:'PUT',headers:{'Content-Type':'application/json','X-Halo-Account':scope,'X-Halo-Armory-Version':'1'},body:JSON.stringify({rev,save:snapshot})});
         if(r.status===409){dirty=true;warn(r.body?.error==='account-changed'?'Account changed in another tab. Sign in to the original account again.':'Progress changed on another device. Load the cloud copy to continue.',true);return false;}
         if(r.status===401){dirty=true;warn('Google session expired. Sign in again to sync your own progress.',true);return false;}
         if(r.status!==200||!Number.isSafeInteger(r.body?.rev))throw Error('Save unavailable');
@@ -140,7 +140,7 @@ G.HaloAccount = (() => {
       snap=localCopy();const guard=G.DB.snapshotGuard();
       if(!snap||!equal(snap,p.chosen)||!G.DB.validSnapshot(guard)||!localMatches(p))return {ok:false,reason:'changed'};
       payload.save=snap;
-      r=await request('/api/save',{method:'PUT',headers:{'Content-Type':'application/json','X-Halo-Account':p.scope},body:JSON.stringify(payload)});
+      r=await request('/api/save',{method:'PUT',headers:{'Content-Type':'application/json','X-Halo-Account':p.scope,'X-Halo-Armory-Version':'1'},body:JSON.stringify(payload)});
     }
     catch{return {ok:false,reason:'network'};}
     if(r.status===409)return {ok:false,reason:r.body?.error==='account-changed'?'identity':'changed'};
@@ -306,17 +306,19 @@ G.HaloAccount = (() => {
         const cached=read(cacheKey())||read('ps.save.halo-account-'+scope),meta=read(metaKey())||read('halo.account.sync.'+scope);
         const localSnapshot=cached?{...cached}:null; if(localSnapshot)delete localSnapshot.base;
         const same=!!remote.save&&JSON.stringify(localSnapshot)===JSON.stringify(remote.save);
-        const pending=!!cached&&!!meta&&cached.updated!==meta.ack&&!same;
+        const migrationMismatch=!!remote.save?.armoryMigration&&!!cached&&remote.save.created===cached.created&&(!G.ArmoryEconomy.sameReceipt(remote.save,cached)||G.ArmoryEconomy.hasLab(cached));
+        if(migrationMismatch)localStorage.setItem('halo.pristine.account.backup.'+scope+'.armory-v1',JSON.stringify(cached));
+        const pending=!migrationMismatch&&!!cached&&!!meta&&cached.updated!==meta.ack&&!same;
         ack=remote.save?.updated??null;
         const records=journals();
-        const ordered=records?.slice().sort((a,b)=>(b.v.at||0)-(a.v.at||0))||[];
+        const ordered=records?.filter(x=>!remote.save?.armoryMigration||x.v.chosen.created!==remote.save.created||G.ArmoryEconomy.sameReceipt(remote.save,x.v.chosen)).slice().sort((a,b)=>(b.v.at||0)-(a.v.at||0))||[];
         // Prefer the exact matching cached selection, or the prior journal belonging
         // to this same tab. A distinct journal from a stale tab never silently replaces
         // a different current cache.
         const saved=ordered.find(x=>x.key===journalKey()&&equal(x.v.chosen,cached))||
           ordered.find(x=>equal(x.v.chosen,cached))||ordered.find(x=>x.key===journalKey())||
           (!cached?ordered[0]:null);
-        const canResume=!!saved||records===null;
+        const canResume=!migrationMismatch&&(!!saved||records===null);
         G.DB.playHaloAccount(scope,!cached&&saved?saved.v.chosen:remote.save,!!cached&&(pending||canResume));
         visible('halo-signout',true);logout.textContent='Sign out';logout.title='Sign out of Google';
         if(canResume){
@@ -340,7 +342,7 @@ G.HaloAccount = (() => {
         G.DB.onForeign(tabConflictPending);
         addEventListener('online',()=>{if(tabBlock&&pendingTab)resumeTabResolution();else if(dirty&&!blocked)flush();});
         // Best effort only; pending progress remains in the account-scoped browser cache.
-        addEventListener('pagehide',()=>{if(!scope||blocked||G.DB.foreign||G.DB.heldTab||!dirty||pushing)return;const snap=G.DB.storedCopy;if(!snap||G.DB.foreign||snap.updated!==G.DB.save?.updated)return;delete snap.base;const body=JSON.stringify({rev,save:snap});if(new Blob([body]).size<60000)fetch('/api/save',{method:'PUT',credentials:'same-origin',keepalive:true,headers:{'Content-Type':'application/json','X-Halo-Account':scope},body}).catch(()=>{});});
+        addEventListener('pagehide',()=>{if(!scope||blocked||G.DB.foreign||G.DB.heldTab||!dirty||pushing)return;const snap=G.DB.storedCopy;if(!snap||G.DB.foreign||snap.updated!==G.DB.save?.updated)return;delete snap.base;const body=JSON.stringify({rev,save:snap});if(new Blob([body]).size<60000)fetch('/api/save',{method:'PUT',credentials:'same-origin',keepalive:true,headers:{'Content-Type':'application/json','X-Halo-Account':scope,'X-Halo-Armory-Version':'1'},body}).catch(()=>{});});
         if(dirty&&!blocked)schedule();
         return;
       }

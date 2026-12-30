@@ -21,7 +21,7 @@ G.RunItems = (() => {
   }
 
   const unlocked = (save, it) => !it.locked || !!(save && save.itemsUnlocked && save.itemsUnlocked[it.id]);
-  const archived = (save, id) => !!(save && Array.isArray(save.archive) && save.archive.includes(id));
+  const archived = (save, id) => !!(save && Array.isArray(save.archive) && save.archive.slice(0,G.Eco.archiveSlots(save)).includes(id));
   /* Items a roll may offer to this player. */
   function pool(pl, save) {
     return G.Items.LIST.filter(it => unlocked(save, it) && !archived(save, it.id) && (pl.items[it.id] || 0) < it.max);

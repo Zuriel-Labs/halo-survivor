@@ -3,56 +3,8 @@
  * The ten stat upgrades keep the 1.0 maximums, prices and per-level effects; only the currency is stardust.
  * Account upgrades (moves, reroll, ban and the 1.1 additions) stay in the Lab. Names and icons are the Lab's. */
 G.SpeciesUpgrades = (() => {
-  const LIST = [
-    { id: 'hp',     max: 10, base: 60,  grow: 1.35 },
-    { id: 'atk',    max: 10, base: 80,  grow: 1.38 },
-    { id: 'spd',    max: 8,  base: 70,  grow: 1.4 },
-    { id: 'cd',     max: 8,  base: 90,  grow: 1.42 },
-    { id: 'def',    max: 8,  base: 80,  grow: 1.4 },
-    { id: 'regen',  max: 5,  base: 120, grow: 1.5 },
-    { id: 'magnet', max: 6,  base: 50,  grow: 1.4 },
-    { id: 'xp',     max: 8,  base: 100, grow: 1.42 },
-    { id: 'coins',  max: 8,  base: 120, grow: 1.45 },
-    { id: 'crit',   max: 10, base: 90,  grow: 1.4 }
-  ];
-  const BY = {};
-  for (const u of LIST) {
-    BY[u.id] = u;
-    Object.defineProperties(u, {
-      name: { get: () => G.Upgrades.BY[u.id].name },
-      icon: { get: () => G.Upgrades.BY[u.id].icon },
-      unit: { get: () => G.Upgrades.BY[u.id].unit }
-    });
-  }
-
-  /* Stardust price of the next level after lvl: the 1.0 formula base * grow^lvl, rounded to tens. */
-  function cost(id, lvl) {
-    const u = BY[id];
-    return Math.round(u.base * Math.pow(u.grow, lvl) / 10) * 10;
-  }
-
-  /* Total price of levels 0..lvl-1. */
-  function spent(id, lvl) { let t = 0; for (let i = 0; i < lvl; i++) t += cost(id, i); return t; }
-
-  /* Level of id in a species level map, clamped to [0, max] even for an edited save. */
-  function level(levels, id) { return Math.max(0, Math.min(BY[id].max, Math.floor(+(levels && levels[id]) || 0))); }
-
-  /* Account-wide paid armor levels. Old per-unit purchases stay intact for
-   * rollback/reconciliation. Highest earned rank wins (not sum), bounded by
-   * the same native cap. Repeating migration or merging an old writer never
-   * charges, refunds or accumulates duplicate ranks. */
-  function accountLevels(save) {
-    const result={};
-    if(!save)return result;
-    for(const u of LIST){
-      let n=level(save.armorUpg,u.id);
-      for(const old of Object.values(save.speciesUpg||{})){
-        if(old&&typeof old==='object')n=Math.max(n,level(old,u.id));
-      }
-      if(n>0)result[u.id]=n;
-    }
-    return result;
-  }
+  const A=G.ArmoryEconomy, LIST=A.ids.map(id=>G.Upgrades.BY[id]), BY=G.Upgrades.BY;
+  const {cost,spent,level,accountLevels}=A;
   function ensureAccount(save){return save.armorUpg=accountLevels(save);}
 
   /* Convert levels into the species stats group; same per-level effects as the Lab's stat upgrades. */

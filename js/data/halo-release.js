@@ -356,8 +356,10 @@
   ja:['協力プレイの動きがより滑らかに','安定したネイティブ中継ではワールド更新が増え、ゲスト側の動きが滑らかになります。診断でローカル描画と受信状態の頻度を区別できます。']
  };
  for(const [locale,copy] of Object.entries(release0333))G.HaloLocales.extend(locale,{'halo.release.0333.title':copy[0],'halo.release.0333.motion':copy[1]});
- G.PUBLIC_VERSION='0.3.33-alpha';
- const changelog=[{version:G.PUBLIC_VERSION,date:'2026-12-29',fix:['halo.release.0333.motion']},
+ G.HaloLocales.extend('en',{'halo.release.0334.title':'Armory Consolidation','halo.release.0334.armory':'Armor upgrades now share one permanent upgrade grid. Existing Armor ranks remain; retired Lab purchases receive a one-time Stardust refund. The Armory groups Requisition, Mjolnir Overcharge and Equipment Storage.'});
+ G.PUBLIC_VERSION='0.3.34-alpha';
+ const changelog=[{version:G.PUBLIC_VERSION,date:'2026-12-30',chg:['halo.release.0334.armory']},
+  {version:'0.3.33-alpha',date:'2026-12-29',fix:['halo.release.0333.motion']},
   {version:'0.3.32-alpha',date:'2026-12-29',fix:['halo.release.0332.controls']},
   {version:'0.3.31-alpha',date:'2026-12-29',fix:['halo.release.0331.coop']},
   {version:'0.3.29-alpha',date:'2026-12-28',chg:['halo.release.0329.sweep']},
@@ -394,7 +396,8 @@
   {version:'0.2.0-alpha',date:'2026-12-23',new:['halo.release.new'],chg:['halo.release.change'],fix:['halo.release.fix','halo.release.pending']},
   {version:'0.1-alpha',date:'2026-12-23',new:['halo.release.priorNew'],chg:['halo.release.priorChange'],fix:['halo.release.priorFix']}];
  G.HALO_CHANGELOG=changelog;
- const articles=[{id:'halo-0.3.33-alpha',tag:'patch',date:'2026-12-29',title:'halo.release.0333.title',items:['halo.release.0333.motion']},
+ const articles=[{id:'halo-0.3.34-alpha',tag:'patch',date:'2026-12-30',title:'halo.release.0334.title',items:['halo.release.0334.armory']},
+  {id:'halo-0.3.33-alpha',tag:'patch',date:'2026-12-29',title:'halo.release.0333.title',items:['halo.release.0333.motion']},
   {id:'halo-0.3.32-alpha',tag:'patch',date:'2026-12-29',title:'halo.release.0332.title',items:['halo.release.0332.controls']},
   {id:'halo-0.3.31-alpha',tag:'patch',date:'2026-12-29',title:'halo.release.0331.title',items:['halo.release.0331.coop']},
   {id:'halo-0.3.29-alpha',tag:'patch',date:'2026-12-28',title:'halo.release.0329.title',items:['halo.release.0329.sweep']},

@@ -5,7 +5,7 @@
  * G.UpgradesUI.open(). */
 G.UpgradesUI = (() => {
   const ID = 'scr-species';
-  let built = false;
+  let built = false, tab="upgrades", showBans=false;
   let onBack = null, generation = 0;
   let purchase = null, intentGeneration = 0, screenActive = false;
   function invalidate() { ++intentGeneration; purchase?.abort.abort(); purchase = null; G.PCBulkUI?.close(); }
@@ -26,7 +26,7 @@ G.UpgradesUI = (() => {
   const EFFECT = {
     hp: l => G.L('lab.unit.hp', l * 8), atk: l => `+${l * 4}%`, spd: l => `+${l * 3}%`, cd: l => `-${l * 3}%`, def: l => `-${l * 2}%`,
     regen: l => G.L('lab.unit.regen', (l * 0.2).toFixed(1)), magnet: l => `+${l * 12}%`, xp: l => `+${l * 5}%`, coins: l => `+${l * 8}%`,
-    crit: l => `${l * 3}%`
+    crit: l => `${l * 3}%`, moves:l=>String(1+l),reroll:l=>String(l),ban:l=>String(l),luck:l=>`+${l*5}`,skip:l=>String(l),choice4:l=>String(3+l),revive:l=>String(l),archive:l=>String(l)
   };
   const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const dust = n => `<span class="dust-ic"></span> ${Math.floor(n).toLocaleString('en')}`;
@@ -58,9 +58,11 @@ G.UpgradesUI = (() => {
     sec.id = ID; sec.className = 'scr dim hidden';
     sec.innerHTML = `<div class="box wide spu-box">
       <div class="row between"><h2>${esc(G.L('upg.title'))}</h2><b id="spu-dust" class="lab-dust"></b><button class="btn small" id="spu-auto">${esc(G.L('pc.bulk.auto'))}</button><button class="btn small ghost" id="spu-back">${esc(G.L('html.84a715a785'))}</button></div>
-      <p class="sub">${esc(G.L('upg.stack'))}</p>
-      <div class="spu-main"><div class="spu-grid" id="spu-grid"></div><div class="panel spu-side" id="spu-side"></div></div></div>`;
+      <div class="tabs" id="spu-tabs"><button class="gen-tab on" data-tab="upgrades">${esc(G.L('upg.title'))}</button><button class="gen-tab" data-tab="items">${esc(G.L('lab.tabItems'))}</button></div>
+      <div class="spu-main"><div class="spu-grid" id="spu-grid"></div><div class="panel spu-side" id="spu-side"></div></div><div id="spu-items" class="hidden"></div></div>`;
     document.body.appendChild(sec);
+    sec.querySelectorAll('#spu-tabs button').forEach(b=>b.onclick=()=>{if(purchase)return;tab=b.dataset.tab;render();});
+
     el('spu-auto').onclick = () => {
       if (purchase) return;
       const id = intentGeneration;
@@ -87,7 +89,7 @@ G.UpgradesUI = (() => {
     if (!s) return;
     if (G.PCUI?.active) G.PCUI.close();
     build();
-    invalidate();
+    tab="upgrades";showBans=false;invalidate();
     const id = ++generation; onBack = typeof options.onBack === 'function' ? options.onBack : null;
     el('spu-back').onclick = () => back(id);
     // Same layering as the Lab: the menu stays underneath.
@@ -108,6 +110,13 @@ G.UpgradesUI = (() => {
     el('spu-grid').setAttribute('aria-busy', String(!!purchase));
     el('spu-dust').innerHTML = dust(s.coins || 0);
     const grid = el('spu-grid'), side = el('spu-side');
+    const items=el('spu-items');
+    el('spu-auto').classList.toggle('hidden',tab==='items');
+    grid.parentElement.classList.toggle('hidden',tab==='items');
+    items.classList.toggle('hidden',tab!=='items');
+    document.querySelectorAll('#spu-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+    if(tab==='items'){G.LabUI.renderItems(s,items,render);return;}
+
     const levels = G.SpeciesUpgrades.accountLevels(s);
     grid.innerHTML = '';
     for (const u of G.SpeciesUpgrades.LIST) {
@@ -121,10 +130,15 @@ G.UpgradesUI = (() => {
         <button class="btn small ${maxed ? '' : 'gold'}" data-buy="${u.id}" data-sfx="none" ${maxed || (s.coins || 0) < price ? 'disabled' : ''}>${maxed ? G.L('lab.max') : dust(price)}</button>`;
       if (purchase) card.querySelector('[data-buy]').disabled = true;
       card.querySelector('[data-buy]').onclick = () => buy(u.id);
+      if(u.id==='ban'&&lvl>0){
+        const b=document.createElement('button');b.className='btn small ghost';b.textContent=G.L('lab.banMoves',Math.min(lvl,(s.pban?.[s.partner]||[]).length),lvl);
+        b.onclick=()=>{showBans=!showBans;render();};card.appendChild(b);
+        if(showBans&&G.DEX_BY[s.partner])card.appendChild(G.LabUI.banPicker(s,lvl,render));
+      }
       grid.appendChild(card);
     }
     const bought = G.SpeciesUpgrades.LIST.filter(u => G.SpeciesUpgrades.level(levels, u.id) > 0);
-    side.innerHTML = `<b>${esc(G.L('halo.upg.global'))}</b><p class="sub">${esc(G.L('halo.upg.scope'))}</p>
+    side.innerHTML = `<b>${esc(G.L('halo.upg.global'))}</b>
       ${bought.length ? `<ul>${bought.map(u => { const l = G.SpeciesUpgrades.level(levels, u.id); return `<li>${u.name} · ${G.L('lab.level', l, u.max)} · <b>${EFFECT[u.id](l)}</b></li>`; }).join('')}</ul>`
         : `<p class="sub">${esc(G.L('upg.none'))}</p>`}`;
   }

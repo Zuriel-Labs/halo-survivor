@@ -5,7 +5,7 @@ G.PCDetails = (() => {
     if (!mon || !save?.owned?.[dex]) return null;
     const pl = Object.create(G.Player.prototype);
     Object.assign(pl, {
-      mon, mods: { lab: G.Upgrades.perks(save.lab || {}).lab,
+      mon, mods: { lab: G.Upgrades.perks(G.Eco.lab(save)).lab,
         species: G.SpeciesUpgrades.perks(G.SpeciesUpgrades.accountLevels(save)).species,
         partner: G.Stars.mods(save, dex) },
       maxHp: mon.hp, hp: mon.hp, _statHp: 0, statsVer: 0, armorK: 1,

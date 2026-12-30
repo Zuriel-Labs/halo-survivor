@@ -46,24 +46,10 @@ G.Eco = (() => {
 
   /* Account Lab levels. 1.0 saves bought upgrades per species (save.pupg[dex]): the Lab takes the highest
      level of each upgrade across species and refunds the dust spent above it. Runs once (save.labV). */
-  function migrate(save) {
-    if (!save || save.labV >= 1) { if (save) save.lab = save.lab || {}; return 0; }
-    const lab = Object.assign({}, save.lab || {}), per = save.pupg || {};
-    let paid = 0;
-    for (const d in per) for (const id in per[d]) {
-      if (!G.Upgrades.BY[id]) continue;
-      const lv = Math.max(0, Math.min(G.Upgrades.BY[id].max, Math.floor(+per[d][id] || 0)));
-      paid += G.Upgrades.spent(id, lv, true);
-      lab[id] = Math.max(lab[id] || 0, lv);
-    }
-    let kept = 0;
-    for (const id in lab) if (G.Upgrades.BY[id]) kept += G.Upgrades.spent(id, lab[id], true);
-    const refund = Math.max(0, paid - kept);
-    save.coins = (save.coins || 0) + refund;
-    save.lab = lab; save.labV = 1; save.labRefund = refund;
-    return refund;
-  }
-  function lab(save) { if (!save) return {}; if (!save.lab) save.lab = {}; return save.lab; }
+  function migrate(save) { return G.ArmoryEconomy.legacyLab(save); }
+  // Only the exclusive allowance/luck group is returned. The ten permanent
+  // stats are read from armorUpg by SpeciesUpgrades, never stacked twice.
+  function lab(save) { return G.ArmoryEconomy.exclusive(save); }
 
   /* Stardust for a finished run. d: { time, bosses, minis, shinies }. Marks the day as used when commit. */
   function runDust(save, d, commit = false, now) {

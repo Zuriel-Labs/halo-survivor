@@ -96,7 +96,7 @@ G.Atlas = (() => {
     // groups (items, cards, buffs) do not exist before a run. Available for owned species only.
     let inRun = null;
     if (owned) {
-      const lab = (save && save.lab) || {};
+      const lab = G.Eco.lab(save);
       const levels = G.SpeciesUpgrades.accountLevels(save);
       const S = G.Stats.total({
         lab: G.Upgrades.perks(lab).lab,
