@@ -150,7 +150,7 @@ G.MenuUI = (() => {
       const custom=G.HALO_UI_ART?.[b.dataset.go]||G.HALO_UI_ART?.[MENU_ART[b.dataset.go]];
       const icon = custom ? '<img class="pix mi-art" src="'+custom+'" width="32" height="32" alt="" draggable="false">' : b.dataset.go === 'discord' ? G.ContactUI.discordIcon('menu', 26)
         : TILE_IMG[b.dataset.go] ? `<img class="pix mi-art" src="${TILE_IMG[b.dataset.go]}"${TILE_IMG_2X[b.dataset.go] ? ' srcset="' + TILE_IMG_2X[b.dataset.go] + ' 2x"' : ''} width="32" height="32" alt="" draggable="false">`
-        : b.dataset.go === 'mega' ? `<img class="pix mi-art" src="assets/mega/stones/universal-32.png" width="32" height="32" alt="" draggable="false">`
+        : b.dataset.go === 'mega' ? `<img class="pix mi-art" src="assets/mega/modules/universal-32.png" width="32" height="32" alt="" draggable="false">`
           : menuIcon(MENU_ART[b.dataset.go], ICON[b.dataset.go], 26);
       b.insertAdjacentHTML('afterbegin', `<span class="mi-ico">${icon}</span>`);
       if (b.disabled) return;                     // Endless: announced, not playable yet.
