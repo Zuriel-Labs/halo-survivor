@@ -1,14 +1,14 @@
-import {assetURL} from './asset-url.js?v=0343-1';
+import {assetURL} from './asset-url.js?v=23c70760da42';
 const $=id=>document.getElementById(id);
 import {adaptCatalog,pickReference} from './catalog-resolver.js?v=a9001200cefb';
 import {verifiedGzipJSON} from './verified-gzip.js?v=1';
 let catalog,index;
 try{
  [catalog,index]=await Promise.all([
- fetch('reference-catalog.json?v=3341e9311df8').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}),
- verifiedGzipJSON('https://zuriel-labs.github.io/halo-survivor-guide-media/manifests/0.3.43/guide-0343.json.gz?v=5d4d24abb34b','5d4d24abb34ba7e5f32a2bd33f9939fc833f9eb8bf4cb60ecfbf806685a0a7bb',40828655)
+ fetch('reference-catalog.json?v=5dc7822d6543').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}),
+ verifiedGzipJSON('https://zuriel-labs.github.io/halo-survivor-guide-media/manifests/0.3.47/guide-0347.json.gz?v=c2ac70efa5db','c2ac70efa5db2494ab317b3f17410e5e1c9e06f98fe182a18eb0fc8fc9bad4fb',43967683)
  ]);
- if(index.guideVersion!=='0.3.43'||!index.currentSets.includes('canary-0329'))throw Error('Unexpected Current Release');
+ if(index.guideVersion!=='0.3.47'||!index.currentSets.includes('canary-0333')||!index.currentSets.includes('prod-0333'))throw Error('Unexpected Current Release');
 }catch(e){document.getElementById('guideBadge').textContent='Guide Unverified';const main=document.querySelector('main');main.replaceChildren();const warning=document.createElement('p');warning.role='alert';warning.textContent='Could Not Verify Current Guide. Retry this page; no earlier release is displayed as current.';main.append(warning);document.querySelectorAll('#build,#legacy,#weapon-atlas-link').forEach(n=>{n.hidden=true;n.disabled=true});throw e}
 
 const data=adaptCatalog(catalog,index);
@@ -25,7 +25,7 @@ function semver(s){return (s.label.match(/\d+\.\d+\.\d+/)?.[0]||'0.0.0').split('
 const legacySets=data.sets.filter(s=>!currentIds.has(s.id)).sort((a,b)=>{const x=semver(a),y=semver(b);for(let i=0;i<3;i++)if(x[i]!==y[i])return y[i]-x[i];const prod=s=>/production/i.test(s.label)&&!/canary/i.test(s.label)?0:1;return prod(a)-prod(b)});
 for(const s of data.sets.filter(s=>currentIds.has(s.id)))addOption(buildSelect,s.id,s.label)
 for(const s of legacySets)addOption(legacySelect,s.id,s.label)
-function syncSelectors(){buildSelect.value=currentIds.has(build.id)?build.id:'';legacySelect.value=currentIds.has(build.id)?'':build.id;const atlasLink=document.getElementById('weapon-atlas-link');if(atlasLink)atlasLink.href='weapon-atlas.html?env='+(build.id==='canary-0329'?'canary-0329':build.id==='canary-0328'?'canary-0328':build.id==='canary-0327'?'canary-0327':build.environment==='Canary'?'canary-0326':'prod-0326')}
+function syncSelectors(){buildSelect.value=currentIds.has(build.id)?build.id:'';legacySelect.value=currentIds.has(build.id)?'':build.id;const atlasLink=document.getElementById('weapon-atlas-link');if(atlasLink)atlasLink.href='weapon-atlas.html?env='+(['canary-0329','canary-0333','prod-0333'].includes(build.id)?'canary-0329':build.id==='canary-0328'?'canary-0328':build.id==='canary-0327'?'canary-0327':build.environment==='Canary'?'canary-0326':'prod-0326')}
 syncSelectors();
 function node(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
 function button(label,action,cls=''){const b=node('button',cls,label);b.type='button';b.onclick=action;return b}
