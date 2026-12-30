@@ -155,7 +155,14 @@ G.DB = (() => {
     // memory (migrate drops it), so it is never uploaded; another tab uses it to tell whether the write built on its own.
     const ownCanonical=canonical(k)&&v?.armoryMigration;
     const before=ownCanonical?read(k):null;
-    if(ownCanonical&&!serverAuthority&&!migrationCompatible(protectedCopy(k,before),v))return false;
+    if(ownCanonical&&!serverAuthority){
+      const prior=protectedCopy(k,before);
+      // The signed-in server preserves ordinary paid ranks for zero-refund
+      // profiles; retain that existing synchronization path. Refunded wallets
+      // and local-only profiles never admit an economic downgrade here.
+      const legacyRankReconcile=G.HaloAccount?.signedIn&&k.includes('halo-pristine-account-')&&prior?.armoryMigration?.refund===0&&G.ArmoryEconomy.sameReceipt(prior,v)&&!G.ArmoryEconomy.hasLab(v);
+      if(!migrationCompatible(prior,v)&&!legacyRankReconcile)return false;
+    }
     if(ownCanonical){
       const oldJournal=read(armoryJournal(k,v.created));
       const beforeSafe=oldJournal?.profile===v.created&&oldJournal.after&& !oldJournal.pending ? oldJournal.after:before;
