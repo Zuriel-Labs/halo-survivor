@@ -49,3 +49,8 @@ players while in a lobby was not proof that Join failed.
 Source scope: private lobby/diagnostic flow and native readiness guard. No
 unreviewed runtime or Production release; no claim of real external Google
 identity test unless explicitly verified separately.
+
+PM revision 2: the actual Ready, Mode select and Start Run control boxes share
+the same height and top edge. Native viewport geometry assertions cover
+Full, both tablet orientations and landscape phone; phone portrait retains
+the existing rotation gate. Relay/readiness behavior is unchanged.

@@ -326,8 +326,24 @@
   ja:['作戦：協力ロビーの復旧','ロビーの接続と準備状況を正しく表示し、期限切れの部屋から復旧できます。同じタブの再読み込みではホストの招待を保持します。各プレイヤーは別々の Google アカウントを使用してください。']
  };
  for(const [locale,copy] of Object.entries(release0331))G.HaloLocales.extend(locale,{'halo.release.0331.title':copy[0],'halo.release.0331.coop':copy[1]});
- G.PUBLIC_VERSION='0.3.31-alpha';
- const changelog=[{version:G.PUBLIC_VERSION,date:'2026-12-29',fix:['halo.release.0331.coop']},
+ const release0332={
+  en:['Co-op Lobby Controls','Ready, the Mode dropdown and Start Run now have matching height and vertical alignment.'],
+  es:['Controles de la sala cooperativa','Los controles Listo, Modo e Iniciar partida tienen la misma altura y alineación vertical.'],
+  'pt-BR':['Controles da Sala Cooperativa','Pronto, Modo e Iniciar partida agora têm a mesma altura e alinhamento vertical.'],
+  fr:['Commandes du salon coopératif','Prêt, le menu Mode et Démarrer ont désormais la même hauteur et le même alignement vertical.'],
+  de:['Koop-Lobby-Steuerung','Bereit, Modusauswahl und Start haben jetzt dieselbe Höhe und vertikale Ausrichtung.'],
+  it:['Comandi della lobby cooperativa','Pronto, il menu Modalità e Avvia partita ora hanno la stessa altezza e lo stesso allineamento verticale.'],
+  tr:['Eşli Lobi Kontrolleri','Hazır, Mod menüsü ve Başlat artık aynı yükseklikte ve dikey hizada.'],
+  vi:['Điều khiển phòng phối hợp','Nút Sẵn sàng, menu Chế độ và Bắt đầu có cùng chiều cao và căn chỉnh dọc.'],
+  ru:['Элементы управления кооперативного лобби','Кнопки готовности и запуска, а также выбор режима имеют одинаковую высоту и выравнивание по вертикали.'],
+  zh:['合作大厅控件','准备、模式下拉菜单和开始游戏现在具有相同的高度并垂直对齐。'],
+  'zh-Hant':['合作大廳控制項','準備、模式下拉選單和開始遊戲現在具有相同的高度並垂直對齊。'],
+  ja:['協力ロビーの操作','準備、モード選択、開始の各操作が同じ高さで縦方向に揃うようになりました。']
+ };
+ for(const [locale,copy] of Object.entries(release0332))G.HaloLocales.extend(locale,{'halo.release.0332.title':copy[0],'halo.release.0332.controls':copy[1]});
+ G.PUBLIC_VERSION='0.3.32-alpha';
+ const changelog=[{version:G.PUBLIC_VERSION,date:'2026-12-29',fix:['halo.release.0332.controls']},
+  {version:'0.3.31-alpha',date:'2026-12-29',fix:['halo.release.0331.coop']},
   {version:'0.3.29-alpha',date:'2026-12-28',chg:['halo.release.0329.sweep']},
   {version:'0.3.28-alpha',date:'2026-12-28',chg:['halo.release.0328.heal']},
   {version:'0.3.27-alpha',date:'2026-12-28',chg:['halo.release.0327.art','halo.release.0327.rhythm']},
@@ -362,7 +378,8 @@
   {version:'0.2.0-alpha',date:'2026-12-23',new:['halo.release.new'],chg:['halo.release.change'],fix:['halo.release.fix','halo.release.pending']},
   {version:'0.1-alpha',date:'2026-12-23',new:['halo.release.priorNew'],chg:['halo.release.priorChange'],fix:['halo.release.priorFix']}];
  G.HALO_CHANGELOG=changelog;
- const articles=[{id:'halo-0.3.31-alpha',tag:'patch',date:'2026-12-29',title:'halo.release.0331.title',items:['halo.release.0331.coop']},
+ const articles=[{id:'halo-0.3.32-alpha',tag:'patch',date:'2026-12-29',title:'halo.release.0332.title',items:['halo.release.0332.controls']},
+  {id:'halo-0.3.31-alpha',tag:'patch',date:'2026-12-29',title:'halo.release.0331.title',items:['halo.release.0331.coop']},
   {id:'halo-0.3.29-alpha',tag:'patch',date:'2026-12-28',title:'halo.release.0329.title',items:['halo.release.0329.sweep']},
   {id:'halo-0.3.28-alpha',tag:'patch',date:'2026-12-28',title:'halo.release.0328.title',items:['halo.release.0328.heal']},
   {id:'halo-0.3.27-alpha',tag:'patch',date:'2026-12-28',title:'halo.release.0327.title',items:['halo.release.0327.art','halo.release.0327.rhythm']},

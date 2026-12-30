@@ -56,6 +56,22 @@ async function pageFor(user,viewport,url=origin){
 
 const readyButton=p=>p.locator('[data-focus^="v1:setReady:"]');
 const waitRelay=async p=>p.waitForFunction(()=>G.Signal.relayOnline&&G.CoopUIEntry.session.lobby().players.some(x=>x.id===G.Net.uid&&x.connected)&&G.CoopUIEntry.session.lobby().permissions.setReady,{},{timeout:15000});
+// Measure actual rendered control boxes, not wrapper/label geometry. The
+// phone portrait rotation gate is not a supported in-game lobby viewport.
+async function assertHostControlAlignment(p){
+ const original=p.viewportSize();
+ try{
+  for(const [name,width,height] of [['full',1280,1100],['tablet-landscape',1180,820],['tablet-portrait',820,1180],['mobile-landscape',880,400]]){
+   await p.setViewportSize({width,height});
+   await p.locator('.pt-coop-readybar').scrollIntoViewIfNeeded();
+   const boxes=await p.evaluate(()=>Array.from(document.querySelectorAll('.pt-coop-readybar > button,.pt-coop-readybar > label > select')).map(e=>{const r=e.getBoundingClientRect();return {top:r.top,height:r.height,left:r.left,right:r.right};}));
+   assert.equal(boxes.length,3,name+' Ready/Mode/Start controls');
+   assert.ok(boxes.every(b=>Math.abs(b.top-boxes[0].top)<=0.5&&Math.abs(b.height-boxes[0].height)<=0.5),name+' unequal controls: '+JSON.stringify(boxes));
+   assert.ok(boxes.every(b=>b.height>=(height<=500?48:44))&&boxes[0].right<=boxes[1].left&&boxes[1].right<=boxes[2].left,name+' controls overlap or too small');
+   console.log('PASS exact host control geometry',name,JSON.stringify(boxes));
+  }
+ }finally{await p.setViewportSize(original);}
+}
 const directReady=async p=>p.evaluate(async()=>{const l=G.CoopUIEntry.session.lobby(),r=await fetch('/api/coop/room/'+l.roomToken+'/lobby',{method:'POST',headers:{'Content-Type':'application/json','X-Halo-Account':G.HaloAccount.accountScope},body:JSON.stringify({v:G.CoopUIProvider.clientBuild(),p:1,revision:l.revision,ready:true})});return {status:r.status,error:(await r.json()).error}});
 const status=async p=>p.evaluate(()=>({l:G.CoopUIEntry.session.lobby(),diag:G.CoopUIDiag.collect()}));
 try{
@@ -105,6 +121,7 @@ try{
    await p.waitForFunction(()=>G.CoopUIEntry.session.lobby().players.find(x=>x.id===G.Net.uid)?.ready===true,{},{timeout:10000});
  }
  await h.waitForFunction(()=>G.CoopUIEntry.session.lobby().canStart===true,{},{timeout:15000});
+ await assertHostControlAlignment(h);
  await h.screenshot({path:join(out,'coop-host-ready.png')});await g.screenshot({path:join(out,'coop-guest-ready.png')});
  // Drop just guest's actual socket and deny its next upgrades. HTTP seat
  // survives; reconnect must not leave stale Ready enabled.

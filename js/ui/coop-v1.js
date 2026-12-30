@@ -260,7 +260,7 @@ G.CoopUIV1 = (() => {
         controls.className += ' pt-coop-readybar';     // css/coop-ui.css keeps this bar at the bottom of the scrolling card on phone-size viewports
         controls.append(button(l, me?.ready ? 'notReady' : 'ready', 'setReady', { ready: me?.ready !== true, revision }, l.phase !== 'lobby' || !me || me.ready === null || revision === null));
         if (l.isHost === true) {
-          const label = el('label', L('mode')), select = el('select', undefined, 'pt-coop-input');
+          const label = el('label', L('mode'), 'pt-coop-mode'), select = el('select', undefined, 'pt-coop-input');
           // Current server supports normal only; future modes require an agreed controller catalogue.
           const option = el('option', L('normal')); option.value = 'normal'; select.append(option); select.value = l.mode || '';
           select.disabled = pending || !allowed(l, 'setMode') || l.phase !== 'lobby' || revision === null;
