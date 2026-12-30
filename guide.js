@@ -1,4 +1,4 @@
-import {assetURL} from './asset-url.js?v=d6a03b269ba5';
+import {assetURL} from './asset-url.js?v=e840def0c09a';
 const $=id=>document.getElementById(id);
 import {adaptCatalog,pickReference} from './catalog-resolver.js?v=e177bbb654cf';
 import {verifiedGzipJSON} from './verified-gzip.js?v=e48a1552ac5a';
