@@ -24,6 +24,19 @@ G.Net = (() => {
   const STALLED_MS = 120000;
   // Whole-state traffic has its own bounded unordered channel. Reliable facts bypass this budget.
   const HIGH_WATER = 64 * 1024;
+  // Per-socket rolling soft reservation for native whole-state frames. Leave
+  // ample headroom under the server's 120 messages/4 MiB per second for
+  // reliable facts, pings and small keep frames. Never throttle those here.
+  const NATIVE_STATE_MAX = 40, NATIVE_STATE_BYTES = 1024 * 1024;
+  const nativeStateWindow = [];
+  let nativeStateBytes = 0;
+  function reserveNativeState(serialized) {
+    const now = performance.now(), bytes = serialized.length * 4 + 256;
+    while (nativeStateWindow.length && now - nativeStateWindow[0].at >= 1000) nativeStateBytes -= nativeStateWindow.shift().bytes;
+    if (nativeStateWindow.length >= NATIVE_STATE_MAX || nativeStateBytes + bytes > NATIVE_STATE_BYTES) return false;
+    nativeStateWindow.push({ at: now, bytes }); nativeStateBytes += bytes; return true;
+  }
+
 
   const cfg = () => G.COOP_CONFIG || {};
   const relaySocket = () => cfg().relaySocket === true;
@@ -843,8 +856,11 @@ G.Net = (() => {
     const ch = state ? p.du : p.dc;
     if (!ch || ch.readyState !== 'open') return false;
     if (state && msg.k === 'f' && ch.bufferedAmount > HIGH_WATER) { stats.skipped++; return false; }
-    stats.sent++;
-    try { const s = JSON.stringify(msg); ch.send(s); stats.bytesSent += s.length; if(p.virtual)stats.relaySent++;return true; } catch (e) { return false; }
+    try {
+      const s = JSON.stringify(msg);
+      if (p.virtual && msg.k === 'f' && !reserveNativeState(s)) { stats.skipped++; return false; }
+      stats.sent++; ch.send(s); stats.bytesSent += s.length; if(p.virtual)stats.relaySent++;return true;
+    } catch (e) { return false; }
   }
 
   function toHost(msg, droppable) { return !isHost && hostUid ? send(hostUid, msg, droppable) : false; }

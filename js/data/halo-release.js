@@ -341,8 +341,24 @@
   ja:['協力ロビーの操作','準備、モード選択、開始の各操作が同じ高さで縦方向に揃うようになりました。']
  };
  for(const [locale,copy] of Object.entries(release0332))G.HaloLocales.extend(locale,{'halo.release.0332.title':copy[0],'halo.release.0332.controls':copy[1]});
- G.PUBLIC_VERSION='0.3.32-alpha';
- const changelog=[{version:G.PUBLIC_VERSION,date:'2026-12-29',fix:['halo.release.0332.controls']},
+ const release0333={
+  en:['Smoother Co-op Guest Motion','The native co-op relay delivers world updates more frequently when healthy, with smoother guest-side replica motion. Copy diagnostics now distinguishes local draw cadence and received state cadence.'],
+  es:['Movimiento cooperativo más fluido','La conexión cooperativa nativa actualiza el mundo con más frecuencia cuando está estable y suaviza el movimiento del invitado. El diagnóstico distingue los fotogramas locales y las actualizaciones recibidas.'],
+  'pt-BR':['Movimento cooperativo mais suave','A conexão cooperativa nativa atualiza o mundo com mais frequência quando está estável e suaviza o movimento do convidado. O diagnóstico diferencia quadros locais e atualizações recebidas.'],
+  fr:['Mouvements coopératifs plus fluides','La connexion coopérative native actualise plus souvent le monde quand elle est stable et fluidifie les mouvements côté invité. Le diagnostic distingue l’affichage local des mises à jour reçues.'],
+  de:['Flüssigere Koop-Bewegungen','Die native Koop-Verbindung aktualisiert die Welt bei stabiler Verbindung häufiger und glättet die Bewegungen beim Gast. Die Diagnose unterscheidet lokale Bildrate und empfangene Zustände.'],
+  it:['Movimento cooperativo più fluido','La connessione cooperativa nativa aggiorna il mondo più spesso quando è stabile e rende più fluidi i movimenti dell’ospite. La diagnosi distingue i fotogrammi locali dagli aggiornamenti ricevuti.'],
+  tr:['Daha akıcı eşli hareket','Yerel eşli bağlantı kararlı olduğunda dünya güncellemeleri daha sık gelir ve misafir hareketleri daha akıcı görünür. Tanılama yerel kareleri ve alınan durumları ayırır.'],
+  vi:['Chuyển động phối hợp mượt hơn','Kết nối phối hợp gốc cập nhật thế giới thường xuyên hơn khi ổn định và làm mượt chuyển động phía khách. Chẩn đoán phân biệt nhịp khung hình cục bộ và dữ liệu nhận được.'],
+  ru:['Более плавное движение в кооперативе','При стабильном соединении обновления мира приходят чаще, а движение на стороне гостя становится плавнее. Диагностика различает локальные кадры и полученные состояния.'],
+  zh:['更流畅的合作模式移动','连接稳定时，原生合作中继提高世界更新频率，并平滑访客端的复制对象移动。诊断区分本地绘制与接收状态的频率。'],
+  'zh-Hant':['更流暢的合作模式移動','連線穩定時，原生合作中繼提高世界更新頻率，並平滑訪客端的複製物件移動。診斷區分本地繪製與接收狀態的頻率。'],
+  ja:['協力プレイの動きがより滑らかに','安定したネイティブ中継ではワールド更新が増え、ゲスト側の動きが滑らかになります。診断でローカル描画と受信状態の頻度を区別できます。']
+ };
+ for(const [locale,copy] of Object.entries(release0333))G.HaloLocales.extend(locale,{'halo.release.0333.title':copy[0],'halo.release.0333.motion':copy[1]});
+ G.PUBLIC_VERSION='0.3.33-alpha';
+ const changelog=[{version:G.PUBLIC_VERSION,date:'2026-12-29',fix:['halo.release.0333.motion']},
+  {version:'0.3.32-alpha',date:'2026-12-29',fix:['halo.release.0332.controls']},
   {version:'0.3.31-alpha',date:'2026-12-29',fix:['halo.release.0331.coop']},
   {version:'0.3.29-alpha',date:'2026-12-28',chg:['halo.release.0329.sweep']},
   {version:'0.3.28-alpha',date:'2026-12-28',chg:['halo.release.0328.heal']},
@@ -378,7 +394,8 @@
   {version:'0.2.0-alpha',date:'2026-12-23',new:['halo.release.new'],chg:['halo.release.change'],fix:['halo.release.fix','halo.release.pending']},
   {version:'0.1-alpha',date:'2026-12-23',new:['halo.release.priorNew'],chg:['halo.release.priorChange'],fix:['halo.release.priorFix']}];
  G.HALO_CHANGELOG=changelog;
- const articles=[{id:'halo-0.3.32-alpha',tag:'patch',date:'2026-12-29',title:'halo.release.0332.title',items:['halo.release.0332.controls']},
+ const articles=[{id:'halo-0.3.33-alpha',tag:'patch',date:'2026-12-29',title:'halo.release.0333.title',items:['halo.release.0333.motion']},
+  {id:'halo-0.3.32-alpha',tag:'patch',date:'2026-12-29',title:'halo.release.0332.title',items:['halo.release.0332.controls']},
   {id:'halo-0.3.31-alpha',tag:'patch',date:'2026-12-29',title:'halo.release.0331.title',items:['halo.release.0331.coop']},
   {id:'halo-0.3.29-alpha',tag:'patch',date:'2026-12-28',title:'halo.release.0329.title',items:['halo.release.0329.sweep']},
   {id:'halo-0.3.28-alpha',tag:'patch',date:'2026-12-28',title:'halo.release.0328.title',items:['halo.release.0328.heal']},

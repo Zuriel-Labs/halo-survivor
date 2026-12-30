@@ -54,3 +54,19 @@ PM revision 2: the actual Ready, Mode select and Start Run control boxes share
 the same height and top edge. Native viewport geometry assertions cover
 Full, both tablet orientations and landscape phone; phone portrait retains
 the existing rotation gate. Relay/readiness behavior is unchanged.
+
+PM revision 3: native same-origin WebSocket state cadence was 4 Hz (not the
+WebRTC direct mode suggested by the old diagnostics). An 8 Hz healthy native
+relay with unchanged slow/congested fallback, existing socket high-water
+checks and a conservative 40-frame/1 MiB rolling whole-state reservation
+leaves the reliable gameplay fact channel and small keep messages untouched.
+Calibrated source-clock timing and a modest extra guest-only interpolation
+margin affect replica presentation only; local input and simulation sampling
+remain unchanged. Copy Diagnostics reports transport, recent completed draw
+cadence and guest applied-state cadence locally, with no account/room data.
+
+Run `node tests/halo-native-guest-motion-browser.mjs` with the same isolated
+Chromium fixture as above. It profiles actual host/guest motion, applies a
+bounded synthetic state/ping delay, and checks real state progress through
+a duplicate-state burst without closing the control connection. It does not
+claim the owner's real device frame rate.
