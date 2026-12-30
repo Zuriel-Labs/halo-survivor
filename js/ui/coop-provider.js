@@ -9,6 +9,23 @@
 G.CoopUIProvider = (() => {
   const CODE = /^[A-F0-9]{12}$/;
   const ROOM = /^[a-f0-9]{32}$/;
+  const HOST_INVITE_KEY = 'halo-coop-host-invite-v1';
+  function hostInvite(id, uid, code, expiresAt) {
+    try {
+      if (CODE.test(code || '') && ROOM.test(id || '') && uid && Number.isSafeInteger(expiresAt) && expiresAt > Date.now()) {
+        sessionStorage.setItem(HOST_INVITE_KEY, JSON.stringify({id, uid, code, expiresAt}));
+        return code;
+      }
+      const saved = JSON.parse(sessionStorage.getItem(HOST_INVITE_KEY) || 'null');
+      if (saved?.id === id && saved.uid === uid && CODE.test(saved.code || '') && Number.isSafeInteger(saved.expiresAt) && saved.expiresAt > Date.now()) return saved.code;
+      sessionStorage.removeItem(HOST_INVITE_KEY);
+    } catch {}
+    return CODE.test(code || '') ? code : '';
+  }
+  function forgetHostInvite(id) {
+    try { const saved = JSON.parse(sessionStorage.getItem(HOST_INVITE_KEY) || 'null'); if (saved?.id === id) sessionStorage.removeItem(HOST_INVITE_KEY); } catch {}
+  }
+
   const FRESH_MS = 3000;              // A teammate state older than this is stale for observation (P4).
   const MAX_ELAPSED_MS = 3600000;
   /* MM3a "Find game" (V2) works on the two beta-0 routes that already exist: open-rooms + quick-join.
@@ -411,10 +428,11 @@ G.CoopUIProvider = (() => {
     } else if (currentSession) {
       // Lobby phase: roster comes from the room membership, ping from the live links.
       const l = currentSession.lobby();
+      out.me = l.localId;
       for (const p of (l && l.players) || []) {
         out.players.push({ id: p.id, name: typeof p.name === 'string' ? p.name.slice(0, 80) : '',
           dex: Number.isSafeInteger(p.dex) && p.dex > 0 ? p.dex : null, level: null, hp: null, hpMax: null,
-          state: 'alive', reviveT: null, ping: pingOf(p.id), ready: p.ready === true });
+          state: 'alive', reviveT: null, ping: pingOf(p.id), ready: p.ready === true, connected: p.connected === true });
       }
     }
     return out;
@@ -683,6 +701,18 @@ G.CoopUIProvider = (() => {
     const localPlayer = () => (G.Coop && G.Coop.local) || null;
     const localUid = () => selfUid || configCache?.self?.uid || (G.Net && G.Net.uid) || (G.Social && G.Social.me && G.Social.me.uid) || (G.Server && G.Server.me && G.Server.me.uid) || null;
     const nick = () => selfNick || configCache?.self?.name || selfName();
+    const nativeRelay = () => configCache?.privateOnly === true && configCache?.relaySocket === true;
+    const ownRelayOnline = () => !nativeRelay() || (G.Signal?.relayOnline === true && G.Signal?.uid === localUid());
+    const canReady = () => !!room && phase === 'lobby' && (!nativeRelay() || (truthValid && ownRelayOnline() && roomMembers.some(m => m.uid === localUid() && m.on === true)));
+    function onLobbySignal(type, value) {
+      if (!nativeRelay() || !lobbyLive() || phase !== 'lobby') return;
+      // HTTP admission alone is not an authenticated transport. Repaint on
+      // actual hello/loss; the bounded authoritative HTTP poll owns revisions.
+      if (type === 'hello') { emit('status'); void refreshLobbyTruth('signal'); }
+      else if ((type === 'state' && value !== 'open') || type === 'closed') { invalidateTruth(); emit('reconnecting'); }
+    }
+    G.Signal?.on?.(onLobbySignal);
+
 
     /* A run that never entered the co-op game leaves an admission nobody can finish. The journal record holds the
        request id, so the slot is freed by that id; a record with a finish or a receipt is kept, never cancelled. */
@@ -775,7 +805,7 @@ G.CoopUIProvider = (() => {
 
     function allReady() {
       if (!truthValid) return false;                 // an unproven roster never authorizes a start
-      if (!room || !isHost || ended || phase !== 'lobby') return false;
+      if (!room || !isHost || ended || phase !== 'lobby' || !ownRelayOnline()) return false;
       if (roomMembers.length < 2 || roomMembers.length > 4) return false;
       const uid = localUid();
       if (uid && !roomMembers.some(m => m.uid === uid)) return false;
@@ -908,6 +938,18 @@ G.CoopUIProvider = (() => {
       if (!lobbyLive()) return;
       if (!currentLobbyRead(out)) { armLobbyRefresh(lobbyTickMs); return; }
       const r = out && out.r;
+      if ((r?.status === 404 && r.body?.error === 'no-room' || r?.status === 403 && r.body?.error === 'not-member') &&
+          phase === 'lobby' && !G.Coop?.active && !nativeStartIntent && !startInflight) {
+        // The current authoritative server has removed this lobby/seat.
+        // Retire only the local room transport; do not send a repeat Leave,
+        // and never infer closure from a transient/network or auth error.
+        const id = room.id;
+        stopLobbyRefresh(); stopRunWatch(); G.Signal?.leave?.(true); G.Net?.close?.();
+        forgetHostInvite(id);
+        room = null; roomMembers = []; ready = new Map(); revision = null;
+        isHost = false; canStart = false; truthValid = false; phase = 'idle';
+        ended = true; emit('end'); emit('members'); emit('status'); return;
+      }
       if (!r || r.status !== 200) {
         // The truth is unknown now: say so (the start control must not stay enabled on an old roster) and slow the
         // owned loop down. Nothing is applied and no room is invented.
@@ -932,18 +974,12 @@ G.CoopUIProvider = (() => {
       const uid = localUid();
       const players = [];
       const seen = new Set();
-      if (uid) {
-        seen.add(uid);
-        // The room's own row wins over the local profile: a page whose profile is not loaded yet still shows the name
-        // and partner the other players see, instead of "Player" and an unknown partner.
-        const own = roomMembers.find(m => m && m.uid === uid) || null;
-        players.push({ id: uid, name: (own && own.name) || nick(), dex: (own && own.dex) || (G.Coop && G.Coop.local && G.Coop.local.dex) || null,
-          shiny: !!(own && own.shiny), connected: true, ready: ready.get(uid) === true });
-      }
-      for (const m of roomMembers) {
+      if (room) for (const m of roomMembers) {
         if (!m || seen.has(m.uid)) continue;
         seen.add(m.uid);
-        players.push({ id: m.uid, name: m.name, dex: m.dex, shiny: !!m.shiny, connected: m.on !== false, ready: ready.get(m.uid) === true });
+        const own = m.uid === uid;
+        players.push({ id: m.uid, name: m.name || (own ? nick() : ''), dex: m.dex || (own ? G.Coop?.local?.dex || null : null),
+          shiny: !!m.shiny, connected: m.on === true && (!own || ownRelayOnline()), ready: ready.get(m.uid) === true });
       }
       canStart = allReady();
       const privateOnly = configCache?.privateOnly === true;
@@ -951,14 +987,16 @@ G.CoopUIProvider = (() => {
         createRoom: !room && !lockedRoom, joinRoom: !room && !lockedRoom, leaveRoom: canLeaveRoom(), inviteFriend: !privateOnly && !!room && isHost,
         listOpenRooms: !privateOnly && !room && !lockedRoom, joinOpenRoom: !privateOnly && !room && !lockedRoom, findGame: !privateOnly && !room && !lockedRoom, cancelFindGame: !privateOnly && !room && !lockedRoom,
         findMatch: !privateOnly && !room && !lockedRoom, cancelFindMatch: !privateOnly && !room && !lockedRoom,
-        setReady: !!room && phase === 'lobby',
+        setReady: canReady(),
         setMode: !!room && isHost && phase === 'lobby', setPublic: !privateOnly && !!room && isHost && phase === 'lobby',
         startRun: !!room && isHost && phase === 'lobby' && canStart, choosePartner: false, addFriend: false,
         ping: false, pause: false, resume: false, votePause: false
       };
       return {
         generation, signedIn: snapshot().signedIn, privateOnly, roomToken: room ? room.id : null,
-        revision, phase: ended ? 'ended' : (G.Coop && G.Coop.active ? 'playing' : room ? (liveRoomPhase(phase) ? phase : 'lobby') : 'inactive'),
+        revision, localId: room && roomMembers.some(m => m.uid === uid) ? uid : null,
+        lobbyTruth: !!room && truthValid, relay: nativeRelay() ? (room ? (ownRelayOnline() ? 'connected' : 'connecting') : 'idle') : 'unavailable',
+        phase: ended ? 'ended' : (G.Coop && G.Coop.active ? 'playing' : room ? (liveRoomPhase(phase) ? phase : 'lobby') : 'inactive'),
         hostId: room ? room.host : null, isHost,
         // Display facts only, taken from the room state; an absent field is unknown (null), never a guess.
         mode: 'normal',   // The beta-0 server supports normal runs only (see js/ui/coop-v1.js mode select).
@@ -1208,6 +1246,7 @@ G.CoopUIProvider = (() => {
         ...(playerLimit() === 3 ? { phoneHost: true } : {}) });
       if (destroyed) return { ok: true, body: { state: 'abandoned' } };
       if (r.status !== 201 && r.status !== 200) return ownRoomRefusal(r) || toError(r.status, r.body);
+      if (cfg.privateOnly === true && (!readStrictRoom(r.body) || r.body.host !== cfg.self?.uid || r.body.self?.uid !== cfg.self?.uid || !CODE.test(r.body.code || ''))) return fail('invalid-response');
       applyRoom(r.body, true); return { ok: true, body: room };
     }
 
@@ -1225,6 +1264,7 @@ G.CoopUIProvider = (() => {
       // own hosted lobby. Do not bootstrap a second socket for that account.
       if (cfg.privateOnly === true && cfg.self?.uid && r.body?.host === cfg.self.uid &&
           r.body.phase === 'lobby') return fail('distinct-account-required');
+      if (cfg.privateOnly === true && (!readStrictRoom(r.body) || r.body.host === cfg.self?.uid || r.body.self?.uid !== cfg.self?.uid)) return fail('invalid-response');
       applyRoom(r.body, false); return { ok: true, body: room };
     }
 
@@ -1246,6 +1286,7 @@ G.CoopUIProvider = (() => {
         if (answer.status !== 200 && !((answer.status === 404 && answer.body?.error === 'no-room') ||
             (answer.status === 403 && answer.body?.error === 'not-member'))) return toError(answer.status, answer.body);
         if (G.Net && typeof G.Net.close === 'function') G.Net.close();
+        forgetHostInvite(leavingRoom.id);
         stopRunWatch();
         room = null; revision = null; roomMembers = []; ready = new Map(); isHost = false; canStart = false;
         ended = false; phase = 'idle'; result = null; error = null; finished = false; sawActive = false; runAnnounced = false;
@@ -1263,6 +1304,7 @@ G.CoopUIProvider = (() => {
     function setReady(arg) { return observeAction('ready',runSetReady(arg)); }
     async function runSetReady(arg) {
       if (!room || !Number.isSafeInteger(revision)) return fail('lobby-stale');
+      if (!canReady()) return fail('peers-connecting');
       return mutateLobby({ ready: arg && arg.ready === true });
     }
 
@@ -2378,7 +2420,7 @@ G.CoopUIProvider = (() => {
       const hostId = body && str(body.host) ? body.host : (host ? localUid() : null);
       isHost = hostId ? hostId === localUid() : !!host;
       // The room's own settings are kept as the server sent them: an absent field stays null (unknown).
-      room = { id, code: code && CODE.test(code) ? code : '', host: hostId, maxPlayers: Math.min(4, Math.max(2, maxPlayers)),
+      room = { id, code: nativeRelay() && isHost ? hostInvite(id, localUid(), code, body.expiresAt) : (code && CODE.test(code) ? code : ''), host: hostId, maxPlayers: Math.min(4, Math.max(2, maxPlayers)),
         region: body && str(body.region) ? body.region : null,
         difficulty: body && str(body.difficulty) ? body.difficulty : null,
         isPublic: body && typeof body.public === 'boolean' ? body.public : null };
@@ -2422,6 +2464,7 @@ G.CoopUIProvider = (() => {
       if (pendingNative&&!startInflight) void cancelOwnedNativeStart(pendingNative);
       abandonPendingAdmission(pendingNative);   // the lobby screen is gone: free the admission it never entered
       if (typeof removeEventListener === 'function') removeEventListener('pagehide', onPageHide);
+      G.Signal?.off?.(onLobbySignal);
       pendingLeaves = 0;
       stopLockedRefresh();
       stopLobbyRefresh();

@@ -63,6 +63,16 @@ body > .pt-coop[data-phase=playing] > .pt-coop-watch:not([hidden]) {
 .pt-coop-code { display: grid; gap: 7px; margin-bottom: 16px; }
 .pt-coop-code input { font-size: 24px; font-weight: 700; letter-spacing: 3px; color: var(--coop-accent); }
 .pt-coop-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+/* Keep the actual controls aligned on the same baseline; the Mode label is
+   above its select, not part of the control height shared with the buttons. */
+.pt-coop-readybar { --coop-ready-height: max(45px, 2.8125rem); align-items: flex-end; }
+.pt-coop-readybar > .pt-coop-mode { display: grid; gap: 4px; min-width: 0; margin: 0; }
+.pt-coop-readybar > .pt-coop-button,
+.pt-coop-readybar > .pt-coop-mode > .pt-coop-input {
+  height: var(--coop-ready-height); min-height: var(--coop-ready-height);
+  padding-block: 8px; line-height: 1.2; white-space: nowrap;
+}
+
 .pt-coop-members, .pt-coop-friends { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .pt-coop-friends { max-height: 260px; overflow-y: auto; }
 .pt-coop-member, .pt-coop-friend { display: flex; align-items: center; justify-content: space-between; min-width: 0; gap: 12px;
@@ -121,7 +131,8 @@ body > .pt-coop[data-phase=playing] > .pt-coop-watch:not([hidden]) {
     position: sticky; bottom: 0; z-index: 3; margin: 0 -4px; padding: 8px 4px calc(8px + env(safe-area-inset-bottom, 0px));
     background: var(--coop-card, #17336d); border-top: 2px solid var(--coop-border);
   }
-  .pt-coop-readybar .pt-coop-button { min-height: 48px; min-width: 96px; }
+  .pt-coop-readybar { --coop-ready-height: max(48px, 3rem); }
+  .pt-coop-readybar > .pt-coop-button { min-width: 96px; }
 }
 @media (max-height: 500px) and (min-width: 621px) {
   .pt-coop { padding: 16px; }

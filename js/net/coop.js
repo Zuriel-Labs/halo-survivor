@@ -13,10 +13,13 @@ G.Coop = (() => {
   // COOP_RELAY_8HZ reaches the client as G.COOP_CONFIG.relay8hz and is latched once per session in begin(), so the
   // rate never changes mid-run. The slow database path and the high-RTT direct path keep their own rates.
   const RATE_TURN_8HZ = 1 / 8;
+  // Native same-origin socket has its own server budget and is not metered TURN.
+  // Smooth normal replica updates without increasing a congested link's cadence.
+  const RATE_NATIVE = 1 / 8;
   let relay8hz = false;
   const rateFor = u => {
     const info = G.Net.info ? G.Net.info(u) : null;
-    if (info?.transport === 'websocket') return RATE_TURN;
+    if (info?.transport === 'websocket') return info.rtt > 500 || info.stateBuf > 16 * 1024 ? RATE_TURN : RATE_NATIVE;
     if (G.Net.slow(u)) return RATE_SLOW;
     if (G.Net.viaTurn(u)) return relay8hz ? RATE_TURN_8HZ : RATE_TURN;
     return info && info.rtt > 500 ? RATE_TURN : RATE_FAST;
@@ -133,6 +136,24 @@ const moSeen = new Set();              // host: guest|ref already spawned; a rep
   const lastSq = new Map();             // sender uid -> newest state frame sequence applied in the current generation
   const FRESH_MS = 1000;
   let lastAppliedAtMS = 0, snapshotRequestAt = -Infinity, recoveryLatencyMS = null;
+  const guestStateGaps = [];
+  let guestStateObservedAt = 0;
+  function noteGuestStateGap(at, generation) {
+    if (!lastAppliedState || lastAppliedState.runGen !== generation.runGen || lastAppliedState.connGen !== generation.connGen) {
+      guestStateGaps.length = 0;
+    } else {
+      const gap = at - guestStateObservedAt;
+      if (gap > 0) { guestStateGaps.push(gap); if (guestStateGaps.length > 32) guestStateGaps.shift(); }
+    }
+    guestStateObservedAt = at;
+  }
+  function guestStateDiagnostics() {
+    if (!guestStateGaps.length) return null;
+    const a = guestStateGaps.slice().sort((x,y)=>x-y);
+    return { samples: a.length, p50MS: a[Math.floor((a.length-1)*.5)], p95MS: a[Math.floor((a.length-1)*.95)],
+      ageMS: Math.max(0, wall() - guestStateObservedAt) };
+  }
+
   const pendingFrames = new Map(), lastStateGen = new Map();   // uid -> newest known frame generation
   const cutFrames = new Map();                                // guest: descriptor frame and authoritative keep wait independently
   const framePresence = new WeakMap();                        // replica object -> newest causal descriptor observation
@@ -1771,7 +1792,7 @@ const moSeen = new Set();              // host: guest|ref already spawned; a rep
     prunedSeen.clear();
     remoteAmbushes.clear(); moSeen.clear();
     for (const k in diagN) diagN[k] = 0;
-    lastSq.clear(); lastStateGen.clear(); pendingFrames.clear(); cutFrames.clear(); lastAppliedState = null; lastAppliedAtMS = wall(); snapshotRequestAt = -Infinity; streams.clear(); failureCode = null; repairSeq = 0; outSq = 0;
+    lastSq.clear(); lastStateGen.clear(); pendingFrames.clear(); cutFrames.clear(); lastAppliedState = null; lastAppliedAtMS = wall(); guestStateGaps.length = 0; guestStateObservedAt = 0; snapshotRequestAt = -Infinity; streams.clear(); failureCode = null; repairSeq = 0; outSq = 0;
     recoveryLatencyMS = null; recoveryIdx = 0; recoveryAt = 0; frameRetryAt = 0; peerGenAt.clear(); peerGenMissing.clear();
     uncalibratedGen = '';
     downs.clear(); reviveIntent.clear(); reviveHold.clear(); downSeen.clear(); seenDown.clear(); myDownPct = 0;
@@ -2499,34 +2520,44 @@ const moSeen = new Set();              // host: guest|ref already spawned; a rep
   const replicaMotion = new WeakMap();
   let replicaEpoch = 0;   // bumped on generation, snapshot and resume boundaries; older tracks never feed velocity
   const EXTRAPOLATE_MS = 150, REPLICA_SPEED = 600, REPLICA_JUMP = 160;
-  function bufferPosition(o, x, y, stopped = false) {
+  function bufferPosition(o, x, y, stopped = false, sourceAt = null, presentationAt = null) {
     const now = wall(), q = o.positions || (o.positions = []);
     if (!host) {
       let previous = replicaMotion.get(o);
       if (previous && previous.epoch !== replicaEpoch) { previous = null; q.length = 0; }
-      const elapsed = previous ? now - previous.at : 0;
-      let vx = 0, vy = 0;
+      const arrivalElapsed = previous ? now - previous.receivedAt : 0;
+      const sourceElapsed = previous && Number.isFinite(sourceAt) && Number.isFinite(previous.sourceAt) ? sourceAt - previous.sourceAt : 0;
+      const elapsed = sourceElapsed > 0 ? sourceElapsed : arrivalElapsed;
+      let vx = 0, vy = 0, track = previous?.track || [];
+      let at = Number.isFinite(presentationAt) ? Math.min(now, presentationAt) : now;
       if (previous) {
         const dx = x - previous.x, dy = y - previous.y, distance = Math.hypot(dx, dy);
-        // A discontinuity starts a fresh track; never predict through a teleport or stale gap.
-        if (distance > REPLICA_JUMP || elapsed >= 1000) q.length = 0;
-        else if (!stopped && elapsed > 20) {
+        // Source-clock motion is presentation only. Never predict through a
+        // teleport, stale receipt, invalid source interval or clock rebase.
+        const rawReset = distance > REPLICA_JUMP || arrivalElapsed >= 1000;
+        if (rawReset) q.length = 0;
+        if (rawReset || elapsed >= 1000 || at <= previous.at) {
+          track = []; at = now;
+        } else if (!stopped && elapsed > 20) {
           const scale = Math.min(1000 / elapsed, REPLICA_SPEED / (distance || 1));
           vx = dx * scale; vy = dy * scale;
         }
       }
-      replicaMotion.set(o, { at: now, x, y, vx, vy, epoch: replicaEpoch });
+      track.push({ at, x, y }); if (track.length > 32) track.shift();
+      replicaMotion.set(o, { at, receivedAt: now, sourceAt, x, y, vx, vy, track, epoch: replicaEpoch });
     }
+    // Authoritative/simulation interpolation retains its existing receipt-time
+    // samples. Only the independently rendered pose consumes source timing.
     q.push({ at: now, x, y });
     if (q.length > 32) q.shift();
   }
   const replicaRender = new WeakMap();
   function bufferedPosition(o, at, predict = false) {
-    const q = o.positions;
+    const sample = predict && !host && replicaMotion.get(o);
+    const q = sample?.epoch === replicaEpoch && Number.isFinite(sample.sourceAt) ? sample.track : o.positions;
     if (!q?.length) return null;
     while (q.length > 2 && q[1].at <= at) q.shift();
     const a = q[0], b = q[1] || a;
-    const sample = predict && !host && replicaMotion.get(o);
     if (sample && sample.epoch === replicaEpoch && at > sample.at) {
       const lead = Math.min(EXTRAPOLATE_MS, at - sample.at) / 1000;
       return { x: sample.x + sample.vx * lead, y: sample.y + sample.vy * lead };
@@ -2562,14 +2593,18 @@ const moSeen = new Set();              // host: guest|ref already spawned; a rep
   }
   function interpolate() {
     const at = wall() - 100;
+    // A virtual relay's 8 Hz samples can arrive unevenly. A slightly deeper
+    // presentation-only buffer keeps prediction within its 150ms limit.
+    // Local input, raw simulation and WebRTC timing retain their own cadence.
+    const renderAt = !host && G.Net.info?.(hostUid)?.transport === 'websocket' ? at - 60 : at;
     for (const m of mates.values()) {
       const p = bufferedPosition(m, at);
-      if (p && m.pl.net) { m.pl.net.x = p.x; m.pl.net.y = p.y; renderTarget(m.pl, m, at); }
+      if (p && m.pl.net) { m.pl.net.x = p.x; m.pl.net.y = p.y; renderTarget(m.pl, m, renderAt); }
     }
     if (!host) for (const e of G.EnemyMgr.all()) {
       if (!e.remote || !e.net) continue;
       const p = bufferedPosition(e.net, at);
-      if (p) { e.net.x = p.x; e.net.y = p.y; e.net.vx = e.net.vy = e.net.age = 0; renderTarget(e, e.net, at); }
+      if (p) { e.net.x = p.x; e.net.y = p.y; e.net.vx = e.net.vy = e.net.age = 0; renderTarget(e, e.net, renderAt); }
     }
   }
 
@@ -2727,7 +2762,7 @@ const moSeen = new Set();              // host: guest|ref already spawned; a rep
       if (calibrated === null && G.Net.hostNow) { uncalibratedGen = genKey; diagN.uncalibratedApplies++; }
       const appliedAt = wall();
       const staleApply = lastAppliedAtMS > 0 && appliedAt - lastAppliedAtMS > NO_STATE_MS;
-      onHostFrame(msg); lastAppliedAtMS = appliedAt; diagN.appliedStateAgeMS = age;
+      onHostFrame(msg); noteGuestStateGap(appliedAt, generation); lastAppliedAtMS = appliedAt; diagN.appliedStateAgeMS = age;
       if (msg.evAt === rx) reconcileWorldFrame(msg);
       // A state frame that ends a real outage (no applied state for longer than the co-op's own missing-state
       // window) closes the episode and may open a new window. A merely slow but healthy stream must not reset the
@@ -3235,6 +3270,7 @@ const moSeen = new Set();              // host: guest|ref already spawned; a rep
     // instant is the only local anchor.
     const hostNow = G.Net.hostNow ? G.Net.hostNow() : null;
     const ageMS = Number.isFinite(hostNow) && Number.isFinite(msg.stateAt) ? Math.max(0, hostNow - msg.stateAt * 1000) : 0;
+    const nativeSourceAt = G.Net.info?.(hostUid)?.transport === 'websocket' && Number.isFinite(msg.stateAt) ? msg.stateAt * 1000 : null;
     hostClockT = msg.t; hostClockAt = wall() - ageMS;
     if (stalled) { stalled = false; updateAway(); }
     if (msg.ja) G.Judgment.netApply(msg.ja);
@@ -3258,7 +3294,7 @@ const moSeen = new Set();              // host: guest|ref already spawned; a rep
     for (const u in msg.p || {}) {
       const m = mates.get(u);
       if (m && !m.connected && m.gone === 'link' && a1Run()) { m.connected = true; m.gone = null; }
-      if (m) { m.pl.net = readState(msg.p[u]); bufferPosition(m, m.pl.net.x, m.pl.net.y, !!m.pl.net.dead); reform(m, m.pl.net); }
+      if (m) { m.pl.net = readState(msg.p[u]); bufferPosition(m, m.pl.net.x, m.pl.net.y, !!m.pl.net.dead, nativeSourceAt, nativeSourceAt === null ? null : wall() - ageMS); reform(m, m.pl.net); }
     }
     const now = wall();
     // Presence is stamped with the moment the host built the list, not with the arrival instant: a frame that
@@ -3282,7 +3318,7 @@ const moSeen = new Set();              // host: guest|ref already spawned; a rep
       // Coop supplies the predicted target; Enemy.netUpdate only damps its correction.
       n.vx = n.vy = 0;
       n.x = a[1]; n.y = a[2]; n.age = 0; n.last = now;
-      bufferPosition(n, n.x, n.y);
+      bufferPosition(n, n.x, n.y, false, nativeSourceAt, nativeSourceAt === null ? null : now - ageMS);
       e.hp = Math.min(e.maxHp, a[3]);
       n.anim = a[4]; n.dir = a[5]; n.st = a[6];
     }
@@ -3637,7 +3673,7 @@ const moSeen = new Set();              // host: guest|ref already spawned; a rep
     get downPending() { return downs.size > 0 || seenDown.size > 0; },
     /* Stand diagnostics: counters of the self-healing paths and the current choice state. */
     guestStartDiagnostics, retryGuestStart, noteNoStart, guestStep,
-    diag() { return Object.assign({ lastAppliedState: lastAppliedState ? { ...lastAppliedState } : null, waiting: [...waiting], holds: [...holds], levelSeq, seenSeq, failureCode, lastAppliedAtMS: lastAppliedAtMS || null, stateSilenceMS: lastAppliedAtMS ? Math.max(0, wall() - lastAppliedAtMS) : null, recoveryLatencyMS, awayShownMS: stateDegradedAt ? Math.max(0, wall() - stateDegradedAt) : 0, streams: [...streams].map(([uid, s]) => ({ uid, tx: s.tx, rx: s.rx, ack: s.ack, pending: s.pending.length, rewards: s.rew.length, oldestUnackedMS: s.pending.length ? Math.max(0, wall() - (s.queuedAt?.[s.pending[0].id] ?? wall())) : 0, ackPending: !!s.ackDirty })), pendingEvents: [...streams.values()].reduce((n, s) => n + s.pending.length, 0), queues: queueDiag() }, diagN); },
+    diag() { return Object.assign({ guestStateCadence: guestStateDiagnostics(), lastAppliedState: lastAppliedState ? { ...lastAppliedState } : null, waiting: [...waiting], holds: [...holds], levelSeq, seenSeq, failureCode, lastAppliedAtMS: lastAppliedAtMS || null, stateSilenceMS: lastAppliedAtMS ? Math.max(0, wall() - lastAppliedAtMS) : null, recoveryLatencyMS, awayShownMS: stateDegradedAt ? Math.max(0, wall() - stateDegradedAt) : 0, streams: [...streams].map(([uid, s]) => ({ uid, tx: s.tx, rx: s.rx, ack: s.ack, pending: s.pending.length, rewards: s.rew.length, oldestUnackedMS: s.pending.length ? Math.max(0, wall() - (s.queuedAt?.[s.pending[0].id] ?? wall())) : 0, ackPending: !!s.ackDirty })), pendingEvents: [...streams.values()].reduce((n, s) => n + s.pending.length, 0), queues: queueDiag() }, diagN); },
     spectate, PICK_MS, FORCE_MS, HOLD_MS, AWAY_MAX_MS, DOWN_MS, REVIVE_MS,
     get mates() { return [...mates.values()]; },
     get members() { return members; },

@@ -18,7 +18,7 @@ G.CoopUIV1 = (() => {
       seen.add(p.id);
       players.push({ id: p.id, name: typeof p.name === 'string' ? p.name.slice(0, 80) : '', dex: Number.isSafeInteger(p.dex) && p.dex > 0 ? p.dex : null,
         level: num(p.level), hp: num(p.hp), hpMax: num(p.hpMax), state: STATES.includes(p.state) ? p.state : null,
-        reviveT: num(p.reviveT) !== null && p.reviveT <= 30 ? p.reviveT : null, ping: num(p.ping), ready: typeof p.ready === 'boolean' ? p.ready : null });
+        reviveT: num(p.reviveT) !== null && p.reviveT <= 30 ? p.reviveT : null, ping: num(p.ping), ready: typeof p.ready === 'boolean' ? p.ready : null, connected: typeof p.connected === 'boolean' ? p.connected : null });
     }
     const pings = (Array.isArray(v.pings) ? v.pings.slice(0, 32) : []).filter(p => p && KINDS.includes(p.kind) &&
       Number.isFinite(p.x) && Number.isFinite(p.y) && num(p.ttl) !== null && p.ttl > 0 && p.ttl <= 6 && seen.has(p.from)).map(p => ({ ...p }));
@@ -79,6 +79,7 @@ G.CoopUIV1 = (() => {
     if (['signed-out', 'identity', 'profile-required'].includes(error?.code)) return 'coop.ui.signIn';
     if (error?.code === 'room-in-run') return 'coop.ui.roomInRun';
     if (error?.code === 'distinct-account-required') return 'coop.ui.distinctAccount';
+    if (error?.code === 'peers-connecting') return 'coop.ui.reconnecting';
     if (error?.reloadRequired === true || knownErrors.has(error?.code)) return 'coop.updateRequired';
     return (action === 'startRun' && START_ERRORS[error?.code]) || 'coop.ui.error';
   }
@@ -149,7 +150,7 @@ G.CoopUIV1 = (() => {
         // C10: the co-op room id is a server account uid; the badge module rejects anything that is not a D1 account.
         if (token(p.id)) name.dataset.top3Uid = p.id;
         info.append(name, el('small', L('level', val(p.level))), el('small', p.ready === null ? L('unknown') : L(p.ready ? 'ready' : 'notReady')),
-          el('small', p.ping === null ? L('pingUnknown') : L('pingMs', Math.round(p.ping))));
+          el('small', p.connected === false ? L('reconnecting') : p.ping === null ? L('pingUnknown') : L('pingMs', Math.round(p.ping))));
         card.append(avatar(p), info); row.append(card);
         if (p.id !== v.me) row.append(friend(l, p, false));
         else row.append(button(l, 'changePartner', 'choosePartner', undefined, true));
@@ -259,7 +260,7 @@ G.CoopUIV1 = (() => {
         controls.className += ' pt-coop-readybar';     // css/coop-ui.css keeps this bar at the bottom of the scrolling card on phone-size viewports
         controls.append(button(l, me?.ready ? 'notReady' : 'ready', 'setReady', { ready: me?.ready !== true, revision }, l.phase !== 'lobby' || !me || me.ready === null || revision === null));
         if (l.isHost === true) {
-          const label = el('label', L('mode')), select = el('select', undefined, 'pt-coop-input');
+          const label = el('label', L('mode'), 'pt-coop-mode'), select = el('select', undefined, 'pt-coop-input');
           // Current server supports normal only; future modes require an agreed controller catalogue.
           const option = el('option', L('normal')); option.value = 'normal'; select.append(option); select.value = l.mode || '';
           select.disabled = pending || !allowed(l, 'setMode') || l.phase !== 'lobby' || revision === null;
@@ -275,6 +276,10 @@ G.CoopUIV1 = (() => {
       const shownGeneration = generation;
       const busyPhase = l.phase === 'playing' || l.phase === 'preparing';
       const inRoom = !!token(l.roomToken);
+      if (inRoom && l.phase === 'lobby' && l.relay === 'connecting') {
+        const connection = el('p', L('reconnecting'), 'pt-coop-note'); connection.setAttribute('role','status'); connection.dataset.coopConnection = 'connecting'; panel.append(connection);
+      }
+
       if (inRoom && l.phase === 'ended' && allowed(l, 'leaveRoom')) controls.append(button(l, 'leave', 'leaveRoom'));
       const live = progress();
       if (live) startTick(); else stopTick();

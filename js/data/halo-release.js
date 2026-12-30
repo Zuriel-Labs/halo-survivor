@@ -311,8 +311,56 @@
  for(const [locale,v] of Object.entries(release0328))G.HaloLocales.extend(locale,{'halo.release.0328.title':v[0],'halo.release.0328.heal':v[1]});
  const release0329={"en":["Operation: White-Hot Sweep","Flamethrower and its Refit now sweep a continuous white-hot plume across the fixed front arc. Upgrades extend the alternating sweep and shorten its interval."],"es":["Operación: Barrido al rojo blanco","Flamethrower y su variante Refit barren un arco frontal fijo con una llama blanca continua. Las mejoras prolongan el barrido alterno y acortan su intervalo."],"pt-BR":["Operação: Varredura Incandescente","Flamethrower e seu Refit varrem um arco frontal fixo com uma chama branca contínua. Melhorias prolongam a varredura alternada e reduzem seu intervalo."],"fr":["Opération : Balayage incandescent","Flamethrower et son Refit balayent un arc frontal fixe avec une flamme blanche continue. Les améliorations prolongent le balayage alterné et réduisent son intervalle."],"de":["Operation: Weißglühender Schwenk","Flamethrower und Refit schwenken eine durchgehende weißglühende Flamme über einen festen Frontbogen. Aufwertungen verlängern den wechselnden Schwenk und verkürzen das Intervall."],"it":["Operazione: Spazzata incandescente","Flamethrower e il suo Refit spazzano un arco frontale fisso con una fiamma bianca continua. Gli aggiornamenti allungano la spazzata alternata e riducono l’intervallo."],"tr":["Operasyon: Akkor Alev","Flamethrower ve Refit, sabit bir ön yay boyunca sürekli beyaz sıcak alev süpürür. Yükseltmeler gidip gelen süpürmenin süresini uzatır ve aralığını kısaltır."],"vi":["Chiến dịch: Quét lửa trắng","Flamethrower và Refit quét luồng lửa trắng liên tục theo cung trước cố định. Nâng cấp kéo dài lượt quét qua lại và rút ngắn khoảng cách giữa lượt."],"ru":["Операция: Раскалённая дуга","Flamethrower и Refit ведут непрерывную белую струю по фиксированной передней дуге. Улучшения продлевают качание и сокращают интервал."],"zh":["行动：白热横扫","Flamethrower 及其改装型以持续的白热火焰扫过固定的前方弧线。升级延长往返横扫并缩短间隔。"],"zh-Hant":["行動：白熱橫掃","Flamethrower 及其改裝型以持續的白熱火焰掃過固定的前方弧線。升級延長往返橫掃並縮短間隔。"],"ja":["作戦：白熱スイープ","Flamethrower と Refit は固定された前方の弧を白熱の連続炎で掃射します。強化で往復時間が延び、間隔が短くなります。"]};
  for(const [locale,copy] of Object.entries(release0329))G.HaloLocales.extend(locale,{'halo.release.0329.title':copy[0],'halo.release.0329.sweep':copy[1]});
- G.PUBLIC_VERSION='0.3.29-alpha';
- const changelog=[{version:G.PUBLIC_VERSION,date:'2026-12-28',chg:['halo.release.0329.sweep']},
+ const release0331={
+  en:['Operation: Co-op Lobby Recovery','Co-op shows actual lobby connection and readiness, recovers an expired room, and retains the host invitation on same-tab refresh. Use different Google accounts for each player.'],
+  es:['Operación: Recuperación de la sala cooperativa','La sala muestra la conexión y disponibilidad reales, recupera salas caducadas y conserva la invitación del anfitrión al recargar la misma pestaña. Cada jugador necesita una cuenta de Google distinta.'],
+  'pt-BR':['Operação: Recuperação da Sala Cooperativa','A sala mostra conexão e prontidão reais, recupera salas expiradas e mantém o convite do anfitrião ao atualizar a mesma aba. Cada jogador precisa de uma conta Google diferente.'],
+  fr:['Opération : Récupération du salon coopératif','Le salon affiche la connexion et la préparation réelles, récupère les salons expirés et conserve l’invitation de l’hôte au rechargement du même onglet. Chaque joueur doit utiliser un compte Google différent.'],
+  de:['Operation: Koop-Lobby-Wiederherstellung','Die Lobby zeigt Verbindung und Bereitschaft korrekt an, ermöglicht die Wiederherstellung nach Raumablauf und behält die Einladung beim Neuladen desselben Tabs. Jeder Spieler braucht ein eigenes Google-Konto.'],
+  it:['Operazione: Ripristino della lobby cooperativa','La lobby mostra connessione e stato di pronto reali, recupera le stanze scadute e conserva l’invito dell’host ricaricando la stessa scheda. Ogni giocatore deve usare un account Google diverso.'],
+  tr:['Operasyon: Eşli Lobi Kurtarma','Lobi gerçek bağlantı ve hazır durumunu gösterir, süresi dolan odalardan kurtulmayı sağlar ve aynı sekme yenilendiğinde daveti saklar. Her oyuncu farklı bir Google hesabı kullanmalıdır.'],
+  vi:['Chiến dịch: Khôi phục phòng phối hợp','Phòng hiển thị kết nối và trạng thái sẵn sàng thực, khôi phục sau khi phòng hết hạn và giữ lời mời của chủ phòng khi tải lại cùng thẻ. Mỗi người chơi cần một tài khoản Google riêng.'],
+  ru:['Операция: Восстановление кооперативного лобби','Лобби показывает фактическое подключение и готовность, позволяет выйти из истёкшей комнаты и сохраняет приглашение хозяина при обновлении той же вкладки. Каждому игроку нужен отдельный аккаунт Google.'],
+  zh:['行动：合作大厅恢复','大厅显示真实连接和准备状态，过期房间可恢复，并在刷新同一标签页时保留房主邀请。每位玩家需要不同的 Google 账号。'],
+  'zh-Hant':['行動：合作大廳恢復','大廳顯示真實連線和準備狀態，過期房間可恢復，並在重新整理同一分頁時保留房主邀請。每位玩家需要不同的 Google 帳號。'],
+  ja:['作戦：協力ロビーの復旧','ロビーの接続と準備状況を正しく表示し、期限切れの部屋から復旧できます。同じタブの再読み込みではホストの招待を保持します。各プレイヤーは別々の Google アカウントを使用してください。']
+ };
+ for(const [locale,copy] of Object.entries(release0331))G.HaloLocales.extend(locale,{'halo.release.0331.title':copy[0],'halo.release.0331.coop':copy[1]});
+ const release0332={
+  en:['Co-op Lobby Controls','Ready, the Mode dropdown and Start Run now have matching height and vertical alignment.'],
+  es:['Controles de la sala cooperativa','Los controles Listo, Modo e Iniciar partida tienen la misma altura y alineación vertical.'],
+  'pt-BR':['Controles da Sala Cooperativa','Pronto, Modo e Iniciar partida agora têm a mesma altura e alinhamento vertical.'],
+  fr:['Commandes du salon coopératif','Prêt, le menu Mode et Démarrer ont désormais la même hauteur et le même alignement vertical.'],
+  de:['Koop-Lobby-Steuerung','Bereit, Modusauswahl und Start haben jetzt dieselbe Höhe und vertikale Ausrichtung.'],
+  it:['Comandi della lobby cooperativa','Pronto, il menu Modalità e Avvia partita ora hanno la stessa altezza e lo stesso allineamento verticale.'],
+  tr:['Eşli Lobi Kontrolleri','Hazır, Mod menüsü ve Başlat artık aynı yükseklikte ve dikey hizada.'],
+  vi:['Điều khiển phòng phối hợp','Nút Sẵn sàng, menu Chế độ và Bắt đầu có cùng chiều cao và căn chỉnh dọc.'],
+  ru:['Элементы управления кооперативного лобби','Кнопки готовности и запуска, а также выбор режима имеют одинаковую высоту и выравнивание по вертикали.'],
+  zh:['合作大厅控件','准备、模式下拉菜单和开始游戏现在具有相同的高度并垂直对齐。'],
+  'zh-Hant':['合作大廳控制項','準備、模式下拉選單和開始遊戲現在具有相同的高度並垂直對齊。'],
+  ja:['協力ロビーの操作','準備、モード選択、開始の各操作が同じ高さで縦方向に揃うようになりました。']
+ };
+ for(const [locale,copy] of Object.entries(release0332))G.HaloLocales.extend(locale,{'halo.release.0332.title':copy[0],'halo.release.0332.controls':copy[1]});
+ const release0333={
+  en:['Smoother Co-op Guest Motion','The native co-op relay delivers world updates more frequently when healthy, with smoother guest-side replica motion. Copy diagnostics now distinguishes local draw cadence and received state cadence.'],
+  es:['Movimiento cooperativo más fluido','La conexión cooperativa nativa actualiza el mundo con más frecuencia cuando está estable y suaviza el movimiento del invitado. El diagnóstico distingue los fotogramas locales y las actualizaciones recibidas.'],
+  'pt-BR':['Movimento cooperativo mais suave','A conexão cooperativa nativa atualiza o mundo com mais frequência quando está estável e suaviza o movimento do convidado. O diagnóstico diferencia quadros locais e atualizações recebidas.'],
+  fr:['Mouvements coopératifs plus fluides','La connexion coopérative native actualise plus souvent le monde quand elle est stable et fluidifie les mouvements côté invité. Le diagnostic distingue l’affichage local des mises à jour reçues.'],
+  de:['Flüssigere Koop-Bewegungen','Die native Koop-Verbindung aktualisiert die Welt bei stabiler Verbindung häufiger und glättet die Bewegungen beim Gast. Die Diagnose unterscheidet lokale Bildrate und empfangene Zustände.'],
+  it:['Movimento cooperativo più fluido','La connessione cooperativa nativa aggiorna il mondo più spesso quando è stabile e rende più fluidi i movimenti dell’ospite. La diagnosi distingue i fotogrammi locali dagli aggiornamenti ricevuti.'],
+  tr:['Daha akıcı eşli hareket','Yerel eşli bağlantı kararlı olduğunda dünya güncellemeleri daha sık gelir ve misafir hareketleri daha akıcı görünür. Tanılama yerel kareleri ve alınan durumları ayırır.'],
+  vi:['Chuyển động phối hợp mượt hơn','Kết nối phối hợp gốc cập nhật thế giới thường xuyên hơn khi ổn định và làm mượt chuyển động phía khách. Chẩn đoán phân biệt nhịp khung hình cục bộ và dữ liệu nhận được.'],
+  ru:['Более плавное движение в кооперативе','При стабильном соединении обновления мира приходят чаще, а движение на стороне гостя становится плавнее. Диагностика различает локальные кадры и полученные состояния.'],
+  zh:['更流畅的合作模式移动','连接稳定时，原生合作中继提高世界更新频率，并平滑访客端的复制对象移动。诊断区分本地绘制与接收状态的频率。'],
+  'zh-Hant':['更流暢的合作模式移動','連線穩定時，原生合作中繼提高世界更新頻率，並平滑訪客端的複製物件移動。診斷區分本地繪製與接收狀態的頻率。'],
+  ja:['協力プレイの動きがより滑らかに','安定したネイティブ中継ではワールド更新が増え、ゲスト側の動きが滑らかになります。診断でローカル描画と受信状態の頻度を区別できます。']
+ };
+ for(const [locale,copy] of Object.entries(release0333))G.HaloLocales.extend(locale,{'halo.release.0333.title':copy[0],'halo.release.0333.motion':copy[1]});
+ G.PUBLIC_VERSION='0.3.33-alpha';
+ const changelog=[{version:G.PUBLIC_VERSION,date:'2026-12-29',fix:['halo.release.0333.motion']},
+  {version:'0.3.32-alpha',date:'2026-12-29',fix:['halo.release.0332.controls']},
+  {version:'0.3.31-alpha',date:'2026-12-29',fix:['halo.release.0331.coop']},
+  {version:'0.3.29-alpha',date:'2026-12-28',chg:['halo.release.0329.sweep']},
   {version:'0.3.28-alpha',date:'2026-12-28',chg:['halo.release.0328.heal']},
   {version:'0.3.27-alpha',date:'2026-12-28',chg:['halo.release.0327.art','halo.release.0327.rhythm']},
   {version:'0.3.26-alpha',date:'2026-12-28',fix:['halo.release.0326.bond']},
@@ -346,7 +394,10 @@
   {version:'0.2.0-alpha',date:'2026-12-23',new:['halo.release.new'],chg:['halo.release.change'],fix:['halo.release.fix','halo.release.pending']},
   {version:'0.1-alpha',date:'2026-12-23',new:['halo.release.priorNew'],chg:['halo.release.priorChange'],fix:['halo.release.priorFix']}];
  G.HALO_CHANGELOG=changelog;
- const articles=[{id:'halo-0.3.29-alpha',tag:'patch',date:'2026-12-28',title:'halo.release.0329.title',items:['halo.release.0329.sweep']},
+ const articles=[{id:'halo-0.3.33-alpha',tag:'patch',date:'2026-12-29',title:'halo.release.0333.title',items:['halo.release.0333.motion']},
+  {id:'halo-0.3.32-alpha',tag:'patch',date:'2026-12-29',title:'halo.release.0332.title',items:['halo.release.0332.controls']},
+  {id:'halo-0.3.31-alpha',tag:'patch',date:'2026-12-29',title:'halo.release.0331.title',items:['halo.release.0331.coop']},
+  {id:'halo-0.3.29-alpha',tag:'patch',date:'2026-12-28',title:'halo.release.0329.title',items:['halo.release.0329.sweep']},
   {id:'halo-0.3.28-alpha',tag:'patch',date:'2026-12-28',title:'halo.release.0328.title',items:['halo.release.0328.heal']},
   {id:'halo-0.3.27-alpha',tag:'patch',date:'2026-12-28',title:'halo.release.0327.title',items:['halo.release.0327.art','halo.release.0327.rhythm']},
   {id:'halo-0.3.26-alpha',tag:'patch',date:'2026-12-28',title:'halo.release.0326.title',items:['halo.release.0326.bond']},

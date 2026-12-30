@@ -1128,6 +1128,27 @@ G.Game = (() => {
 
   let frameDt = 0, speedK = 1;
   let fpsShown = 60, fpsAcc = 0, fpsN = 0;
+  // Local-only recent co-op draw cadence. Count completed presentations,
+  // not network ticks or requested animation frames; never submit telemetry.
+  let coopDrawWindow = null, coopDrawLatest = null;
+  function noteCoopDraw(ts) {
+    if (coopDrawWindow?.epoch !== runEpoch) { coopDrawWindow = null; coopDrawLatest = null; }
+    if (!G.Coop.active || state !== 'playing' || G.Coop.startPending || document.hidden) {
+      if (coopDrawWindow) coopDrawWindow.last = null;
+      return;
+    }
+    const m = coopDrawWindow || (coopDrawWindow = { epoch: runEpoch, last: null, ms: 0, n: 0, slow: 0, max: 0 });
+    if (m.last !== null && ts > m.last) {
+      const gap = ts - m.last;
+      m.ms += gap; m.n++; m.max = Math.max(m.max, gap); if (gap > 34) m.slow++;
+      if (m.ms >= 1000) {
+        coopDrawLatest = { epoch: runEpoch, at: performance.now(), fps: 1000 * m.n / m.ms, maxGapMS: m.max, slowPct: 100 * m.slow / m.n };
+        m.ms = m.n = m.slow = m.max = 0;
+      }
+    }
+    m.last = ts;
+  }
+
   // Request the next frame before processing so a mid-frame failure cannot stop scheduling.
   // Keep the simulation recoverable after an update error instead of freezing until reload.
   // A rift opening previously exposed this unrecoverable state.
@@ -1233,7 +1254,7 @@ G.Game = (() => {
 
     if (drawFrame) {
       G.SoloRun?.presentation(true);
-      try {if (pl && state !== 'ui') render(); else Backdrop.render(ctx, w, h, dpr, presentationDt);}
+      try {if (pl && state !== 'ui') render(); else Backdrop.render(ctx, w, h, dpr, presentationDt); noteCoopDraw(ts);}
       finally {G.SoloRun?.presentation(false);}
       presentationDt = 0; frameDt = 0;
     }
@@ -1774,6 +1795,11 @@ G.Game = (() => {
     acquireMegaPause,
     get megaEvolutionPaused() { return !!megaPause?.active(); },
     get runEpoch() { return runEpoch; },
+    coopDrawDiagnostics() {
+      const m = coopDrawLatest;
+      return m?.epoch === runEpoch ? { fps: m.fps, maxGapMS: m.maxGapMS, slowPct: m.slowPct, ageMS: performance.now() - m.at,
+        fpsLimit: G.Settings.get('fpsLimit'), battery: G.Settings.get('battery') === true } : null;
+    },
     get state() { return state; }, get player() { return pl; }, st
   };
 })();

@@ -231,6 +231,7 @@ export class CoopDirectory {
           }
           if (b.ready !== undefined) {
             if (typeof b.ready !== 'boolean') bad('ready');
+            if (b.haloRequireOnline === true && b.ready === true && member.until !== null) bad('peers-connecting', 409);
             member.ready = b.ready;
           }
           await this.save(room); return reply(200, this.public(room));

@@ -54,5 +54,6 @@ const server=http.createServer(async(req,res)=>{
   }catch{if(!res.headersSent)reply(res,404,'Not found');else res.end();}
 });
 coop.attach(server);
-server.listen(port,'0.0.0.0',()=>console.log('Halo self-hosted server listening; Google sign-in '+(cfg.enabled?'enabled':'disabled')));
+// Explicit loopback fixture binding; deployed default remains unchanged.
+server.listen(port,process.env.HOST==='127.0.0.1'?'127.0.0.1':'0.0.0.0',()=>console.log('Halo self-hosted server listening; Google sign-in '+(cfg.enabled?'enabled':'disabled')));
 for(const sig of ['SIGINT','SIGTERM'])process.on(sig,()=>{coop.close();server.close(()=>{store.close();process.exit(0);});});
