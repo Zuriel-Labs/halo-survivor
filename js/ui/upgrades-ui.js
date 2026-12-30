@@ -58,7 +58,8 @@ G.UpgradesUI = (() => {
     // Existing scale expressions may contain unsupported viewport arithmetic
     // in a browser; measure the rendered chrome and actual computed zoom.
     const zoom=parseFloat(getComputedStyle(sec).zoom)||1;
-    sec.style.setProperty('--spu-top-offset',Math.ceil((bar.getBoundingClientRect().bottom+8)/zoom)+'px');
+    const clearance=Math.ceil((bar.getBoundingClientRect().bottom+8)/zoom);
+    sec.style.paddingTop=Math.max(innerHeight>520?66:8,clearance)+'px';
   }
   function build() {
     if (built) return;
