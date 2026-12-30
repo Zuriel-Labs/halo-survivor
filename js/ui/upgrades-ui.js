@@ -58,7 +58,11 @@ G.UpgradesUI = (() => {
     // Existing scale expressions may contain unsupported viewport arithmetic
     // in a browser; measure the rendered chrome and actual computed zoom.
     const zoom=parseFloat(getComputedStyle(sec).zoom)||1;
-    const clearance=Math.ceil((bar.getBoundingClientRect().bottom+8)/zoom);
+    const bounds=bar.getBoundingClientRect(),height=visualViewport?.height||innerHeight;
+    // Short-landscape shell deliberately parks menu chrome below the viewport.
+    // Reserve only a top bar actually occupying the upper visible screen.
+    const occupiesTop=bounds.bottom>0&&bounds.top<height/2&&bounds.width>0&&bounds.height>0;
+    const clearance=occupiesTop?Math.ceil((Math.min(bounds.bottom,height)+8)/zoom):8;
     sec.style.paddingTop=Math.max(innerHeight>520?66:8,clearance)+'px';
   }
   function build() {
