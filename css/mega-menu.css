@@ -14,7 +14,7 @@ html.rotate-phone.mm-reading #rotate { display:none; }
 .mm-stone { display:block; flex:none; object-fit:contain; image-rendering:pixelated; background:transparent; border:0; padding:0; filter:none; }
 .mm-stone-unavailable { width:32px; height:32px; display:inline-flex; align-items:center; justify-content:center; color:#c9d5e8; }
 .mm-nav { border-bottom:1px solid #526b94; padding-bottom:10px; }
-.mm-nav [aria-pressed="true"] { color:#ffe39b; border-color:#ffe39b; }
+.mm-nav select { min-width: 12rem; }
 .mm-screen .btn,.mm-screen select,.mm-choice { min-height:44px; max-width:100%; white-space:normal; overflow-wrap:anywhere; font:inherit; }
 .mm-screen select { color:inherit; background:#122443; border:2px solid #637fa6; padding:7px; }
 .mm-status { flex:none; margin:0; font-size:13px; line-height:1.4; }

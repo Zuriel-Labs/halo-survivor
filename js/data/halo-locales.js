@@ -9104,3 +9104,21 @@ for(const [locale,label,sub] of [['en','Purchased Upgrades','Upgrade Your Armor'
 for(const [locale,label] of Object.entries({en:'Refunded Stardust',es:'Polvo estelar reembolsado','pt-BR':'Poeira estelar devolvida',fr:'Poussière stellaire remboursée',de:'Erstatteter Sternenstaub',it:'Polvere stellare rimborsata',tr:'İade edilen yıldız tozu',vi:'Bụi sao hoàn trả',ru:'Возвращённая звёздная пыль',zh:'已退还星尘','zh-Hant':'已退還星塵',ja:'返還されたほしのすな'}))G.HaloLocales.extend(locale,{'halo.upg.refunded':label});
 
 G.HaloLocales.extend('en',{'halo.armory.storageBlocked':'Your progress could not be safely loaded or saved. Your existing copy has not been replaced. Free storage if needed, then retry.','halo.armory.retry':'Retry'});
+
+
+// Mission filter and module terminology are presentation only; stable ledger keys stay intact.
+for (const [locale,mission,all] of [
+ ['en','Mission','All Missions'],['es','Misión','Todas las misiones'],['pt-BR','Missão','Todas as missões'],
+ ['fr','Mission','Toutes les missions'],['de','Mission','Alle Missionen'],['it','Missione','Tutte le missioni'],
+ ['tr','Görev','Tüm görevler'],['vi','Nhiệm vụ','Tất cả nhiệm vụ'],['ru','Миссия','Все миссии'],
+ ['zh','任务','所有任务'],['zh-Hant','任務','所有任務'],['ja','任務','すべての任務']
+]) G.HaloLocales.extend(locale,{'megaMenu.regions':mission,'megaMenu.all':all});
+G.HaloLocales.extend('en',{
+ 'megaMenu.universal':'Universal Overcharge Module','megaMenu.regional':'{0} Overcharge Module',
+ 'megaMenu.chooseStone':'Choose An Overcharge Module','megaMenu.entryNote':'Armor Variants, Modules And Permanent Unlocks',
+ 'megaMenu.backToForms':'Back To Variants','megaMenu.unlockHint':'Unlocks this armor variant permanently. Starting Overcharge in a run does not spend another module.',
+ 'megaMenu.collectionHint':'Unlocked armor variants are grouped by mission.',
+ 'megaMenu.unavailable':'Overcharge collection is unavailable. Refresh after the collection and module services are ready.',
+ 'megaMenu.typedUnavailable':'Module spending is unavailable. Existing unlocked variants remain visible.',
+ 'megaMenu.insufficient':'No eligible module available','megaMenu.retryHint':'Retry only resends the original unlock. It does not select a new module or variant.'
+});

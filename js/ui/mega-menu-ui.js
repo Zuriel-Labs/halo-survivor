@@ -77,6 +77,7 @@ G.MegaMenuUI = (() => {
     return url ? `<img class="mm-stone" src="${esc(url)}" width="${size}" height="${size}" alt="" aria-hidden="true">` : '<span class="mm-stone-unavailable" aria-hidden="true">?</span>';
   }
   /* Everything one paint reads, recomputed each time so a stale selection never sticks. */
+  const missionOrder = id => { const i = (G.Regions?.ALL || []).findIndex(r => r.id === id); return i < 0 ? Number.MAX_SAFE_INTEGER : i; };
   function look(view) {
     const rows = catalog(), ledger = G.MegaLedger?.state, operation = pending(), typed = typedReady(ledger);
     const stones = localStones(), local = G.MegaForms?.localReady?.() === true;
@@ -92,17 +93,20 @@ G.MegaMenuUI = (() => {
        read or operation is in flight anywhere; drawing it here disabled the form, the stones and the status line for the
        length of a background refresh. The click path still refuses to spend while that flag is taken (unlockIntent). */
     let locked = view.busy || operation.unresolved || (!typed && !(local && stones.length)) || !!view.error;
-    const visible = (rows || []).filter(r => view.mode !== 'regions' || !view.region || r.regionId === view.region);
-    if (view.mode === 'regions') visible.sort((a, b) =>
-      (G.Regions.ALL.findIndex(r => r.id === a.regionId) - G.Regions.ALL.findIndex(r => r.id === b.regionId)) ||
+    const regions = (G.Regions?.ALL || []).filter(region => (rows || []).some(row => row.regionId === region.id));
+    // Filter only the display projection; preserve every form and its stable entitlement.
+    if (rows && view.region && !regions.some(region => region.id === view.region)) view.region = '';
+    const visible = (rows || []).filter(r => !view.region || r.regionId === view.region);
+    visible.sort((a, b) =>
+      (missionOrder(a.regionId) - missionOrder(b.regionId)) ||
       (allowedForms().findIndex(m => m.key === a.formKey) - allowedForms().findIndex(m => m.key === b.formKey)));
     if (!visible.some(r => r.formKey === view.selected)) view.selected = visible[0]?.formKey || null;
-    const selected = visible.find(r => r.formKey === view.selected), regions = G.Regions?.ALL || [];
+    const selected = visible.find(r => r.formKey === view.selected);
     locked = locked || !selected || selected.known !== true || selected.previewOnly;
     const eligibleType = selected?.regionId && G.Regions?.BY?.[selected.regionId] ? 'regional:' + selected.regionId : null;
     const types = [eligibleType, 'universal'].filter(Boolean);
     if (!types.includes(view.stoneType)) view.stoneType = types.find(t => (balance(state, t) || 0) > 0) || types[0];
-    const walletTypes = ['universal', ...regions.filter(region => (rows || []).some(row => row.regionId === region.id)).map(region => 'regional:' + region.id)];
+    const walletTypes = ['universal', ...regions.map(region => 'regional:' + region.id)];
     // The counter follows the displayed list: a hidden form the player owns is not counted (display only, nothing is changed).
     // Numerator and denominator both come from the listed rows, so the counter can never exceed the list (e.g. "30 / 28").
     const count = rows ? rows.filter(owned).length : null;
@@ -241,10 +245,11 @@ G.MegaMenuUI = (() => {
       operate(view, () => G.MegaLedger.unlockForm({ formKey: intent.formKey, stoneType: intent.stoneType }), intent.formKey);
     };
   }
+  const groupBalance = (id, state) => id && G.Regions?.BY?.[id] ? stoneMark('regional:' + id, 24) + esc(text('balance', stoneName('regional:' + id), balance(state, 'regional:' + id) ?? '—')) : '';
   function listHtml(view, snap) {
     const { visible, state: ledger } = snap;
     if (!visible.length) return `<p>${esc(text(snap.rows ? 'empty' : 'unavailable'))}</p>`;
-    return visible.map((r, i) => `${view.mode === 'regions' && (i === 0 || visible[i - 1].regionId !== r.regionId) ? `<h3 class="mm-group"><span>${esc(regionName(r.regionId))}</span><small>${stoneMark('regional:' + r.regionId, 24)}${esc(text('balance', stoneName('regional:' + r.regionId), balance(ledger, 'regional:' + r.regionId) ?? '—'))}</small></h3>` : ''}<button type="button" class="mm-row ${r.formKey === view.selected ? 'is-selected' : ''}" id="mm-row-${i}" aria-pressed="${r.formKey === view.selected}" aria-label="${esc(text('select', formName(r)))}"><span class="mm-pair"><span id="mm-base-${i}" class="mm-model mm-normal"></span><span class="mm-row-stone">${stoneMark('regional:' + r.regionId, 32)}</span>${arrows()}<span id="mm-form-${i}" class="mm-model mm-mega"></span></span><span class="mm-row-copy"><strong>${esc(formName(r))}</strong><span>${esc(regionName(r.regionId))}</span></span><span class="mm-row-state">${esc(text(ownershipLabel(r)))}</span></button>`).join('');
+    return visible.map((r, i) => `${(i === 0 || visible[i - 1].regionId !== r.regionId) ? `<h3 class="mm-group"><span>${esc(regionName(r.regionId))}</span><small data-mm-group-balance="${esc(r.regionId || '')}">${groupBalance(r.regionId, ledger)}</small></h3>` : ''}<button type="button" class="mm-row ${r.formKey === view.selected ? 'is-selected' : ''}" id="mm-row-${i}" data-form-key="${esc(r.formKey)}" aria-pressed="${r.formKey === view.selected}" aria-label="${esc(text('select', formName(r)))}"><span class="mm-pair"><span id="mm-base-${i}" class="mm-model mm-normal"></span><span class="mm-row-stone">${stoneMark('regional:' + r.regionId, 32)}</span>${arrows()}<span id="mm-form-${i}" class="mm-model mm-mega"></span></span><span class="mm-row-copy"><strong>${esc(formName(r))}</strong><span>${esc(regionName(r.regionId))}</span></span><span class="mm-row-state">${esc(text(ownershipLabel(r)))}</span></button>`).join('');
   }
   function footerHtml(view, snap) {
     const { operation } = snap, gacha = typeof G.GachaUI?.open === 'function';
@@ -269,8 +274,8 @@ G.MegaMenuUI = (() => {
     root.dataset.pane = view.pane;
     root.innerHTML = `<div class="box pt-frame mm-frame" aria-busy="${view.busy}">
       <header class="mm-header"><div><h2 id="mm-title">${esc(text('title'))}</h2><p id="mm-count">${esc(next.count)}</p></div>${button('mm-close', text('close'))}</header>
-      <div class="mm-controls"><div class="mm-toolbar"><div class="mm-wallet">${next.wallet}</div>${button('mm-refresh', text('refresh'), view.busy)}</div>
-      <nav class="mm-nav" aria-label="${esc(text('title'))}">${button('mm-special', text('collection'))}${button('mm-regions', text('regions'))}<select id="mm-region" aria-label="${esc(text('regions'))}" ${view.mode === 'regions' ? '' : 'hidden'}><option value="">${esc(text('all'))}</option>${snap.regions.map(r => `<option value="${esc(r.id)}" ${r.id === view.region ? 'selected' : ''}>${esc(r.name)}</option>`).join('')}</select></nav></div>
+      <div class="mm-controls"><div class="mm-toolbar"><div class="mm-wallet">${next.wallet}</div></div>
+      <nav class="mm-nav" aria-label="${esc(text('title'))}"><select id="mm-region" aria-label="${esc(text('regions'))}"><option value="">${esc(text('all'))}</option>${snap.regions.map(r => `<option value="${esc(r.id)}" ${r.id === view.region ? 'selected' : ''}>${esc(r.name)}</option>`).join('')}</select>${button('mm-refresh', text('refresh'), view.busy)}</nav></div>
       <p id="mm-status" class="mm-status" role="status">${esc(next.status)}</p>
       <div class="mm-layout"><div id="mm-list" class="mm-list" tabindex="0">${listHtml(view, snap)}</div>
       <aside id="mm-detail" class="mm-detail" tabindex="0" aria-label="${esc(text('form'))}">${next.detail}</aside></div>
@@ -278,11 +283,11 @@ G.MegaMenuUI = (() => {
     view.shown = next;
     root.querySelector('#mm-close').onclick = close;
     root.querySelector('#mm-refresh').onclick = () => refresh(view);
-    root.querySelector('#mm-special').setAttribute('aria-pressed', String(view.mode === 'special'));
-    root.querySelector('#mm-regions').setAttribute('aria-pressed', String(view.mode === 'regions'));
-    root.querySelector('#mm-special').onclick = () => { view.mode = 'special'; view.pane = 'list'; view.listScroll = 0; repaint(view, 'mm-special'); };
-    root.querySelector('#mm-regions').onclick = () => { view.mode = 'regions'; view.pane = 'list'; view.listScroll = 0; repaint(view, 'mm-regions'); };
-    root.querySelector('#mm-region').onchange = event => { view.region = event.target.value; view.pane = 'list'; view.listScroll = 0; repaint(view, 'mm-region'); };
+    root.querySelector('#mm-region').onchange = event => {
+      view.region = event.target.value; view.pane = 'list'; view.listScroll = 0;
+      root.querySelector('#mm-list').scrollTop = 0;
+      repaint(view, 'mm-region');
+    };
     wireFooter(view, snap);
     snap.visible.forEach((row, i) => {
       model(root.querySelector('#mm-base-' + i), row.dex, false, false, view);
@@ -291,7 +296,7 @@ G.MegaMenuUI = (() => {
     });
     wireDetail(view, snap);
     root.querySelector('#mm-list').scrollTop = listScroll; root.querySelector('#mm-detail').scrollTop = detailScroll;
-    const target = prior && root.querySelector('#' + prior), fallback = root.querySelector(narrowView() ? (view.pane === 'detail' ? '#mm-back-list' : '#mm-special') : '#mm-refresh');
+    const target = prior && root.querySelector('#' + prior), fallback = root.querySelector(narrowView() ? (view.pane === 'detail' ? '#mm-back-list' : '#mm-region') : '#mm-refresh');
     focusControl(target && !target.disabled && (!narrowView() || target.getClientRects().length) ? target : fallback);
   }
   /* Owner item 2 + A3 D-1: choosing one of the seven forms is a tab switch, not a reload. The window, its list and every
@@ -336,12 +341,13 @@ G.MegaMenuUI = (() => {
      so a background read or operation can no longer rebuild the frame, the list and all fourteen sprites. */
   function drawn(view, snap) {
     return {
-      mode: view.mode, region: view.region, pane: view.pane, selected: view.selected,
+      region: view.region, pane: view.pane, selected: view.selected,
       keys: snap.visible.map(row => row.formKey),
       labels: snap.visible.map(row => text(ownershipLabel(row))),
       names: snap.visible.map(row => text('select', formName(row))),
       closed: snap.visible.map(row => closedForm(row)),
       count: text('count', snap.count ?? '—', snap.rows?.length ?? '—'), busy: view.busy === true, narrow: narrowView(),
+      groupBalances: snap.regions.map(r => groupBalance(r.id, snap.state)),
       wallet: walletHtml(snap), status: text(snap.status), detail: detailHtml(view, snap), footer: footerHtml(view, snap)
     };
   }
@@ -351,9 +357,9 @@ G.MegaMenuUI = (() => {
      window draws moved, so nothing is written at all. */
   function moved(shown, next) {
     if (!shown) return 'all';
-    if (shown.mode !== next.mode || shown.region !== next.region || shown.narrow !== next.narrow ||
+    if (shown.region !== next.region || shown.narrow !== next.narrow ||
       !sameList(shown.keys, next.keys)) return 'all';
-    for (const key of ['labels', 'names', 'closed']) if (!sameList(shown[key], next[key])) return 'values';
+    for (const key of ['labels', 'names', 'closed', 'groupBalances']) if (!sameList(shown[key], next[key])) return 'values';
     return shown.selected !== next.selected || shown.pane !== next.pane || shown.busy !== next.busy ||
       shown.count !== next.count || shown.wallet !== next.wallet || shown.status !== next.status ||
       shown.detail !== next.detail || shown.footer !== next.footer ? 'values' : null;
@@ -369,6 +375,9 @@ G.MegaMenuUI = (() => {
     if (count && (!shown || shown.count !== next.count)) count.textContent = next.count;
     const wallet = root.querySelector('.mm-wallet');
     if (wallet && (!shown || shown.wallet !== next.wallet)) wallet.innerHTML = next.wallet;
+    if (!shown || !sameList(shown.groupBalances, next.groupBalances)) for (const group of root.querySelectorAll('[data-mm-group-balance]')) {
+      group.innerHTML = groupBalance(group.dataset.mmGroupBalance, snap.state);
+    }
     const status = root.querySelector('#mm-status');
     if (status && (!shown || shown.status !== next.status)) status.textContent = next.status;
     const footer = root.querySelector('#mm-footer');
@@ -432,7 +441,7 @@ G.MegaMenuUI = (() => {
     // A frame built while the window was busy has its refresh button disabled, so focusing it was a no-op; once the
     // read is in, the dialog must hold the keyboard rather than the tile that opened it.
     if (!view.root.contains(document.activeElement)) {
-      const target = view.root.querySelector(narrowView() ? (view.pane === 'detail' ? '#mm-back-list' : '#mm-special') : '#mm-refresh');
+      const target = view.root.querySelector(narrowView() ? (view.pane === 'detail' ? '#mm-back-list' : '#mm-region') : '#mm-refresh');
       if (target && !target.disabled) focusControl(target);
     }
   }
@@ -463,7 +472,7 @@ G.MegaMenuUI = (() => {
     const root = document.createElement('section'); root.id = 'scr-mega-menu'; root.className = 'scr dim mm-screen';
     root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-labelledby', 'mm-title');
     const back = opts.returnFocus && opts.returnFocus.isConnected ? opts.returnFocus : document.activeElement;
-    const view = current = { root, identity: identity(), token: ++sequence, returnFocus: back, mode: 'regions', region: '', pane: 'list', listScroll: 0, rowFocus: null, selected: opts.formKey || null, stoneType: null, models: [], busy: false, error: null, confirmed: null, from: opts.from || null };
+    const view = current = { root, identity: identity(), token: ++sequence, returnFocus: back, region: '', pane: 'list', listScroll: 0, rowFocus: null, selected: opts.formKey || null, stoneType: null, models: [], busy: false, error: null, confirmed: null, from: opts.from || null };
     document.body.appendChild(root);
     document.documentElement?.classList?.add('mm-reading');
     view.keys = event => keys(view, event);

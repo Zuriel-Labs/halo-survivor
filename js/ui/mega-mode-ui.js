@@ -223,7 +223,7 @@ G.MegaModeUI = (() => {
     // keeps the stone it already had, so no new art is requested or decoded (VFX Mega-mode art package, README).
     const art = entry.querySelector('.mi-ico img');
     if (art) {
-      const wanted = G.MegaMode.enabled() ? 'assets/mega-mode/mega-mode-tile-24.png' : 'assets/mega/stones/universal-32.png';
+      const wanted = G.MegaMode.enabled() ? 'assets/mega-mode/mega-mode-tile-24.png' : 'assets/mega/modules/universal-32.png';
       const current = typeof art.getAttribute === 'function' ? art.getAttribute('src') : art.src;
       if (current !== wanted) art.src = wanted;
     }

@@ -1,0 +1,196 @@
+{
+  "source_sha256": "c0163cb9b2ebcd7409eba9b6df5e450416f08d14c0e081a1ff541192012b222a",
+  "source": "Owner-approved nine-module MJOLNIR Circuit concept; original generated raster board, private reference retained separately.",
+  "method": "Exact source-cell crop, edge-connected dark teal backdrop removal, nearest-neighbor reduction to 48px transparent master and 24/32px exports.",
+  "assets": [
+    {
+      "type": "universal",
+      "mission": "universal",
+      "size": 24,
+      "file": "universal-24.png",
+      "sha256": "371984889e73675ce03391f9be93265fd567ae7e4a29871708a955e5f83512cf"
+    },
+    {
+      "type": "universal",
+      "mission": "universal",
+      "size": 32,
+      "file": "universal-32.png",
+      "sha256": "9cf266c07619a2fd02841abc5b2eaa03ce445884a4f72f91162edae1a9fdd27b"
+    },
+    {
+      "type": "universal",
+      "mission": "universal",
+      "size": 48,
+      "file": "universal-48.png",
+      "sha256": "bea309a78cdd6994861d873ab2c3d4aca7d8a2879218577fe28aea5efffd428b"
+    },
+    {
+      "type": "regional:kanto",
+      "mission": "forerunner-outpost",
+      "size": 24,
+      "file": "forerunner-outpost-24.png",
+      "sha256": "d71e7c27f8303bed9241ccf92bd60337047f6969b99d952ffefe8fd6f4ca6cde"
+    },
+    {
+      "type": "regional:kanto",
+      "mission": "forerunner-outpost",
+      "size": 32,
+      "file": "forerunner-outpost-32.png",
+      "sha256": "d0b249ab9311f3af9d0ec8af6d1070576d2c79993c96d46542168c09dc2de4d3"
+    },
+    {
+      "type": "regional:kanto",
+      "mission": "forerunner-outpost",
+      "size": 48,
+      "file": "forerunner-outpost-48.png",
+      "sha256": "2b1e8b137db34d1b854aa6e49b46caa204901e236daaf5e96c17f828a796d60d"
+    },
+    {
+      "type": "regional:johto",
+      "mission": "installation-04",
+      "size": 24,
+      "file": "installation-04-24.png",
+      "sha256": "3c8e8faefebe07436b399f35ce107bb142e1249ac3243ba81a3280f7d98dd170"
+    },
+    {
+      "type": "regional:johto",
+      "mission": "installation-04",
+      "size": 32,
+      "file": "installation-04-32.png",
+      "sha256": "6d0db6d312de0cf32dfc515598d9f45706da993432ced3fdedd59976f81ac1c7"
+    },
+    {
+      "type": "regional:johto",
+      "mission": "installation-04",
+      "size": 48,
+      "file": "installation-04-48.png",
+      "sha256": "a9e49ab0d4c95c6266d6cfa90623ca807a00156135f2b340d49b2de410693538"
+    },
+    {
+      "type": "regional:hoenn",
+      "mission": "reach",
+      "size": 24,
+      "file": "reach-24.png",
+      "sha256": "4ae27fe1641cdbba8793c6e9b2234ab8d475e46708ee9e12f414af3d3bffb0b5"
+    },
+    {
+      "type": "regional:hoenn",
+      "mission": "reach",
+      "size": 32,
+      "file": "reach-32.png",
+      "sha256": "d6c330d51b1fd0dd6106ae29257bedf328e0484c3dc42476e2d8d4713963b2ba"
+    },
+    {
+      "type": "regional:hoenn",
+      "mission": "reach",
+      "size": 48,
+      "file": "reach-48.png",
+      "sha256": "d721279400dda20d9c0892a67f3e5c16042c469bfa5c725ec66413f191f7760e"
+    },
+    {
+      "type": "regional:sinnoh",
+      "mission": "silent-cartographer",
+      "size": 24,
+      "file": "silent-cartographer-24.png",
+      "sha256": "c8e89eea8a08abe9328e8fed6b34200d7ed24e8c4ebe6f3566cf16d3cf6b32ab"
+    },
+    {
+      "type": "regional:sinnoh",
+      "mission": "silent-cartographer",
+      "size": 32,
+      "file": "silent-cartographer-32.png",
+      "sha256": "ba09245fd41bdff2be428a2f35513326ead12e491d66c482d9dbc0c307acb883"
+    },
+    {
+      "type": "regional:sinnoh",
+      "mission": "silent-cartographer",
+      "size": 48,
+      "file": "silent-cartographer-48.png",
+      "sha256": "a7bdbeae7de552940545b56db702a082eaaa1ebc8125c82b344d778eebaccc8f"
+    },
+    {
+      "type": "regional:unova",
+      "mission": "new-mombasa",
+      "size": 24,
+      "file": "new-mombasa-24.png",
+      "sha256": "6f7b700df00a00a4e0c0d5e5bd3252922b3b95a479e2f60c693ddbe7bfdabd9e"
+    },
+    {
+      "type": "regional:unova",
+      "mission": "new-mombasa",
+      "size": 32,
+      "file": "new-mombasa-32.png",
+      "sha256": "92b19994d0e1fc835171edc18b06591907d2c54beb33f39c338f2729467d5fcf"
+    },
+    {
+      "type": "regional:unova",
+      "mission": "new-mombasa",
+      "size": 48,
+      "file": "new-mombasa-48.png",
+      "sha256": "9ecf3d85634669b4cb1013906b4ac957adc3e02131392f69a839ee36a40de35b"
+    },
+    {
+      "type": "regional:kalos",
+      "mission": "high-charity",
+      "size": 24,
+      "file": "high-charity-24.png",
+      "sha256": "ec706096817a0bebe00eef78c640e41e40be7fe7e5e0a2469cdb6ef753a38905"
+    },
+    {
+      "type": "regional:kalos",
+      "mission": "high-charity",
+      "size": 32,
+      "file": "high-charity-32.png",
+      "sha256": "0aac01d1513c6301ced5d63461f9edce0cd08c8699a7229edba2ac31a36f73d2"
+    },
+    {
+      "type": "regional:kalos",
+      "mission": "high-charity",
+      "size": 48,
+      "file": "high-charity-48.png",
+      "sha256": "5cb31796afa113b430c80dbef554410de80eabcd17f65d915afb210fcb8fa734"
+    },
+    {
+      "type": "regional:alola",
+      "mission": "delta-halo",
+      "size": 24,
+      "file": "delta-halo-24.png",
+      "sha256": "613dd8dc31d60f2f94162ac3ea33d899ea4022984bd3fc3cd3822e51ecd79aa1"
+    },
+    {
+      "type": "regional:alola",
+      "mission": "delta-halo",
+      "size": 32,
+      "file": "delta-halo-32.png",
+      "sha256": "41cd85a3cfc7c36a62b589709e211579e86202f9466026a8d6e72b84a1de0c31"
+    },
+    {
+      "type": "regional:alola",
+      "mission": "delta-halo",
+      "size": 48,
+      "file": "delta-halo-48.png",
+      "sha256": "1f34b75d213bba59adb5d4b8901dd068556dcf9bb7e6357143c6b96d7d7976f7"
+    },
+    {
+      "type": "regional:paldea",
+      "mission": "requiem",
+      "size": 24,
+      "file": "requiem-24.png",
+      "sha256": "fb2afea2daa6da689cc3607da444c6acb809e3443a531ca45190e4b93b6fda6c"
+    },
+    {
+      "type": "regional:paldea",
+      "mission": "requiem",
+      "size": 32,
+      "file": "requiem-32.png",
+      "sha256": "f0c7b8966d6d1d8890a2a9844471bae336495e740893daeb8b52a4f1bbe49063"
+    },
+    {
+      "type": "regional:paldea",
+      "mission": "requiem",
+      "size": 48,
+      "file": "requiem-48.png",
+      "sha256": "222b1b87378563c8975bd50a626c1234b75fbd9bb637fafd1c1db40d0bb67ea7"
+    }
+  ]
+}
