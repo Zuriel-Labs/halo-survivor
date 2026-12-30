@@ -3,7 +3,8 @@
 import { createHash } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 import { MAX_SAVE_BYTES } from './halo-google.mjs';
-import A from '../js/data/armory-economy.js';
+import '../js/data/armory-economy.js';
+const A=globalThis[Symbol.for('halo.armory.economy.v1')];
 // Preserve the account-wide field when a same-profile pre-0.3.18 client
 // writes a freshly revisioned save. Reset/new profile identity is not merged.
 const hasProfile=s=>!!s&&['lab','labV','pupg','speciesUpg','armorUpg','armoryMigration'].some(k=>Object.hasOwn(s,k));

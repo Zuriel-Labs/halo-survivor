@@ -63,4 +63,5 @@
   const api=Object.freeze({ids,statIds,by,level,cost,spent,ranks,accountLevels,legacyLab,refundFor,validReceipt,receiptKey,sameReceipt,migrate,exclusive,hasLab,nondecreasing});
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   if(typeof G!=='undefined')G.ArmoryEconomy=api;
+  else globalThis[Symbol.for('halo.armory.economy.v1')]=api;
 })();
