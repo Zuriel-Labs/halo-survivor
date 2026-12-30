@@ -281,7 +281,7 @@ export function createHaloCoop(cfg,store,{enabled=false,build=HALO_COOP_BUILD}={
       if(action==='leave'){const value=await dir('leave',{room,uid:me.uid});await refresh(room);return reply(200,value);}
       if(action==='lobby'){
         checkVersion(b);if(b.public===true)bad('private-only',403);
-        const value=await dir('lobby',memberBody(b,me,room));await refresh(room);return reply(200,value);
+        const value=await dir('lobby',{...memberBody(b,me,room),haloRequireOnline:true});await refresh(room);return reply(200,value);
       }
       // The original ordinary run lock uses the /mega route for prepare/commit.
       // No Mega authorizations, reward claims, rank writes or PvP are admitted.

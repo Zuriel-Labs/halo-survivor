@@ -97,6 +97,8 @@ test('authenticated private rooms, original run fences, same-origin relay, sessi
   const create=await call(a,'rooms',{...v,dex:4,mode:'normal',uid:outsider.uid});
   assert.equal(create.status,201,JSON.stringify(create));const room=create.body.room;
   assert.equal(create.body.host,a.uid);assert.match(create.body.code,/^[A-F0-9]{12}$/);assert.equal(create.body.public,false);
+  assert.deepEqual(await call(a,'room/'+room+'/lobby',{...v,revision:create.body.revision,ready:true}),{status:409,body:{error:'peers-connecting'}});
+  assert.equal((await call(a,'room/'+room)).body.m[0].ready,false);
   assert.equal((await call(outsider,'room/'+room)).status,403);
   assert.equal((await call(outsider,'join',{...v,code:'AAAAAAAAAAAA'})).status,403);
   const duplicateHost=await call(a2,'join',{...v,code:create.body.code,dex:4});
@@ -106,6 +108,7 @@ test('authenticated private rooms, original run fences, same-origin relay, sessi
   // Lost-response retry before a socket joins, including another legitimate session.
   const retry=await call(b2,'join',{...v,code:create.body.code,dex:7});
   assert.equal(retry.status,200);assert.equal(retry.body.m.length,2);
+  assert.deepEqual(await call(b2,'room/'+room+'/lobby',{...v,revision:retry.body.revision,ready:true,haloRequireOnline:false}),{status:409,body:{error:'peers-connecting'}});
   assert.equal((await call(c,'join',{...v,code:create.body.code,dex:25})).status,200);
   assert.equal((await call(a,'rooms',{...v})).status,409);
   let pa=await connect(a,room),pb=await connect(b,room);const pc=await connect(c,room);
@@ -129,6 +132,7 @@ test('authenticated private rooms, original run fences, same-origin relay, sessi
   const oldGuest=pb,guestClosed=new Promise(ok=>oldGuest.ws.once('close',ok));oldGuest.ws.close();await guestClosed;
   let offline=false;for(let i=0;i<30;i++){const view=await call(b2,'room/'+room);if(view.body.m.some(x=>x.uid===b.uid&&!x.on)){offline=true;break;}await new Promise(r=>setTimeout(r,20));}
   assert.ok(offline,'guest must become offline after transport close');
+  const disconnected=await call(b2,'room/'+room);assert.deepEqual(await call(b2,'room/'+room+'/lobby',{...v,revision:disconnected.body.revision,ready:true}),{status:409,body:{error:'peers-connecting'}});
   const guestRejoin=await call(b2,'join',{...v,code:create.body.code,dex:7});
   assert.equal(guestRejoin.status,200);assert.equal(guestRejoin.body.m.length,3);
   pb=await connect(b2,room);await pb.wait(m=>m.t==='hello');

@@ -62,6 +62,7 @@ G.CoopUIDiag = (() => {
     lines.push('utc=' + utc(now));
     lines.push('role=' + choice(d.mode,new Set(['host','guest','none'])));
     lines.push('players=' + num(d.players));
+    if (d.roomPhase) lines.push('lobby=' + [choice(d.roomPhase,new Set(['inactive','lobby','prepared','playing','ended'])),num(d.lobbyPlayers),num(d.lobbyConnected),num(d.lobbyReady),choice(d.relay,new Set(['idle','connecting','connected','unavailable'])),typeof d.lobbyTruth==='boolean'?String(d.lobbyTruth):''].join('/'));
 
     const counters = ['protocolErrors', 'resyncs', 'cutAheadOfFacts', 'staleGenDrops', 'uncalibratedApplies',
       'recoveryLatencyMS', 'stateSilenceMS', 'appliedStateAgeMS'];
@@ -89,7 +90,10 @@ G.CoopUIDiag = (() => {
     const coop = (typeof G !== 'undefined' && G.Coop) || {};
     const diag = typeof coop.diag === 'function' ? coop.diag() : {};
     const mode = coop.active || G.Net?.open_ ? (coop.isHost||G.Net?.isHost ? 'host' : 'guest') : 'none';
-    const players = typeof coop.players === 'function' ? coop.players().filter(Boolean).length : 0;
+    const l = G.CoopUIEntry?.session?.lobby?.();
+    const roster = Array.isArray(l?.players) ? l.players : [];
+    const playing = coop.active === true;
+    const players = playing && typeof coop.players === 'function' ? coop.players().filter(Boolean).length : roster.length;
     const net = [];
     if (typeof G !== 'undefined' && G.Net && typeof G.Net.peers === 'function') {
       for (const u of G.Net.peers()) {
@@ -107,7 +111,7 @@ G.CoopUIDiag = (() => {
     let guestStart = null;
     try { guestStart = typeof G.Coop?.guestStartDiagnostics === 'function' ? G.Coop.guestStartDiagnostics() : null; }
     catch (e) { guestStart = null; }
-    const sanitized = Object.assign({}, diag, { mode, players, release:G.PUBLIC_VERSION, signedIn:G.HaloAccount?.signedIn===true, gate:gate?(gate.enabled&&gate.allowed?'allowed':'hidden'):'idle', gateBuild:gate?.build, lastAppliedState: last, start, guestStart, http:Object.fromEntries(events), actions:Object.fromEntries(commands) });
+    const sanitized = Object.assign({}, diag, { mode, players, release:G.PUBLIC_VERSION, signedIn:G.HaloAccount?.signedIn===true, gate:gate?(gate.enabled&&gate.allowed?'allowed':'hidden'):'idle', gateBuild:gate?.build, roomPhase:l?.phase, lobbyPlayers:roster.length, lobbyConnected:roster.filter(p=>p.connected===true).length, lobbyReady:roster.filter(p=>p.ready===true).length, relay:l?.relay, lobbyTruth:l?.lobbyTruth, lastAppliedState: last, start, guestStart, http:Object.fromEntries(events), actions:Object.fromEntries(commands) });
     return coopDiagText(sanitized, net, build, Date.now());
   }
 
