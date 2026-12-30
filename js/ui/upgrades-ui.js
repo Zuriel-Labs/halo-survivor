@@ -33,10 +33,12 @@ G.UpgradesUI = (() => {
   const el = id => document.getElementById(id);
 
   // Layout for this screen only; the shared stylesheet can take it over (see the 1.15 coder 1 report).
-  const CSS = `#scr-species .spu-box{max-width:min(1100px,96vw)}
+  const CSS = `#scr-species .spu-box{max-width:min(1100px,96vw);max-height:100%;display:flex;flex-direction:column;overflow:hidden}
+#scr-species .spu-box>.row,#scr-species #spu-tabs{flex:none;flex-wrap:wrap}
+#scr-species :is(.spu-main,#spu-items){min-height:0;overflow:auto;overscroll-behavior:contain}
 #scr-species .spu-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 10px}
 #scr-species .spu-top .field{min-width:0;flex:1 1 180px}
-#scr-species .spu-main{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:12px;align-items:start}
+#scr-species .spu-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,280px);gap:12px;align-items:start}
 #scr-species .spu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
 #scr-species .spu-card{display:flex;flex-direction:column;gap:4px;padding:8px}
 #scr-species .spu-card .hd{display:flex;align-items:center;gap:6px}
@@ -47,7 +49,8 @@ G.UpgradesUI = (() => {
 #scr-species .spu-side .who{display:flex;align-items:center;gap:10px}
 #scr-species .spu-side ul{margin:0;padding-left:18px}
 #scr-species .start2-picker{display:flex;flex-direction:column;gap:4px}
-@media (min-height:521px){#scr-species{padding-top:66px}}
+@media (min-height:521px){#scr-species{padding-top:max(66px,calc((var(--topbar-bottom,44px) + 10px)/var(--ui-scale,1)))}}
+.ui-v2 #scr-species{padding-top:var(--v2-under-bar,max(14px,calc((var(--topbar-bottom,44px) + 10px)/var(--v2-zoom,1))))}
 @media (max-width:720px){#scr-species .spu-main{grid-template-columns:1fr}#scr-species .spu-side{order:-1}}`;
 
   function build() {

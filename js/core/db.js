@@ -114,6 +114,12 @@ G.DB = (() => {
     if(!current||!next||current.created!==next.created||!current.armoryMigration)return true;
     return A.sameReceipt(current,next)&&!A.hasLab(next)&&A.nondecreasing(current,next);
   }
+  function comparedMigrationCompatible(current,next) {
+    if(!current||!next||current.created!==next.created||!current.armoryMigration)return true;
+    const A=G.ArmoryEconomy;
+    return A.sameReceipt(current,next)&&!A.hasLab(next)&&
+      (current.armoryMigration.refund===0||samePaidEconomy(current,next));
+  }
   // A small per-profile journal is written first. If the canonical save write fails,
   // the planned entry is not authoritative; a later load reconciles against the
   // captured old bytes. Rollback clients cannot silently erase the migration.
@@ -269,11 +275,11 @@ G.DB = (() => {
       const guard = internalGuard(saveKey());
       let candidate;
       try {
-        if(!migrationCompatible(save,b.save))return false;
+        if(!comparedMigrationCompatible(save,b.save)||!backupTabChoice(save))return false;
         candidate = migrate(JSON.parse(JSON.stringify(b.save)), b.save.name || user);
         candidate.updated = Math.max(Date.now(), (save.updated || 0) + 1, ((read(saveKey()) || {}).updated || 0) + 1);
       } catch (e) { return false; }
-      if (!guardValid(guard) || !write(saveKey(), candidate)) return false;
+      if (!guardValid(guard) || !write(saveKey(), candidate, true)) return false;
       for (const x of Object.keys(save)) if (!(x in candidate)) delete save[x];
       Object.assign(save, candidate); user = save.name; wrote = save.updated;
       foreign = false; loadedState();
@@ -477,7 +483,7 @@ G.DB = (() => {
     const guard = internalGuard(r.key);
     let candidate;
     try {
-      if(!migrationCompatible(save,picked))return {ok:false,reason:"changed"};
+      if(!comparedMigrationCompatible(save,picked))return {ok:false,reason:"changed"};
       candidate = migrate(clone(picked), picked.name || user);
       if (!sameProgress(candidate, picked)) {
         // Migrations are permitted only for older held data; the exact original is backed up.
@@ -486,7 +492,7 @@ G.DB = (() => {
       candidate.updated = Math.max(Date.now(), (save.updated || 0) + 1, ((read(r.key) || {}).updated || 0) + 1);
     } catch (e) { return { ok: false, reason: 'storage' }; }
     if (!guardValid(guard) || !tabChoiceMatches(r)) return { ok: false, reason: 'changed' };
-    if (!write(r.key, candidate)) return { ok: false, reason: 'storage' };
+    if (!write(r.key, candidate, true)) return { ok: false, reason: 'storage' };
     // The selected copy is now durable; if metadata writes fail we preserve the recovery
     // copies and report an error instead of silently retrying the entire write.
     for (const x of Object.keys(save)) if (!(x in candidate)) delete save[x];

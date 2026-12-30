@@ -122,17 +122,17 @@ test('explicit compared conflict CAS is exact and keeps ordinary paid armor prot
   const high={v:3,created:10,updated:20,armorUpg:{atk:5},speciesUpg:{4:{atk:5}},tickets:{t1:5,t10:1},stats:{runs:4}},low={...high,updated:21,armorUpg:{atk:1},speciesUpg:{4:{atk:1}},tickets:{t1:2,t10:3},stats:{runs:2}};
   assert.equal((await put(a,0,high)).status,200);assert.equal((await put(b,0,{...high,created:99})).status,200);
   const original=store.read(a.account),other=store.read(b.account);
-  // Existing exact approval never authorizes restoring lower paid ranks.
+  // Zero-refund profiles retain the existing explicitly compared replacement; ordinary writes preserve paid ranks.
   const lower={...original.save,updated:21,armorUpg:{atk:1},speciesUpg:{4:{atk:1}},tickets:low.tickets,stats:low.stats};
-  assert.equal((await put(a,1,lower)).status,409);
+  assert.equal((await put(a,1,lower)).status,200);assert.equal(store.read(a.account).save.armorUpg.atk,5);
   const existing=store.read(a.account);
-  assert.equal((await put(a,1,lower,{mode:'replace-compared',previous:'0'.repeat(64)})).status,409);
+  assert.equal((await put(a,2,lower,{mode:'replace-compared',previous:'0'.repeat(64)})).status,409);
   const exact={mode:'replace-compared',previous:digest(existing.save)};
-  const selectedCopy={...existing.save,updated:22,tickets:low.tickets,stats:low.stats};
-  assert.equal((await put(a,0,selectedCopy,exact)).status,409);assert.equal((await put(b,1,selectedCopy,exact,a.scope)).status,409);assert.equal((await put(a,1,selectedCopy,exact,a.scope,'https://other.invalid')).status,403);assert.equal((await put(a,1,selectedCopy,{mode:'wrong',previous:exact.previous})).status,400);
-  assert.deepEqual(store.read(a.account),existing);assert.equal((await put(a,1,lower,exact)).status,409);assert.equal((await put(a,1,selectedCopy,exact)).status,200);
-  const selected=await(await api(new Request(origin+'/api/save',{headers:{Cookie:a.cookie}}))).json();assert.deepEqual(selected.save,selectedCopy);assert.equal(selected.rev,2);assert.deepEqual(store.read(b.account),other);
-  assert.equal((await put(a,2,{...selectedCopy,updated:23,armorUpg:{atk:0}})).status,200);assert.equal(store.read(a.account).save.armorUpg.atk,5);
+  const selectedCopy={...lower,updated:22};
+  assert.equal((await put(a,0,selectedCopy,exact)).status,409);assert.equal((await put(b,1,selectedCopy,exact,a.scope)).status,409);assert.equal((await put(a,2,selectedCopy,exact,a.scope,'https://other.invalid')).status,403);assert.equal((await put(a,2,selectedCopy,{mode:'wrong',previous:exact.previous})).status,400);
+  assert.deepEqual(store.read(a.account),existing);assert.equal((await put(a,2,selectedCopy,exact)).status,200);
+  const selected=await(await api(new Request(origin+'/api/save',{headers:{Cookie:a.cookie}}))).json();assert.deepEqual(selected.save,selectedCopy);assert.equal(selected.rev,3);assert.deepEqual(store.read(b.account),other);
+  assert.equal((await put(a,3,{...selectedCopy,updated:23,armorUpg:{atk:0}})).status,200);assert.equal(store.read(a.account).save.armorUpg.atk,1);
 
  }finally{store.close()}
 });

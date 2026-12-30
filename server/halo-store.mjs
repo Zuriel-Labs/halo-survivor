@@ -100,9 +100,10 @@ export function openStore(path) {
           return (expected===0?insert.run(account,serialized,now):update.run(serialized,now,account,expected)).changes===1;
         }
         if(previous?.created===save.created&&previous.armoryMigration){
-          if(!A.sameReceipt(previous,next)||A.hasLab(next)||!A.nondecreasing(previous,next))return false;
+          if(!A.sameReceipt(previous,next)||A.hasLab(next))return false;
+          if(previous.armoryMigration.refund>0&&!A.nondecreasing(previous,next))return false;
           if(comparedDigest!==null&&previous.armoryMigration.refund>0&&(next.coins!==previous.coins||A.ids.some(id=>A.level(A.accountLevels(next),id)!==A.level(A.accountLevels(previous),id))))return false;
-          next=preserveArmor(next,previous);
+          if(comparedDigest===null)next=preserveArmor(next,previous);
         }else{
           if(receipt.get(account,next.created))return false;
           if(!next.armoryMigration)next=A.migrate(next);
