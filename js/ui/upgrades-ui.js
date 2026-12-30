@@ -49,10 +49,17 @@ G.UpgradesUI = (() => {
 #scr-species .spu-side .who{display:flex;align-items:center;gap:10px}
 #scr-species .spu-side ul{margin:0;padding-left:18px}
 #scr-species .start2-picker{display:flex;flex-direction:column;gap:4px}
-@media (min-height:521px){#scr-species{padding-top:max(66px,calc((var(--topbar-bottom,44px) + 10px)/var(--ui-scale,1)))}}
-.ui-v2 #scr-species{padding-top:var(--v2-under-bar,max(14px,calc((var(--topbar-bottom,44px) + 10px)/var(--v2-zoom,1))))}
+@media (min-height:521px){#scr-species{padding-top:max(66px,var(--spu-top-offset,66px))}}
+.ui-v2 #scr-species{padding-top:var(--spu-top-offset,66px)}
 @media (max-width:720px){#scr-species .spu-main{grid-template-columns:1fr}#scr-species .spu-side{order:-1}}`;
 
+  function reserveChrome() {
+    const sec=el(ID),bar=el('topbar');if(!sec||!bar)return;
+    // Existing scale expressions may contain unsupported viewport arithmetic
+    // in a browser; measure the rendered chrome and actual computed zoom.
+    const zoom=parseFloat(getComputedStyle(sec).zoom)||1;
+    sec.style.setProperty('--spu-top-offset',Math.ceil((bar.getBoundingClientRect().bottom+8)/zoom)+'px');
+  }
   function build() {
     if (built) return;
     built = true;
@@ -64,6 +71,8 @@ G.UpgradesUI = (() => {
       <div class="tabs" id="spu-tabs"><button class="gen-tab on" data-tab="upgrades">${esc(G.L('upg.title'))}</button><button class="gen-tab" data-tab="items">${esc(G.L('lab.tabItems'))}</button></div>
       <div class="spu-main"><div class="spu-grid" id="spu-grid"></div><div class="panel spu-side" id="spu-side"></div></div><div id="spu-items" class="hidden"></div></div>`;
     document.body.appendChild(sec);
+    if(typeof ResizeObserver!=='undefined'&&el('topbar'))new ResizeObserver(reserveChrome).observe(el('topbar'));
+    addEventListener('resize',reserveChrome);
     sec.querySelectorAll('#spu-tabs button').forEach(b=>b.onclick=()=>{if(purchase)return;tab=b.dataset.tab;render();});
 
     el('spu-auto').onclick = () => {
@@ -97,7 +106,7 @@ G.UpgradesUI = (() => {
     el('spu-back').onclick = () => back(id);
     // Same layering as the Lab: the menu stays underneath.
     for (const sc of document.querySelectorAll('section.scr')) if (sc.id !== 'scr-menu') sc.classList.add('hidden');
-    el(ID).classList.remove('hidden');
+    el(ID).classList.remove('hidden');reserveChrome();
     screenActive = true;
     render();
     el('spu-back').focus({ preventScroll: true });
