@@ -1,14 +1,14 @@
-import {assetURL} from './asset-url.js?v=23c70760da42';
+import {assetURL} from './asset-url.js?v=d6a03b269ba5';
 const $=id=>document.getElementById(id);
-import {adaptCatalog,pickReference} from './catalog-resolver.js?v=a9001200cefb';
-import {verifiedGzipJSON} from './verified-gzip.js?v=1';
+import {adaptCatalog,pickReference} from './catalog-resolver.js?v=e177bbb654cf';
+import {verifiedGzipJSON} from './verified-gzip.js?v=e48a1552ac5a';
 let catalog,index;
 try{
  [catalog,index]=await Promise.all([
- fetch('reference-catalog.json?v=5dc7822d6543').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}),
- verifiedGzipJSON('https://zuriel-labs.github.io/halo-survivor-guide-media/manifests/0.3.47/guide-0347.json.gz?v=c2ac70efa5db','c2ac70efa5db2494ab317b3f17410e5e1c9e06f98fe182a18eb0fc8fc9bad4fb',43967683)
+ fetch('reference-catalog.json?v=079b197f7f41').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}),
+ verifiedGzipJSON('https://zuriel-labs.github.io/halo-survivor-guide-media/manifests/0.3.49/guide-0349.json.gz?v=4e97904f2315','4e97904f23159838fb70a51be96d980b59931bac830bd7dff089970527053c46',50343750)
  ]);
- if(index.guideVersion!=='0.3.47'||!index.currentSets.includes('canary-0333')||!index.currentSets.includes('prod-0333'))throw Error('Unexpected Current Release');
+ if(index.guideVersion!=='0.3.49'||!index.currentSets.includes('canary-0334')||!index.currentSets.includes('prod-0334'))throw Error('Unexpected Current Release');
 }catch(e){document.getElementById('guideBadge').textContent='Guide Unverified';const main=document.querySelector('main');main.replaceChildren();const warning=document.createElement('p');warning.role='alert';warning.textContent='Could Not Verify Current Guide. Retry this page; no earlier release is displayed as current.';main.append(warning);document.querySelectorAll('#build,#legacy,#weapon-atlas-link').forEach(n=>{n.hidden=true;n.disabled=true});throw e}
 
 const data=adaptCatalog(catalog,index);
@@ -25,7 +25,7 @@ function semver(s){return (s.label.match(/\d+\.\d+\.\d+/)?.[0]||'0.0.0').split('
 const legacySets=data.sets.filter(s=>!currentIds.has(s.id)).sort((a,b)=>{const x=semver(a),y=semver(b);for(let i=0;i<3;i++)if(x[i]!==y[i])return y[i]-x[i];const prod=s=>/production/i.test(s.label)&&!/canary/i.test(s.label)?0:1;return prod(a)-prod(b)});
 for(const s of data.sets.filter(s=>currentIds.has(s.id)))addOption(buildSelect,s.id,s.label)
 for(const s of legacySets)addOption(legacySelect,s.id,s.label)
-function syncSelectors(){buildSelect.value=currentIds.has(build.id)?build.id:'';legacySelect.value=currentIds.has(build.id)?'':build.id;const atlasLink=document.getElementById('weapon-atlas-link');if(atlasLink)atlasLink.href='weapon-atlas.html?env='+(['canary-0329','canary-0333','prod-0333'].includes(build.id)?'canary-0329':build.id==='canary-0328'?'canary-0328':build.id==='canary-0327'?'canary-0327':build.environment==='Canary'?'canary-0326':'prod-0326')}
+function syncSelectors(){buildSelect.value=currentIds.has(build.id)?build.id:'';legacySelect.value=currentIds.has(build.id)?'':build.id;const atlasLink=document.getElementById('weapon-atlas-link');if(atlasLink)atlasLink.href='weapon-atlas.html?env='+(['canary-0329','canary-0333','canary-0334','prod-0333','prod-0334'].includes(build.id)?'canary-0329':build.id==='canary-0328'?'canary-0328':build.id==='canary-0327'?'canary-0327':build.environment==='Canary'?'canary-0326':'prod-0326')}
 syncSelectors();
 function node(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
 function button(label,action,cls=''){const b=node('button',cls,label);b.type='button';b.onclick=action;return b}
@@ -38,7 +38,7 @@ function captureOptions(id){if(currentIds.has(build.id)){if(viewMode==="Full")re
 function acceptedGroup(g){return !currentIds.has(build.id)||(viewMode==="Full"?(!/mobile/i.test(g.screen.variant)||screenFilter===g.id||build.fullStandaloneScreens?.includes(g.id)||build.fullSupplementScreens?.includes(g.id)):Boolean(profilesFor(viewMode)?.[g.id]))}
 function allCurrentViews(id){return [...(build.fullViews?.[id]||[]),...(build.captureViews?.[id]||[]),...Object.values(build.profileViews||{}).flatMap(p=>p[id]?.pages||[p[id]].filter(Boolean)),...Object.values(build.profileOrientationViews||{}).flatMap(m=>Object.values(m).flatMap(p=>p[id]?.pages||[p[id]].filter(Boolean)))]}
 function fullCounterpart(id){return Object.entries(build.profilePairs||{}).find(([,touch])=>touch===id)?.[0]||id}
-function viewName(g){if(!currentIds.has(build.id)||viewMode==="Full")return g.name;return g.screen.name+" · "+(activeAsset(g.id)?.captureLabel||viewMode)}
+function viewName(g){if(!currentIds.has(build.id)||viewMode==="Full")return build.screenNameOverrides?.[g.id]||g.name;return (build.screenNameOverrides?.[g.id]||g.screen.name)+" · "+(activeAsset(g.id)?.captureLabel||viewMode)}
 const allTermCache=new Map();function allTermsFor(g){const key=captureKey(g.id);if(allTermCache.has(key))return allTermCache.get(key);const entries=new Map(),bases=new Map(g.terms.map(q=>[q.id,q]));for(const v of [...allCurrentViews(g.id),...captureOptions(g.id)])for(const [id,t] of Object.entries(v.termOverrides||{}))if(t.verified===true&&t.bounds){const base=bases.get(id);if(base)entries.set(id,{...base,...t})}const aliases=build.referenceAliasOverrides||{};for(const [old,id] of Object.entries(aliases))if(entries.has(id)){const t=entries.get(id);t.aliases=[...(t.aliases||[]),old,...(catalog.references[old]?.aliases||[])]}const result=[...entries.values()];allTermCache.set(key,result);return result}
 
 function activeAsset(id){const views=captureOptions(id);return views.find(v=>v.captureId===captureSelection.get(captureKey(id)))||views[0]}
@@ -161,7 +161,7 @@ function registerCard(wrap,asset,terms,s,screen,screenId){
  const copy=button('Copy',async()=>{try{await navigator.clipboard.writeText(feedbackText(c));status.textContent='Copied.';fallback.hidden=true}catch{fallback.textContent=feedbackText(c);fallback.hidden=false;status.textContent='Clipboard unavailable. Select the formatted text manually.'}},'copy-feedback');
  add.setAttribute('aria-label','Add Selected References To Feedback');copy.setAttribute('aria-label','Copy Screen Feedback');actions.append(add,copy);
  const formHeader=node('div','feedback-header');formHeader.append(heading,actions);form.append(formHeader,output,happenedLabel,expectedLabel,status,fallback);left.append(form);
- const frame=fig.querySelector('[data-reference-frame]'),c={fig,legend,svg,paths,outlines,frame,section:s,screen,baseScreen:s.groups?.find(g=>g.id===screenId)?.screen?.name||screen,screenId,state,add,happened,expected,output,copy,fallback,terms:new Map([wholeTerm,...terms].map(t=>[t.id,t]))};
+ const frame=fig.querySelector('[data-reference-frame]'),c={fig,legend,svg,paths,outlines,frame,section:s,screen,baseScreen:build.screenNameOverrides?.[screenId]||s.groups?.find(g=>g.id===screenId)?.screen?.name||screen,screenId,state,add,happened,expected,output,copy,fallback,terms:new Map([wholeTerm,...terms].map(t=>[t.id,t]))};
  const group=s.groups?.find(v=>v.id===screenId);if(currentIds.has(build.id)&&group)c.allTerms=new Map([wholeTerm,...allTermsFor(group)].map(t=>[t.id,t]));
  bindCaptureTargets(c);
  bindDraftField(c,'happened');bindDraftField(c,'expected');cards.set(wrap,c);observer.observe(wrap);observer.observe(frame);legend.addEventListener('scroll',requestLeaders,{passive:true});updateCard(c);renderFeedback(c)
@@ -238,7 +238,7 @@ function continueFull(s,g){const selected=[...stateFor(s,g.id).selected].filter(
 function menuScreens(s) {
  const groups=(s.groups||[]).filter(g=>build.menuImages?.[g.id]&&acceptedGroup(g));if(!groups.length)return false;
  const selector=node('section','screen-selector');selector.id='screen-index';selector.append(node('span','screen-selector-label','SCREEN INDEX'));
- const tabs=node('div','screen-links');const all=button('All Screens',()=>chooseScreen(''),'screen-link');all.setAttribute('aria-pressed',String(!screenFilter));tabs.append(all);if(build.images?.[s.id]){const b=button('Overview',()=>chooseScreen(s.id),'screen-link');b.setAttribute('aria-pressed',String(screenFilter===s.id));tabs.append(b)}for(const g of groups){const a=button((viewMode==='Full'?g.short||g.name:g.screen.name),()=>chooseScreen(g.id),'screen-link');a.dataset.screen='screen:'+g.id;a.setAttribute('aria-label','View Screen: '+viewName(g));a.setAttribute('aria-pressed',String(screenFilter===g.id));tabs.append(a)}selector.append(tabs);
+ const tabs=node('div','screen-links');const all=button('All Screens',()=>chooseScreen(''),'screen-link');all.setAttribute('aria-pressed',String(!screenFilter));tabs.append(all);if(build.images?.[s.id]){const b=button('Overview',()=>chooseScreen(s.id),'screen-link');b.setAttribute('aria-pressed',String(screenFilter===s.id));tabs.append(b)}for(const g of groups){const a=button((build.screenNameOverrides?.[g.id]||(viewMode==='Full'?g.short||g.name:g.screen.name)),()=>chooseScreen(g.id),'screen-link');a.dataset.screen='screen:'+g.id;a.setAttribute('aria-label','View Screen: '+viewName(g));a.setAttribute('aria-pressed',String(screenFilter===g.id));tabs.append(a)}selector.append(tabs);
  const toggle=node('label','labels-toggle'),cb=node('input');cb.type='checkbox';cb.checked=showLabels;cb.onchange=()=>{showLabels=cb.checked;requestLeaders()};toggle.append(cb,node('span','','Show Target Outline & Line'));selector.append(toggle,node('p','callout-note',"Select a verified screenshot target or legend reference, then Add."));chapter.append(selector);
  for(const g of groups){
   if(screenFilter&&screenFilter!==g.id)continue;

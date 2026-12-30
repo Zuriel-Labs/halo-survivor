@@ -25,7 +25,7 @@ export function adaptCatalog(catalog,index){
   for(const [id,cid] of Object.entries(b.captures)){
    const screen=catalog.screens[id];
    const make=(captureId,label='')=>{const capture=index.captures[captureId];if(!capture||capture.screen!==id||!screen)throw Error('Capture/screen mismatch '+id);
-    const reused=b.inheritedScreens?.includes(id);return {...capture.asset,nativeSize:index.assetSizes?.[capture.asset.file]||capture.asset.nativeSize,caption:capture.asset.caption+(reused?' · Revalidated for '+b.version+': '+b.revalidationNote:''),captureId,screen,captureLabel:label,order:capture.order||null,geometryAudit:capture.geometryAudit||null,termOverrides:capture.placements,hideTerms:screen.references.filter(r=>!(r in capture.placements))};};
+    const reused=b.inheritedScreens?.includes(id)||b.revalidatedCaptureIds?.includes(captureId);return {...capture.asset,nativeSize:index.assetSizes?.[capture.asset.file]||capture.asset.nativeSize,caption:capture.asset.caption+(reused?' · Revalidated for '+b.version+': '+b.revalidationNote:''),captureId,screen,captureLabel:label,order:capture.order||null,geometryAudit:capture.geometryAudit||null,termOverrides:capture.placements,hideTerms:screen.references.filter(r=>!(r in capture.placements))};};
    const profileMake=rec=>{const first=make(rec.id,rec.label);if(rec.pages?.length){if(rec.pages[0].id!==rec.id)throw Error('Profile primary capture must be first '+id);first.pages=rec.pages.map(v=>make(v.id,v.label))}return first};
    const variants=b.captureViews?.[id]||[];
    captureViews[id]=variants.length?variants.map(v=>make(v.id,v.label)):[make(cid)];
