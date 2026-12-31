@@ -537,16 +537,17 @@ G.MenuUI = (() => {
   function renderMegaGrid(grid) {
     for (const row of megaRows()) {
       const p = G.DEX_BY[row.dex]; if (!p) continue;
-      const known = row.known === true, own = row.owned === true, shiny = own && row.shiny === true;
+      const known = row.known === true, own = known && row.owned === true, shiny = own && row.shiny === true;
       const soon = row.previewOnly === true;
       const cell = document.createElement('div');
       cell.className = 'cell' + (own ? '' : ' locked');
       cell.dataset.mega = row.formKey;
+      if(G.PlayerRoster&&!own)cell.insertAdjacentHTML('beforeend',G.UI.armorLock());
       if (soon) cell.dataset.preview = '1';
       if (shiny) cell.insertAdjacentHTML('beforeend', `<span class="badge-r" title="${G.L('collection.ownShiny')}">${G.Icons.html('shiny', 12)}</span>`);
       // A pack-two form without accepted art uses its declared sprite key (the base species); a soon form stays a shadow.
       const sprite=G.PlayerRoster?.form(row.dex)?row.formKey:(G.MEGA_PACK2?.byDex?.[row.dex]?.spriteKey||row.formKey);
-      cell.appendChild(G.UI.spriteCanvas(sprite,92,80,{scale:2,silhouette:(!own&&!G.PlayerRoster?.form(row.dex))||soon,shadow:!soon,shiny:shiny&&!soon}));
+      cell.appendChild(G.UI.spriteCanvas(sprite,92,80,{scale:2,silhouette:!own||soon,shadow:own&&!soon,shiny:shiny&&!soon}));
       cell.insertAdjacentHTML('beforeend', `${soon ? `<span class="dex-soon">${G.L('dex.megaSoon')}</span>` : ''}<b>${G.PlayerRoster?.form(row.dex)?.name||(known?G.L('mega.'+row.kind,p.name):'???')}</b>`);
       cell.tabIndex = soon ? -1 : 0;
       cell.setAttribute('role', 'button');
@@ -572,7 +573,7 @@ G.MenuUI = (() => {
     for (const p of (G.PlayerRoster?.records||G.DEX)) {
       const event = false;
       if (G.PlayerRoster?p.category!==dexGen:p.gen!==dexGen) continue;
-      const sh = !!(s.shiny && s.shiny[p.dex]), own = event ? sh : !!s.owned[p.dex];
+      const sh = G.PlayerRoster ? G.Copies.of(s,p.dex,true)>0 : !!(s.shiny && s.shiny[p.dex]), own = event ? sh : G.PlayerRoster ? !G.UI.armorLocked(p.dex,s) : !!s.owned[p.dex];
       if (event && !own) continue;
       const seen = !event && !own && !!s.seen?.[p.dex];
       const known = G.PlayerRoster?true:event ? sh : own || G.Research.done(s, p.dex);   // Event forms remain hidden until owned.
@@ -584,12 +585,13 @@ G.MenuUI = (() => {
       const cell = document.createElement('div');
       cell.className = 'cell' + (own ? '' : ' locked') + (p.dex === dexSel ? ' on' : '');
       cell.dataset.dex=String(p.dex);cell.tabIndex=0;cell.setAttribute('role','button');cell.onkeydown=e=>{if(e.code==='Enter'||e.code==='Space'){e.preventDefault();cell.click();}};
+      if(G.PlayerRoster&&!own)cell.insertAdjacentHTML('beforeend',G.UI.armorLock());
       const researchedBadge = !G.PlayerRoster&&G.ResearchedBadge&&G.ResearchedBadge.create(known,own);
       if (researchedBadge) cell.appendChild(researchedBadge);
-      if (p.dex === s.partner) cell.insertAdjacentHTML('beforeend', `<span class="badge-r" title="${G.L('account.partner')}">${G.Icons.html('crown', 14)}</span>`);
+      if (own&&p.dex === s.partner) cell.insertAdjacentHTML('beforeend', `<span class="badge-r" title="${G.L('account.partner')}">${G.Icons.html('crown', 14)}</span>`);
       else if (sh) cell.insertAdjacentHTML('beforeend', `<span class="badge-r" title="${G.L('collection.ownShiny')}">${G.Icons.html('shiny', 12)}</span>`);
       const useShiny = event ? sh : sh && p.dex === s.partner && s.partnerShiny;
-      cell.appendChild(G.UI.spriteCanvas(p.dex, 92, 80, { scale: 2, silhouette: !known, shadow: known, shiny: useShiny }));
+      cell.appendChild(G.UI.spriteCanvas(p.dex, 92, 80, { scale: 2, silhouette: G.PlayerRoster?!own:!known, shadow: G.PlayerRoster?own:known, shiny: own&&useShiny }));
       cell.insertAdjacentHTML('beforeend', `<b>${known ? p.name : '???'}</b>${G.PlayerRoster?'<small class="armor-profile-types">'+p.types.map(t=>G.U.TYPE_NAME[t]||t).join(' · ')+'</small>':''}${G.UI.stars(p.rarity, 9)}`);
       if (seen) cell.insertAdjacentHTML('beforeend', `<small class="cx6-seen" title="${G.L('dex.evolutionSeen')}">${G.L('dex.evolutionSeenBadge')}</small>`);
       if (own) cell.insertAdjacentHTML('beforeend', G.MasteryUI.tileBadges(p.dex));   // 1.6 stars and ribbon.
@@ -636,14 +638,14 @@ G.MenuUI = (() => {
     box.innerHTML = G.L('ui.a0883822b0', hasSh ? G.L('ui.b7a563a9c5', viewShiny ? '' : 'on', viewShiny ? 'on' : '', G.Icons.html('shiny', 12)) : '', '', (p.category||GEN_NAMES[p.gen - 1]), known ? p.name : '???', G.Gacha.RARITY_COLOR[p.rarity], G.UI.stars(p.rarity, 24), G.Gacha.RARITY_NAME[p.rarity], own ? G.UI.typeChips(p.types) : '', own ? G.L('ui.538a3c393e', bar(G.L('ui.518130c35c'), p.hp, max.hp, p.hp), bar(G.L('ui.11170ecb4e'), p.atk, max.atk, '×' + p.atk.toFixed(2)), bar(G.L('ui.c9a5638a13'), p.spd, max.spd, p.spd), G.Moves.BY_ID[G.startMoveOf(dex)].name, G.Moves.poolFor(p).map(id => `<span title="${G.Moves.BY_ID[id].name}">${G.Icons.html('move:' + id, 16)}</span>`).join(''), usingThis
           ? G.L('ui.23cec82152')
           : G.L('ui.0039415afd', viewShiny ? G.L('ui.a9cb0944f1') : '')) : G.L('ui.cccb1e29fd', GEN_NAMES[p.gen - 1]));
-    if(G.PlayerRoster&&!own)box.insertAdjacentHTML('beforeend','<div class="types">'+G.UI.typeChips(p.types)+'</div>');
+    if(G.PlayerRoster&&!own){box.insertAdjacentHTML('afterbegin',G.UI.armorLock());box.insertAdjacentHTML('beforeend','<div class="types">'+G.UI.typeChips(p.types)+'</div>');}
     if (seen) box.insertAdjacentHTML('beforeend', `<p class="note cx6-seen">${G.L('dex.evolutionSeen')}</p>`);
     G.EvolutionInfo?.mount(box,dex,s);
     if (own) G.MasteryUI.detail(box, dex, viewShiny, () => { renderGrid(); showDetail(dex); },   // 1.6 stars and mastery.
       () => { viewShiny = false; showDetail(dex); });
     $('dex-big').style.setProperty('--stage-c', !own ? '#5b83d6' : viewShiny ? '#9ae6ff' : G.U.TYPE_COLOR[p.types[0]]);
     $('dex-big').classList.toggle('shiny', own && viewShiny);
-    G.UI.sprite($('dex-big'), dex, { lively: known, spin: own, silhouette: !known, scale: 3, hero: true, shiny: own && viewShiny });
+    G.UI.sprite($('dex-big'), dex, { lively: G.PlayerRoster?own:known, spin: own, silhouette: G.PlayerRoster?!own:!known, scale: 3, hero: true, shiny: own && viewShiny });
     box.querySelectorAll('.seg button').forEach(b => {
       if (event) { b.disabled = true; return; }
       b.onclick = () => { viewShiny = b.dataset.v === '1'; showDetail(dex); };

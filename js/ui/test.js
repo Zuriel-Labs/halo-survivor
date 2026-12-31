@@ -59,15 +59,17 @@ G.TestUI = (() => {
       const action=open ? (selected ? G.L('first.selected') : G.L('first.select',name)) : G.L('first.crack', pod, o.cracks[i], G.FIRST_PARTNER.taps);
       b.setAttribute('aria-label',[name,typeNames.join(', '),action].join(' · '));
       const art = document.createElement('div');art.className = 'first-art halo-cryo-art';
+      const locked=G.UI.armorLocked(issued,G.DB.save);
       if(selected && open){
-        const actor=G.UI.spriteCanvas(issued,84,100,{lively:true,fitContent:true,targetHeight:92,steady:true,fitAliasInk:true});
+        const actor=G.UI.spriteCanvas(issued,84,100,{lively:true,fitContent:true,targetHeight:92,steady:true,fitAliasInk:true,silhouette:locked});
         actor.classList.add('halo-cryo-selected-actor');actor.setAttribute('aria-hidden','true');art.append(actor);
       }else{
         const chamber=document.createElement('div');chamber.className='halo-cryo-pod'+(open?' revealed':'');
         const podArt=document.createElement('img');const stage=Math.round(4*o.cracks[i]/G.FIRST_PARTNER.taps);podArt.src='assets/halo/cryo/'+(stage===2?'pod-2-silhouette.png':'pod-'+stage+'.png');podArt.alt='';podArt.className='halo-cryo-frame';chamber.append(podArt);
-        if(open){const actor=G.UI.spriteCanvas(issued,64,88,{lively:true,fitContent:true,targetHeight:72,steady:true});actor.classList.add('halo-cryo-actor');actor.setAttribute('aria-hidden','true');chamber.append(actor);}
+        if(open){const actor=G.UI.spriteCanvas(issued,64,88,{lively:true,fitContent:true,targetHeight:72,steady:true,silhouette:locked});actor.classList.add('halo-cryo-actor');actor.setAttribute('aria-hidden','true');chamber.append(actor);}
         art.append(chamber);
       }
+      if(open&&locked)art.insertAdjacentHTML('beforeend',G.UI.armorLock());
       b.appendChild(art);
       const title=document.createElement('b');title.textContent=name;b.append(title);
       const sub=document.createElement('span');sub.className='first-egg-sub halo-cryo-type-tags';sub.innerHTML=G.UI.typeChips(mon.types);b.append(sub);

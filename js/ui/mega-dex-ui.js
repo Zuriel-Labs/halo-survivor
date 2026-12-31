@@ -24,7 +24,7 @@ G.MegaDexUI = (() => {
       art.style.maxWidth = '100%'; art.style.maxHeight = '160px'; art.style.objectFit = 'contain';
       host.appendChild(art);
     }
-    host.appendChild(G.UI.spriteCanvas(form.key, 160, 120, { scale: 3, silhouette: !owned&&!curated, shadow: owned||curated, shiny }));
+    host.appendChild(G.UI.spriteCanvas(form.key, 160, 120, { scale: 3, silhouette: !owned, shadow: owned, shiny }));
     if (!known) return true;
     const typeHost = add('div', '', 'types');
     for (const type of G.MegaSignatures.types(form)) {

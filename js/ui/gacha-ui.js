@@ -183,7 +183,9 @@ G.GachaUI = (() => {
     const feat = $('gacha-feat');
     feat.innerHTML = '';
     for (const dex of G.Gacha.featured(gen)) {
-      feat.appendChild(G.UI.spriteCanvas(dex, 170, 190, { lively: true, scale: 2, dir: 1 }));
+      const locked=G.UI.armorLocked(dex,s);
+      const preview=G.UI.spriteCanvas(dex,170,190,{lively:true,scale:2,dir:1,silhouette:locked});
+      if(G.PlayerRoster){const card=document.createElement('span');card.className='armor-feature-preview'+(locked?' is-locked':'');card.appendChild(preview);if(locked)card.insertAdjacentHTML('beforeend',G.UI.armorLock());feat.appendChild(card);}else feat.appendChild(preview);
     }
 
     const pity = (s.pity && s.pity[gen]) || 0;

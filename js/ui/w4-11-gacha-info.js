@@ -156,7 +156,9 @@ G.GachaInfo = (() => {
       for (const mon of list) {
         const cell = document.createElement('button'); cell.type = 'button'; cell.className = 'lm-pokemon' + (owned[mon.dex] ? '' : ' lm-grey');
         cell.dataset.dex = String(mon.dex); cell.title = mon.name;
-        cell.appendChild(G.UI.spriteCanvas(mon.dex, 48, 48, { scale: 1 }));
+        const locked=G.UI.armorLocked(mon.dex,save);
+        cell.appendChild(G.UI.spriteCanvas(mon.dex,48,48,{scale:1,silhouette:locked}));
+        if(locked){cell.classList.add('armor-info-locked');cell.insertAdjacentHTML('beforeend',G.UI.armorLock());}
         const name = document.createElement('span'); name.textContent = mon.name; cell.append(name);
         cell.onclick = () => { const cap = panel.querySelector('[data-caption]'); if (cap) cap.textContent = mon.name + ' · ' + '★'.repeat(rarity) + (owned[mon.dex] ? ' · ' + G.L('limited.owned') : ''); };
         grid.append(cell);
