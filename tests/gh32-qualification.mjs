@@ -26,9 +26,9 @@ async function profile(name,vp,touch){
    const R=G.PlayerRoster,s=G.DB.save,mods=G.PLAYER_MEGAS.filter(f=>R.form(f.dex)&&!G.MegaForms.isHidden(f.key)),assets=new Set(),forms=[];
    for(const m of mods){const row=G.MegaSignatures.lookup(m.key),d=R.resolve(m.dex),p=G.DEX_BY[d];forms.push({id:m.dex,form:m.key,move:row?.baseMoveId,legal:!!row&&G.Moves.poolFor(p).includes(row.baseMoveId),art:G.HaloVisuals.source(m.key,'Idle','armor')});}
    for(const p of R.records){assets.add(G.HaloVisuals.source(p.dex,'Idle','armor'));if(G.DEX.some(d=>d.dex===p.dex))throw Error('player leaked into enemy pool');}
-   return {version:G.PUBLIC_VERSION,enemy:G.DEX.length,base:R.records.length,forms,art:assets.size,partner:s.partner,receipt:!!s.rosterMigration,missions:G.Regions.ALL.length,banners:Array.from({length:9},(_,i)=>[1,2,3,4,5].every(n=>G.Gacha.targetPool(i+1).some(p=>p.rarity===n)))};
+   return {version:G.PUBLIC_VERSION,changelog:G.HALO_CHANGELOG.slice(0,2).map(r=>[r.version,r.chg[0]]),enemy:G.DEX.length,base:R.records.length,forms,art:assets.size,partner:s.partner,receipt:!!s.rosterMigration,missions:G.Regions.ALL.length,banners:Array.from({length:9},(_,i)=>[1,2,3,4,5].every(n=>G.Gacha.targetPool(i+1).some(p=>p.rarity===n)))};
   });
-  assert.equal(catalog.version,'0.3.37-alpha');assert.equal(catalog.enemy,966);assert.equal(catalog.base,132);assert.equal(catalog.art,28);assert.equal(catalog.forms.length,35);assert.ok(catalog.forms.every(f=>f.legal&&f.move&&f.art.includes('/v-')));assert.equal(new Set(catalog.forms.map(f=>f.art)).size,35);assert.equal(catalog.forms.find(f=>f.id===302).move,'bite');assert.equal(catalog.missions,9);assert.ok(catalog.banners.every(Boolean));assert.ok(catalog.receipt);
+  assert.equal(catalog.version,'0.3.37-alpha');assert.deepEqual(catalog.changelog,[['0.3.37-alpha','halo.release.0337.roster'],['0.3.36-alpha','halo.release.0336.duplicates']]);assert.equal(catalog.enemy,966);assert.equal(catalog.base,132);assert.equal(catalog.art,28);assert.equal(catalog.forms.length,35);assert.ok(catalog.forms.every(f=>f.legal&&f.move&&f.art.includes('/v-')));assert.equal(new Set(catalog.forms.map(f=>f.art)).size,35);assert.equal(catalog.forms.find(f=>f.id===302).move,'bite');assert.equal(catalog.missions,9);assert.ok(catalog.banners.every(Boolean));assert.ok(catalog.receipt);
   await p.locator('[data-go=dex]').click();await visible(p,'#scr-dex');
   assert.match(await p.locator('#dex-total').innerText(),/\/ 167$/);
   assert.deepEqual(await p.locator('#dex-gens button b').allTextContents(),names);
@@ -39,22 +39,34 @@ async function profile(name,vp,touch){
    if(i===0||i===4)await snap(p,name+'-'+i);
   }
   const verified=await p.evaluate(()=>{
-   const s=G.DB.save,armor=G.PlayerRoster.byCategory('Advanced Armor II')[0],coins=s.coins;
+   const s=G.DB.save,selected=Number(document.querySelector('#dex-grid .cell.on')?.dataset.dex),armor=G.PlayerRoster.byCategory('Advanced Armor II').find(p=>p.dex!==selected&&!s.owned[p.dex]),coins=s.coins;
    G.Copies.add(s,armor.dex,false,'fixture');s.tickets={t1:12,t10:0};
    G.Gacha.setTarget(s,1,G.Gacha.targetPool(1)[0].dex);
    const p=G.Gacha.targetPool(1)[0],prior=s.owned[p.dex];if(!prior)G.Copies.add(s,p.dex,false,'fixture');
    // Force only existing target guarantee; no production flags/state.
    let hits=[];for(let i=0;i<5;i++){s.target[1].n=G.Gacha.TARGET_PITY-1;const r=G.Gacha.pull(s,1,1,'t1')?.[0];hits.push(r?.dex);}
    const ok=G.DB.commit(true);G.MenuUI.dex();
-   return {armor:armor.dex,ok,hits,expected:p.dex,coins:s.coins-coins,stars:G.Stars.of(s,p.dex),owned:G.Copies.of(s,p.dex,false)};
+   return {armor:armor.dex,selected,ok,hits,expected:p.dex,coins:s.coins-coins,stars:G.Stars.of(s,p.dex),owned:G.Copies.of(s,p.dex,false)};
   });
   assert.ok(verified.ok);assert.ok(verified.hits.every(x=>x===verified.expected));assert.equal(verified.stars,4);assert.equal(verified.owned,1);
+  assert.notEqual(verified.armor,verified.selected);
   const cell=p.locator('#dex-grid .cell[data-dex="'+verified.armor+'"]');await cell.scrollIntoViewIfNeeded();
+  assert.equal(await cell.evaluate(e=>e.classList.contains('on')),false,'must test a distinct unselected cell');
   if(name==='desktop') {await cell.focus();await p.keyboard.press('Enter');}
   else if(name==='desktop-tall'){
-    await cell.focus();await p.evaluate(()=>window.__pad.buttons[0]={pressed:true,touched:true,value:1});await p.waitForTimeout(180);await p.evaluate(()=>window.__pad.buttons[0]={pressed:false,touched:false,value:0});await p.waitForTimeout(150);
+    const pulse=async()=>{await p.evaluate(()=>window.__pad.buttons[0]={pressed:true,touched:true,value:1});await p.waitForTimeout(220);await p.evaluate(()=>window.__pad.buttons[0]={pressed:false,touched:false,value:0});await p.waitForTimeout(180);};
+    // Actual gamepad contract consumes first ownership-claim press.
+    if(!await p.evaluate(()=>!!G.Gamepad.owner)){await pulse();await p.waitForFunction(()=>!!G.Gamepad.owner,{},{timeout:5000});}
+    await cell.focus();await pulse();
   } else await (touch?cell.tap():cell.click());
-  await p.locator('#dex-pick').waitFor({state:'visible'});await p.locator('#dex-pick').click();
+  try {
+    await p.waitForFunction(id=>Number(document.querySelector('#dex-grid .cell.on')?.dataset.dex)===id,verified.armor,{timeout:5000});
+    await p.locator('#dex-pick').waitFor({state:'visible',timeout:5000});
+  } catch(e){
+    console.log('SELECTION_DIAG',name,await p.evaluate(id=>({target:id,selected:document.querySelector('#dex-grid .cell.on')?.dataset.dex,active:document.activeElement?.outerHTML?.slice(0,150),detail:document.querySelector('#dex-detail')?.innerText,owner:!!G.Gamepad.owner,owned:G.Copies.of(G.DB.save,id,false),screen:G.GamepadUI.root()?.id}),verified.armor));
+    await snap(p,name+'-selection-failed');throw e;
+  }
+  await p.locator('#dex-pick').click();
   assert.equal(await p.evaluate(()=>G.DB.save.partner),verified.armor);
   const ownershipBefore=await p.evaluate(()=>JSON.stringify(G.DB.save.limitedMega));
   await p.locator('#dex-filters button').filter({hasText:'Overcharge'}).click();

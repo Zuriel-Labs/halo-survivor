@@ -364,7 +364,7 @@
  for(const [locale,copy] of Object.entries(automaticArmorCopyRules))G.HaloLocales.extend(locale,{'limited.pickFull':copy[0],'limited.rules':copy[1]});
  G.HaloLocales.extend('en',{'halo.release.0337.title':'Curated Armory','halo.release.0337.roster':'Explore 132 armor combat profiles across five Armory categories, plus 35 original Overcharge variants. New articulated directional artwork covers all 63 armor families. Existing progression migrates once with retained stars, service variants and compensated overflow.'});
  G.PUBLIC_VERSION='0.3.37-alpha';
- const changelog=[{version:G.PUBLIC_VERSION,date:'2026-12-31',chg:['halo.release.0336.duplicates']},{version:'0.3.35-alpha',date:'2026-12-30',chg:['halo.release.0335.overcharge']},{version:'0.3.34-alpha',date:'2026-12-30',chg:['halo.release.0334.armory']},
+ const changelog=[{version:G.PUBLIC_VERSION,date:'2026-12-31',chg:['halo.release.0337.roster']},{version:'0.3.36-alpha',date:'2026-12-31',chg:['halo.release.0336.duplicates']},{version:'0.3.35-alpha',date:'2026-12-30',chg:['halo.release.0335.overcharge']},{version:'0.3.34-alpha',date:'2026-12-30',chg:['halo.release.0334.armory']},
   {version:'0.3.33-alpha',date:'2026-12-29',fix:['halo.release.0333.motion']},
   {version:'0.3.32-alpha',date:'2026-12-29',fix:['halo.release.0332.controls']},
   {version:'0.3.31-alpha',date:'2026-12-29',fix:['halo.release.0331.coop']},
