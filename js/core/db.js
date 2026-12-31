@@ -161,7 +161,10 @@ G.DB = (() => {
       preserveConflict(copyJournal(k,stored.created)+'.conflict',stored);
       if(!G.ArmoryEconomy.sameReceipt(recovered,stored))
         preserveConflict(armoryJournal(k,stored.created)+'.conflict',stored);
-      return clone(recovered);
+      // Canonical metadata still belongs to the observed on-disk writer;
+      // keeping that stamp lets normal CAS commit the repaired substantive
+      // bytes instead of treating recovery as a second competing tab.
+      return {...clone(recovered),updated:stored.updated};
     }
     // A current-format save should already own an independent journal. An
     // interrupted first installation can legitimately start from old bytes,
