@@ -18,7 +18,7 @@ async function guest(name,vp,touch){
   await enter(p);
   const legacy=await p.evaluate(()=>{const s=structuredClone(G.DB.save),d=s.partner,k='ps.save.halo-pristine-local';
    s.owned[d]={at:1,from:'starter',got:8,out:0,used:1,rec:1};s.shiny[d]={at:2,from:'gacha',got:2};s.coins=500;s.ach??={};s.ach.shiny1=Date.now();
-   delete s.copyMigration;localStorage.removeItem('halo.armory.v1.journal.'+k+'.'+s.created);localStorage.setItem(k,JSON.stringify(s));
+   delete s.copyMigration;localStorage.removeItem('halo.copy.v1.journal.'+k+'.'+s.created);localStorage.removeItem('halo.armory.v1.journal.'+k+'.'+s.created);localStorage.setItem(k,JSON.stringify(s));
    return {d,rarity:G.DEX_BY[d].rarity,refund:G.Gacha.REFUND[G.DEX_BY[d].rarity]*5,raw:JSON.stringify(s)};});
   if(name==='Full'){
    await p.evaluate(()=>sessionStorage.setItem('gh26-storage-fail','1'));
@@ -58,8 +58,31 @@ async function guest(name,vp,touch){
   for(let n=0;n<4;n++)assert.deepEqual(acquired.out[n],{dex:acquired.mon,stars:n+1,count:1,refund:0,recycled:false});
   assert.deepEqual(acquired.out[4],{dex:acquired.mon,stars:4,count:1,refund:acquired.rate,recycled:true});
   const after=await summary(p);
-  await p.evaluate(raw=>localStorage.setItem('ps.save.halo-pristine-local',raw),legacy.raw);
-  await enter(p);assert.deepEqual(await summary(p),after);assert.ok(await p.evaluate(d=>G.DB.save.owned[d]&&G.Stars.of(G.DB.save,d)===4,acquired.mon));
+  const saved=await p.evaluate(()=>JSON.parse(localStorage.getItem('ps.save.halo-pristine-local')));
+  // Exact shape of old .35 journal, overwritten along with an older canonical.
+  // Never let old reward inputs return alongside a newer wallet and ledger.
+  async function oldWrite(raw){
+   await p.evaluate(raw=>{const k='ps.save.halo-pristine-local',s=JSON.parse(raw),fields=['created','updated','coins','armorUpg','speciesUpg','lab','labV','labRefund','armoryMigration'];
+    const old=Object.fromEntries(fields.filter(f=>Object.hasOwn(s,f)).map(f=>[f,s[f]]));
+    localStorage.setItem('halo.armory.v1.journal.'+k+'.'+s.created,JSON.stringify({profile:s.created,after:old,pending:false}));localStorage.setItem(k,raw);},raw);
+   await enter(p);
+   assert.deepEqual(await summary(p),after);
+   assert.ok(await p.evaluate(d=>G.DB.save.owned[d]&&G.Stars.of(G.DB.save,d)===4,acquired.mon));
+   const recovered=await p.evaluate(()=>{const k='ps.save.halo-pristine-local',s=JSON.parse(localStorage.getItem(k)),backup=localStorage.getItem('halo.copy.v1.journal.'+k+'.'+s.created+'.conflict');return {tickets:s.tickets,pity:s.pity,target:s.target,stats:s.stats,backup:JSON.parse(backup)};});
+   assert.deepEqual(recovered.tickets,saved.tickets);assert.deepEqual(recovered.pity,saved.pity);assert.deepEqual(recovered.target,saved.target);assert.deepEqual(recovered.stats,saved.stats);assert.deepEqual(recovered.backup,JSON.parse(raw));
+  }
+  await oldWrite(legacy.raw);
+  // Same valid marker and ledger counters, but older writer changes wallet
+  // and reward input. Monotonic counters alone cannot identify this write.
+  const sameMarker={...saved,coins:saved.coins+333,tickets:{t1:999,t10:0},updated:saved.updated+10000};
+  await oldWrite(JSON.stringify(sameMarker));
+  if(name==='Full'){
+   const jkey='halo.copy.v1.journal.ps.save.halo-pristine-local.'+after.created;
+   const journal=await p.evaluate(k=>localStorage.getItem(k),jkey);
+   await p.evaluate(k=>localStorage.setItem(k,'{invalid'),jkey);
+   await p.reload();await p.locator('#armory-storage-block').waitFor({state:'visible',timeout:60000});
+   await p.evaluate(([k,j])=>localStorage.setItem(k,j),[jkey,journal]);await enter(p);assert.deepEqual(await summary(p),after);
+  }
   console.log('PASS',name,'native old-profile migration, retry, exact star/refund, actual five requisition pulls, detail/filter retirement, durable rollback fence');
  }finally{await c.close();}
 }

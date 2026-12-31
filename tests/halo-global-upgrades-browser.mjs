@@ -12,8 +12,8 @@ async function one(name,viewport,v2){
    s.owned[b]={at:Date.now(),from:'starter'};s.speciesUpg={[a]:{hp:3,atk:1},[b]:{hp:1,atk:4}};s.armorUpg={hp:3,atk:4};
    s.lab={hp:2,moves:1,ban:1,archive:1,luck:2};s.labV=1;s.coins=10000;s.settings={...(s.settings||{}),labTour:true};s.pstart2={[b]:G.start2Choices(b)[0]};s.pban={[b]:G.start2Choices(b).slice(1,2)};
    s.archive=[G.Items.LIST.find(x=>!x.locked).id];s.itemsUnlocked={...s.itemsUnlocked,[G.Items.LIST.find(x=>x.locked).id]:123};
-   delete s.armoryMigration;
-   const k='ps.save.halo-pristine-local';localStorage.removeItem('halo.armory.v1.journal.'+k+'.'+s.created);localStorage.setItem(k,JSON.stringify(s));
+   delete s.armoryMigration;delete s.copyMigration;
+   const k='ps.save.halo-pristine-local';localStorage.removeItem('halo.copy.v1.journal.'+k+'.'+s.created);localStorage.removeItem('halo.armory.v1.journal.'+k+'.'+s.created);localStorage.setItem(k,JSON.stringify(s));
    return {a,b,second:s.pstart2[b],legacy:JSON.stringify(s.speciesUpg),created:s.created,coins:s.coins,refund:G.ArmoryEconomy.refundFor(s.lab),arch:s.archive[0],items:s.itemsUnlocked};});
   if(name==='desktop'){
    await p.evaluate(()=>sessionStorage.setItem('synthetic-fail-armory-write','1'));
