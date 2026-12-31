@@ -625,10 +625,11 @@ G.OnlineUI = (() => {
   function frames() {
     const s = G.DB.save, owned = s.owned || {}, ko = s.koByDex || {}, me = G.Server.me && G.Server.me.player;
     const byType = TYPES.map(t => {
-      const species = G.DEX.filter(p => p.types.includes(t));
-      return { t, total: species.length, got: species.filter(p => owned[p.dex]).length, beaten: species.filter(p => ko[p.dex]).length };
+      const species=(G.PlayerRoster?.records||G.DEX).filter(p=>p.types.includes(t)),legacy=G.DEX.filter(p=>p.types.includes(t));
+      const previous=new Set((s.rosterMigration?.entries||[]).filter(x=>x[2]===0&&x[3]-x[4]-x[5]-x[6]>0).map(x=>Number(x[0])));
+      return {t,total:species.length,got:species.filter(p=>owned[p.dex]).length,beaten:legacy.filter(p=>ko[p.dex]).length,oldGot:legacy.filter(p=>previous.has(p.dex)).length};
     });
-    const list = byType.map(x => ({ id: 'type-' + x.t, label: G.U.TYPE_NAME[x.t], open: x.got >= TYPE_FRAME_NEED, prog: Math.min(x.got, TYPE_FRAME_NEED), need: TYPE_FRAME_NEED }));
+    const list=byType.map(x=>{const need=Math.min(TYPE_FRAME_NEED,x.total);return {id:'type-'+x.t,label:G.U.TYPE_NAME[x.t],open:x.got>=need||x.oldGot>=TYPE_FRAME_NEED,prog:Math.min(x.got,need),need};});
     const shinies = Object.keys(s.shiny || {}).length, species = Object.keys(owned).filter(d => G.DEX_BY[d]).length;
     list.push({ id: 'season1', label: G.L('online.fr.season1'), open: !!(me && me.bestRank && me.bestRankSeason && me.bestRankSeason <= G.ONLINE.firstSeason), prog: 0, need: 0 });
     list.push({ id: 'top100', label: G.L('online.fr.top100'), open: !!(me && me.bestRank && me.bestRank <= 100), prog: 0, need: 0 });

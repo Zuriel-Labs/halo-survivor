@@ -105,6 +105,7 @@ if(typeof G!=='undefined')G.Copies = (() => {
   /* Whether add() would keep another copy instead of recycling it: the same rule as below, in one place, so a caller
      that has to decide before spending something (a free banner choice) asks instead of guessing. */
   function canAdd(save, dex, shiny) {
+    if(G.PlayerRoster)dex=G.PlayerRoster.acquire(dex);
     const coll = save && (shiny ? save.shiny : save.owned), e = coll && coll[dex];
     if (!e) return true;
     return count(e)===0 || G.Stars.of(save,dex)<G.STARS.max;
@@ -113,6 +114,7 @@ if(typeof G!=='undefined')G.Copies = (() => {
   /* Record one copy of dex (shiny or normal). A shiny also grants the normal form when it is missing.
      Returns { isNew, copies, recycled }; the caller pays its usual reward only when recycled. */
   function add(save, dex, shiny, from) {
+    if(G.PlayerRoster)dex=G.PlayerRoster.acquire(dex);
     save.owned = save.owned || {};
     save.shiny = save.shiny || {};
     const newSpecies = !save.owned[dex];

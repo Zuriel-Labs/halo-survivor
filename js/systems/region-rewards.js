@@ -27,7 +27,8 @@ G.RegionRewards = (() => {
   };
   function progress(id, save = G.DB && G.DB.save) {
     const r = byId(id), owned = (save && save.owned) || {};
-    return r ? { have: r.dex.filter(d => owned[d]).length, total: r.dex.length } : { have: 0, total: 0 };
+    const ids=r?(G.PlayerRoster?[...new Set(r.dex.map(d=>G.PlayerRoster.resolve(d)).filter(Boolean))]:r.dex):[];
+    return {have:ids.filter(d=>owned[d]).length,total:ids.length};
   }
   const complete = (id, save) => { const p = progress(id, save); return p.total > 0 && p.have === p.total; };
   /* Collected regions whose reward this save has not applied yet. */

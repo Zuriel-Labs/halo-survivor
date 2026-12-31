@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import http from 'node:http';
 import {generateKeyPairSync,sign} from 'node:crypto';
 import {createRequire} from 'node:module';
+import {HALO_CURATED_PARTNER_IDS} from '../workers/coop/halo-roster-ids.js';
 import {openStore} from '../server/halo-store.mjs';
 import {haloConfig,GOOGLE_ENDPOINTS} from '../server/halo-google.mjs';
 import {createApi} from '../server/halo-api.mjs';
@@ -82,7 +83,7 @@ test('authenticated private rooms, original run fences, same-origin relay, sessi
    ws.once('error',reject);
   });
  }
- const v={v:HALO_COOP_BUILD,p:1};
+ const v={v:HALO_COOP_BUILD,p:1},[hostDex,guestDex,thirdDex]=HALO_CURATED_PARTNER_IDS;
  try{
   const a=await login('fake-a'),b=await login('fake-b'),c=await login('fake-c'),outsider=await login('fake-d'),a2=await login('fake-a'),b2=await login('fake-b');
   for(const x of [a,b,c,outsider,a2,b2]){
@@ -94,22 +95,24 @@ test('authenticated private rooms, original run fences, same-origin relay, sessi
   assert.equal((await call(a,'rooms',{...v},{Origin:'https://foreign.invalid'})).status,403);
   assert.equal((await call(a,'rooms',{...v},{'X-Halo-Account':b.scope})).status,409);
   assert.equal((await call(a,'rooms',{...v,v:'wrong'})).status,409);
-  const create=await call(a,'rooms',{...v,dex:4,mode:'normal',uid:outsider.uid});
+  assert.equal((await call(a,'rooms',{...v,v:'halo-0.3.8-alpha-coop-1',dex:4})).status,409);
+  assert.equal((await call(a,'rooms',{...v,dex:999999})).status,400);
+  const create=await call(a,'rooms',{...v,dex:hostDex,mode:'normal',uid:outsider.uid});
   assert.equal(create.status,201,JSON.stringify(create));const room=create.body.room;
   assert.equal(create.body.host,a.uid);assert.match(create.body.code,/^[A-F0-9]{12}$/);assert.equal(create.body.public,false);
   assert.deepEqual(await call(a,'room/'+room+'/lobby',{...v,revision:create.body.revision,ready:true}),{status:409,body:{error:'peers-connecting'}});
   assert.equal((await call(a,'room/'+room)).body.m[0].ready,false);
   assert.equal((await call(outsider,'room/'+room)).status,403);
   assert.equal((await call(outsider,'join',{...v,code:'AAAAAAAAAAAA'})).status,403);
-  const duplicateHost=await call(a2,'join',{...v,code:create.body.code,dex:4});
+  const duplicateHost=await call(a2,'join',{...v,code:create.body.code,dex:hostDex});
   assert.deepEqual(duplicateHost,{status:409,body:{error:'distinct-account-required'}});
   assert.equal((await call(a,'room/'+room)).body.m.length,1);
-  assert.equal((await call(b,'join',{...v,code:create.body.code,dex:7})).status,200);
+  assert.equal((await call(b,'join',{...v,code:create.body.code,dex:guestDex})).status,200);
   // Lost-response retry before a socket joins, including another legitimate session.
-  const retry=await call(b2,'join',{...v,code:create.body.code,dex:7});
+  const retry=await call(b2,'join',{...v,code:create.body.code,dex:guestDex});
   assert.equal(retry.status,200);assert.equal(retry.body.m.length,2);
   assert.deepEqual(await call(b2,'room/'+room+'/lobby',{...v,revision:retry.body.revision,ready:true,haloRequireOnline:false}),{status:409,body:{error:'peers-connecting'}});
-  assert.equal((await call(c,'join',{...v,code:create.body.code,dex:25})).status,200);
+  assert.equal((await call(c,'join',{...v,code:create.body.code,dex:thirdDex})).status,200);
   assert.equal((await call(a,'rooms',{...v})).status,409);
   let pa=await connect(a,room),pb=await connect(b,room);const pc=await connect(c,room);
   for(const [x,p] of [[a,pa],[b,pb],[c,pc]])assert.equal((await p.wait(m=>m.t==='hello')).uid,x.uid);
@@ -133,7 +136,7 @@ test('authenticated private rooms, original run fences, same-origin relay, sessi
   let offline=false;for(let i=0;i<30;i++){const view=await call(b2,'room/'+room);if(view.body.m.some(x=>x.uid===b.uid&&!x.on)){offline=true;break;}await new Promise(r=>setTimeout(r,20));}
   assert.ok(offline,'guest must become offline after transport close');
   const disconnected=await call(b2,'room/'+room);assert.deepEqual(await call(b2,'room/'+room+'/lobby',{...v,revision:disconnected.body.revision,ready:true}),{status:409,body:{error:'peers-connecting'}});
-  const guestRejoin=await call(b2,'join',{...v,code:create.body.code,dex:7});
+  const guestRejoin=await call(b2,'join',{...v,code:create.body.code,dex:guestDex});
   assert.equal(guestRejoin.status,200);assert.equal(guestRejoin.body.m.length,3);
   pb=await connect(b2,room);await pb.wait(m=>m.t==='hello');
   await pb.wait(m=>m.t==='members'&&m.m.length===3&&m.m.every(q=>q.on));
@@ -157,6 +160,7 @@ test('authenticated private rooms, original run fences, same-origin relay, sessi
   assert.equal((await pb.wait(m=>m.t==='error'&&m.why==='bad-target')).why,'bad-target');
   const t=await call(a,'turn?room='+room,{});assert.equal(t.status,200);assert.deepEqual(t.body.iceServers,[]);
   const view=await call(a,'room/'+room);const revision=view.body.revision;
+  assert.equal(view.body.m.find(m=>m.uid===a.uid).dex,hostDex);assert.equal(view.body.m.find(m=>m.uid===b.uid).dex,guestDex);assert.equal(view.body.m.find(m=>m.uid===c.uid).dex,thirdDex);
   const startMembers=view.body.m.map(({uid,name,dex,shiny})=>({uid,name,dex,shiny}));
   const start={k:'start',seed:123,host:a.uid,members:startMembers,boardRunId:'f'.repeat(32),room,runKey:'fixture-run',runGen:1,connGen:1};
   const sendStart=(peer,to,body)=>peer.send({t:'relay',to,channel:'ctl',d:JSON.stringify(body)});

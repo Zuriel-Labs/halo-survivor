@@ -219,7 +219,7 @@ G.LimitedUI = (() => {
     b.type = 'button'; b.className = 'lm-form' + (!model.legacyTarget && f.key === model.form.key ? ' on' : '') + (model.progress.owned[f.key] ? ' owned' : '');
     b.dataset.form = f.key; b.dataset.shiny = shiny ? '1' : '0'; b.disabled = held;
     b.title = `${G.DEX_BY[f.dex].name}${model.progress.owned[f.key] ? ' · ' + G.L('limited.owned') : ''}`;
-    b.appendChild(G.UI.spriteCanvas(f.key, 56, 56, { fitContent: true, targetHeight: 52, steady: true, shiny }));
+    b.appendChild(G.UI.spriteCanvas(f.key, 56, 56, { fitContent: true, targetHeight: 52, steady: true, silhouette:!!G.PlayerRoster&&!model.progress.owned[f.key], shiny }));
     // The copy this panel was drawn for: a click after the save changed under it is refused, never spent on the other.
     b.onclick = () => { if (blocked(save)) return render(); if (G.Limited.select(save, f.key)) { G.DB.commit(true); } render(); };
     return b;
@@ -255,11 +255,11 @@ G.LimitedUI = (() => {
       </div>`;
     // The muted art is the backdrop of the scene; the colours come from the form palette in sceneHtml.
     if (!model.legacyTarget) {
-    panel.querySelector('[data-art]').style.backgroundImage = `url("${model.form.banner}")`;
+    panel.querySelector('[data-art]').style.backgroundImage = G.PlayerRoster&&!model.owned?'none':`url("${model.form.banner}")`;
     panel.querySelector('[data-name]').textContent = `${G.L('limited.megaOf', name(model.form.key))}`;
     const normal = panel.querySelector('[data-normal]'), shiny = panel.querySelector('[data-shiny]');
-    normal.replaceChildren(G.UI.spriteCanvas(model.form.key, 150, 170, { lively: true, scale: 2, dir: 1 }));
-    shiny.replaceChildren(G.UI.spriteCanvas(model.form.key, 150, 170, { lively: true, scale: 2, dir: 1, shiny: true }));
+    normal.replaceChildren(G.UI.spriteCanvas(model.form.key, 150, 170, { lively: true, scale: 2, dir: 1, silhouette:!!G.PlayerRoster&&!model.owned }));
+    shiny.replaceChildren(G.UI.spriteCanvas(model.form.key, 150, 170, { lively: true, scale: 2, dir: 1, shiny: true, silhouette:!!G.PlayerRoster&&!model.shiny }));
     normal.classList.toggle('lm-owned', model.owned);
     shiny.classList.toggle('lm-owned', model.shiny);
     }

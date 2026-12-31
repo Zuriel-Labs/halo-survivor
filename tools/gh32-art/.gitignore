@@ -1,0 +1,5 @@
+/ply2d/
+/output/
+/__pycache__/
+/rigs/*/bake-input.json
+/rigs/*/baked.rgba

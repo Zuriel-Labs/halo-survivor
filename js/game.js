@@ -704,7 +704,8 @@ G.Game = (() => {
   /* A rescued lost species joins the collection; see events.js. */
   G.onRescue = (dex, name) => {
     if (!G.DB.save || !pl || failedDuel) return;
-    const copy = G.Copies.add(G.DB.save, dex, false, 'rescue');
+    const issued=G.PlayerRoster?.resolve(dex)||dex;name=G.DEX_BY[issued]?.name||name;
+    const copy = G.Copies.add(G.DB.save, issued, false, 'rescue');
     if (copy.recycled) G.DB.save.coins += 150;
     G.DB.commit(true);
     G.Spawner.say(copy.isNew ? '' + name + G.L('text.4bbb27935e')
@@ -716,14 +717,15 @@ G.Game = (() => {
   G.onShinyCaught = e => {
     if (!G.DB.save || !pl || failedDuel) return;
     if (G.Coop.isHost) G.Coop.shinyCaught(e);
-    const copy = G.Copies.add(G.DB.save, e.dex, true, 'wild');
+    const issued=G.PlayerRoster?.resolve(e.dex)||e.dex,name=G.DEX_BY[issued]?.name||e.name;
+    const copy = G.Copies.add(G.DB.save, issued, true, 'wild');
     const isNew = copy.isNew;
     G.DB.save.stats.shinies++;
     if (copy.recycled) G.DB.save.coins += 300;
     G.DB.commit(true);
-    caught.push({ dex: e.dex, isNew });
-    G.Spawner.say(isNew ? G.L('text.954e8adcdc') + e.name + G.L('text.bb0154314f')
-      : copy.recycled ? G.L('copies.shinyRecycled', e.name, 300) : G.L('stars.done', e.name, copy.stars, G.STARS.max), 4);
+    caught.push({ dex: issued, isNew });
+    G.Spawner.say(isNew ? G.L('text.954e8adcdc') + name + G.L('text.bb0154314f')
+      : copy.recycled ? G.L('copies.shinyRecycled', name, 300) : G.L('stars.done', name, copy.stars, G.STARS.max), 4);
     G.Audio.sfx('shinyGet');
     G.TG?.haptic('shiny');
   };

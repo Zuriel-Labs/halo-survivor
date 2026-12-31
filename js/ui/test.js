@@ -18,7 +18,7 @@ G.TestUI = (() => {
       const s = G.DB.save;
       if (saving || s.partner) return;
       saving = true;
-      const before = { partner: s.partner, starter: s.starter, owned: Object.assign({}, s.owned) };
+      const before = { partner: s.partner, starter: s.starter,legacyStarter:s.legacyStarter, owned: Object.assign({}, s.owned) };
       if (!G.FirstPartner.confirm(s)) { saving = false; return; }
       if (!persist()) { Object.assign(s, before); saving = false; return; }
       $('first-confirm').disabled = true;
@@ -45,11 +45,12 @@ G.TestUI = (() => {
     $('first-offer').classList.toggle('hidden', !o.begun);
     const grid = $('first-grid');G.UI.disposeSprites?.(grid);grid.replaceChildren();
     o.ids.forEach((dex, i) => {
-      const open = o.cracks[i] === G.FIRST_PARTNER.taps, mon = G.DEX_BY[dex];
+      const issued=G.PlayerRoster?.resolve(dex)||dex;
+      const open = o.cracks[i] === G.FIRST_PARTNER.taps, mon = G.DEX_BY[issued];
       const type = G.FirstPartner.typeOf(dex); // Original offer type and selection rules stay unchanged.
       const pod=String(i+1).padStart(2,'0');
       const selected=o.selected===i;
-      const name=G.HaloVisuals?.label(dex)||mon.name;
+      const name=G.HaloVisuals?.label(issued)||mon.name;
       const typeNames=mon.types.map(t=>G.U.TYPE_NAME[t]||G.L('type.'+t));
       const b = document.createElement('button');
       b.type = 'button';b.className = 'first-egg' + (open ? ' hatched' : '') + (selected ? ' selected' : '');
@@ -58,15 +59,17 @@ G.TestUI = (() => {
       const action=open ? (selected ? G.L('first.selected') : G.L('first.select',name)) : G.L('first.crack', pod, o.cracks[i], G.FIRST_PARTNER.taps);
       b.setAttribute('aria-label',[name,typeNames.join(', '),action].join(' · '));
       const art = document.createElement('div');art.className = 'first-art halo-cryo-art';
+      const locked=G.UI.armorLocked(issued,G.DB.save);
       if(selected && open){
-        const actor=G.UI.spriteCanvas(dex,84,100,{lively:true,fitContent:true,targetHeight:92,steady:true,fitAliasInk:true});
+        const actor=G.UI.spriteCanvas(issued,84,100,{lively:true,fitContent:true,targetHeight:92,steady:true,fitAliasInk:true,silhouette:locked});
         actor.classList.add('halo-cryo-selected-actor');actor.setAttribute('aria-hidden','true');art.append(actor);
       }else{
         const chamber=document.createElement('div');chamber.className='halo-cryo-pod'+(open?' revealed':'');
         const podArt=document.createElement('img');const stage=Math.round(4*o.cracks[i]/G.FIRST_PARTNER.taps);podArt.src='assets/halo/cryo/'+(stage===2?'pod-2-silhouette.png':'pod-'+stage+'.png');podArt.alt='';podArt.className='halo-cryo-frame';chamber.append(podArt);
-        if(open){const actor=G.UI.spriteCanvas(dex,64,88,{lively:true,fitContent:true,targetHeight:72,steady:true});actor.classList.add('halo-cryo-actor');actor.setAttribute('aria-hidden','true');chamber.append(actor);}
+        if(open){const actor=G.UI.spriteCanvas(issued,64,88,{lively:true,fitContent:true,targetHeight:72,steady:true,silhouette:locked});actor.classList.add('halo-cryo-actor');actor.setAttribute('aria-hidden','true');chamber.append(actor);}
         art.append(chamber);
       }
+      if(open&&locked)art.insertAdjacentHTML('beforeend',G.UI.armorLock());
       b.appendChild(art);
       const title=document.createElement('b');title.textContent=name;b.append(title);
       const sub=document.createElement('span');sub.className='first-egg-sub halo-cryo-type-tags';sub.innerHTML=G.UI.typeChips(mon.types);b.append(sub);
@@ -84,7 +87,7 @@ G.TestUI = (() => {
       };
       grid.appendChild(b);
     });
-    $('first-status').textContent = o.selected == null ? G.L('first.choose') : G.L('first.chosen', (G.HaloVisuals?.label(o.ids[o.selected])||G.DEX_BY[o.ids[o.selected]].name));
+    $('first-status').textContent = o.selected == null ? G.L('first.choose') : G.L('first.chosen', (G.DEX_BY[G.PlayerRoster?.resolve(o.ids[o.selected])||o.ids[o.selected]].name));
     $('first-confirm').disabled = o.selected == null;
     G.SelectionKeys?.schedule();
   }

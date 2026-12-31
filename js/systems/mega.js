@@ -262,7 +262,9 @@ G.Mega = (() => {
     if (!validateSoloAuthority(player, authority)) return null;
     if (G.Game?.training || !player || player.dead || player.visualDisposed || player.evolving || player.playerMega ||
         !context || context.mode !== 'solo' || !Number.isFinite(context.time) || context.time < SOLO_PLAYER_AT) return null;
-    return G.PLAYER_MEGAS.find(m => m.dex === player.dex && authority.owned.includes(m.dex) && has(m)) || null;
+    const candidates=G.PLAYER_MEGAS.filter(m=>(G.PlayerRoster?.matches(m.dex,player.dex)||m.dex===player.dex)&&authority.owned.includes(m.dex)&&has(m)).sort((a,b)=>Number(b.dex===G.DB?.save?.legacyPartner)-Number(a.dex===G.DB?.save?.legacyPartner)||a.dex-b.dex);
+    if(!G.PlayerRoster?.profile(player.dex))return candidates[0]||null;
+    return candidates.find(m=>player.moves.some(x=>x.id===G.MegaSignatures?.lookup(m.key)?.baseMoveId))||null;
   }
 
   // Passive co-op choice only; the existing native activation/consumer owns entitlement, once and health.

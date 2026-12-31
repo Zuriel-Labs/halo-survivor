@@ -2139,3 +2139,8 @@ html:lang(vi) { --font: "Segoe UI", system-ui, sans-serif; }
 .endless-break>span{font-size:13px;color:var(--muted)}
 .endless-break-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .endless-break .btn{min-width:110px;min-height:40px}
+
+/* Curated profile type labels have their own line, keeping the existing rarity row readable. */
+#dex-grid .armor-profile-types{display:block;font-size:10px;line-height:1.2;min-height:2.4em;white-space:normal;text-align:center;overflow-wrap:anywhere}
+
+#dex-total{margin-left:.5em}

@@ -71,10 +71,11 @@ G.Eggs = (() => {
   }
   function hatch(save, tier, rng = Math.random, egg = null) {
     save.owned ||= {}; save.shiny ||= {};
-    if (egg && egg.fixedDex && G.DEX_BY[egg.fixedDex]) return grant(save, G.DEX_BY[egg.fixedDex], !!egg.fixedShiny && G.Sprites.hasShiny(egg.fixedDex));
+    if (egg && egg.fixedDex && G.DEX_BY[egg.fixedDex]) {const d=G.PlayerRoster?.resolve(egg.fixedDex)||egg.fixedDex;return grant(save,G.DEX_BY[d],!!egg.fixedShiny&&G.Sprites.hasShiny(d));}
     const dark = egg && egg.kind === 'dark';
-    const pool = dark ? G.DEX.filter(p => !p.leg && (p.types || []).some(t => G.EGG_DARK.types.includes(t)) && G.SPRITE_META[p.dex])
-      : G.DEX.filter(p => G.EGG_RARITIES[tier].includes(p.rarity) && G.SPRITE_META[p.dex]);
+    const roster=G.PlayerRoster?.records||G.DEX;
+    const pool = dark ? roster.filter(p => !p.leg && (p.types || []).some(t => G.EGG_DARK.types.includes(t)) && G.SPRITE_META[p.dex])
+      : roster.filter(p => G.EGG_RARITIES[tier].includes(p.rarity) && G.SPRITE_META[p.dex]);
     const mon = weighted(pool.map(p => [p, save.owned[p.dex] ? 1 : G.EGGS.newWeight]), rng);
     let shiny = rng() < G.EGGS.shinyOdds * (dark ? egg.shinyX || 1 : 1) && G.Sprites.hasShiny(mon.dex);
     // Match gacha's duplicate-shiny reroll within the permitted rarity pool.

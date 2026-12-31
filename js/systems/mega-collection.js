@@ -161,7 +161,7 @@ G.MegaForms = (() => {
   const isHidden = formKey => HIDDEN_FROM_LIST.includes(formKey);
   const owns = formKey => projection().some(row => row.formKey === formKey && row.owned === true);
   const count = () => projection().filter(row => row.owned === true).length;
-  const visibleCount = () => projection().filter(row => row.owned === true && !isHidden(row.formKey)).length;
+  const visibleCount = () => projection().filter(row => row.owned === true && !isHidden(row.formKey)&&(!G.PlayerRoster||G.PlayerRoster.form(row.dex))).length;
   function collectionCount(baseCount) {
     const forms = visibleCount();
     return Number.isSafeInteger(baseCount) && baseCount >= 0 && Number.isSafeInteger(baseCount + forms) ? baseCount + forms : null;

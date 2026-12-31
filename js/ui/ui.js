@@ -250,6 +250,10 @@ G.UI = (() => {
     : null;
 
   /* Animate a species inside a canvas. Options include anim=Idle, dir=0, shiny, silhouette, lively, spin, shadow=true and scale=2. A fixed integer pixel scale keeps collection sprites consistent. The hero preview may shrink oversized sprites to fit. */
+  // Own Armor browsing uses the actual retained copy, never catalog/research visibility.
+  const armorLocked=(dex, save=G.DB?.save, shiny=false)=>!!G.PlayerRoster?.profile(dex)&&!(G.Copies.of(save,dex,shiny)>0);
+  const silhouetteOpacity=dex=>G.PlayerRoster?.profile(dex)||G.PlayerRoster?.form(dex) ? .9 : .55;
+  const armorLock=()=>`<span class="armor-lock-badge"><span class="lock-ic" aria-hidden="true"></span>${G.L('megaMenu.locked')}</span>`;
   function sprite(cv, dex, opts = {}) {
     const prev = byCanvas.get(cv);
     if (prev && live.has(prev)) { closeSprite(prev); live.delete(prev); }
@@ -322,7 +326,7 @@ G.UI = (() => {
       const k=available<1?Math.max(0.01,available):Math.max(1,Math.min(Math.round(target/display.target),Math.floor(available)));
       const x=Math.round((width-b.w*k)/2-b.x*k),y=Math.round((height-b.h*k)/2-b.y*k);
       const img=s.opts.silhouette?G.Sprites.black(display.img):display.img;
-      ctx.save();if(s.opts.silhouette)ctx.globalAlpha=.55;
+      ctx.save();if(s.opts.silhouette)ctx.globalAlpha=silhouetteOpacity(dex);
       ctx.drawImage(img,display.sx,display.sy,display.w,display.h,x,y,display.w*k,display.h*k);ctx.restore();
       const pixelScale=String(k);if(cv.dataset.pixelScale!==pixelScale)cv.dataset.pixelScale=pixelScale;
       if(s.opts.reportFit)cv.dataset.fitFoot=String((y+(b.y+b.h)*k)/height);
@@ -344,7 +348,7 @@ G.UI = (() => {
     const x = Math.round((width - b.w * k) / 2) - b.x * k, y = Math.round((height - b.h * k) / 2) - b.y * k;
     // A fitted preview can be a closed entry too (the Mega collection's unknown forms): the same silhouette the plain
     // path draws — black keep-alpha at 55% — so one look covers every unknown species, in the Pokédex and here alike.
-    if (s.opts.silhouette) { ctx.save(); ctx.filter = 'brightness(0)'; ctx.globalAlpha = 0.55; }
+    if (s.opts.silhouette) { ctx.save(); ctx.filter = 'brightness(0)'; ctx.globalAlpha = silhouetteOpacity(dex); }
     ctx.drawImage(sheet.img, Math.min(frame, m.n - 1) * m.w, row * m.h, m.w, m.h, x, y, m.w * k, m.h * k);
     if (s.opts.silhouette) ctx.restore();
     const pixelScale = String(k);
@@ -397,7 +401,7 @@ G.UI = (() => {
       if (s.opts.silhouette) {
         ctx.save();
         ctx.filter = 'brightness(0)';
-        ctx.globalAlpha = 0.55;
+        ctx.globalAlpha = silhouetteOpacity(s.dex);
         s.a.draw(ctx, fx, fy);
         ctx.restore();
       } else {
@@ -476,7 +480,7 @@ G.UI = (() => {
   }
 
   return { $, show, hide, hideAll, isOpen, onlyMenu, chrome, refreshCoins, toast, adoptRunToast, typeChips, stars, confirmDelete, choice,
-           sprite, spriteCanvas, disposeSprites, portrait, tick, initChrome, soundControls };
+           sprite, spriteCanvas, disposeSprites, portrait, tick, initChrome, soundControls, armorLocked, armorLock };
 })();
 
 // Type and move emblems read canvas pixels inside G.Icons (a pinned licensed module that stays unchanged). Browsers

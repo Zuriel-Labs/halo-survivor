@@ -49,9 +49,10 @@ G.Gacha = (() => {
     { gen: 9, name: G.L('text.8fde2a650f'),  color: ['#6a2a1a', '#4a1a5a', '#1a4a6a'] }
   ];
 
-  function inBanner(p, gen) { return p.gen === gen && !!G.SPRITE_META[p.dex]; }
+  const playerPool=()=>G.PlayerRoster?.records||G.DEX;
+  function inBanner(p, gen) { return (G.PlayerRoster?G.PlayerRoster.belongs(p,gen):p.gen===gen) && !!G.SPRITE_META[p.dex]; }
 
-  function targetPool(gen) { return G.DEX.filter(p => inBanner(p, gen)); }
+  function targetPool(gen) { return playerPool().filter(p => inBanner(p, gen)); }
   function target(save, gen) {
     const t = save.target && save.target[gen];
     const mon = t && targetPool(gen).find(p => p.dex === t.dex);
@@ -69,7 +70,7 @@ G.Gacha = (() => {
   }
 
   /* Species pool for one rarity within a banner. */
-  function pool(rarity, gen) { return G.DEX.filter(p => inBanner(p, gen) && p.rarity === rarity); }
+  function pool(rarity, gen) { return playerPool().filter(p => inBanner(p, gen) && p.rarity === rarity); }
 
   /* Nearest nonempty rarity pool when a generation has no candidates at the requested rarity. */
   function poolNear(rarity, gen) {
@@ -79,7 +80,7 @@ G.Gacha = (() => {
       const p = pool(r, gen);
       if (p.length) return { rarity: r, list: p };
     }
-    return { rarity, list: G.DEX.filter(p => inBanner(p, gen)) };
+    return { rarity, list: playerPool().filter(p => inBanner(p, gen)) };
   }
 
   /* Unowned species at the given rarity, or else at the nearest higher rarity; null when none remain at or above it. */
@@ -92,7 +93,7 @@ G.Gacha = (() => {
   }
 
   /* Banner species the player does not own yet. */
-  function missing(save, gen) { return G.DEX.filter(p => inBanner(p, gen) && !(save.owned && save.owned[p.dex])).length; }
+  function missing(save, gen) { return playerPool().filter(p => inBanner(p, gen) && !(save.owned && save.owned[p.dex])).length; }
 
   /* Dry pulls on the banner since the last new species; old saves without the counter count as 0. */
   function freshCount(save, gen) {
@@ -115,7 +116,7 @@ G.Gacha = (() => {
 
   /* Three strongest species in the generation for the banner artwork. */
   function featured(gen) {
-    return G.DEX.filter(p => inBanner(p, gen) && p.rarity === 5)
+    return playerPool().filter(p => inBanner(p, gen) && p.rarity === 5)
       .sort((a, b) => b.bst - a.bst).slice(0, 3).map(p => p.dex);
   }
 
@@ -231,14 +232,14 @@ G.Gacha = (() => {
     save.owned = save.owned || {};
     save.fresh = save.fresh || {};
     save.fresh[key] = freshCount(save, key);
-    const poolAt = rarity => G.DEX.filter(p => !!G.SPRITE_META[p.dex] && eligible(p) && p.rarity === rarity);
+    const poolAt = rarity => playerPool().filter(p => !!G.SPRITE_META[p.dex] && eligible(p) && p.rarity === rarity);
     const near = rarity => {
       for (const d of [0, -1, 1, -2, 2, -3, 3, -4, 4]) {
         if (rarity + d < 1 || rarity + d > 5) continue;
         const list = poolAt(rarity + d);
         if (list.length) return { rarity: rarity + d, list };
       }
-      return { rarity, list: G.DEX.filter(p => !!G.SPRITE_META[p.dex] && eligible(p)) };
+      return { rarity, list: playerPool().filter(p => !!G.SPRITE_META[p.dex] && eligible(p)) };
     };
     const owedAt = (rarity) => {
       for (let r = rarity; r <= 5; r++) {

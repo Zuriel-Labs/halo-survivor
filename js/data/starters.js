@@ -37,7 +37,7 @@ for (const s of G.STARTERS) G.STARTER_BY[s.dex] = s;
 /* Starting move for any owned species, including starters and gacha results. */
 G.startMoveOf = dex => {
   const s = G.STARTER_BY[dex];
-  return s ? s.start : G.Moves.startFor(G.DEX_BY[dex]);
+  return s ? s.start : (G.PlayerRoster?.signatureStart(dex,G.DB?.save)||G.Moves.startFor(G.DEX_BY[dex]));
 };
 
 /* Second starting move (Lab Repertoire, perks.startMoves >= 2). save.pstart2[dex] holds a move id, or '' for an explicit
@@ -136,8 +136,9 @@ G.FirstPartner = (() => {
     const o = ensure(save), i = o.selected;
     if (!Number.isInteger(i) || i < 0 || i > 5 || o.cracks[i] !== G.FIRST_PARTNER.taps) return false;
     const dex = o.ids[i];
-    save.partner = save.starter = dex;
-    save.owned[dex] = save.owned[dex] || { at: Date.now(), from: 'starter' };
+    const issued=G.PlayerRoster?.resolve(dex)||dex;
+    save.legacyStarter=dex;save.legacyPartner=dex;save.partner=issued;save.starter=dex;
+    save.owned[issued] = save.owned[issued] || { at: Date.now(), from: 'starter' };
     return true;
   }
   return { create, valid, ensure, confirm, typeOf };

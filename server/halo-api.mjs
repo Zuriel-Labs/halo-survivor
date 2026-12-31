@@ -47,6 +47,7 @@ export function createApi(cfg,store,{fetchImpl=globalThis.fetch,now=()=>Date.now
       }
       if(request.headers.get('X-Halo-Armory-Version')!=='1'&&store.read(identity.account).save?.armoryMigration)return json({error:'armory-update-required'},409);
       if(request.headers.get('X-Halo-Copy-Version')!=='1'&&store.read(identity.account).save?.copyMigration)return json({error:'armor-copy-update-required'},409);
+      if(request.headers.get('X-Halo-Roster-Version')!=='1'&&(Object.hasOwn(save,'owned')||Object.hasOwn(save,'shiny')||store.read(identity.account).save?.rosterMigration))return json({error:'armor-roster-update-required'},409);
       const stamp=now();
       if (!store.write(identity.account,save,rev,stamp,comparedDigest)) return json({error:'conflict',rev:store.read(identity.account).rev},409);
       return json({rev:rev+1,updatedAt:stamp});

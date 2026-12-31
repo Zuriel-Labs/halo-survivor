@@ -8,7 +8,7 @@ G.MegaMenuUI = (() => {
   const live = view => current === view && view.token === sequence && view.root.isConnected && identity() === view.identity;
   const number = value => Number.isSafeInteger(value) && value >= 0 ? value : null;
   const regionName = id => G.Regions?.BY?.[id]?.name || text('unknownRegion');
-  const formName = row => G.L('mega.' + row.kind, G.DEX_BY[row.dex].name);
+  const formName = row => G.PlayerRoster?.form(row.dex)?.name||G.L('mega.'+row.kind,G.DEX_BY[row.dex].name);
   const stoneName = type => type === 'universal' ? text('universal') : text('regional', regionName(type.slice(9)));
   const balance = (state, type) => number(type === 'universal' ? state?.balances?.universal : state?.balances?.regional?.[type.slice(9)]);
   const localStones = type => (G.Limited?.availableStones?.(G.DB?.save) || []).filter(stone =>
@@ -46,7 +46,7 @@ G.MegaMenuUI = (() => {
     const seen = new Set();
     return list.filter(row => {
       const native = allowedForms().find(m => m.key === row.formKey && m.dex === row.dex);
-      if (!native || seen.has(row.formKey) || hiddenFromList().includes(row.formKey)) return false;
+      if (!native || seen.has(row.formKey) || hiddenFromList().includes(row.formKey)||G.PlayerRoster&&(!G.PlayerRoster.form(row.dex)||native.previewOnly)) return false;
       seen.add(row.formKey); return true;
     }).map(row => {
       const form = allowedForms().find(m => m.key === row.formKey);
@@ -59,6 +59,8 @@ G.MegaMenuUI = (() => {
   /* The silhouette of a row comes from the projection the window paints, not from a second opinion: a form the projection
      cannot prove is a closed Pokédex shadow, and it is repainted only when that proof itself changes. */
   const closedForm = row => !(row.known === true && row.owned === true);
+  const baseDex=row=>G.PlayerRoster?.resolve(row.dex)||row.dex;
+  const baseClosed=row=>G.UI.armorLocked(baseDex(row));
   const ownershipLabel = row => row.comingSoon ? 'comingSoon' : row.previewOnly ? 'preview' : row.known !== true ? 'unknownOwnership' : owned(row) ? 'owned' : 'locked';
   const narrowView = () => globalThis.matchMedia?.('(max-width: 700px), (max-width: 1000px) and (max-height: 480px)').matches === true;
   /* Whether the viewport can show this host at all: the sprite loop paints only what its observer sees, and that observer
@@ -143,7 +145,7 @@ G.MegaMenuUI = (() => {
   function model(host, key, locked, large, view, shiny = false) {
     const form = allowedForms().find(row => row.key === key);
     host.setAttribute('role', 'img');
-    host.setAttribute('aria-label', form ? `${formName({ ...form, formKey: key })} · ${text(locked ? 'locked' : 'owned')}` : `${G.DEX_BY[key]?.name || ''} · ${text('normal')}`);
+    host.setAttribute('aria-label', form ? `${formName({ ...form, formKey: key })} · ${text(locked ? 'locked' : 'owned')}` : `${G.DEX_BY[key]?.name || ''} · ${text(locked?'locked':'normal')}`);
     if (form?.previewOnly) {
       const canvas = G.UI.spriteCanvas(form.spriteKey, large ? 216 : 46, large ? 160 : 56,
         { fitContent: true, targetHeight: large ? 118 : 40, reducedMotion: true, shadow: false, steady: true, silhouette: true });
@@ -208,7 +210,7 @@ G.MegaMenuUI = (() => {
     root.querySelector('#mm-detail').dataset.preview = String(selected?.previewOnly === true);
     root.querySelector('#mm-back-list').onclick = () => { view.pane = 'list'; repaint(view, view.rowFocus); };
     if (!selected) return;
-    model(root.querySelector('#mm-hero'), selected.formKey, !owned(selected), true, view,
+    model(root.querySelector('#mm-hero'), selected.formKey, closedForm(selected), true, view,
       selected.shiny === true && G.Mega?.megaStyle?.(selected.formKey) === 'shiny');
     for (const [id, style] of [['mm-version-normal', 'normal'], ['mm-version-shiny', 'shiny']]) {
       const choice = root.querySelector('#' + id);
@@ -290,7 +292,7 @@ G.MegaMenuUI = (() => {
     };
     wireFooter(view, snap);
     snap.visible.forEach((row, i) => {
-      model(root.querySelector('#mm-base-' + i), row.dex, false, false, view);
+      model(root.querySelector('#mm-base-' + i), baseDex(row), baseClosed(row), false, view);
       model(root.querySelector('#mm-form-' + i), row.formKey, closedForm(row), false, view);
       root.querySelector('#mm-row-' + i).onclick = () => selectForm(view, i, row.formKey);
     });
@@ -345,7 +347,7 @@ G.MegaMenuUI = (() => {
       keys: snap.visible.map(row => row.formKey),
       labels: snap.visible.map(row => text(ownershipLabel(row))),
       names: snap.visible.map(row => text('select', formName(row))),
-      closed: snap.visible.map(row => closedForm(row)),
+      closed: snap.visible.map(row => closedForm(row)), baseClosed:snap.visible.map(baseClosed),
       count: text('count', snap.count ?? '—', snap.rows?.length ?? '—'), busy: view.busy === true, narrow: narrowView(),
       groupBalances: snap.regions.map(r => groupBalance(r.id, snap.state)),
       wallet: walletHtml(snap), status: text(snap.status), detail: detailHtml(view, snap), footer: footerHtml(view, snap)
@@ -359,7 +361,7 @@ G.MegaMenuUI = (() => {
     if (!shown) return 'all';
     if (shown.region !== next.region || shown.narrow !== next.narrow ||
       !sameList(shown.keys, next.keys)) return 'all';
-    for (const key of ['labels', 'names', 'closed', 'groupBalances']) if (!sameList(shown[key], next[key])) return 'values';
+    for (const key of ['labels', 'names', 'closed', 'baseClosed', 'groupBalances']) if (!sameList(shown[key], next[key])) return 'values';
     return shown.selected !== next.selected || shown.pane !== next.pane || shown.busy !== next.busy ||
       shown.count !== next.count || shown.wallet !== next.wallet || shown.status !== next.status ||
       shown.detail !== next.detail || shown.footer !== next.footer ? 'values' : null;
@@ -394,13 +396,13 @@ G.MegaMenuUI = (() => {
       const label = row.querySelector('.mm-row-state');
       if (label && label.textContent !== next.labels[i]) label.textContent = next.labels[i];
       if (row.getAttribute('aria-label') !== next.names[i]) row.setAttribute('aria-label', next.names[i]);
-      if (shown.closed[i] !== next.closed[i]) {
-        const host = row.querySelector('#mm-form-' + i);
+      for(const [field,prefix,key] of [['closed','form',data.formKey],['baseClosed','base',baseDex(data)]])if(shown[field][i]!==next[field][i]){
+        const host=row.querySelector('#mm-'+prefix+'-'+i);
         if (host) {
           G.UI.disposeSprites(host);
           view.models = view.models.filter(item => item.host !== host && !host.contains(item.host));
           host.replaceChildren();
-          model(host, data.formKey, next.closed[i], false, view);
+          model(host, key, next[field][i], false, view);
         }
       }
     }

@@ -241,7 +241,9 @@ G.AtlasUI = (() => {
       `<h3>${esc(G.L('atlas.resist'))}</h3><p class="atlas-type-list">${typeList(c.resist, 'atlas.noResist')}</p>` +
       `<h3>${esc(G.L('atlas.personal'))}</h3>${personal}${pick}`;
     G.EvolutionInfo?.mount(body,selectedDex,save);
-    G.UI.sprite($('atlas-species-sprite'), selectedDex, { scale: 3, hero: true });
+    const locked=G.UI.armorLocked(selectedDex,save);
+    G.UI.sprite($('atlas-species-sprite'),selectedDex,{scale:3,hero:true,silhouette:locked});
+    if(locked)body.querySelector('.atlas-species-id').insertAdjacentHTML('beforeend',G.UI.armorLock());
     mountHint(selectedDex);
   }
   function selectSpecies(dex) {

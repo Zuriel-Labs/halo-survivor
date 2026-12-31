@@ -43,12 +43,16 @@ G.Mastery = (() => {
   }
 
   /* Species with a ribbon of at least r. */
-  function count(save, r) { return Object.keys((save && save.mastery) || {}).filter(d => entry(save, d).rib >= r).length; }
+  function count(save,r){
+    const historical=Object.entries(save?.rosterLegacyMastery||{}).filter(([,m])=>num(m.rib)>=r);
+    const covered=new Set(historical.map(([d])=>G.PlayerRoster?.resolve(d)||Number(d)));
+    return historical.length+Object.keys(save?.mastery||{}).filter(d=>entry(save,d).rib>=r&&!covered.has(Number(d))).length;
+  }
   function gold(save, dex) { return entry(save, dex).rib >= 3; }
   /* "<Species> Ace" titles from silver ribbons, for the profile title list. */
   function titles(save) {
-    return Object.keys((save && save.mastery) || {}).filter(d => G.DEX_BY[d] && entry(save, d).rib >= 2)
-      .map(d => G.L('mastery.ace', G.DEX_BY[d].name));
+    const prior=Object.entries(save?.rosterLegacyMastery||{}).filter(([d,m])=>G.DEX_BY[d]&&num(m.rib)>=2).map(([d])=>G.L('mastery.ace',G.DEX_BY[d].name));
+    return [...new Set([...prior,...Object.keys(save?.mastery||{}).filter(d=>G.DEX_BY[d]&&entry(save,d).rib>=2).map(d=>G.L('mastery.ace',G.DEX_BY[d].name))])];
   }
 
   /* merge(): r is the result save, older the other one. Every field takes the larger value. */

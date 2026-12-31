@@ -2,7 +2,7 @@
 G.MenuUI = (() => {
   const $ = G.UI.$;
   const GEN_NAMES = [G.L('ui.521f20a29b'), G.L('ui.33d550a13a'), G.L('ui.58afa152a4'), G.L('ui.c171380067'), G.L('ui.033a4d9bf8'), G.L('ui.bc0953e18e'), G.L('ui.563d702b7d'), G.L('ui.fc7e0563eb'), G.L('ui.8fde2a650f')];
-  let dexFilter = 'all', dexGen = 1, dexSel = null;
+  let dexFilter = 'all', dexGen = 'Core', dexSel = null;
   let savedDexView;
   // E marker: at most one handle, and every path that leaves or covers this screen destroys it.
   let hint = null, hintHooks = null;
@@ -283,9 +283,9 @@ G.MenuUI = (() => {
   // Main menu.
 
   function collectionCounts(save) {
-    const baseOwned = Object.keys(save.owned).filter(d => G.DEX_BY[d]).length;
+    const baseOwned = Object.keys(save.owned).filter(d => G.PlayerRoster?G.PlayerRoster.profile(d):G.DEX_BY[d]).length;
     const owned = G.MegaForms ? G.MegaForms.collectionCount(baseOwned) : baseOwned;
-    const total = G.DEX.length + (G.MegaForms ? G.MegaForms.list().filter(f => !f.previewOnly && !(f.formKey === '382/f/0001' || G.MegaForms.isHidden?.(f.formKey))).length : 0);
+    const total = (G.PlayerRoster?.records.length||G.DEX.length) + (G.MegaForms ? G.MegaForms.list().filter(f => !f.previewOnly && !(f.formKey === '382/f/0001' || G.MegaForms.isHidden?.(f.formKey)) && (!G.PlayerRoster||G.PlayerRoster.form(f.dex))).length : 0);
     return { baseOwned, owned, total };
   }
 
@@ -468,7 +468,7 @@ G.MenuUI = (() => {
     if (partnerOnly) {
       savedDexView = { dexFilter, dexGen, dexSel };
       dexSel = G.DB.save.partner;
-      dexGen = G.DEX_BY[dexSel].gen;
+      dexGen = G.PlayerRoster?.profile(dexSel)?.category||G.DEX_BY[dexSel].gen;
       dexFilter = 'own';
     }
     G.UI.show('scr-dex', true);
@@ -482,40 +482,24 @@ G.MenuUI = (() => {
       if (G.MasteryUI && G.MasteryUI.mount()) return;     // Mastery tab (1.6).
     }
     const s = G.DB.save;
-    if (dexSel == null && dexGen !== 'event') { dexSel = s.partner; dexGen = G.DEX_BY[s.partner].gen; }
+    if (dexSel == null && dexGen !== 'event') { dexSel = s.partner; dexGen = G.PlayerRoster?.profile(s.partner)?.category||G.DEX_BY[s.partner]?.gen||'Core'; }
     const { owned, total } = collectionCounts(s);
     $('dex-total').textContent = `${owned} / ${total}`;
 
-    // Generation tabs show owned counts.
-    const tabs = $('dex-gens');
-    tabs.innerHTML = '';
-    GEN_NAMES.forEach((name, i) => {
-      const g = i + 1;
-      const total = G.DEX.filter(p => p.gen === g).length;
-      const have = G.DEX.filter(p => p.gen === g && s.owned[p.dex]).length;
-      const b = document.createElement('button');
-      // Region reward: a collected generation is marked on its tab (G.RegionRewards).
-      const done = !!(G.RegionRewards && G.RegionRewards.tabDone(g, s));
-      b.className = 'gen-tab' + (g === dexGen ? ' on' : '') + (done ? ' done' : '');
-      b.innerHTML = `<b>${name}</b><small>${done ? G.Icons.html('star', 10) + ' ' : ''}${have}/${total}</small>`;
-      b.onclick = () => { dexGen = g; if (dexFilter === 'mega') dexFilter = 'all'; if (dexSel == null) dexSel = G.DEX.find(p => p.gen === g)?.dex; openDex(); };
+    // Curated collection categories; all existing missions remain elsewhere.
+    const tabs=$('dex-gens');tabs.innerHTML='';
+    const roster=G.PlayerRoster;
+    (roster?.categories||GEN_NAMES).forEach((name,i)=>{
+      const category=roster?name:i+1, rows=roster?roster.byCategory(category):G.DEX.filter(p=>p.gen===category);
+      const have=rows.filter(p=>G.Copies.of(s,p.dex,false)>0).length,b=document.createElement('button');
+      b.className='gen-tab'+(category===dexGen&&dexFilter!=='mega'?' on':'');b.dataset.category=String(category);
+      b.innerHTML='<b>'+name+'</b><small>'+have+'/'+rows.length+'</small>';
+      b.onclick=()=>{dexGen=category;if(dexFilter==='mega')dexFilter='all';if(!rows.some(p=>p.dex===dexSel))dexSel=(rows.find(p=>s.owned[p.dex])||rows[0])?.dex??null;openDex();};
       tabs.appendChild(b);
     });
-    if (G.EventDex) {
-      const b = document.createElement('button');
-      b.className = 'gen-tab' + (dexGen === 'event' ? ' on' : '');
-      b.dataset.eventDex = '1';
-      b.innerHTML = `<b>${G.L('w3.eventDex.tab')}</b><small>${G.EventDex.forms.filter(f => G.EventDex.owned(s, f.dex)).length}/${G.EventDex.forms.length}</small>`;
-      b.onclick = () => { dexGen = 'event'; dexSel = G.EventDex.forms.find(f => G.EventDex.owned(s, f.dex))?.dex ?? null; openDex(); };
-      tabs.appendChild(b);
-      if (dexGen === 'event') tabs.scrollLeft = tabs.scrollWidth;
-    }
-    let note = $('dex-region-note');
-    if (!note) { note = document.createElement('p'); note.id = 'dex-region-note'; note.className = 'sub'; tabs.insertAdjacentElement('afterend', note); }
-    note.innerHTML = dexGen === 'event' ? G.L('w3.eventDex.note') : G.RegionRewards ? G.RegionRewards.dexNote(dexGen, s) : '';
-    note.style.display = note.innerHTML ? '' : 'none';
-    note.title = note.textContent;      // B29: the short-height layout clamps this row, so the full sentence stays readable.
-
+    let note=$('dex-region-note');
+    if(!note){note=document.createElement('p');note.id='dex-region-note';note.className='sub';tabs.insertAdjacentElement('afterend',note);}
+    note.textContent='';note.style.display='none';
     if(dexFilter==='trade')dexFilter='all';
     const F = [['all', G.L('ui.a4114a83f4')], ['own', G.L('ui.d8c2cd0bd5')], ['miss', G.L('ui.b722ef35ee')], ['shiny', G.L('ui.aecacdb73e')], ['mega', G.L('dex.megaForms')],
                ['5', 5], ['4', 4], ['3', 3], ['2', 2], ['1', 1]];
@@ -531,9 +515,9 @@ G.MenuUI = (() => {
     }
     if (dexFilter === 'mega') { const rows = megaRows(); if (!rows.some(r => r.dex === dexSel)) dexSel = (rows.find(r => r.owned) || rows[0] || {}).dex ?? dexSel; }
     renderGrid();
-    if (dexGen === 'event' && !G.EventDex.owned(s, dexSel)) $('dex-detail').innerHTML = G.L('ui.9c572f4cfc');
-    else showDetail(dexSel);
-    if (G.ResearchedBadge) {
+    if(dexFilter!=='mega'&&G.PlayerRoster&&!G.PlayerRoster.profile(dexSel))dexSel=G.PlayerRoster.byCategory(dexGen)[0]?.dex||G.PlayerRoster.records[0].dex;
+    if(dexSel!=null)showDetail(dexSel);
+    if (!G.PlayerRoster&&G.ResearchedBadge) {
       let legend = $('w3-10-legend');
       if (!legend) { legend = document.createElement('p'); legend.id = 'w3-10-legend'; legend.className = 'sub w3-10-legend'; $('dex-grid').before(legend); }
       legend.replaceChildren(G.ResearchedBadge.create(true, false), document.createTextNode(' ' + G.L('w3.researched.legend')));
@@ -548,22 +532,23 @@ G.MenuUI = (() => {
     const list = G.MegaForms && typeof G.MegaForms.list === 'function' ? G.MegaForms.list() : [];
     // The catalog already merges native PLAYER_MEGAS with Mega pack 2 presentation forms; filtering by the native list
     // here would hide every pack-2 row from the filter.
-    return (Array.isArray(list) ? list : []).filter(row => !(row.formKey === '382/f/0001' || G.MegaForms?.isHidden?.(row.formKey) === true)).map(row => ({ ...row, kind: row.kind || 'mega' }));
+    return (Array.isArray(list) ? list : []).filter(row => !row.previewOnly && !(row.formKey === '382/f/0001' || G.MegaForms?.isHidden?.(row.formKey) === true) && (!G.PlayerRoster||G.PlayerRoster.form(row.dex))).map(row => ({ ...row, kind: row.kind || 'mega' }));
   }
   function renderMegaGrid(grid) {
     for (const row of megaRows()) {
       const p = G.DEX_BY[row.dex]; if (!p) continue;
-      const known = row.known === true, own = row.owned === true, shiny = own && row.shiny === true;
+      const known = row.known === true, own = known && row.owned === true, shiny = own && row.shiny === true;
       const soon = row.previewOnly === true;
       const cell = document.createElement('div');
       cell.className = 'cell' + (own ? '' : ' locked');
       cell.dataset.mega = row.formKey;
+      if(G.PlayerRoster&&!own)cell.insertAdjacentHTML('beforeend',G.UI.armorLock());
       if (soon) cell.dataset.preview = '1';
       if (shiny) cell.insertAdjacentHTML('beforeend', `<span class="badge-r" title="${G.L('collection.ownShiny')}">${G.Icons.html('shiny', 12)}</span>`);
       // A pack-two form without accepted art uses its declared sprite key (the base species); a soon form stays a shadow.
-      const sprite = G.MEGA_PACK2?.byDex?.[row.dex]?.spriteKey || row.formKey;
-      cell.appendChild(G.UI.spriteCanvas(sprite, 92, 80, { scale: 2, silhouette: !own || soon, shadow: own && !soon, shiny: shiny && !soon }));
-      cell.insertAdjacentHTML('beforeend', `${soon ? `<span class="dex-soon">${G.L('dex.megaSoon')}</span>` : ''}<b>${known ? G.L('mega.' + row.kind, p.name) : '???'}</b>`);
+      const sprite=G.PlayerRoster?.form(row.dex)?row.formKey:(G.MEGA_PACK2?.byDex?.[row.dex]?.spriteKey||row.formKey);
+      cell.appendChild(G.UI.spriteCanvas(sprite,92,80,{scale:2,silhouette:!own||soon,shadow:own&&!soon,shiny:shiny&&!soon}));
+      cell.insertAdjacentHTML('beforeend', `${soon ? `<span class="dex-soon">${G.L('dex.megaSoon')}</span>` : ''}<b>${G.PlayerRoster?.form(row.dex)?.name||(known?G.L('mega.'+row.kind,p.name):'???')}</b>`);
       cell.tabIndex = soon ? -1 : 0;
       cell.setAttribute('role', 'button');
       cell.onkeydown = event => {
@@ -585,13 +570,13 @@ G.MenuUI = (() => {
     const grid = $('dex-grid');
     grid.innerHTML = '';
     if (dexFilter === 'mega') { renderMegaGrid(grid); return; }
-    for (const p of G.DEX) {
-      const event = dexGen === 'event';
-      if (event ? !G.EventDex.has(p.dex) : p.gen !== dexGen) continue;
-      const sh = !!(s.shiny && s.shiny[p.dex]), own = event ? sh : !!s.owned[p.dex];
+    for (const p of (G.PlayerRoster?.records||G.DEX)) {
+      const event = false;
+      if (G.PlayerRoster?p.category!==dexGen:p.gen!==dexGen) continue;
+      const sh = G.PlayerRoster ? G.Copies.of(s,p.dex,true)>0 : !!(s.shiny && s.shiny[p.dex]), own = event ? sh : G.PlayerRoster ? !G.UI.armorLocked(p.dex,s) : !!s.owned[p.dex];
       if (event && !own) continue;
       const seen = !event && !own && !!s.seen?.[p.dex];
-      const known = event ? sh : own || G.Research.done(s, p.dex);   // Event forms remain hidden until owned.
+      const known = G.PlayerRoster?true:event ? sh : own || G.Research.done(s, p.dex);   // Event forms remain hidden until owned.
       if (dexFilter === 'own' && !own) continue;
       if (dexFilter === 'miss' && own) continue;
       if (dexFilter === 'shiny' && !sh) continue;
@@ -599,13 +584,15 @@ G.MenuUI = (() => {
 
       const cell = document.createElement('div');
       cell.className = 'cell' + (own ? '' : ' locked') + (p.dex === dexSel ? ' on' : '');
-      const researchedBadge = G.ResearchedBadge && G.ResearchedBadge.create(known, own);
+      cell.dataset.dex=String(p.dex);cell.tabIndex=0;cell.setAttribute('role','button');cell.onkeydown=e=>{if(e.code==='Enter'||e.code==='Space'){e.preventDefault();cell.click();}};
+      if(G.PlayerRoster&&!own)cell.insertAdjacentHTML('beforeend',G.UI.armorLock());
+      const researchedBadge = !G.PlayerRoster&&G.ResearchedBadge&&G.ResearchedBadge.create(known,own);
       if (researchedBadge) cell.appendChild(researchedBadge);
-      if (p.dex === s.partner) cell.insertAdjacentHTML('beforeend', `<span class="badge-r" title="${G.L('account.partner')}">${G.Icons.html('crown', 14)}</span>`);
+      if (own&&p.dex === s.partner) cell.insertAdjacentHTML('beforeend', `<span class="badge-r" title="${G.L('account.partner')}">${G.Icons.html('crown', 14)}</span>`);
       else if (sh) cell.insertAdjacentHTML('beforeend', `<span class="badge-r" title="${G.L('collection.ownShiny')}">${G.Icons.html('shiny', 12)}</span>`);
       const useShiny = event ? sh : sh && p.dex === s.partner && s.partnerShiny;
-      cell.appendChild(G.UI.spriteCanvas(p.dex, 92, 80, { scale: 2, silhouette: !known, shadow: known, shiny: useShiny }));
-      cell.insertAdjacentHTML('beforeend', `<b>${known ? p.name : '???'}</b>${G.UI.stars(p.rarity, 9)}`);
+      cell.appendChild(G.UI.spriteCanvas(p.dex, 92, 80, { scale: 2, silhouette: G.PlayerRoster?!own:!known, shadow: G.PlayerRoster?own:known, shiny: own&&useShiny }));
+      cell.insertAdjacentHTML('beforeend', `<b>${known ? p.name : '???'}</b>${G.PlayerRoster?'<small class="armor-profile-types">'+p.types.map(t=>G.U.TYPE_NAME[t]||t).join(' · ')+'</small>':''}${G.UI.stars(p.rarity, 9)}`);
       if (seen) cell.insertAdjacentHTML('beforeend', `<small class="cx6-seen" title="${G.L('dex.evolutionSeen')}">${G.L('dex.evolutionSeenBadge')}</small>`);
       if (own) cell.insertAdjacentHTML('beforeend', G.MasteryUI.tileBadges(p.dex));   // 1.6 stars and ribbon.
       cell.onclick = () => {
@@ -631,8 +618,9 @@ G.MenuUI = (() => {
     delete host.dataset.mega;
     const s = G.DB.save;
     const p = G.DEX_BY[dex];
-    const event = dexGen === 'event';
-    const own = event ? G.EventDex.owned(s, dex) : !!s.owned[dex], known = own || (!event && G.Research.done(s, dex));
+    const event = false;
+    if(!p){host.innerHTML=G.L('ui.9c572f4cfc');return;}
+    const own = G.Copies.of(s,dex,false)>0, known = !!G.PlayerRoster||own||G.Research.done(s,dex);
     const seen = !event && !own && !!s.seen?.[dex];
     const hasSh = G.DB.ownsShiny(dex);
     const isPartner = dex === s.partner;
@@ -647,16 +635,17 @@ G.MenuUI = (() => {
     const usingThis = isPartner && (!hasSh || !!s.partnerShiny === viewShiny);
 
     const box = $('dex-detail');
-    box.innerHTML = G.L('ui.a0883822b0', hasSh ? G.L('ui.b7a563a9c5', viewShiny ? '' : 'on', viewShiny ? 'on' : '', G.Icons.html('shiny', 12)) : '', '', GEN_NAMES[p.gen - 1], known ? p.name : '???', G.Gacha.RARITY_COLOR[p.rarity], G.UI.stars(p.rarity, 24), G.Gacha.RARITY_NAME[p.rarity], own ? G.UI.typeChips(p.types) : '', own ? G.L('ui.538a3c393e', bar(G.L('ui.518130c35c'), p.hp, max.hp, p.hp), bar(G.L('ui.11170ecb4e'), p.atk, max.atk, '×' + p.atk.toFixed(2)), bar(G.L('ui.c9a5638a13'), p.spd, max.spd, p.spd), G.Moves.BY_ID[G.startMoveOf(dex)].name, G.Moves.poolFor(p).map(id => `<span title="${G.Moves.BY_ID[id].name}">${G.Icons.html('move:' + id, 16)}</span>`).join(''), usingThis
+    box.innerHTML = G.L('ui.a0883822b0', hasSh ? G.L('ui.b7a563a9c5', viewShiny ? '' : 'on', viewShiny ? 'on' : '', G.Icons.html('shiny', 12)) : '', '', (p.category||GEN_NAMES[p.gen - 1]), known ? p.name : '???', G.Gacha.RARITY_COLOR[p.rarity], G.UI.stars(p.rarity, 24), G.Gacha.RARITY_NAME[p.rarity], own ? G.UI.typeChips(p.types) : '', own ? G.L('ui.538a3c393e', bar(G.L('ui.518130c35c'), p.hp, max.hp, p.hp), bar(G.L('ui.11170ecb4e'), p.atk, max.atk, '×' + p.atk.toFixed(2)), bar(G.L('ui.c9a5638a13'), p.spd, max.spd, p.spd), G.Moves.BY_ID[G.startMoveOf(dex)].name, G.Moves.poolFor(p).map(id => `<span title="${G.Moves.BY_ID[id].name}">${G.Icons.html('move:' + id, 16)}</span>`).join(''), usingThis
           ? G.L('ui.23cec82152')
           : G.L('ui.0039415afd', viewShiny ? G.L('ui.a9cb0944f1') : '')) : G.L('ui.cccb1e29fd', GEN_NAMES[p.gen - 1]));
+    if(G.PlayerRoster&&!own){box.insertAdjacentHTML('afterbegin',G.UI.armorLock());box.insertAdjacentHTML('beforeend','<div class="types">'+G.UI.typeChips(p.types)+'</div>');}
     if (seen) box.insertAdjacentHTML('beforeend', `<p class="note cx6-seen">${G.L('dex.evolutionSeen')}</p>`);
     G.EvolutionInfo?.mount(box,dex,s);
     if (own) G.MasteryUI.detail(box, dex, viewShiny, () => { renderGrid(); showDetail(dex); },   // 1.6 stars and mastery.
       () => { viewShiny = false; showDetail(dex); });
     $('dex-big').style.setProperty('--stage-c', !own ? '#5b83d6' : viewShiny ? '#9ae6ff' : G.U.TYPE_COLOR[p.types[0]]);
     $('dex-big').classList.toggle('shiny', own && viewShiny);
-    G.UI.sprite($('dex-big'), dex, { lively: known, spin: own, silhouette: !known, scale: 3, hero: true, shiny: own && viewShiny });
+    G.UI.sprite($('dex-big'), dex, { lively: G.PlayerRoster?own:known, spin: own, silhouette: G.PlayerRoster?!own:!known, scale: 3, hero: true, shiny: own && viewShiny });
     box.querySelectorAll('.seg button').forEach(b => {
       if (event) { b.disabled = true; return; }
       b.onclick = () => { viewShiny = b.dataset.v === '1'; showDetail(dex); };
@@ -667,6 +656,7 @@ G.MenuUI = (() => {
       G.UIV2.layoutPickerDetail(box, pick || box.querySelector('.v2-confirm-partner'));
     }
     if (pick) pick.onclick = () => {
+      if(!own)return;
       s.partner = dex;
       s.partnerShiny = hasSh && viewShiny;
       G.DB.commit();

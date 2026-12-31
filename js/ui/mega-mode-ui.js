@@ -40,8 +40,8 @@ G.MegaModeUI = (() => {
   const regionName = id => G.Regions?.BY?.[id]?.name || '';
   const typeChips = list => list.map(type => `<span class="type" style="background:${esc(G.U.TYPE_COLOR?.[type] || '#365485')}">${esc(G.U.TYPE_NAME?.[type] || G.L('type.' + type))}</span>`).join('');
 
-  function sprite(form, w, h, targetHeight) {
-    return G.UI.spriteCanvas(form.key, w, h, { fitContent: true, targetHeight, reducedMotion: true, shadow: false, steady: true });
+  function sprite(form, w, h, targetHeight, locked) {
+    return G.UI.spriteCanvas(form.key, w, h, { fitContent: true, targetHeight, reducedMotion: true, shadow: false, steady: true, silhouette: locked });
   }
 
   function stateOf(items) {
@@ -79,7 +79,7 @@ G.MegaModeUI = (() => {
       return `<button type="button" class="${cls}" data-form="${esc(form.key)}" data-focus="card:${esc(form.key)}"` +
         ` aria-pressed="${on}" aria-label="${esc(label)}">` +
         `<span class="mp-badge ${item.owned === true ? 'ok' : item.owned === null ? 'unknown' : ''}">${ownLabel(item)}</span>` +
-        `<span class="mp-stage">${art(form) ? `<img class="mp-art" src="${esc(art(form))}" alt="" draggable="false" decoding="async">` : ''}` +
+        `<span class="mp-stage">${item.owned === true&&!incomplete&&art(form) ? `<img class="mp-art" src="${esc(art(form))}" alt="" draggable="false" decoding="async">` : ''}` +
         `<span class="mp-sprite" data-sprite="${esc(form.key)}"></span></span>` +
         `<span class="mp-name">${esc(formName(form))}</span></button>`;
     };
@@ -114,12 +114,12 @@ G.MegaModeUI = (() => {
       `<button type="button" id="mp-play" data-focus="play" class="btn mp-play${playable ? ' gold' : ''}"${playable ? '' : ' disabled'}>${ICON.play} ${esc(G.L('html.06d92aef37'))}</button></footer>`;
     for (const host of dialog.querySelectorAll('[data-sprite]')) {
       const item = byKey.get(host.dataset.sprite);
-      if (item) host.appendChild(sprite(item.form, 40, 46, 34));
+      if (item) host.appendChild(sprite(item.form, 40, 46, 34,item.owned!==true||incomplete));
     }
     const hero = dialog.querySelector('[data-hero]');
     if (hero) {
       const item = byKey.get(hero.dataset.hero);
-      if (item) hero.appendChild(sprite(item.form, 112, 122, 112));
+      if (item) hero.appendChild(sprite(item.form, 112, 122, 112,item.owned!==true||incomplete));
     }
     dialog.querySelectorAll('.mp-card').forEach(cardEl => {
       cardEl.onclick = () => {

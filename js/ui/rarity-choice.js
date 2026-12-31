@@ -15,7 +15,7 @@ G.RarityChoice = (() => {
     const rarity = TIERS[tier];
     if (!rarity) throw new Error('Unknown rarity tier: ' + tier);
     const own = (save ?? G.DB?.save)?.owned || {};
-    const roster = G.DEX.filter(p => p.rarity === rarity).map(p => ({ dex: p.dex, name: p.name, gen: p.gen, owned: !!own[p.dex] })).sort((a, b) => a.dex - b.dex);
+    const roster = (G.PlayerRoster?.records||G.DEX).filter(p => p.rarity === rarity).map(p => ({ dex: p.dex, name: p.name, gen: p.gen, owned: G.PlayerRoster?G.Copies.of(save??G.DB?.save,p.dex,false)>0:!!own[p.dex] })).sort((a, b) => a.dex - b.dex);
     let query = '', selected = null, done = false;
     const model = {
       tier, rarity, roster, remaining,
@@ -51,8 +51,8 @@ G.RarityChoice = (() => {
       for (const r of rows) {
         const c = el('div', 'rc-card' + (r.dex === model.selected ? ' sel' : '') + (r.owned ? ' own' : ' new')); c.setAttribute('role', 'button'); c.setAttribute('tabindex', '0'); c.dataset.dex = String(r.dex);
         c.setAttribute('aria-pressed', r.dex === model.selected ? 'true' : 'false');
-        const sprite = el('span', 'rc-sprite'); try { sprite.append(G.UI.spriteCanvas(r.dex, 92, 80, { scale: 2, shadow: true })); } catch { /* sprite is cosmetic */ }
-        c.append(sprite, el('b', 'rc-name', r.name), el('small', 'rc-gen', G.L('rc.gen', r.gen)), el('span', 'rc-own', G.L(r.owned ? 'rc.owned' : 'rc.new')), el('span', 'rc-check', r.dex === model.selected ? '✓' : ''));
+        const sprite = el('span', 'rc-sprite'); try { sprite.append(G.UI.spriteCanvas(r.dex, 92, 80, { scale: 2, shadow: r.owned, silhouette: !!G.PlayerRoster&&!r.owned })); } catch { /* sprite is cosmetic */ }
+        c.append(sprite, el('b', 'rc-name', r.name), el('small', 'rc-gen', G.L('rc.gen', r.gen)), el('span', 'rc-own', G.L(r.owned ? 'rc.owned' : G.PlayerRoster?'megaMenu.locked':'rc.new')), el('span', 'rc-check', r.dex === model.selected ? '✓' : ''));
         const pick = () => { if (model.select(r.dex)) render(); }; c.addEventListener('click', pick); c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault?.(); pick(); } });
         cards.set(r.dex, c); list.append(c);
       }

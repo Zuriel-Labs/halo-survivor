@@ -6,7 +6,7 @@ G.MegaDexUI = (() => {
     const registry = G.MegaSignatures;
     if (!mon || typeof registry?.lookup !== 'function' || typeof registry?.types !== 'function') return false;
     const signature = registry.lookup(form.key);
-    const known = row.known === true, owned = known && row.owned === true;
+    const curated=!!G.PlayerRoster?.form(form.dex),known=row.known===true||curated,owned=row.known===true&&row.owned===true;
     host.innerHTML = '';
     host.dataset.mega = form.key;
     const add = (tag, text, cls) => {
@@ -14,10 +14,11 @@ G.MegaDexUI = (() => {
       if (cls) node.className = cls;
       host.appendChild(node); return node;
     };
-    add('h3', known ? G.L('mega.' + form.kind, mon.name) : '???');
-    if (known) add('p', G.L('dex.megaSpecies', mon.name), 'sub');
+    add('h3', G.PlayerRoster?.form(form.dex)?.name||(known?G.L('mega.'+form.kind,mon.name):'???'));
+    if(curated)add('p',G.L(owned?'megaMenu.owned':row.known===true?'megaMenu.locked':'megaMenu.unknownOwnership'),'sub');
+    if (known) add('p', G.L('dex.megaSpecies',curated?G.DEX_BY[G.PlayerRoster.resolve(form.dex)]?.name||mon.name:mon.name),'sub');
     const scene = G.MEGA_SCENE?.[form.dex], shiny = owned && row.shiny === true;
-    if (owned && scene?.art) {
+    if (owned && scene?.art && !G.PlayerRoster?.form(form.dex)) {
       const art = document.createElement('img'); art.src = shiny && scene.shinyArt ? scene.shinyArt : scene.art;
       art.alt = G.L('mega.' + form.kind, mon.name); art.className = 'pix';
       art.style.maxWidth = '100%'; art.style.maxHeight = '160px'; art.style.objectFit = 'contain';

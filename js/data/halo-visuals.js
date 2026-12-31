@@ -52,8 +52,10 @@ G.HaloVisuals=(()=>{
    return enemyFamily(dex,nativeRole,boss);
   }
   const id=baseId(dex),save=G.DB?.save;
+  const module=String(dex).includes('/f/')&&G.PlayerRoster?.form(dex);if(module)return module.artKey;
   const issuing=typeof role==='string'&&role.startsWith('player:');
   const issuer=issuing?baseId(role.slice(7)):id;
+  const profile=G.PlayerRoster?.profile(issuer)||G.PlayerRoster?.profile(id);if(profile)return profile.artKey;
   if(issuer===save?.partner&&prior[save?.haloArmor])return prior[save.haloArmor];
   const offered=save?.firstPartner?.ids?.indexOf(issuer);if(Number.isInteger(offered)&&offered>=0)return styles[offered%styles.length];
   return issuing||role==='armor'||isStarter(id)?styles[Math.abs(Number.isFinite(issuer)?issuer:0)%styles.length]:'scout';
@@ -63,6 +65,7 @@ G.HaloVisuals=(()=>{
   const npc=typeof role==='string'&&role.startsWith('npc:')?npcKeys[role.slice(4)]:null;
   if(npc)return G.L(npc);
   const id=baseId(dex),s=skin(dex,role),n=styles.indexOf(s);
+  if(!enemyRole(role)){const form=String(dex).includes('/f/')&&G.PlayerRoster?.form(dex);if(form)return form.name;const p=G.PlayerRoster?.profile(id);if(p)return p.name;}
   if(!G.DEX_BY?.[id]&&!enemyRole(role))return G.L('halo.entity.unknown');
   return n>=0?'Spartan '+names[n]:enemyArt[s]?enemyArt[s].label:G.L(bossRole(role)?'halo.entity.commander':'halo.entity.scout');
  }

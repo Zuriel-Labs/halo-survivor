@@ -167,7 +167,7 @@ G.GachaUI = (() => {
     lock.innerHTML = open ? '' : G.Regions.soon(G.Regions.ALL[gen - 1].id) ? '<span class="lock-ic"></span> ' + G.L('regions.soon')
       : !need ? '' : '<span class="lock-ic"></span> ' + G.L('gacha.locked', G.Regions.ALL[gen - 1].name, need.level, need.prev.name);
 
-    const all = G.DEX.filter(p => p.gen === gen);
+    const all = (G.PlayerRoster?.records||G.DEX).filter(p => G.PlayerRoster?G.PlayerRoster.belongs(p,gen):p.gen===gen);
     const owned = all.filter(p => s.owned[p.dex]).length;
     const shinies = all.filter(p => s.shiny && s.shiny[p.dex]).length;
     const [c1, c2, c3] = banner.color;
@@ -183,7 +183,9 @@ G.GachaUI = (() => {
     const feat = $('gacha-feat');
     feat.innerHTML = '';
     for (const dex of G.Gacha.featured(gen)) {
-      feat.appendChild(G.UI.spriteCanvas(dex, 170, 190, { lively: true, scale: 2, dir: 1 }));
+      const locked=G.UI.armorLocked(dex,s);
+      const preview=G.UI.spriteCanvas(dex,170,190,{lively:true,scale:2,dir:1,silhouette:locked});
+      if(G.PlayerRoster){const card=document.createElement('span');card.className='armor-feature-preview'+(locked?' is-locked':'');card.appendChild(preview);if(locked)card.insertAdjacentHTML('beforeend',G.UI.armorLock());feat.appendChild(card);}else feat.appendChild(preview);
     }
 
     const pity = (s.pity && s.pity[gen]) || 0;

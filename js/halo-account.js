@@ -76,7 +76,7 @@ G.HaloAccount = (() => {
     const sentStamp=snapshot.updated;
     const task=(async()=>{
       try{
-        const r=await request('/api/save',{method:'PUT',headers:{'Content-Type':'application/json','X-Halo-Account':scope,'X-Halo-Armory-Version':'1','X-Halo-Copy-Version':'1'},body:JSON.stringify({rev,save:snapshot})});
+        const r=await request('/api/save',{method:'PUT',headers:{'Content-Type':'application/json','X-Halo-Account':scope,'X-Halo-Armory-Version':'1','X-Halo-Copy-Version':'1','X-Halo-Roster-Version':'1'},body:JSON.stringify({rev,save:snapshot})});
         if(r.status===409){dirty=true;warn(r.body?.error==='account-changed'?'Account changed in another tab. Sign in to the original account again.':'Progress changed on another device. Load the cloud copy to continue.',true);return false;}
         if(r.status===401){dirty=true;warn('Google session expired. Sign in again to sync your own progress.',true);return false;}
         if(r.status!==200||!Number.isSafeInteger(r.body?.rev))throw Error('Save unavailable');
@@ -140,7 +140,7 @@ G.HaloAccount = (() => {
       snap=localCopy();const guard=G.DB.snapshotGuard();
       if(!snap||!equal(snap,p.chosen)||!G.DB.validSnapshot(guard)||!localMatches(p))return {ok:false,reason:'changed'};
       payload.save=snap;
-      r=await request('/api/save',{method:'PUT',headers:{'Content-Type':'application/json','X-Halo-Account':p.scope,'X-Halo-Armory-Version':'1','X-Halo-Copy-Version':'1'},body:JSON.stringify(payload)});
+      r=await request('/api/save',{method:'PUT',headers:{'Content-Type':'application/json','X-Halo-Account':p.scope,'X-Halo-Armory-Version':'1','X-Halo-Copy-Version':'1','X-Halo-Roster-Version':'1'},body:JSON.stringify(payload)});
     }
     catch{return {ok:false,reason:'network'};}
     if(r.status===409)return {ok:false,reason:r.body?.error==='account-changed'?'identity':'changed'};
@@ -342,7 +342,7 @@ G.HaloAccount = (() => {
         G.DB.onForeign(tabConflictPending);
         addEventListener('online',()=>{if(tabBlock&&pendingTab)resumeTabResolution();else if(dirty&&!blocked)flush();});
         // Best effort only; pending progress remains in the account-scoped browser cache.
-        addEventListener('pagehide',()=>{if(!scope||blocked||G.DB.foreign||G.DB.heldTab||!dirty||pushing)return;const snap=G.DB.storedCopy;if(!snap||G.DB.foreign||snap.updated!==G.DB.save?.updated)return;delete snap.base;const body=JSON.stringify({rev,save:snap});if(new Blob([body]).size<60000)fetch('/api/save',{method:'PUT',credentials:'same-origin',keepalive:true,headers:{'Content-Type':'application/json','X-Halo-Account':scope,'X-Halo-Armory-Version':'1','X-Halo-Copy-Version':'1'},body}).catch(()=>{});});
+        addEventListener('pagehide',()=>{if(!scope||blocked||G.DB.foreign||G.DB.heldTab||!dirty||pushing)return;const snap=G.DB.storedCopy;if(!snap||G.DB.foreign||snap.updated!==G.DB.save?.updated)return;delete snap.base;const body=JSON.stringify({rev,save:snap});if(new Blob([body]).size<60000)fetch('/api/save',{method:'PUT',credentials:'same-origin',keepalive:true,headers:{'Content-Type':'application/json','X-Halo-Account':scope,'X-Halo-Armory-Version':'1','X-Halo-Copy-Version':'1','X-Halo-Roster-Version':'1'},body}).catch(()=>{});});
         if(dirty&&!blocked)schedule();
         return;
       }
