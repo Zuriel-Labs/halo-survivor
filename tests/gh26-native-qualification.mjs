@@ -35,7 +35,7 @@ async function guest(name,vp,touch){
   else if(name==='Full Tall'){const pulse=async()=>{await p.evaluate(()=>window.__pad.buttons[0]={pressed:true,touched:true,value:1});await p.waitForTimeout(150);await p.evaluate(()=>window.__pad.buttons[0]={pressed:false,touched:false,value:0});await p.waitForTimeout(150);};await target.focus();await pulse();if(!await p.locator('#pc-panel-name').isVisible()){await target.focus();await pulse();}}
   else await (touch?target.tap():target.click());await visible(p,'#pc-panel-name');
   assert.equal(await p.locator('#pc-panel [data-pc-action=recycleOne],#pc-panel [data-pc-action=trade]').count(),0);
-  assert.equal(await p.locator('#pc-extra').isVisible(),false);assert.equal(await p.locator('#pc-rank-all').isVisible(),false);
+  assert.equal(await p.locator('#pc-extra,#pc-raisable').count(),0);assert.equal(await p.locator('#pc-rank-all').isVisible(),false);
   assert.equal(await p.locator('#pc-sort option[value=copies]').count(),0);assert.doesNotMatch(await p.locator('#pc-panel').innerText(),/Copies\s*[:\n]|Invest A Copy/i);
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
   if(shots)await p.screenshot({path:shots+'/'+name.replaceAll(' ','-')+'-armor.png'});

@@ -49,7 +49,7 @@ G.PCUI = (() => {
   const keyOf = (dex, shiny) => dex + ':' + !!shiny;
   // All and its rarity pick replace only the normal picks; a shiny copy chosen by hand stays chosen (1.3.1, D-78).
   const dropNormalPicks = () => { for (const k of [...selected]) if (k.endsWith(':false')) selected.delete(k); };
-  const filters = { search: '', gen: '', type: '', rarity: '', shiny: false, fav: false, leg: false, raisable: false, raised: false, sort: 'dex' };
+  const filters = { search: '', gen: '', type: '', rarity: '', shiny: false, fav: false, leg: false, raised: false, sort: 'dex' };
   const SORTS = ['dex', 'name', 'rarity', 'stars', 'newest', 'type', 'rank', 'played'];
   const DEFAULT_FILTERS = { ...filters, rank: '' };
   const PREF_KEY = 'pcCollectionView';
@@ -89,7 +89,7 @@ G.PCUI = (() => {
       const f = filters, name = p.name.toLocaleLowerCase();
       return (!f.search || name.includes(f.search.toLocaleLowerCase()) || String(p.dex).includes(f.search)) &&
         (f.rank === '' || rank(save, p.dex) === +f.rank) && (!f.gen || p.gen === +f.gen) && (!f.type || p.types.includes(f.type)) && (!f.rarity || p.rarity === +f.rarity) &&
-        (!f.raisable || G.PCDetails?.canRaise(save, p.dex)) && (!f.raised || G.Stars.of(save, p.dex) > 0) &&
+        (!f.raised || G.Stars.of(save, p.dex) > 0) &&
         (!f.shiny || G.Copies.of(save, p.dex, true) > 0) && (!f.fav || save.fav?.[p.dex]?.on) && (!f.leg || p.leg);
     });
     const stars = p => G.Stars ? G.Stars.of(save, p.dex) : 0;
@@ -119,7 +119,7 @@ G.PCUI = (() => {
       <div class="pc-tools"><input id="pc-search" type="search" placeholder="${esc(L('search'))}" aria-label="${esc(L('search'))}">
       ${['gen', 'type', 'rarity', 'rank', 'sort'].map(f => `<select id="pc-${f}" aria-label="${esc(L(f === 'rank' ? 'filterRank' : f))}"></select>`).join('')}</div>
       <div class="pc-filters"><div class="pc-views"><button id="pc-view-owned">${esc(L('view.owned'))}</button><button id="pc-view-shiny">${esc(L('view.shiny'))}</button></div>
-      <div class="pc-flags"><label><input type="checkbox" id="pc-favorites-first">${esc(L('favoritesFirst'))}</label>${['shiny', 'fav', 'leg', 'raisable', 'raised'].map(f => `<label><input type="checkbox" id="pc-${f}">${esc(L(f))}</label>`).join('')}</div></div>
+      <div class="pc-flags"><label><input type="checkbox" id="pc-favorites-first">${esc(L('favoritesFirst'))}</label>${['shiny', 'fav', 'leg', 'raised'].map(f => `<label><input type="checkbox" id="pc-${f}">${esc(L(f))}</label>`).join('')}</div></div>
       <p id="pc-update" class="pc-warning" role="status"></p><div id="pc-body" class="pc-body"><div id="pc-grid" class="pc-grid"></div><aside id="pc-panel" class="pc-panel" aria-labelledby="pc-panel-name"></aside></div>
       <div id="pc-pending" role="status" class="pc-pending hidden"></div></div>`;
     kit(screen);
