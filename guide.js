@@ -1,4 +1,4 @@
-import {assetURL} from './asset-url.js?v=83166869761c';
+import {assetURL} from './asset-url.js?v=4b459363bf64';
 const $=id=>document.getElementById(id);
 import {adaptCatalog,pickReference} from './catalog-resolver.js?v=e177bbb654cf';
 import {verifiedGzipJSON} from './verified-gzip.js?v=e48a1552ac5a';
@@ -6,11 +6,11 @@ let catalog,index,hierarchy;
 async function verifiedJSON(path,sha){const r=await fetch(path);if(!r.ok)throw Error("Guide Metadata Unavailable");const bytes=await r.arrayBuffer(),actual=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),v=>v.toString(16).padStart(2,"0")).join("");if(actual!==sha)throw Error("Guide Metadata Integrity Failure");return JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes))}
 try{
  [catalog,index,hierarchy]=await Promise.all([
- verifiedJSON("reference-catalog.json?v=3528fa6be75a","3528fa6be75a4aed259b673dbafb48244fe63a271cc6bed8ef6922fed673ab0a"),
- verifiedGzipJSON('https://zuriel-labs.github.io/halo-survivor-guide-media/manifests/0.3.52/guide-0352.json.gz?v=68fccdf53e2f','68fccdf53e2fd7bc3cd92d79910ca9cfacfbe22613b7e019c8743b53bf8a2198',60162190),
- verifiedJSON('guide-hierarchy.json?v=bb0660292bc1','bb0660292bc1fefd52cabb9ecf9e4a3f1b3740fd1846cbdf3a3830e79d113383')
+ verifiedJSON("reference-catalog.json?v=6ab37acb34c2","6ab37acb34c208e90c2e651b96c1e5abd9aa620e9a3717d6034d389d859401f8"),
+ verifiedGzipJSON('https://zuriel-labs.github.io/halo-survivor-guide-media/manifests/0.3.54/guide-0354.json.gz?v=ff73bd8af487','ff73bd8af487c0cd61cfb566fc349408003fa363b9e28f4d9d7e6d9e314dc8be',68751240),
+ verifiedJSON('guide-hierarchy.json?v=1c3e9c51f684','1c3e9c51f684d5ac205c9e7ef37340017f47099c0855b8cdc77e8771a95f681e')
  ]);
- if(index.guideVersion!==hierarchy.guideVersion||hierarchy.guideVersion!=='0.3.52'||hierarchy.captureManifestSHA256!=='68fccdf53e2fd7bc3cd92d79910ca9cfacfbe22613b7e019c8743b53bf8a2198'||JSON.stringify(index.currentSets)!==JSON.stringify(Object.keys(hierarchy.currentSources))||index.currentSets.some(id=>index.sets.find(s=>s.id===id)?.sourceCommit!==hierarchy.currentSources[id]))throw Error('Unexpected Current Release');
+ if(index.guideVersion!==hierarchy.guideVersion||hierarchy.guideVersion!=='0.3.54'||hierarchy.captureManifestSHA256!=='ff73bd8af487c0cd61cfb566fc349408003fa363b9e28f4d9d7e6d9e314dc8be'||JSON.stringify(index.currentSets)!==JSON.stringify(Object.keys(hierarchy.currentSources))||index.currentSets.some(id=>index.sets.find(s=>s.id===id)?.sourceCommit!==hierarchy.currentSources[id]))throw Error('Unexpected Current Release');
  const screenIds=Object.keys(catalog.screens);if(Object.keys(hierarchy.screens).length!==screenIds.length||screenIds.some(id=>!hierarchy.screens[id]||hierarchy.screens[id].chapter!==catalog.screens[id].chapter)||Object.entries(hierarchy.referenceRoutes).some(([id,target])=>!catalog.references[id]||!catalog.screens[target]))throw Error('Navigation Catalog Mismatch');
  index={...index,guideVersion:hierarchy.guideVersion};
 }catch(e){document.getElementById('guideBadge').textContent='Guide Unverified';const main=document.querySelector('main');main.replaceChildren();const warning=document.createElement('p');warning.role='alert';warning.textContent='Could Not Verify Current Guide. Retry this page; no earlier release is displayed as current.';main.append(warning);document.querySelectorAll('#build,#legacy,#weapon-atlas-link').forEach(n=>{n.hidden=true;n.disabled=true});throw e}
@@ -18,7 +18,7 @@ try{
 const data=adaptCatalog(catalog,index);
 document.getElementById('guideBadge').textContent='Guide '+index.guideVersion;
 const buildSelect=$('build'),legacySelect=$('legacy'),nav=$('navigation'),search=$('search'),chapter=$('chapter');
-let build=data.sets.find(s=>s.id===data.defaultSet)||data.sets[0],section=build.sections?.[0]||data.sections[0].id,screenFilter='',viewMode=index.defaultView||'Full',orientationByMode={Tablet:'landscape',Mobile:'landscape'},hover=null,showLabels=true,leaderFrame=0;
+const requested=new URLSearchParams(location.search).get('source');let build=data.sets.find(s=>s.id===(data.currentSets.includes(requested)?requested:data.defaultSet))||data.sets[0],section=build.sections?.[0]||data.sections[0].id,screenFilter='',viewMode=index.defaultView||'Full',orientationByMode={Tablet:'landscape',Mobile:'landscape'},hover=null,showLabels=true,leaderFrame=0;
 const sectionsById=new Map(data.sections.map(s=>[s.id,s]));
 const cards=new Map(),captureSelection=new Map();
 const observer=new ResizeObserver(()=>requestLeaders());
@@ -29,7 +29,7 @@ function semver(s){return (s.label.match(/\d+\.\d+\.\d+/)?.[0]||'0.0.0').split('
 const legacySets=data.sets.filter(s=>!currentIds.has(s.id)).sort((a,b)=>{const x=semver(a),y=semver(b);for(let i=0;i<3;i++)if(x[i]!==y[i])return y[i]-x[i];const prod=s=>/production/i.test(s.label)&&!/canary/i.test(s.label)?0:1;return prod(a)-prod(b)});
 for(const s of data.sets.filter(s=>currentIds.has(s.id)))addOption(buildSelect,s.id,s.label)
 for(const s of legacySets)addOption(legacySelect,s.id,s.label)
-function syncSelectors(){buildSelect.value=currentIds.has(build.id)?build.id:'';legacySelect.value=currentIds.has(build.id)?'':build.id;const atlasLink=document.getElementById('weapon-atlas-link');if(atlasLink)atlasLink.href='weapon-atlas.html?env='+(['canary-0329','canary-0333','canary-0334','prod-0333','prod-0334','canary-0334-guide0350','prod-0334-guide0350','canary-0335','prod-0335'].includes(build.id)?'canary-0329':build.id==='canary-0328'?'canary-0328':build.id==='canary-0327'?'canary-0327':build.environment==='Canary'?'canary-0326':'prod-0326')}
+function syncSelectors(){buildSelect.value=currentIds.has(build.id)?build.id:'';legacySelect.value=currentIds.has(build.id)?'':build.id;const atlasLink=document.getElementById('weapon-atlas-link');if(atlasLink)atlasLink.href='weapon-atlas.html?env='+(['canary-0329','canary-0333','canary-0334','prod-0333','prod-0334','canary-0334-guide0350','prod-0334-guide0350','canary-0335','prod-0335','canary-0336','prod-0336'].includes(build.id)?'canary-0329':build.id==='canary-0328'?'canary-0328':build.id==='canary-0327'?'canary-0327':build.environment==='Canary'?'canary-0326':'prod-0326')}
 syncSelectors();
 function node(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
 function button(label,action,cls=''){const b=node('button',cls,label);b.type='button';b.onclick=action;return b}
