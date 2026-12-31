@@ -563,7 +563,6 @@ G.OnlineUI = (() => {
       <h3>${esc(G.L('online.recent'))}</h3>
       <div class="on-tabs" role="tablist">${PROFILE_TABS.map(([k, key]) => `<button type="button" class="btn small${profileTab === k ? ' gold' : ''}" role="tab" aria-selected="${profileTab === k}" data-on-tab="${k}">${esc(G.L(key))}</button>`).join('')}</div>
       ${shown.length ? `<table class="on-table"><tbody>${shown.map(runRow).join('')}</tbody></table>` : `<p class="sub">—</p>`}      <div class="row wrap on-acts"><button class="btn small" id="on-share">${esc(G.L('online.share'))}</button>
-      ${!d.own && G.TradeUI ? `<button class="btn small gold" id="on-trade">${esc(G.L('trade.offer'))}</button>` : ''}
       ${!d.own && G.FriendListUI && G.Server.on ? `<button class="btn small" id="on-friend">${esc(G.L('friends.add'))}</button>` : ''}
       ${d.own ? `<button class="btn small" id="on-hide">${esc(G.L(p.hideBuilds ? 'online.showBuildsForOthers' : 'online.hideBuildsForOthers'))}</button><button class="btn small" id="on-avatar">${esc(G.L('online.pickAvatar'))}</button><button class="btn small" id="on-frames">${esc(G.L('online.frames'))}</button>` : ''}</div>
       ${d.own && G.Server.me && G.Server.me.admin ? `<p class="note">${esc(G.L('online.adminId'))} <code translate="no">${esc(G.Server.me.accountId)}</code> · <a href="/admin" target="_blank" rel="noopener">/admin</a></p>` : ''}`;

@@ -708,7 +708,7 @@ G.Game = (() => {
     if (copy.recycled) G.DB.save.coins += 150;
     G.DB.commit(true);
     G.Spawner.say(copy.isNew ? '' + name + G.L('text.4bbb27935e')
-      : copy.recycled ? G.L('copies.rescueRecycled', name, 150) : G.L('copies.rescueCopy', name, copy.copies), 4);
+      : copy.recycled ? G.L('copies.rescueRecycled', name, 150) : G.L('stars.done', name, copy.stars, G.STARS.max), 4);
     G.Audio.sfx('shinyGet');
   };
 
@@ -723,7 +723,7 @@ G.Game = (() => {
     G.DB.commit(true);
     caught.push({ dex: e.dex, isNew });
     G.Spawner.say(isNew ? G.L('text.954e8adcdc') + e.name + G.L('text.bb0154314f')
-      : copy.recycled ? G.L('copies.shinyRecycled', e.name, 300) : G.L('copies.shinyCopy', e.name, copy.copies), 4);
+      : copy.recycled ? G.L('copies.shinyRecycled', e.name, 300) : G.L('stars.done', e.name, copy.stars, G.STARS.max), 4);
     G.Audio.sfx('shinyGet');
     G.TG?.haptic('shiny');
   };

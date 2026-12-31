@@ -179,7 +179,7 @@ G.Gacha = (() => {
       const copy = G.Copies.add(save, mon.dex, shiny, 'gacha');
       const refund = copy.recycled ? REFUND[rarity] * (shiny ? 3 : 1) : 0;
       save.coins += refund;
-      out.push({ dex: mon.dex, rarity, shiny, isNew: copy.isNew, refund, copies: copy.copies, recycled: copy.recycled, ...(copy.iv == null ? {} : { iv: copy.iv }) });
+      out.push({ dex: mon.dex, rarity, shiny, isNew: copy.isNew, refund, copies: copy.copies, recycled: copy.recycled, invested:copy.invested===true, stars:copy.stars, ...(copy.iv == null ? {} : { iv: copy.iv }) });
     }
     save.stats.pulls = (save.stats.pulls || 0) + n;
     return out;
@@ -270,7 +270,7 @@ G.Gacha = (() => {
       const copy = G.Copies.add(save, mon.dex, shiny, 'gacha');
       const refund = copy.recycled ? REFUND[rarity] * (shiny ? 3 : 1) : 0;
       save.coins += refund;
-      out.push({ dex: mon.dex, rarity, shiny, isNew: copy.isNew, refund, copies: copy.copies, recycled: copy.recycled, ...(copy.iv == null ? {} : { iv: copy.iv }) });
+      out.push({ dex: mon.dex, rarity, shiny, isNew: copy.isNew, refund, copies: copy.copies, recycled: copy.recycled, invested:copy.invested===true, stars:copy.stars, ...(copy.iv == null ? {} : { iv: copy.iv }) });
     }
     save.stats.pulls = (save.stats.pulls || 0) + n;
     return out;

@@ -74,7 +74,7 @@ G.EggsUI = (() => {
       }
       card.appendChild(G.UI.spriteCanvas(result.dex,120,100,{shiny:result.shiny,lively:true,scale:2,hero:true}));
       const name = document.createElement('p');name.className='egg-name';name.insertAdjacentHTML('beforeend',G.UI.portrait(result.dex,result.shiny,40));name.append(G.DEX_BY[result.dex].name);card.appendChild(name);
-      if(!result.isNew){const p=document.createElement('p');p.textContent=result.recycled?G.L('copies.recycled',result.refund):G.L('copies.copy',result.copies);card.appendChild(p);}
+      if(!result.isNew){const p=document.createElement('p');p.textContent=result.recycled?G.L('copies.recycled',result.refund):result.invested?G.L('stars.done',G.DEX_BY[result.dex].name,result.stars,G.STARS.max):G.L('stars.title',G.Stars.of(G.DB.save,result.dex),G.STARS.max);card.appendChild(p);}
       results.appendChild(card);
     }
     document.getElementById('egg-ack').classList.toggle('hidden',!revealed.length);

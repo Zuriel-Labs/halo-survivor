@@ -89,7 +89,7 @@ G.Eggs = (() => {
     const copy = G.Copies.add(save, mon.dex, shiny, 'egg');
     const refund = copy.recycled ? G.Gacha.REFUND[mon.rarity] * (shiny ? 3 : 1) : 0;
     save.coins += refund;
-    return { dex: mon.dex, rarity: mon.rarity, shiny, isNew: copy.isNew, refund, copies: copy.copies, recycled: copy.recycled };
+    return { dex: mon.dex, rarity: mon.rarity, shiny, isNew: copy.isNew, refund, copies: copy.copies, recycled: copy.recycled, invested:copy.invested===true, stars:copy.stars };
   }
   // Only the existing reward settlement calls this. All pods active at a
   // credited kill receive that kill; queued pods take newly freed slots before

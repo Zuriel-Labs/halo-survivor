@@ -516,7 +516,8 @@ G.MenuUI = (() => {
     note.style.display = note.innerHTML ? '' : 'none';
     note.title = note.textContent;      // B29: the short-height layout clamps this row, so the full sentence stays readable.
 
-    const F = [['all', G.L('ui.a4114a83f4')], ['own', G.L('ui.d8c2cd0bd5')], ['miss', G.L('ui.b722ef35ee')], ['shiny', G.L('ui.aecacdb73e')], ['trade', G.L('trade.filter')], ['mega', G.L('dex.megaForms')],
+    if(dexFilter==='trade')dexFilter='all';
+    const F = [['all', G.L('ui.a4114a83f4')], ['own', G.L('ui.d8c2cd0bd5')], ['miss', G.L('ui.b722ef35ee')], ['shiny', G.L('ui.aecacdb73e')], ['mega', G.L('dex.megaForms')],
                ['5', 5], ['4', 4], ['3', 3], ['2', 2], ['1', 1]];
     const fb = $('dex-filters');
     fb.innerHTML = '';
@@ -594,8 +595,6 @@ G.MenuUI = (() => {
       if (dexFilter === 'own' && !own) continue;
       if (dexFilter === 'miss' && own) continue;
       if (dexFilter === 'shiny' && !sh) continue;
-      // 1.3: species with a spare copy (n >= 2), normal or shiny, and not legendary.
-      if (dexFilter === 'trade' && (p.leg || !(G.TradeUI.copies(s, p.dex, false) >= 2 || G.TradeUI.copies(s, p.dex, true) >= 2))) continue;
       if (/^\d$/.test(dexFilter) && p.rarity !== +dexFilter) continue;
 
       const cell = document.createElement('div');
@@ -604,8 +603,6 @@ G.MenuUI = (() => {
       if (researchedBadge) cell.appendChild(researchedBadge);
       if (p.dex === s.partner) cell.insertAdjacentHTML('beforeend', `<span class="badge-r" title="${G.L('account.partner')}">${G.Icons.html('crown', 14)}</span>`);
       else if (sh) cell.insertAdjacentHTML('beforeend', `<span class="badge-r" title="${G.L('collection.ownShiny')}">${G.Icons.html('shiny', 12)}</span>`);
-      const copies = G.Copies.of(s, p.dex, event);
-      if (copies >= 2) cell.insertAdjacentHTML('beforeend', `<span class="badge-copies">${G.L('copies.badge', copies)}</span>`);
       const useShiny = event ? sh : sh && p.dex === s.partner && s.partnerShiny;
       cell.appendChild(G.UI.spriteCanvas(p.dex, 92, 80, { scale: 2, silhouette: !known, shadow: known, shiny: useShiny }));
       cell.insertAdjacentHTML('beforeend', `<b>${known ? p.name : '???'}</b>${G.UI.stars(p.rarity, 9)}`);
@@ -655,7 +652,6 @@ G.MenuUI = (() => {
           : G.L('ui.0039415afd', viewShiny ? G.L('ui.a9cb0944f1') : '')) : G.L('ui.cccb1e29fd', GEN_NAMES[p.gen - 1]));
     if (seen) box.insertAdjacentHTML('beforeend', `<p class="note cx6-seen">${G.L('dex.evolutionSeen')}</p>`);
     G.EvolutionInfo?.mount(box,dex,s);
-    if (own) box.insertAdjacentHTML('beforeend', `<p class="sub dex-copies">${G.L('copies.count', G.Copies.of(s, dex, viewShiny))}</p>`);
     if (own) G.MasteryUI.detail(box, dex, viewShiny, () => { renderGrid(); showDetail(dex); },   // 1.6 stars and mastery.
       () => { viewShiny = false; showDetail(dex); });
     $('dex-big').style.setProperty('--stage-c', !own ? '#5b83d6' : viewShiny ? '#9ae6ff' : G.U.TYPE_COLOR[p.types[0]]);

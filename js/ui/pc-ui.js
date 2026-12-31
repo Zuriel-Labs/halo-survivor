@@ -49,8 +49,8 @@ G.PCUI = (() => {
   const keyOf = (dex, shiny) => dex + ':' + !!shiny;
   // All and its rarity pick replace only the normal picks; a shiny copy chosen by hand stays chosen (1.3.1, D-78).
   const dropNormalPicks = () => { for (const k of [...selected]) if (k.endsWith(':false')) selected.delete(k); };
-  const filters = { search: '', gen: '', type: '', rarity: '', extra: false, shiny: false, fav: false, leg: false, raisable: false, raised: false, sort: 'dex' };
-  const SORTS = ['dex', 'name', 'rarity', 'copies', 'stars', 'newest', 'type', 'rank', 'played'];
+  const filters = { search: '', gen: '', type: '', rarity: '', shiny: false, fav: false, leg: false, raised: false, sort: 'dex' };
+  const SORTS = ['dex', 'name', 'rarity', 'stars', 'newest', 'type', 'rank', 'played'];
   const DEFAULT_FILTERS = { ...filters, rank: '' };
   const PREF_KEY = 'pcCollectionView';
   Object.assign(filters, DEFAULT_FILTERS);
@@ -60,7 +60,7 @@ G.PCUI = (() => {
     for (const k of Object.keys(DEFAULT_FILTERS)) {
       const v = stored[k];
       if (k === 'search') continue;
-      if (typeof DEFAULT_FILTERS[k] === 'boolean') { if (typeof v === 'boolean') filters[k] = v; }
+      if (typeof DEFAULT_FILTERS[k] === 'boolean') { if (typeof v === 'boolean' && k!=='extra') filters[k] = v; }
       else if (k === 'sort' ? SORTS.includes(v) : k === 'rank' ? ['', '0', '1', '2', '3'].includes(v)
         : k === 'gen' ? v === '' || G.DEX.some(p => String(p.gen) === v)
         : k === 'type' ? v === '' || G.DEX.some(p => p.types.includes(v))
@@ -89,15 +89,13 @@ G.PCUI = (() => {
       const f = filters, name = p.name.toLocaleLowerCase();
       return (!f.search || name.includes(f.search.toLocaleLowerCase()) || String(p.dex).includes(f.search)) &&
         (f.rank === '' || rank(save, p.dex) === +f.rank) && (!f.gen || p.gen === +f.gen) && (!f.type || p.types.includes(f.type)) && (!f.rarity || p.rarity === +f.rarity) &&
-        (!f.extra || G.Copies.of(save, p.dex) >= 2 || G.Copies.of(save, p.dex, true) >= 2) &&
-        (!f.raisable || G.PCDetails?.canRaise(save, p.dex)) && (!f.raised || G.Stars.of(save, p.dex) > 0) &&
+        (!f.raised || G.Stars.of(save, p.dex) > 0) &&
         (!f.shiny || G.Copies.of(save, p.dex, true) > 0) && (!f.fav || save.fav?.[p.dex]?.on) && (!f.leg || p.leg);
     });
     const stars = p => G.Stars ? G.Stars.of(save, p.dex) : 0;
     const sort = {
       dex: (a, b) => a.dex - b.dex, name: (a, b) => a.name.localeCompare(b.name, G.I18n?.locale?.()),
       rarity: (a, b) => b.rarity - a.rarity,
-      copies: (a, b) => G.Copies.of(save, b.dex) + G.Copies.of(save, b.dex, true) - G.Copies.of(save, a.dex) - G.Copies.of(save, a.dex, true),
       type: (a, b) => G.L('type.' + a.types[0]).localeCompare(G.L('type.' + b.types[0]), G.I18n?.locale?.()),
       rank: (a, b) => rank(save, b.dex) - rank(save, a.dex), played: (a, b) => played(save, b.dex) - played(save, a.dex),
       stars: (a, b) => stars(b) - stars(a), newest: (a, b) => (save.owned[b.dex].at || 0) - (save.owned[a.dex].at || 0)
@@ -120,9 +118,8 @@ G.PCUI = (() => {
       <div class="pc-tools"><input id="pc-search" type="search" placeholder="${esc(L('search'))}" aria-label="${esc(L('search'))}">
       ${['gen', 'type', 'rarity', 'rank', 'sort'].map(f => `<select id="pc-${f}" aria-label="${esc(L(f === 'rank' ? 'filterRank' : f))}"></select>`).join('')}</div>
       <div class="pc-filters"><div class="pc-views"><button id="pc-view-owned">${esc(L('view.owned'))}</button><button id="pc-view-shiny">${esc(L('view.shiny'))}</button></div>
-      <div class="pc-flags"><label><input type="checkbox" id="pc-favorites-first">${esc(L('favoritesFirst'))}</label>${['extra', 'shiny', 'fav', 'leg', 'raisable', 'raised'].map(f => `<label><input type="checkbox" id="pc-${f}">${esc(L(f))}</label>`).join('')}<label>${esc(L('bulkRarity'))}<select id="pc-bulk-rarity" aria-label="${esc(L('bulkRarity'))}"></select></label></div></div>
+      <div class="pc-flags"><label><input type="checkbox" id="pc-favorites-first">${esc(L('favoritesFirst'))}</label>${['shiny', 'fav', 'leg', 'raised'].map(f => `<label><input type="checkbox" id="pc-${f}">${esc(L(f))}</label>`).join('')}</div></div>
       <p id="pc-update" class="pc-warning" role="status"></p><div id="pc-body" class="pc-body"><div id="pc-grid" class="pc-grid"></div><aside id="pc-panel" class="pc-panel" aria-labelledby="pc-panel-name"></aside></div>
-      <footer class="pc-actions"><button id="pc-rank-all">${esc(G.L('pc.bulk.all'))}</button><span id="pc-selected" aria-live="polite"></span><button id="pc-all">${esc(L('all'))}</button><button id="pc-clear">${esc(L('clear'))}</button><button id="pc-recycle" class="primary">${esc(L('recycle'))}</button></footer>
       <div id="pc-pending" role="status" class="pc-pending hidden"></div></div>`;
     kit(screen);
     document.body.appendChild(screen);
@@ -131,9 +128,6 @@ G.PCUI = (() => {
     $('pc-gen').innerHTML = option('', L('allRegions')) + [...new Set(G.DEX.map(p => p.gen))].map(g => option(g, G.MenuUI.GEN_NAMES[g - 1])).join('');
     $('pc-type').innerHTML = option('', L('type')) + Object.keys(G.U.TYPE_COLOR).map(t => option(t, G.L('type.' + t))).join('');
     $('pc-rarity').innerHTML = option('', L('rarity')) + [1, 2, 3, 4, 5].map(r => option(r, G.Gacha.RARITY_NAME[r])).join('');
-    $('pc-bulk-rarity').innerHTML = option('', L('rarity')) + [1, 2, 3, 4, 5].map(r => option(r, G.Gacha.RARITY_NAME[r])).join('');
-    // The bulk rarity belongs to All: changing it drops the normal picks and keeps hand-picked shiny copies (1.3.1).
-    $('pc-bulk-rarity').onchange = () => { bulkRarity = $('pc-bulk-rarity').value; dropNormalPicks(); render(); };
     $('pc-favorites-first').onchange = () => { G.Settings.set('pcFavoritesFirst', $('pc-favorites-first').checked); render(); };
     $('pc-rank').innerHTML = option('', L('filterRank')) + [0, 1, 2, 3].map(r => option(r, rankLabel(r))).join('');
     $('pc-view-owned').onclick = () => collectionView(false);
@@ -145,21 +139,7 @@ G.PCUI = (() => {
         filters[f] = input.type === 'checkbox' ? input.checked : input.value; selected.clear(); rememberFilters(); render();
       });
     }
-    $('pc-rank-all').onclick = () => {
-      if (pending || dialog || manual) return;
-      const epoch = intentGeneration;
-      G.PCBulkUI?.open({ kind: 'rank' }, render, () => visible() && epoch === intentGeneration);
-    };
     $('pc-back').onclick = () => { const back = picker?.onBack; close(false); if (back) back(); else G.MenuUI.open(); };
-    $('pc-all').onclick = () => {
-      // Normal extras only: a shiny copy is chosen one by one on its card, never in bulk (D-78). All replaces the normal
-      // picks and keeps every shiny copy the player chose by hand (1.3.1).
-      dropNormalPicks();
-      for (const p of list()) if ((!bulkRarity || p.rarity === +bulkRarity) && !G.Copies.protectedSpecies(G.DB.save, p.dex) && G.Copies.recyclable(G.DB.save, p.dex, false)) selected.add(keyOf(p.dex, false));
-      render();
-    };
-    $('pc-clear').onclick = () => { selected.clear(); render(); };
-    $('pc-recycle').onclick = confirmRecycle;
     screen.addEventListener('click', e => {
       const b = e.target.closest('[data-pc-action]');
       // A click anywhere else on a card (or its name button) shows that species in the panel; this changes no save field.
@@ -169,23 +149,11 @@ G.PCUI = (() => {
       if (b?.dataset.pcAction === 'panelBack') { hidePanel(); return; }
       if (!b || pending || dialog || manual || G.PCBulkUI?.active || G.DB.foreign) return;
       const dex = +b.dataset.dex, s = G.DB.save, action = b.dataset.pcAction;
-      if (action === 'trade') { if (G.TradeUI && G.TradeUI.mine().some(x => x.dex === dex)) { close(); G.TradeUI.open(); } return; }
-      // A panel recycle covers this species only and drops any earlier card selection. Recycle takes normal copies;
-      // shiny copies go only through their own button, with the same confirmation.
-      if (action === 'recycleOne' || action === 'recycleShiny') {
-        const shiny = action === 'recycleShiny';
-        selected.clear();
-        if (G.Copies.recyclable(s, dex, shiny)) selected.add(keyOf(dex, shiny));
-        render(); confirmRecycle(); return;
-      }
       if (action === 'favorite') {
         mutate({ kind: 'favorite', dex, on: !s.fav?.[dex]?.on }); return;
       } else if (action === 'partner' || action === 'partnerShiny') {
         const shiny = action === 'partnerShiny'; if (G.Copies.of(s, dex, shiny) < 1) return;
         mutate({ kind: 'partner', dex, shiny }); return;
-      } else if (action === 'select') {
-        const k = keyOf(dex, b.dataset.shiny === 'true'); selected.has(k) ? selected.delete(k) : selected.add(k);
-        renderSelect(dex); return;
       } else if (nav && actions.includes(action) && G.DEX_BY[dex] && s.owned?.[dex]) { close(); nav(action, dex); return; }
       render();
     });
@@ -203,32 +171,10 @@ G.PCUI = (() => {
       if (dialog) dismissDialog(); else if (pending) cancel(); else if (panelOpen && narrow()) hidePanel(); else { close(); G.MenuUI.open(); }
     }, true);
   }
-  function requests() {
-    const s = G.DB.save, out = [];
-    for (const key of selected) {
-      const [d, form] = key.split(':'), dex = +d, shiny = form === 'true', qty = G.Copies.recyclable(s, dex, shiny);
-      if (qty) out.push({ dex, shiny, qty }); else selected.delete(key);
-    }
-    return out;
-  }
-  /* Counts, selection line and the footer/bulk controls (no card DOM). */
   function renderChrome(s, rows) {
-    const req = requests();
     $('pc-favorites-first').checked = favoritesFirst();
-    $('pc-bulk-rarity').disabled = !!pending || !!dialog;
     $('pc-count').textContent = L('count', rows.length);
-    $('pc-selected').textContent = L('selected', req.length, req.reduce((a, x) => a + x.qty, 0));
-    $('pc-update').textContent = G.DB.foreign ? G.PCBulkUI.message('other-tab') : manual ? G.PCBulkUI.message('busy') : !current ? L('update') : '';
-    $('pc-recycle').disabled = !current || !req.length || !!pending || !!dialog || G.DB.foreign;
-    $('pc-rank-all').disabled = !!pending || !!dialog || !!manual;
-    $('pc-all').disabled = !!pending || !!dialog; $('pc-clear').disabled = !!pending || !!dialog;
-  }
-  /* The Normal / Shiny copy buttons of one card. */
-  function formsHtml(s, dex) {
-    return [false, true].map(shiny => {
-      const n = G.Copies.of(s, dex, shiny), can = G.Copies.recyclable(s, dex, shiny), chosen = selected.has(keyOf(dex, shiny));
-      return `<button data-pc-action="select" data-dex="${dex}" data-shiny="${shiny}" aria-pressed="${chosen}" ${!can || pending || dialog ? 'disabled' : ''}>${esc(L(shiny ? 'shinyCount' : 'normalCount', n))}${chosen ? ' ✓' : ''}</button>`;
-    }).join('');
+    $('pc-update').textContent = G.DB.foreign ? G.PCBulkUI.message('other-tab') : manual ? G.PCBulkUI.message('busy') : '';
   }
   function render() {
     const s = G.DB.save; if (!s || !screen) return;
@@ -242,7 +188,6 @@ G.PCUI = (() => {
       const details = picker ? '' : `
         <div class="pc-rarity">${G.UI.stars(p.rarity, 10)} <span>${esc(L('stars', G.Stars?.of(s, dex) || 0))}</span></div>
         <div class="pc-mastery">${esc(L('masteryLine', rankLabel(rank(s, dex)), played(s, dex)))}</div>
-        <div class="pc-forms">${formsHtml(s, dex)}</div>
         <div class="pc-card-actions"><button data-pc-action="favorite" data-dex="${dex}" aria-pressed="${fav}" ${pending || dialog ? 'disabled' : ''}>${esc(L(pcFav ? 'unfavorite' : 'favorite'))}</button><button data-pc-action="partner" data-dex="${dex}" ${partner && !s.partnerShiny || pending || dialog || G.Copies.of(s, dex) < 1 ? 'disabled' : ''}>${esc(L('partner'))}</button>${G.Copies.of(s, dex, true) ? `<button data-pc-action="partnerShiny" data-dex="${dex}" ${partner && s.partnerShiny || pending || dialog ? 'disabled' : ''}>${esc(L('shinyPartner'))}</button>` : ''}</div>
         ${nav ? `<div class="pc-links">${cardLinks().map(a => `<button data-pc-action="${a}" data-dex="${dex}">${esc(L(a))}</button>`).join('')}</div>` : ''}`;
       card.innerHTML = `<div class="pc-card-top"><span>${partner ? '♛ ' : ''}${!picker && fav ? '♥ ' : ''}${!picker && lock ? esc(L('protected')) : ''}</span></div><div class="pc-sprite"></div><h3><button class="pc-open" data-pc-action="info" data-dex="${dex}" aria-controls="pc-panel" ${picker ? 'aria-pressed' : 'aria-expanded'}="${dex === focusDex}">${esc(p.name)}</button></h3>${details}`;
@@ -279,22 +224,6 @@ G.PCUI = (() => {
   /* Perf (16.11): a select click used to rebuild every card and sprite. The list, its order and every other card are the
      same after a select, so only this card's copy buttons are refreshed in place (the clicked button keeps focus), then
      the counts/footer and the panel. Falls back to a full render when the card is not on screen. */
-  function renderSelect(dex) {
-    const s = G.DB.save; if (!s || !screen) return;
-    const card = [...$('pc-grid').children].find(c => c.dataset && +c.dataset.dex === dex), forms = card && card.querySelector('.pc-forms');
-    if (!forms) { render(); return; }
-    renderChrome(s, list(s));
-    const fresh = document.createElement('div'); fresh.innerHTML = formsHtml(s, dex);
-    const now = forms.querySelectorAll('button'), next = fresh.querySelectorAll('button');
-    if (now.length !== next.length) { render(); return; }
-    next.forEach((b, i) => {
-      const o = now[i];
-      o.setAttribute('aria-pressed', b.getAttribute('aria-pressed'));
-      o.disabled = b.getAttribute('disabled') !== null;
-      if (o.innerHTML !== b.innerHTML) o.innerHTML = b.innerHTML;
-    });
-    renderPanel(s);
-  }
   function renderPanel(s) {
     const el = $('pc-panel'); G.UI.disposeSprites(el);
     const p = focusDex && s.owned?.[focusDex] ? G.DEX_BY[focusDex] : null;
@@ -313,28 +242,22 @@ G.PCUI = (() => {
     const battle = G.PCDetails?.stats(s, dex);
     const card = battle ? { base: { hp: p.hp, atk: p.atk, spd: p.spd, cd: 1 }, inRun: battle } : null;
     const ranks = G.PCDetails?.ranks(s, dex) || [];
-    const tradable = !!G.TradeUI && G.TradeUI.mine().some(x => x.dex === dex);
-    const canNormal = !!G.Copies.recyclable(s, dex, false), canShiny = !!G.Copies.recyclable(s, dex, true);
     const date = at => Number.isFinite(at) && at > 0 ? new Date(at).toLocaleDateString(G.I18n?.locale?.()) : '—';
     const obtained = (entry, key) => entry ? `<p class="pc-obtained">${esc(L(key, L('panel.src.' + (FROM.includes(entry.from) ? entry.from : 'other')), date(entry.at)))}</p>` : '';
     const stat = (label, base, bonus) => `<tr><th scope="row">${esc(label)}</th><td>${esc(base)}</td><td>${esc(bonus ?? '—')}</td></tr>`;
     el.innerHTML = `<button class="pc-panel-back" data-pc-action="panelBack">${esc(L('back'))}</button>
       <div class="pc-panel-head"><div class="pc-panel-sprite"></div><div><h2 id="pc-panel-name">${esc(p.name)}</h2>
         <div class="pc-panel-tags">${G.UI.stars(p.rarity, 12)}${G.UI.typeChips(p.types)}${partner ? `<span class="pc-tag">♛ ${esc(L('partner'))}</span>` : ''}</div></div></div>
-      <div class="pc-panel-row"><button data-pc-action="favorite" data-dex="${dex}" aria-pressed="${fav}" ${busy ? 'disabled' : ''}>${fav ? '♥ ' : '♡ '}${esc(L(pcFav ? 'unfavorite' : 'favorite'))}</button>
-        <button data-pc-action="trade" data-dex="${dex}" ${tradable && !busy ? '' : 'disabled'}>${esc(L('panel.trade'))}</button></div>
-      ${tradable ? '' : `<p class="pc-panel-note">${esc(L('panel.tradeNo'))}</p>${fav ? `<p class="pc-panel-note">${esc(L('panel.tradeFav'))}</p>` : ''}`}
+      <div class="pc-panel-row"><button data-pc-action="favorite" data-dex="${dex}" aria-pressed="${fav}" ${busy ? 'disabled' : ''}>${fav ? '♥ ' : '♡ '}${esc(L(pcFav ? 'unfavorite' : 'favorite'))}</button></div>
       <section><h3>${esc(L('panel.obtained'))}</h3>${obtained(s.owned[dex], 'panel.from')}${obtained(s.shiny?.[dex], 'panel.fromShiny')}</section>
-      <section><h3>${esc(L('panel.copies'))}</h3><p>${esc(L('normalCount', normal))} · ${esc(L('shinyCount', shiny))}</p>${G.IvEv?.on() ? `<p class="pc-iv">${esc(G.L('ivev.species', G.IvEv.ivOf(s, dex) > 0 ? '+' + G.IvEv.ivOf(s, dex) : G.IvEv.ivOf(s, dex), (G.IvEv.ivOf(s, dex) / 10).toFixed(1)))}</p><p class="pc-iv">${esc(G.L('ivev.evTotal', G.IvEv.evTotal(s)))}</p>` : ''}</section>
+      <section>${G.IvEv?.on() ? `<p class="pc-iv">${esc(G.L('ivev.species', G.IvEv.ivOf(s, dex) > 0 ? '+' + G.IvEv.ivOf(s, dex) : G.IvEv.ivOf(s, dex), (G.IvEv.ivOf(s, dex) / 10).toFixed(1)))}</p><p class="pc-iv">${esc(G.L('ivev.evTotal', G.IvEv.evTotal(s)))}</p>` : ''}</section>
       <section><h3>${esc(L('panel.stars'))}</h3><div class="pc-panel-row"><span class="pc-panel-stars" role="img" aria-label="${esc(L('stars', stars))}">${'★'.repeat(stars)}${'☆'.repeat(Math.max(0, (G.STARS?.max || 0) - stars))}</span>
         ${nav && actions.includes('upgrades') ? `<button data-pc-action="upgrades" data-dex="${dex}">${esc(L('panel.upgrade'))}</button>` : ''}</div></section>
       ${card ? `<section><h3>${esc(L('panel.stats'))}</h3><table class="pc-panel-stats"><thead><tr><th></th><th scope="col">${esc(L('panel.base'))}</th><th scope="col">${esc(L('panel.bonus'))}</th></tr></thead><tbody>
         ${stat(G.L('ui.518130c35c'), card.base.hp, card.inRun?.hp)}${stat(G.L('ui.11170ecb4e'), '×' + card.base.atk.toFixed(2), card.inRun && '×' + card.inRun.atk.toFixed(2))}${stat(G.L('ui.c9a5638a13'), card.base.spd, +card.inRun.spd.toFixed(2))}${stat(L('cooldown'), '×1.00', '×' + card.inRun.cd.toFixed(2))}</tbody></table></section>` : ''}
-      ${card ? `<p class="pc-panel-note">${esc(L('statScope'))}</p><section><h3>${esc(L('nextRanks'))}</h3><table class="pc-panel-stats"><thead><tr><th>${esc(L('rank'))}</th><th>HP</th><th>${esc(G.L('ui.11170ecb4e'))}</th></tr></thead><tbody>${ranks.map(r => `<tr><th>${r.rank} ★</th><td>+${+(r.hp * 100).toFixed(2)}%</td><td>+${+(r.dmg * 100).toFixed(2)}%</td></tr>`).join('')}</tbody></table>${ranks.length ? `<p class="pc-panel-note">${esc(L('rankScope'))}</p>` : `<p>${esc(L('maxRank'))}</p>`}</section>` : ''}
+      ${card ? `<p class="pc-panel-note">${esc(L('statScope'))}</p><section><h3>${esc(L('nextRanks'))}</h3><table class="pc-panel-stats"><thead><tr><th>${esc(L('rank'))}</th><th>HP</th><th>${esc(G.L('ui.11170ecb4e'))}</th></tr></thead><tbody>${ranks.map(r => `<tr><th>${r.rank} ★</th><td>+${+(r.hp * 100).toFixed(2)}%</td><td>+${+(r.dmg * 100).toFixed(2)}%</td></tr>`).join('')}</tbody></table>${ranks.length ? '' : `<p>${esc(L('maxRank'))}</p>`}</section>` : ''}
       ${nav && actions.includes('atlas') ? `<button class="pc-panel-link" data-pc-action="atlas" data-dex="${dex}">${esc(L('atlas'))}</button>` : ''}
-      ${shiny ? `<p class="pc-panel-note">${esc(L('panel.shinyKept'))}</p>` : ''}
-      <div class="pc-panel-foot"><button data-pc-action="recycleOne" data-dex="${dex}" ${canNormal && current && !busy ? '' : 'disabled'}>${esc(L('panel.recycle'))}</button>
-        ${shiny ? `<button data-pc-action="recycleShiny" data-dex="${dex}" ${canShiny && current && !busy ? '' : 'disabled'}>${esc(L('panel.recycleShiny'))}</button>` : ''}
+      <div class="pc-panel-foot">
         <button class="primary" data-pc-action="partner" data-dex="${dex}" ${partner && !s.partnerShiny || busy || normal < 1 ? 'disabled' : ''}>${esc(L('panel.partner'))}</button>
         ${shiny ? `<button data-pc-action="partnerShiny" data-dex="${dex}" ${partner && s.partnerShiny || busy ? 'disabled' : ''}>${esc(L('shinyPartner'))}</button>` : ''}</div>`;
     kit(el);
@@ -344,53 +267,8 @@ G.PCUI = (() => {
     el.querySelector('.pc-panel-sprite').appendChild(G.UI.spriteCanvas(dex, 120, 104, { scale: 3, shadow: true, shiny: partner && s.partnerShiny }));
     const second=G.StartMoveUI?.second(dex,render);if(second)el.insertBefore(second,el.querySelector('.pc-panel-foot'));
   }
-  function dismissDialog() { if (!dialog) return; dialog.close(); dialog.remove(); dialog = null; if (active) { render(); $('pc-recycle').focus(); } }
-  async function confirmRecycle() {
-    if (dialog || pending || manual || checking || !active || G.PCBulkUI?.active) return;
-    const id = checkId, binding = G.DB.binding?.();
-    checking = true; const valid = await checkCurrent();
-    if (!active || id !== checkId) return;
-    checking = false; current = valid; if (dialog || pending) return;
-    if (binding !== G.DB.binding?.()) return;
-    const s = G.DB.save, plan = freeze(G.Copies.plan(s, requests()));
-    if (!current || G.DB.foreign || !plan.ok) { render(); return; }
-    dialog = document.createElement('dialog'); dialog.className = 'pc-dialog';
-    dialog.setAttribute('role', 'dialog'); dialog.setAttribute('aria-modal', 'true');
-    dialog.innerHTML = `<h2>${esc(L('confirm'))}</h2><p>${esc(L('summary', plan.total, plan.dust))}</p><p>${esc(L('shinySummary', plan.shiny))}</p><ul>${plan.items.map(x => `<li>${esc(G.DEX_BY[x.dex].name)} · ${esc(L(x.shiny ? 'shinyCount' : 'normalCount', x.qty))}</li>`).join('')}</ul><p>${esc(L('undoHint'))}</p><div class="pc-dialog-actions"><button data-cancel>${esc(L('cancel'))}</button><button data-confirm class="primary">${esc(L('confirm'))}</button></div>`;
-    kit(dialog);
-    screen.appendChild(dialog); render(); dialog.showModal();
-    dialog.querySelector('[data-cancel]').setAttribute('data-close', '');
-    dialog.addEventListener('cancel', e => { e.preventDefault(); dismissDialog(); });
-    dialog.querySelector('[data-cancel]').onclick = dismissDialog;
-    dialog.querySelector('[data-confirm]').onclick = () => { dismissDialog(); stage(s, plan, binding); };
-  }
-  function stage(save, plan, binding) {
-    if (pending || !visible() || G.DB.save !== save || binding !== G.DB.binding?.() || G.DB.foreign) return;
-    const token = pending = { save, plan, timer: 0, abort: new AbortController() };
-    // Keep the undo action reachable beneath the mobile species overlay.
-    panelOpen = false;
-    const el = $('pc-pending'); el.classList.remove('hidden');
-    el.innerHTML = `<span>${esc(L('pending', plan.total, plan.dust))}</span><button id="pc-undo">${esc(L('undo'))}</button>`;
-    kit(el);
-    $('pc-undo').onclick = cancel; selected.clear(); render(); $('pc-undo').focus();
-    token.timer = setTimeout(async () => {
-      const live = () => pending === token && visible() && binding === G.DB.binding?.();
-      try {
-      const valid = await checkCurrent();
-      if (!live()) { if (pending === token) cancel(); return; }
-      current = valid;
-      if (!current || G.DB.foreign || G.DB.save !== save) { cancel(); G.UI.toast(G.PCBulkUI.message(G.DB.foreign ? 'other-tab' : 'changed')); return; }
-      const result = G.DB.mutatePC ? await G.DB.mutatePC(Object.freeze({ kind: 'recycle', plan }),
-        { binding, live, signal: token.abort.signal }) : { reason: 'unsupported' };
-      if (!live()) return;
-      if (result.ok && result.status === 'committed') {
-        if (!result.replay) { G.UI.toast(L('done', result.total, result.dust)); G.UI.refreshCoins(); }
-      } else G.UI.toast(G.PCBulkUI.message(result.reason));
-      } catch (e) { if (live()) G.UI.toast(G.PCBulkUI.message('changed')); }
-      finally { if (pending === token) cancel(); }
-    }, 10000);
-  }
-  function cancel() { if (!pending) return; clearTimeout(pending.timer); pending.abort.abort(); pending = null; $('pc-pending')?.classList.add('hidden'); if (active) render(); }
+  function dismissDialog() {}
+  function cancel() {}
   async function open(options = {}) {
     if (!G.DB.save) return;
     if (picker) close();

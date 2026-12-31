@@ -290,7 +290,6 @@ G.SettingsUI = (() => {
         + toggle('minimap', G.L('life.set.minimap'), G.L('life.set.minimapDesc'))
         + (canFull() ? G.L('ui.ee0a4405c7', isFull() ? G.L('ui.e089c6496b') : G.L('ui.87c84fec83')) : '');
     } else if (tab === 'ctl') {
-      const recycle = !!G.DB.save && G.Copies.recycleOn(G.DB.save);
       box.innerHTML = G.L('ui.ab7706e0f3')
         + G.L('ui.6408e43ce3') + '<p>'+G.L('halo.release.0317.pages')+'</p>'
         + G.L('ctl.keyE')
@@ -305,15 +304,11 @@ G.SettingsUI = (() => {
           // 1.15b: the Mini App shortcut on the phone's home screen (Telegram 8.0+, only while it is missing).
           + (G.TG.homeOffered ? `<div class="set-row"><div class="grow"><b>${esc(G.L('tg.home.title'))}</b><small>${esc(G.L('tg.home.desc'))}</small></div>
       <button class="btn small" id="set-tg-home">${homeIcon()}${esc(G.L('tg.home.button'))}</button></div>` : '') : '')
-        + (G.DB.save ? section(G.L('copies.section'))
-          + `<div class="set-row"><div class="grow"><b>${esc(G.L('copies.recycle'))}</b><small>${esc(G.L('copies.recycleDesc'))}</small></div>
-      <button class="btn small switch ${recycle ? 'gold' : ''}" id="set-recycle">${recycle ? G.L('ui.873caab4d0') : G.L('ui.816c52fd2b')}</button></div>` : '');
+        ;
       const home = $('set-tg-home');
       if (home) home.onclick = () => G.TG.addHome();
       const gp = $('set-gamepad');
       if (gp) gp.onclick = () => G.GamepadUI.open();
-      const rb = $('set-recycle');
-      if (rb) rb.onclick = () => { G.Copies.setRecycle(G.DB.save, !G.Copies.recycleOn(G.DB.save)); G.DB.commit(); render(); };
     } else if (tab === 'acc') {
       renderAccount(box);
     } else {

@@ -38,7 +38,8 @@ test('seeded real old/new draw results, pity, target, fresh, copies, refunds and
    const a=save(n,0),b=save(n===1?0:5,n===1?1:n/10);
    const ra=n===100?original.Gacha.pullBatch(a,1,'t1'):original.Gacha.pull(a,n,1,'t1');
    const rb=n===100?modern.Gacha.pullBatch(b,1,'voucher'):modern.Gacha.pull(b,n,1,'voucher');
-   assert.deepEqual(json(rb),json(ra));assert.deepEqual(withoutWallet(a),withoutWallet(b));
+   const sameDraw=x=>Array.isArray(x)?x.map(({invested,stars,...v})=>v):Object.fromEntries(Object.entries(x).map(([k,v])=>[k,k==='results'?sameDraw(v):k==='steps'?v.map(sameDraw):v]));
+   assert.deepEqual(json(sameDraw(rb)),json(sameDraw(ra)));assert.deepEqual(withoutWallet(a),withoutWallet(b));
    assert.equal(total(b),n===1?9:5);
    if(n===10)assert(rb.some(r=>r.rarity>=4));
    if(n===100){assert.equal(rb.results.length,100);assert.equal(rb.steps.length,10);assert(rb.steps.every(rs=>rs.some(r=>r.rarity>=4)))}

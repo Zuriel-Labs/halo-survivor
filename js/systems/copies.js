@@ -1,10 +1,93 @@
-/* Species copies. Each entry of save.owned[dex] and save.shiny[dex] counts copies:
- * got = copies received and kept, out = copies given away (trading, later), used = copies invested in
- * partner stars (1.6, systems/stars.js); rec = manually recycled copies; copies = got - out - used - rec.
- * Old entries without the fields count as got 1, out 0. A new copy from any source is kept while
- * fewer than G.COPY_CAP copies exist; above the cap it is recycled into the old coin reward, unless
- * the player turned recycling off (save.settings.recycle === false), in which case got grows to 999. */
-G.Copies = (() => {
+/* Exact duplicate conversion shared by the active Halo browser and SQLite
+ * adapter. The caller owns the acquisition transaction and its existing
+ * reward amount; migration uses the otherwise-applicable manual refund. */
+(function () {
+  const MAX = 4;
+  const fields = ['got','out','used','rec'];
+  const number = (e,k) => e?.[k] == null ? (k==='got'?1:0) : e[k];
+  function entry(e) {
+    if(!e||typeof e!=='object'||fields.some(k=>!Number.isSafeInteger(number(e,k))||number(e,k)<0))throw Error('invalid-armor-copy-ledger');
+    const v=Object.fromEntries(fields.map(k=>[k,number(e,k)]));
+    if(!Number.isSafeInteger(v.out+v.used+v.rec)||v.got<v.out+v.used+v.rec)throw Error('invalid-armor-copy-ledger');
+    return v;
+  }
+  const count=e=>{if(!e)return 0;const v=entry(e);return v.got-v.out-v.used-v.rec;};
+  const stars=(s,d)=>Math.min(MAX,(s.owned?.[d]?entry(s.owned[d]).used:0)+(s.shiny?.[d]?entry(s.shiny[d]).used:0));
+  function add(s,d,shiny,from,now){
+    s.owned??={};s.shiny??={};
+    const box=shiny?s.shiny:s.owned, existing=box[d];
+    if(shiny&&!s.owned[d])s.owned[d]={at:now,from,got:1,out:0,rec:0};
+    if(!existing){box[d]={at:now,from,got:1,out:0,rec:0};return {isNew:true,copies:1,recycled:false};}
+    const v=entry(existing),n=v.got-v.out-v.used-v.rec;
+    if(n>1&&s.copyMigration)throw Error('armor-copy-reconciliation-required');
+    if(v.got>=Number.MAX_SAFE_INTEGER)throw Error('armor-copy-counter-overflow');
+    v.got++;
+    let recycled=false, invested=false;
+    if(n>0){if(stars(s,d)<MAX){v.used++;invested=true;}else{v.rec++;recycled=true;}}
+    Object.assign(existing,v);
+    return {isNew:false,copies:count(existing),recycled,invested,stars:stars(s,d)};
+  }
+  function validReceipt(r,profile){
+    if(!r||r.version!==1||r.profile!==profile||!Number.isSafeInteger(profile)||profile<0||!Number.isSafeInteger(r.refund)||r.refund<0||!Number.isSafeInteger(r.converted)||r.converted<0||!Array.isArray(r.entries)||r.entries.length>3000)return false;
+    let converted=0,dust=0;const keys=new Set();
+    for(const x of r.entries){
+      if(!Array.isArray(x)||x.length!==7||!/^[1-9][0-9]{0,6}$/.test(x[0])||![0,1].includes(x[1])||x.slice(2).some(n=>!Number.isSafeInteger(n)||n<0)||keys.has(x[0]+':'+x[1]))return false;
+      keys.add(x[0]+':'+x[1]);const [d,shiny,got,out,used,rec,credit]=x;
+      if(!Number.isSafeInteger(used+rec)||used+rec===0||got<out+used+rec+1)return false;
+      converted+=used+rec;dust+=credit;
+    }
+    return converted===r.converted&&dust===r.refund;
+  }
+  const key=r=>r?JSON.stringify([r.version,r.profile,r.converted,r.refund,r.entries]):'';
+  const sameReceipt=(a,b)=>validReceipt(a?.copyMigration,a?.created)&&validReceipt(b?.copyMigration,b?.created)&&key(a.copyMigration)===key(b.copyMigration);
+  function monotonic(a,b){
+    if(!sameReceipt(a,b))return false;
+    try {
+      for(const name of ['owned','shiny'])for(const [d,old] of Object.entries(a[name]||{})){
+        const next=b[name]?.[d];if(!next)return false;
+        const v=entry(old),w=entry(next);
+        if(fields.some(k=>w[k]<v[k])||count(next)<Math.min(1,count(old))||Number.isSafeInteger(old.tin)&&(!Number.isSafeInteger(next.tin)||next.tin<old.tin))return false;
+      }
+      for(const name of ['owned','shiny'])for(const e of Object.values(b[name]||{}))if(count(e)>1)return false;
+      for(const d of new Set([...Object.keys(b.owned||{}),...Object.keys(b.shiny||{})])){
+        const used=x=>(x.owned?.[d] ? entry(x.owned[d]).used:0)+(x.shiny?.[d] ? entry(x.shiny[d]).used:0);
+        if(used(b)>Math.max(MAX,used(a)))return false;
+      }
+      return true;
+    }catch{return false;}
+  }
+  const refund=[0,15,30,60,120,300];
+  function migrate(s,rarity){
+    if(!s||!Number.isSafeInteger(s.created)||s.created<0||(!s.owned&&!s.shiny))return s;
+    if(s.copyMigration){if(!validReceipt(s.copyMigration,s.created))throw Error('invalid-copy-migration-receipt');return s;}
+    // Use a complete staged copy: unknown rates/invalid ledgers leave the
+    // original state untouched, rather than partly awarding a refund.
+    const draft=structuredClone(s);let converted=0,dust=0;const entries=[];
+    for(const name of ['owned','shiny']){
+      for(const [d,e] of Object.entries(draft[name]||{}).sort((a,b)=>Number(a[0])-Number(b[0]))){
+        const v=entry(e),spare=Math.max(0,count(e)-1);
+        if(!spare)continue;
+        const n=Math.min(spare,MAX-stars(draft,d)),remaining=spare-n;
+        const rate=refund[rarity(d)]*(name==='shiny'?3:1);
+        if(remaining&&(!Number.isSafeInteger(rate)||rate<=0))throw Error('unknown-armor-refund-rate');
+        v.used+=n;v.rec+=remaining;converted+=spare;const credit=remaining?rate*remaining:0;dust+=credit;entries.push([d,name==='shiny'?1:0,v.got,v.out,n,remaining,credit]);
+        if(!Number.isSafeInteger(converted)||!Number.isSafeInteger(dust))throw Error('armor-copy-counter-overflow');
+        Object.assign(e,v);
+      }
+    }
+    if(!Number.isSafeInteger(draft.coins)||draft.coins<0||!Number.isSafeInteger(draft.coins+dust))throw Error('invalid-armor-copy-balance');
+    draft.coins+=dust;draft.copyMigration={version:1,profile:draft.created,converted,refund:dust,entries};
+    Object.assign(s,draft);return s;
+  }
+  const hasRefund=s=>!!s?.copyMigration?.refund||['owned','shiny'].some(k=>Object.values(s?.[k]||{}).some(e=>Number(e.rec)>0));
+  const api=Object.freeze({add,migrate,count,validReceipt,key,sameReceipt,monotonic,stars,hasRefund});
+  if(typeof G!=='undefined')G.CopyEconomy=api;
+  if(typeof process!=='undefined'&&process.versions?.node)globalThis[Symbol.for('halo.copy.economy.v1')]=api;
+})();
+/* Browser collection interface. Retained counter fields are historical
+ * ledger identity, not spare-copy inventory. Manual legacy helpers remain
+ * available to old source adapters but current acquisition auto-converts. */
+if(typeof G!=='undefined')G.Copies = (() => {
   const MAX_GOT = 999;
   const integer = (v, fallback = 0) => Number.isSafeInteger(v) && v >= 0 ? v : fallback;
   const gotOf = e => integer(e && e.got, 1);
@@ -24,7 +107,7 @@ G.Copies = (() => {
   function canAdd(save, dex, shiny) {
     const coll = save && (shiny ? save.shiny : save.owned), e = coll && coll[dex];
     if (!e) return true;
-    return (count(e) < G.COPY_CAP || !recycleOn(save)) && gotOf(e) < MAX_GOT;
+    return count(e)===0 || G.Stars.of(save,dex)<G.STARS.max;
   }
 
   /* Record one copy of dex (shiny or normal). A shiny also grants the normal form when it is missing.
@@ -32,19 +115,9 @@ G.Copies = (() => {
   function add(save, dex, shiny, from) {
     save.owned = save.owned || {};
     save.shiny = save.shiny || {};
-    const coll = shiny ? save.shiny : save.owned, newSpecies = !save.owned[dex];
+    const newSpecies = !save.owned[dex];
     const iv = G.IvEv?.added(save, dex, newSpecies, from) ?? null;
-    const result = iv === null ? {} : { iv };
-    if (shiny && !save.owned[dex]) save.owned[dex] = { at: Date.now(), from, got: 1, out: 0, rec: 0 };
-    const e = coll[dex];
-    if (!e) { coll[dex] = { at: Date.now(), from, got: 1, out: 0, rec: 0 }; return { isNew: true, copies: 1, recycled: false, ...result }; }
-    const n = count(e);
-    if (canAdd(save, dex, shiny)) {
-      e.got = gotOf(e) + 1;
-      e.out = outOf(e);
-      return { isNew: false, copies: n + 1, recycled: false, ...result };
-    }
-    return { isNew: false, copies: n, recycled: true, ...result };
+    return { ...G.CopyEconomy.add(save,dex,shiny,from,Date.now()), ...(iv === null ? {} : {iv}) };
   }
 
   /* Cloud merge: got, out, used and rec take maxima, so spent copies cannot return from another device.

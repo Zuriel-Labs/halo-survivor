@@ -12,8 +12,8 @@ async function one(name,viewport,v2){
    s.owned[b]={at:Date.now(),from:'starter'};s.speciesUpg={[a]:{hp:3,atk:1},[b]:{hp:1,atk:4}};s.armorUpg={hp:3,atk:4};
    s.lab={hp:2,moves:1,ban:1,archive:1,luck:2};s.labV=1;s.coins=10000;s.settings={...(s.settings||{}),labTour:true};s.pstart2={[b]:G.start2Choices(b)[0]};s.pban={[b]:G.start2Choices(b).slice(1,2)};
    s.archive=[G.Items.LIST.find(x=>!x.locked).id];s.itemsUnlocked={...s.itemsUnlocked,[G.Items.LIST.find(x=>x.locked).id]:123};
-   delete s.armoryMigration;
-   const k='ps.save.halo-pristine-local';localStorage.removeItem('halo.armory.v1.journal.'+k+'.'+s.created);localStorage.setItem(k,JSON.stringify(s));
+   delete s.armoryMigration;delete s.copyMigration;
+   const k='ps.save.halo-pristine-local';localStorage.removeItem('halo.copy.v1.journal.'+k+'.'+s.created);localStorage.removeItem('halo.armory.v1.journal.'+k+'.'+s.created);localStorage.setItem(k,JSON.stringify(s));
    return {a,b,second:s.pstart2[b],legacy:JSON.stringify(s.speciesUpg),created:s.created,coins:s.coins,refund:G.ArmoryEconomy.refundFor(s.lab),arch:s.archive[0],items:s.itemsUnlocked};});
   if(name==='desktop'){
    await p.evaluate(()=>sessionStorage.setItem('synthetic-fail-armory-write','1'));
@@ -62,7 +62,7 @@ async function one(name,viewport,v2){
   assert.ok(await p.evaluate(()=>localStorage.getItem('halo.armory.v1.journal.ps.save.halo-pristine-local.'+G.DB.save.created+'.conflict')));
   if(name==='desktop'){
    const oldRaw=await p.evaluate(()=>localStorage.getItem('halo.armory.v1.journal.ps.save.halo-pristine-local.'+G.DB.save.created+'.conflict'));
-   await p.evaluate(()=>{const k='ps.save.halo-pristine-local',fresh=JSON.parse(localStorage.getItem(k));fresh.created+=10000;fresh.lab={};fresh.coins=250;delete fresh.armoryMigration;localStorage.setItem(k,JSON.stringify(fresh));});
+   await p.evaluate(()=>{const k='ps.save.halo-pristine-local',fresh=JSON.parse(localStorage.getItem(k));fresh.created+=10000;fresh.lab={};fresh.coins=250;delete fresh.armoryMigration;delete fresh.copyMigration;localStorage.setItem(k,JSON.stringify(fresh));});
    await enter(p);assert.notEqual((await data()).created,seed.created);assert.equal((await data()).receipt.refund,0);
    await p.evaluate(raw=>localStorage.setItem('ps.save.halo-pristine-local',raw),oldRaw);
    await enter(p);const restored=await data();assert.equal(restored.created,seed.created);assert.equal(restored.coins,before.coins);assert.deepEqual(restored.receipt,before.receipt);

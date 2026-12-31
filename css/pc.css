@@ -80,7 +80,7 @@
   .pc-tools { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
   .pc-tools input, .pc-tools select { padding: 5px; font-size: 12px; }
   .pc-flags { gap: 10px; font-size: 12px; }
-  .pc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .pc-grid { grid-template-columns: repeat(auto-fill, minmax(min(160px, 100%), 1fr)); gap: 8px; }
   .pc-card { padding: 7px; }
   .pc-actions { padding-top: 5px; font-size: 12px; }
   .pc-actions button { padding: 4px 8px; }
@@ -138,3 +138,6 @@
   #scr-pc .pc-shell:has(#pc-body.pc-panel-open .pc-panel [data-mega-discover]) #pc-back { visibility: hidden; }
   .pc-panel:has([data-mega-discover]) .pc-panel-back { display: inline-block; }
 }
+
+/* Equipment Storage no longer has duplicate selection controls. Keep the retained loadout/favorite controls readable. */
+.pc-card-actions button { flex: 1 1 100px; min-width: 0; overflow-wrap: normal; }

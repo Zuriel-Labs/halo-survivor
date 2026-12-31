@@ -36,23 +36,9 @@ G.MasteryUI = (() => {
      copy through the usual confirmation instead of a disabled button). */
   function detail(box, dex, shiny, refresh, toNormal) {
     const s = G.DB.save, mon = G.DEX_BY[dex], stars = G.Stars.of(s, dex), max = G.STARS.max;
-    const coll = shiny ? s.shiny : s.owned, left = G.Copies.count(coll && coll[dex]);
-    const can = G.Stars.canInvest(s, dex, shiny);
     const ms = G.Mastery.status(s, dex);
     let html = `<div class="st-block panel" data-dex="${dex}"><div class="st-row"><b>${esc(G.L('stars.label'))}</b>${starsHtml(stars, 16, true)}<span class="sub">${stars}/${max}</span></div>`;
     if (stars) html += `<p class="sub st-bonus">${esc(G.L('stars.bonus', Math.round(G.STARS.dmg * stars * 100), Math.round(G.STARS.hp * stars * 100)))}</p>`;
-    if (confirmFor === dex + ':' + (shiny ? 1 : 0) && can) {
-      html += `<div class="st-confirm panel" role="alertdialog"><p>${esc(G.L('stars.confirm', mon.name, stars + 1, max, left - 1))}</p><p class="st-warn">${esc(G.L('stars.noUndo'))}</p>`
-        + `<div class="row"><button class="btn small gold" id="st-yes" type="button">${esc(G.L('stars.yes'))}</button><button class="btn small" id="st-no" type="button">${esc(G.L('stars.no'))}</button></div></div>`;
-    } else if (shiny && !can && toNormal && G.Stars.canInvest(s, dex, false)) {
-      // Q43: no spare shiny copy, but a spare normal one: the normal form's own button and confirmation, one click away.
-      html += `<button class="btn small gold" id="st-invest-normal" type="button">${esc(G.L('stars.invest'))}</button>`
-        + `<small class="st-why">${esc(G.L('stars.left', G.Copies.count(s.owned && s.owned[dex])))}</small>`;
-    } else {
-      html += `<button class="btn small${can ? ' gold' : ''}" id="st-invest" type="button" ${can ? '' : 'disabled'}>${esc(G.L(shiny ? 'stars.investShiny' : 'stars.invest'))}</button>`
-        + `<small class="st-why">${esc(stars >= max ? G.L('stars.full') : can ? G.L('stars.left', left) : G.L('stars.need'))}</small>`;
-    }
-    html += `<p class="sub st-line">${esc(G.L('stars.line'))}</p>`;
     // Mastery of this species.
     const bar = ms.next ? Math.min(100, ms.points / ms.need * 100) : 100;
     html += `<div class="ms-detail">${ribbonHtml(ms.ribbon, 16)}<b>${esc(G.L('mastery.tab'))}</b> <span>${esc(ms.next ? G.L('mastery.toNext', ms.points, ms.need, G.L('mastery.r' + ms.next)) : G.L('mastery.maxed', ms.points))}</span>`
@@ -60,23 +46,7 @@ G.MasteryUI = (() => {
     box.insertAdjacentHTML('beforeend', html);
     if (stars >= max) { const h = box.querySelector('h3'); if (h) h.classList.add('name-gold'); }
     const big = $('dex-big'); if (big) big.classList.toggle('star-gold', stars >= max);
-    const inv = $('st-invest');
-    if (inv) inv.onclick = () => { confirmFor = dex + ':' + (shiny ? 1 : 0); G.Audio.sfx('select'); refresh(); };
-    const invNormal = $('st-invest-normal');
-    if (invNormal) invNormal.onclick = () => { confirmFor = dex + ':0'; G.Audio.sfx('select'); toNormal(); };
-    const yes = $('st-yes'), no = $('st-no');
-    if (no) no.onclick = () => { confirmFor = null; refresh(); };
-    const intentBinding = G.DB.binding(), intent = { kind: 'mastery', dex, shiny };
-    if (yes) yes.onclick = async () => {
-      yes.disabled = true;
-      confirmFor = null;
-      const result = await G.DB.mutatePC(intent, { binding: intentBinding, live: () => G.DB.save === s && document.contains(yes) });
-      if (G.DB.binding() !== intentBinding || !document.contains(yes)) return;
-      const n = result.level;
-      if (result.status === 'committed' && !result.replay) { G.Audio.sfx('legend'); G.UI.toast(G.L('stars.done', mon.name, n, max)); }
-      if (!result.ok) G.UI.toast(G.L(result.reason === 'other-tab' ? 'cloud.tabText' : 'gift.unavailable'));
-      refresh();
-    };
+
   }
 
   /* Run summary line. rec = G.Mastery.record() result. */
