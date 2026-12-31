@@ -68,8 +68,9 @@ G.Research = (() => {
   function deliver(save, dex, out = {}) {
     const e = entry(save, dex);
     if (!e.done || e.egg) return out;
-    if (save.owned && save.owned[dex]) {
-      const copy = G.Copies.add(save, dex, false, 'research');
+    const armor=G.PlayerRoster?.resolve(dex)||dex;
+    if (save.owned && save.owned[armor]) {
+      const copy = G.Copies.add(save, armor, false, 'research');
       const refund = copy.recycled ? G.Gacha.REFUND[G.DEX_BY[dex].rarity] : 0;
       save.coins = (save.coins || 0) + refund;
       out.copy = Object.assign({ refund }, copy);

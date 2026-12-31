@@ -3,10 +3,11 @@ G.Atlas = (() => {
   let catalog;
   function entries() {
     if (catalog) return catalog.concat(megaEntries());
-    const pools = new Map(G.DEX.map(mon => [mon.dex, new Set(G.Moves.poolFor(mon))]));
+    const roster=G.PlayerRoster?.records||G.DEX;
+    const pools = new Map(roster.map(mon => [mon.dex, new Set(G.Moves.poolFor(mon))]));
     catalog = G.Moves.ALL.flatMap(def => {
-      const starts = G.DEX.filter(mon => G.startMoveOf(mon.dex) === def.id).map(mon => mon.dex);
-      const learns = G.DEX.filter(mon => pools.get(mon.dex).has(def.id)).map(mon => mon.dex);
+      const starts = roster.filter(mon => G.startMoveOf(mon.dex) === def.id).map(mon => mon.dex);
+      const learns = roster.filter(mon => pools.get(mon.dex).has(def.id)).map(mon => mon.dex);
       const inherited = new Set();
       for (const line of Object.values(G.EVOLUTIONS)) for (let i = 1; i < line.length; i++) {
         if (line.slice(0,i).some(d => starts.includes(d) || pools.get(d)?.has(def.id))) inherited.add(line[i]);
@@ -32,11 +33,11 @@ G.Atlas = (() => {
       // Same visibility gate as the Mega mode catalog: preview-only and hidden forms (382, fail-closed) stay out.
       const form = G.PLAYER_MEGAS?.find(f => f.key === row.formKey && f.dex === row.dex);
       const formId = form ? form.dex + '/f/' + form.form : '';
-      if (!form || form.previewOnly || formId === '382/f/0001' || row.dex === 382 || G.MegaForms?.isHidden?.(formId) === true) return [];
+      if (!form || form.previewOnly || formId === '382/f/0001' || row.dex === 382 || G.MegaForms?.isHidden?.(formId) === true||G.PlayerRoster&&!G.PlayerRoster.form(row.dex)) return [];
       const base = G.Moves.instance(row.baseMoveId);
       const move = { ...base, type: row.damageTypes[0], name: G.L(row.nameKey), desc: G.L(row.descriptionKey),
         megaSignature: row.signatureId, megaFormKey: row.formKey, damageTypes: row.damageTypes };
-      return [{ key: row.signatureId, baseId: row.signatureId, evolved: false, mega: true, move, starts: [row.dex], learns: [], inherited: [], evolution: null }];
+      return [{ key: row.signatureId, baseId: row.signatureId, evolved: false, mega: true, move, starts: [G.PlayerRoster?.resolve(row.dex)||row.dex], learns: [], inherited: [], evolution: null }];
     });
     return megaCache;
   }

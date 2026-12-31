@@ -30,7 +30,7 @@ proxy.on('upgrade',(req,socket,head)=>{const peer=new URL(req.url,'https://fixtu
 });
 const httpsPort=await listen(proxy),origin='https://127.0.0.1:'+httpsPort,dbPath=join(temp,'test.sqlite');
 const idSecret='fixture-id-key-'.repeat(4),sessionSecret='fixture-session-key-'.repeat(4);
-const env={...process.env,HOST:'127.0.0.1',PORT:String(port),STATIC_ROOT:process.cwd(),SQLITE_PATH:dbPath,PUBLIC_ORIGIN:origin,GOOGLE_LOGIN:'true',GOOGLE_CLIENT_ID:'fixture-client',GOOGLE_CLIENT_SECRET:'fixture-client-only',GOOGLE_ID_SECRET:idSecret,SESSION_SECRET:sessionSecret,HALO_COOP_ENABLED:'true',HALO_COOP_BUILD:'halo-0.3.8-alpha-coop-1'};
+const env={...process.env,HOST:'127.0.0.1',PORT:String(port),STATIC_ROOT:process.cwd(),SQLITE_PATH:dbPath,PUBLIC_ORIGIN:origin,GOOGLE_LOGIN:'true',GOOGLE_CLIENT_ID:'fixture-client',GOOGLE_CLIENT_SECRET:'fixture-client-only',GOOGLE_ID_SECRET:idSecret,SESSION_SECRET:sessionSecret,HALO_COOP_ENABLED:'true',HALO_COOP_BUILD:'halo-0.3.37-alpha-coop-2'};
 const users=[];const st=openStore(dbPath);
 try{for(const sub of ['native-host-fixture','native-guest-fixture','third-fixture','native-host-fixture','native-guest-fixture']){
  const account=await googleIdentity(sub,idSecret),sid=randomBytes(32).toString('hex'),now=Date.now(),e=now+3600_000;
@@ -79,14 +79,16 @@ try{
  await o.evaluate(()=>G.CoopUIEntry.refresh(true));
  const signedOutDiag=await o.evaluate(()=>G.CoopUIDiag.collect());
  assert.match(signedOutDiag,/signedIn=false/);assert.match(signedOutDiag,/role=none/);assert.match(signedOutDiag,/http.config=401\/signed-out\//);
- assert.ok(signedOutDiag.includes('release='+release+'\n'));assert.match(signedOutDiag,/protocolBuild=halo-0\.3\.8-alpha-coop-1/);
+ assert.ok(signedOutDiag.includes('release='+release+'\n'));assert.match(signedOutDiag,/protocolBuild=halo-0\.3\.37-alpha-coop-2/);
  // Create native synthetic guest starter, then seed the isolated prior-format
  // account row before its first authenticated access. No real Google data.
  if(await o.locator('#tap-start').isVisible())await o.click('#tap-start');
  if(await o.locator('#btn-guest').isVisible())await o.click('#btn-guest');
  if(await o.locator('#first-begin').isVisible()){await o.click('#first-begin');const i=await o.evaluate(()=>Math.max(0,G.DB.save.firstPartner.ids.findIndex(d=>G.Moves.BY_ID[G.STARTER_BY[d]?.start]?.kind==='projectile')));for(let tap=0;tap<3;tap++)await o.locator('.first-egg').nth(i).click();await o.click('#first-confirm');}
  await o.locator('#scr-menu').waitFor({state:'visible'});
- const prior=await o.evaluate(()=>{const s=JSON.parse(JSON.stringify(G.DB.save));s.speciesUpg={[s.partner]:{hp:3}};s.armorUpg={hp:3};s.coins=1000;s.lab={hp:2};s.labV=1;delete s.armoryMigration;return s;});
+ const prior=await o.evaluate(()=>{const s=JSON.parse(JSON.stringify(G.DB.save)),old=s.legacyStarter;
+ s.owned={[old]:s.owned[s.partner]};s.shiny={};s.partner=old;s.starter=old;delete s.rosterMigration;delete s.legacyPartner;delete s.legacyStarter;
+ s.speciesUpg={[old]:{hp:3}};s.armorUpg={hp:3};s.coins=1000;s.lab={hp:2};s.labV=1;delete s.armoryMigration;return s;});
  const raw=new DatabaseSync(dbPath);try{raw.prepare('INSERT INTO saves VALUES (?,?,?,?)').run(users[0].account,JSON.stringify(prior),7,Date.now());}finally{raw.close();}
  await signedOut.close();
  const host=await pageFor(users[0],{width:1280,height:800}),h=host.p;
@@ -141,7 +143,7 @@ try{
  await waitRoom(h);assert.equal(await h.evaluate(()=>G.CoopUIEntry.session.snapshot().room.id),hostRoomBefore);assert.equal(await h.evaluate(()=>G.CoopUIEntry.session.lobby().players.length),1);
  console.log('PASS actual host browser refresh/create recovery retains one seat and original room');
  const guest=await pageFor(users[1],{width:844,height:390},invite),g=guest.p;await g.evaluate(async()=>{G.DB.save.eggs={slots:[{tier:'common',kills:0},null,null],waiting:[],ready:[],hatched:[]};G.Eggs.ensure(G.DB.save);G.DB.commit(true);await G.HaloAccount.flush()});const initialG=await getOwn(g);
- assert.notEqual(initialH.scope,initialG.scope);assert.ok(initialG.save);
+ assert.notEqual(initialH.scope,initialG.scope);assert.ok(initialG.save);assert.ok(initialH.save.partner>10000&&initialG.save.partner>10000);
  assert.equal(await g.locator('.pt-coop [data-focus=code]').inputValue(),code);
  await g.click('.pt-coop [data-focus=join]');await waitRoom(g);
  await Promise.all([h,g].map(p=>poll(p,()=>{const net=G.Net.peers();return net.length===1&&G.Net.info(net[0])?.mode==='direct'&&!!G.Net.generation(net[0]);},{},{timeout:30000})));
@@ -163,6 +165,7 @@ try{
  await h.screenshot({path:join(out,'coop-host-lobby.png')});await g.screenshot({path:join(out,'coop-mobile-lobby.png')});
  await h.locator('[data-focus^="v1:startRun:"]').click();
  await Promise.all([h,g].map(p=>poll(p,()=>G.Game.state==='playing'&&G.Coop.active&&!!G.Coop.boardRunId,{},{timeout:30000})));
+ assert.equal(await h.evaluate(()=>G.Game.player.dex),initialH.save.partner);assert.equal(await g.evaluate(()=>G.Game.player.dex),initialG.save.partner);
  const runDiag=await h.evaluate(()=>G.CoopUIDiag.collect());
  assert.match(runDiag,/http.ready=200\/ok\//);assert.match(runDiag,/http.start-prepare=200\/ok\//);assert.match(runDiag,/http.start-commit=200\/ok\//);assert.match(runDiag,/action.start=ok\//);
  console.log('PASS successful create/join/ready/prepare/commit diagnostic stages, no room code or IDs');

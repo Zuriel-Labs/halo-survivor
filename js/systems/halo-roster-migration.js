@@ -56,7 +56,7 @@
       const credit=r.recycle*r.rate;if(!uint(credit))throw Error('roster-credit-overflow');refund=sum(refund,credit);
       return [r.old,Number(r.t),r.variant,r.v.got,r.v.out,r.v.used,r.v.rec,r.tin,r.keep,r.invest,r.recycle,credit,r.rate];
     });
-    if(s.partner)d.partner=Number(target(s.partner));
+    if(s.partner){d.legacyPartner=s.partner;d.partner=Number(target(s.partner));}
     // Original starter and first-offer identity remain archived in the exact
     // source backup; firstPartner's historical offer is not regenerated.
     if(s.starter)d.legacyStarter=s.starter;

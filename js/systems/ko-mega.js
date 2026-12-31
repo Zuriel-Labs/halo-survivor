@@ -23,7 +23,8 @@ G.KoMega = (() => {
   function choice(pl) {
     const authority = pl._c8RunAuthority;
     if (!authority || !G.Mega?.validateSoloAuthority?.(pl, authority)) return null;
-    return G.PLAYER_MEGAS.find(m => m.dex === pl.dex && authority.owned.includes(m.dex) && has(m)) || null;
+    const candidates=G.PLAYER_MEGAS.filter(m=>(G.PlayerRoster?.matches(m.dex,pl.dex)||m.dex===pl.dex)&&authority.owned.includes(m.dex)&&has(m)).sort((a,b)=>Number(b.dex===G.DB?.save?.legacyPartner)-Number(a.dex===G.DB?.save?.legacyPartner)||a.dex-b.dex);
+    return G.PlayerRoster?.profile(pl.dex)?candidates.find(m=>pl.moves.some(x=>x.id===G.MegaSignatures?.lookup(m.key)?.baseMoveId))||null:candidates[0]||null;
   }
   function sync(pl) {
     if (s.player !== pl || s.epoch !== G.Game?.runEpoch) { s = fresh(); s.player = pl; s.epoch = G.Game?.runEpoch ?? null; s.kills = pl.kills || 0; }

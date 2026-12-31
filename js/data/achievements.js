@@ -1,6 +1,6 @@
 /* Achievements award bronze/silver/gold medals, rewards and optional profile titles. Progress is checked by systems/progress.js using value(save) against goal. Each legendary also has an individual rift-defeat achievement. */
 G.AchDefs = (() => {
-  const own = s => Object.keys(s.owned || {}).filter(d => G.DEX_BY[d]).length;
+  const own = s => Object.keys(s.owned || {}).filter(d => G.PlayerRoster?G.PlayerRoster.profile(d):G.DEX_BY[d]).length;
   const shinies = s => Object.keys(s.shiny || {}).length;
   const legends = s => Object.keys(s.legends || {}).length;
   const st = k => s => (s.stats && s.stats[k]) || 0;
@@ -82,7 +82,12 @@ G.AchDefs = (() => {
   const totalLegends = LIST.filter(a => a.dex).length;
   for (const a of LIST) if (a.id === 'legAll') { a.goal = totalLegends; a.desc = G.L('text.f9026b7063', totalLegends); }
   // Goals derived from current game data.
-  for (const a of LIST) if (a.id === 'ownAll') { a.goal = G.DEX.length; a.desc = G.L('text.8ef82d2036', G.DEX.length); }
+  for(const a of LIST)if(a.id==='ownAll'){a.goal=G.PlayerRoster?.records.length||G.DEX.length;a.desc=G.L('text.8ef82d2036',a.goal);}
+  // Existing earned receipt IDs/rewards remain unchanged. The two formerly
+  // unreachable late milestones become explicit near-completion milestones.
+  if(G.PlayerRoster)for(const a of LIST)if(a.id==='own250'||a.id==='own500'){
+    a.goal=a.id==='own250'?115:125;a.desc=G.L('text.8ef82d2036',a.goal);
+  }
   const evoTotal = Object.keys(G.Moves.EVO).length;
   for (const a of LIST) if (a.id === 'evoAll') { a.goal = evoTotal; a.desc = G.L('text.fa3e233bd3', evoTotal); }
 

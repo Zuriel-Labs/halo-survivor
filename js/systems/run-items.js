@@ -46,7 +46,7 @@ G.RunItems = (() => {
     return out;
   }
 
-  const canEvolve = pl => !!G.EVOLUTIONS && !!G.EVOLUTIONS[pl.starterDex] && pl.evolutionStage < 2;
+  const canEvolve = pl => !!G.EVOLUTIONS && !!(G.PlayerRoster?.evolutionLine(pl.starterDex,G.DB?.save)||G.EVOLUTIONS[pl.starterDex]) && pl.evolutionStage < 2;
 
   /* Rebuild the items group from stacks plus the dynamic parts (Metronome, Reaper Cloth, Eviolite). */
   function rebuild(pl) {

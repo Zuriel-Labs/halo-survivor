@@ -68,7 +68,7 @@ test('SQLite migrates exact old canonical row atomically; two devices/stale comp
  store.close();
  // Actual rollback SQL, as pre-upgrade binary would execute it. Trigger
  // prevents losing receipt/balance, including after reopening old connection.
- old=new DatabaseSync(path);assert.throws(()=>old.prepare('UPDATE saves SET save=?,rev=rev+1 WHERE account_id=?').run(JSON.stringify(legacy()),'a'),/armory upgrade requires current server/);old.close();
+ old=new DatabaseSync(path);assert.throws(()=>old.prepare('UPDATE saves SET save=?,rev=rev+1 WHERE account_id=?').run(JSON.stringify(legacy()),'a'),/roster migration requires current server|armory upgrade requires current server/);old.close();
  store=openStore(path);assert.deepEqual(store.read('a'),committed);assert.deepEqual(store.read('b'),b);
  const rolled={...committed.save,updated:105,coins:committed.save.coins+7};assert.ok(store.write('a',rolled,committed.rev,105));
  assert.equal(store.read('a').save.coins,rolled.coins);assert.equal(store.read('a').save.armoryMigration.refund,a.save.armoryMigration.refund);store.close();

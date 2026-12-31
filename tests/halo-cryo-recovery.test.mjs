@@ -51,6 +51,7 @@ test('normal server settlement credits kills before current run cargo; research 
 });
 
 test('current Halo API persists a real settled recovery payload under synthetic signed-in account, rejects stale replay',async()=>{
+ await import('../js/data/halo-roster-runtime.js');await import('../js/data/halo-player-roster.js');
  const {generateKeyPairSync,sign}=await import('node:crypto');
  const {openStore}=await import('../server/halo-store.mjs');
  const {haloConfig,GOOGLE_ENDPOINTS}=await import('../server/halo-google.mjs');
@@ -83,7 +84,7 @@ test('current Halo API persists a real settled recovery payload under synthetic 
   const cookie=login.headers.getSetCookie().map(x=>x.split(';')[0]).join('; ');
   const read=async()=>await (await get('/api/save',cookie)).json(),profile=await read();
   assert.equal(profile.signedIn,true);assert.equal(profile.rev,0);
-  const put=(save,rev)=>api(new Request(origin+'/api/save',{method:'PUT',headers:{Cookie:cookie,Origin:origin,'X-Halo-Account':profile.scope,'X-Halo-Armory-Version':'1','X-Halo-Copy-Version':'1','Content-Type':'application/json'},body:JSON.stringify({save,rev})}));
+  const put=(save,rev)=>api(new Request(origin+'/api/save',{method:'PUT',headers:{Cookie:cookie,Origin:origin,'X-Halo-Account':profile.scope,'X-Halo-Armory-Version':'1','X-Halo-Copy-Version':'1','X-Halo-Roster-Version':'1','Content-Type':'application/json'},body:JSON.stringify({save,rev})}));
   const save=blank({slots:[{tier:'common',steps:1990,fixedDex:25,fixedShiny:false},{tier:'rare',steps:1000}],hatched:[],waiting:[]});
   save.created=now;save.updated=now;
   assert.equal((await put(save,0)).status,200);
@@ -95,7 +96,7 @@ test('current Halo API persists a real settled recovery payload under synthetic 
   received.updated++;
   assert.equal((await put(received,1)).status,200);
   const accepted=await read();assert.equal(accepted.rev,2);assert.equal(accepted.save.eggs.hatched.length,1);
-  assert.equal(accepted.save.eggs.slots[0].kills,53);assert.equal(accepted.save.owned[25].got,1);
+  assert.equal(accepted.save.eggs.slots[0].kills,53);const issued=G.PlayerRoster.resolve(25);assert.equal(accepted.save.owned[issued].got,1);assert.equal(accepted.save.owned[25],undefined);
   assert.equal((await put(received,1)).status,409);assert.equal((await put(save,0)).status,409);
   assert.deepEqual(await read(),accepted);
  }finally{store.close();}

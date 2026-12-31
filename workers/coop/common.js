@@ -1,3 +1,4 @@
+import {HALO_CURATED_PARTNER_IDS} from './halo-roster-ids.js';
 export const PROTOCOL = 1;
 export const ROOM_MS = 2 * 3600 * 1000, GUEST_MS = 45000, HOST_MS = 30000;
 /* Matchmaking v1 (owner decisions D2/D6, DECISIONS-MM-OWNER-20261025). Both numbers are the owner's and live here, next
@@ -24,7 +25,9 @@ export function sameOrigin(request, cfg) {
 export const size = value => new TextEncoder().encode(typeof value === 'string' ? value : JSON.stringify(value)).length;
 export const randomId = () => crypto.randomUUID().replaceAll('-', '');
 export const codeHash = async code => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(code))), n => n.toString(16).padStart(2, '0')).join('');
-export const partner = b => ({ dex: Number.isSafeInteger(b.dex) && b.dex > 0 && b.dex <= 10000 ? b.dex : 25, shiny: b.shiny === true });
+const curatedPartnerIds=new Set(HALO_CURATED_PARTNER_IDS);
+export const validPartnerDex=dex=>Number.isSafeInteger(dex)&&dex>0&&(dex<=10000||curatedPartnerIds.has(dex));
+export const partner=b=>({dex:validPartnerDex(b.dex)?b.dex:25,shiny:b.shiny===true});
 export async function readBody(request) {
   if (Number(request.headers.get('content-length')) > MAX_MESSAGE) bad('too-large', 413);
   const reader = request.body?.getReader();

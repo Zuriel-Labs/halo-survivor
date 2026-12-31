@@ -30,7 +30,7 @@ G.Limited = (() => {
     return true;
   }
   /* The banner draws from ordinary generation pools (I-II), preserving the existing rarity odds. */
-  const inPool = mon => !!mon && C().poolGens.includes(mon.gen);
+  const inPool = mon => !!mon && (G.PlayerRoster?C().poolGens.some(gen=>G.PlayerRoster.belongs(mon,gen)):C().poolGens.includes(mon.gen));
   /* C3 supplies the server clock. The gate is closed when the module is missing or has not answered `true`: a page
    * where js/systems/limited-clock.js failed to load must not open the banner outside its window. */
   const canPull = () => !!G.LimitedWindow && G.LimitedWindow.live() === true;
@@ -187,6 +187,6 @@ G.Limited = (() => {
     return { id, kind: 'stone', gift: giftId };
   }
   /* Banner species of one rarity: the odds screen shows how many of them the player owns. */
-  const pool = rarity => G.DEX.filter(p => inPool(p) && p.rarity === rarity);
+  const pool = rarity => (G.PlayerRoster?.records||G.DEX).filter(p => inPool(p) && p.rarity === rarity);
   return { data, forms, form, selected, select, inPool, canPull, pool, progress, apply, merge, choosePick, pickGate, chooseStone, grantGiftStone, availableStones, receiptId: receiptKey };
 })();

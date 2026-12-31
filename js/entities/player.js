@@ -473,7 +473,7 @@ G.Player = class Player {
     if (this.visualDisposed) return;
     // T037 (flag G.PROTO.evolutionBranch, OFF): an approved branching family waits for the player's choice instead.
     if (G.EvoBranch?.handles(this)) return;
-    const line = G.EVOLUTIONS[this.starterDex];
+    const line = G.PlayerRoster?.evolutionLine(this.starterDex,G.DB?.save)||G.EVOLUTIONS[this.starterDex];
     if (!line) return;
     while (this.evolutionStage < 2 && this.level >= G.EVOLUTION.levels[this.evolutionStage]) {
       const dex = line[++this.evolutionStage];

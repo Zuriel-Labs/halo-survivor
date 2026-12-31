@@ -186,11 +186,12 @@ G.Rewards = {
       if (r.t1) got.push({ kind: 't1', n: r.t1 }); if (r.t10) got.push({ kind: 't10', n: r.t10 }); }
     for (const mon of [r.mon, ...(Array.isArray(r.mons) ? r.mons : [])].filter(Boolean)) if (G.DEX_BY[mon.dex]) {
       // Same copy rules as eggs and the gacha (1.0 hotfix): kept below G.COPY_CAP, recycled into the duplicate refund above it.
-      const shiny = !!mon.shiny && G.Sprites.hasShiny(mon.dex);
-      const copy = G.Copies.add(save, mon.dex, shiny, 'gift');
+      const dex=G.PlayerRoster?.resolve(mon.dex)||mon.dex;
+      const shiny = !!mon.shiny && G.Sprites.hasShiny(dex);
+      const copy = G.Copies.add(save, dex, shiny, 'gift');
       const refund=copy.recycled?(G.Gacha.REFUND[G.DEX_BY[mon.dex].rarity]||0)*(shiny?3:1):0;
       if(refund)save.coins=(save.coins||0)+refund;
-      got.push({kind:'mon',dex:mon.dex,shiny,...copy.invested?{invested:true,stars:copy.stars}:{},...refund?{refund}:{} });
+      got.push({kind:'mon',dex,shiny,...copy.invested?{invested:true,stars:copy.stars}:{},...refund?{refund}:{} });
     }
     if (r.egg && r.egg.kind === 'dark') { if (G.Eggs.giftDark(save, r.egg.shinyX)) got.push({ kind: 'darkEgg', shinyX: r.egg.shinyX || 1 }); }
     else if (r.egg && G.Eggs.gift(save, r.egg.dex, r.egg.shiny)) got.push({ kind: 'egg', dex: r.egg.dex, shiny: !!r.egg.shiny });

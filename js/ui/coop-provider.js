@@ -88,7 +88,7 @@ G.CoopUIProvider = (() => {
   const LOBBY_BACKOFF_MAX_MS = 30000;
 
   function clientBuild() {
-    return 'halo-0.3.8-alpha-coop-1';
+    return 'halo-0.3.37-alpha-coop-2';
   }
 
   function clearPassivesConfig() {

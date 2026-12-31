@@ -56,11 +56,11 @@ G.MegaSignatures = (() => {
     const game = G.Game, active = player?.playerMega;
     if (!game || game.player !== player || (!relaxed && game.state !== 'playing') || game.training !== false || game.daily || game.event ||
         game.duel || (G.Coop?.active && !coopReady(player)) || !player || (!relaxed && player.dead) || player.remote || player.evolving ||
-        player.visualDisposed || active?.dex !== player.dex) return null;
+        player.visualDisposed || !(G.PlayerRoster?.matches(active?.dex,player.dex)||active?.dex===player.dex)) return null;
     if (G.Coop?.active) return coopCommitted(player, active);
     if (!Number.isFinite(active.at)) return null;
     const row = lookup(active.key);
-    if (!row || row.dex !== player.dex) return null;
+    if (!row || !(G.PlayerRoster?.matches(row.dex,player.dex)||row.dex===player.dex)) return null;
     if (G.MegaMode?.isPlayer?.(player)) return active.kind === 'mega-mode' ? row : null;
     // The KO-driven temporary Mega binds its signature only while it is live (KoMega owns the state); fail closed otherwise.
     if (active.kind === 'ko') return G.KoMega?.isActive?.(player) ? row : null;

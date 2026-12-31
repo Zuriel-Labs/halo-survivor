@@ -9,10 +9,10 @@ import {CoopRoom} from '../workers/coop/room.js';
 import {COOP_CONFIG} from './coop-config.js';
 import {validateStats,groupStats} from './coop-t7/stats.js';
 import {MAX_TIME_S} from './plausible.js';
-import {reply,bad,readBody,validId,directoryValue,PROTOCOL,sameOrigin,MAX_MESSAGE,size} from '../workers/coop/common.js';
+import {reply,bad,readBody,validId,directoryValue,PROTOCOL,sameOrigin,MAX_MESSAGE,size,validPartnerDex} from '../workers/coop/common.js';
 import {sessionIdentity} from './halo-google.mjs';
 
-export const HALO_COOP_BUILD='halo-0.3.8-alpha-coop-1';
+export const HALO_COOP_BUILD='halo-0.3.37-alpha-coop-2';
 const MAX_ROOMS=16,MAX_SOCKETS=64,MAX_RELAY_BYTES=262144,MAX_RELAY_QUEUE=384*1024,
   MAX_RELAY_PER_SECOND=120,MAX_RELAY_SECOND_BYTES=4*1024*1024,MAX_ENVELOPE=512*1024+4096;
 export const HALO_COOP_LIMITS=Object.freeze({
@@ -223,6 +223,7 @@ export function createHaloCoop(cfg,store,{enabled=false,build=HALO_COOP_BUILD}={
   const exact=(b,keys)=>Object.keys(b).length===keys.length&&keys.every(k=>Object.hasOwn(b,k));
   const publicOnly=value=>{const {self,epochs,...out}=value;return out;};
   function memberBody(b,me,room){
+    if(Object.hasOwn(b,'dex')&&!validPartnerDex(b.dex))bad('bad-partner');
     const allowed=['v','p','dex','shiny','mode','region','difficulty','phoneHost','capacity','code','revision','ready','public'];
     return {...Object.fromEntries(allowed.filter(k=>Object.hasOwn(b,k)).map(k=>[k,b[k]])),...me,...(room?{room}:{})};
   }

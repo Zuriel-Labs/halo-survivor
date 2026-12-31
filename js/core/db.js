@@ -1514,13 +1514,14 @@ G.DB = (() => {
 
   // Save helpers.
 
-  function owns(dex) { return !!(save && save.owned[dex]); }
+  function owns(dex) { return !!(save && G.Copies.of(save,dex,false)>0); }
 
   function grant(dex, from) {
+    dex=G.PlayerRoster?.resolve(dex)||dex;
     if (!save.owned[dex]) save.owned[dex] = { at: Date.now(), from };
   }
 
-  function ownsShiny(dex) { return !!(save && save.shiny && save.shiny[dex]); }
+  function ownsShiny(dex) { return !!(save && G.Copies.of(save,dex,true)>0); }
 
   /* 1.0 per-species upgrades of dex as stored (not applied since 1.1), mapped from upgrade ID to level. */
   function upgradesOf(dex) {
@@ -1642,7 +1643,7 @@ G.DB = (() => {
 
   /* Grant a shiny form and any missing normal form; report whether it was newly owned. */
   function grantShiny(dex, from) {
-    grant(dex, from);
+    dex=G.PlayerRoster?.resolve(dex)||dex;grant(dex, from);
     if (save.shiny[dex]) return false;
     save.shiny[dex] = { at: Date.now(), from };
     return true;

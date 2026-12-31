@@ -15,7 +15,7 @@ G.RarityChoice = (() => {
     const rarity = TIERS[tier];
     if (!rarity) throw new Error('Unknown rarity tier: ' + tier);
     const own = (save ?? G.DB?.save)?.owned || {};
-    const roster = G.DEX.filter(p => p.rarity === rarity).map(p => ({ dex: p.dex, name: p.name, gen: p.gen, owned: !!own[p.dex] })).sort((a, b) => a.dex - b.dex);
+    const roster = (G.PlayerRoster?.records||G.DEX).filter(p => p.rarity === rarity).map(p => ({ dex: p.dex, name: p.name, gen: p.gen, owned: !!own[p.dex] })).sort((a, b) => a.dex - b.dex);
     let query = '', selected = null, done = false;
     const model = {
       tier, rarity, roster, remaining,

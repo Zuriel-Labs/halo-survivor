@@ -87,8 +87,8 @@ G.Event = (() => {
     for (const k of ['dust', 't1', 't10', 'mon', 'mons', 'egg']) if (reward[k]) base[k] = reward[k];
     // A restored claim (quiet) may reach a save that merged the Pokémon from another device while `applied` came from an
     // older copy: skip the Pokémon when that form is already owned, so a recovered tier never grants it twice.
-    if (quiet && base.mon && (base.mon.shiny ? G.DB.ownsShiny(base.mon.dex) : G.DB.owns(base.mon.dex))) delete base.mon;
-    if (quiet && base.mons) base.mons = base.mons.filter(mon => !(mon.shiny ? G.DB.ownsShiny(mon.dex) : G.DB.owns(mon.dex)));
+    if (quiet && base.mon && (base.mon.shiny ? G.DB.ownsShiny(G.PlayerRoster?.resolve(base.mon.dex)||base.mon.dex) : G.DB.owns(G.PlayerRoster?.resolve(base.mon.dex)||base.mon.dex))) delete base.mon;
+    if (quiet && base.mons) base.mons = base.mons.filter(mon => !(mon.shiny ? G.DB.ownsShiny(G.PlayerRoster?.resolve(mon.dex)||mon.dex) : G.DB.owns(G.PlayerRoster?.resolve(mon.dex)||mon.dex)));
     if (Object.keys(base).length && G.OnlineUI && !quiet) G.OnlineUI.grant(base);
     else {
       if (Object.keys(base).length) G.Rewards.apply(G.DB.save, base);

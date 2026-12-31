@@ -8,7 +8,7 @@ G.MegaMenuUI = (() => {
   const live = view => current === view && view.token === sequence && view.root.isConnected && identity() === view.identity;
   const number = value => Number.isSafeInteger(value) && value >= 0 ? value : null;
   const regionName = id => G.Regions?.BY?.[id]?.name || text('unknownRegion');
-  const formName = row => G.L('mega.' + row.kind, G.DEX_BY[row.dex].name);
+  const formName = row => G.PlayerRoster?.form(row.dex)?.name||G.L('mega.'+row.kind,G.DEX_BY[row.dex].name);
   const stoneName = type => type === 'universal' ? text('universal') : text('regional', regionName(type.slice(9)));
   const balance = (state, type) => number(type === 'universal' ? state?.balances?.universal : state?.balances?.regional?.[type.slice(9)]);
   const localStones = type => (G.Limited?.availableStones?.(G.DB?.save) || []).filter(stone =>
@@ -46,7 +46,7 @@ G.MegaMenuUI = (() => {
     const seen = new Set();
     return list.filter(row => {
       const native = allowedForms().find(m => m.key === row.formKey && m.dex === row.dex);
-      if (!native || seen.has(row.formKey) || hiddenFromList().includes(row.formKey)) return false;
+      if (!native || seen.has(row.formKey) || hiddenFromList().includes(row.formKey)||G.PlayerRoster&&(!G.PlayerRoster.form(row.dex)||native.previewOnly)) return false;
       seen.add(row.formKey); return true;
     }).map(row => {
       const form = allowedForms().find(m => m.key === row.formKey);
@@ -157,7 +157,7 @@ G.MegaMenuUI = (() => {
     if (!(G.DEX_BY[key] || G.SPRITE_FORMS?.[key])) { host.dataset.asset = 'error'; host.textContent = text('modelError'); return; }
     try {
       const canvas = G.UI.spriteCanvas(key, large ? 216 : (narrowView() ? 46 : 58), large ? 160 : 56,
-        { fitContent: true, targetHeight: large ? (narrowView() ? 118 : 142) : (narrowView() ? 40 : 46), reducedMotion: true, shadow: false, steady: true, silhouette: locked, shiny: !!shiny && !locked });
+        { fitContent: true, targetHeight: large ? (narrowView() ? 118 : 142) : (narrowView() ? 40 : 46), reducedMotion: true, shadow: false, steady: true, silhouette: locked&&!G.PlayerRoster?.form(key), shiny: !!shiny && !locked });
       canvas.setAttribute('aria-hidden', 'true'); canvas.classList.toggle('mm-locked', locked);
       const caption = document.createElement('small'); caption.className = 'mm-model-state'; caption.textContent = text('modelLoading');
       host.dataset.asset = 'loading'; host.appendChild(canvas); host.appendChild(caption);

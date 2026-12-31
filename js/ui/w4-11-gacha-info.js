@@ -145,7 +145,7 @@ G.GachaInfo = (() => {
 
   function pokemonTab(panel, save, mode, gen) {
     const owned = save.owned || {};
-    const pool = mode === 'limited' ? G.DEX.filter(p => G.Limited.inPool(p)) : G.DEX.filter(p => p.gen === gen);
+    const pool = mode === 'limited' ? (G.PlayerRoster?.records||G.DEX).filter(p => G.Limited.inPool(p)) : (G.PlayerRoster?.records||G.DEX).filter(p => G.PlayerRoster?G.PlayerRoster.belongs(p,gen):p.gen===gen);
     for (const rarity of [5, 4, 3, 2, 1]) {
       const list = pool.filter(p => p.rarity === rarity);
       if (!list.length) continue;

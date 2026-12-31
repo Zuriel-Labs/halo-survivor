@@ -943,7 +943,12 @@
   for(const old of legacy){
    const exact=bySignature.get(signatureFor(old));if(exact){result[old.dex]=exact.id;continue;}
    const candidates=profiles.map(p=>({p,d:difference(old.types,p.types),defense:chart?Object.values(typeMap).reduce((n,t)=>n+Math.abs(chart.mult(t,old.types)-chart.mult(t,p.types)),0):0}));
-   candidates.sort((a,b)=>a.d-b.d||a.defense-b.defense||a.p.id-b.p.id);result[old.dex]=candidates[0].p.id;
+   candidates.sort((a,b)=>a.d-b.d||a.defense-b.defense||a.p.id-b.p.id);
+   // Legacy302's exact ghost+dark signature is not present in the approved
+   // roster. Among equally near type-distance candidates, preserve its
+   // actual Overcharge Bite signature with the dark mono profile.
+   const keepSignature=old.dex===302?candidates.find(c=>c.d===candidates[0].d&&c.p.signature==='dark'):null;
+   result[old.dex]=(keepSignature||candidates[0]).p.id;
   }
   return result;
  }

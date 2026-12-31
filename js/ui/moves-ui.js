@@ -21,7 +21,7 @@ G.MovesUI = (() => {
     add(G.startMoveOf(o.base != null ? o.base : dex), 'start');
     for (const id of G.Moves.poolFor(mon)) add(id, 'pool');
     // Species that evolve in a run: their later forms may add types, and with them moves.
-    const base = o.base != null ? o.base : dex, line = G.EVOLUTIONS && G.EVOLUTIONS[base];
+    const base = o.base != null ? o.base : dex, line = G.PlayerRoster?.evolutionLine(base,G.DB?.save)||(G.EVOLUTIONS&&G.EVOLUTIONS[base]);
     if (line) {
       const stage = o.stage != null ? o.stage : Math.max(0, line.indexOf(dex));
       for (let i = stage + 1; i < line.length; i++) {
