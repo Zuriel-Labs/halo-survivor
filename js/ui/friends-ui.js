@@ -51,7 +51,6 @@ G.FriendListUI = (() => {
       (d.friends.length ? `<div class="fr-list">${d.friends.map(p => `<div class="fr-row"><div class="fr-who">${who(p)}
           <small>${esc(seen(p.lastSeen))} · ${esc(p.weekTime ? G.L('friends.week', G.U.mmss(p.weekTime)) : G.L('friends.weekNone'))}</small></div></div>
           <div class="row wrap fr-acts"><button class="btn small" data-fp="${esc(p.nick)}">${esc(G.L('friends.profile'))}</button>
-          ${G.TradeUI ? `<button class="btn small gold" data-ft="${esc(p.nick)}">${esc(G.L('trade.offer'))}</button>` : ''}
           <button class="btn small ghost" data-fr="${esc(p.nick)}">${esc(G.L('friends.remove'))}</button></div></div>`).join('')}</div>`
         : `<p class="sub">${esc(G.L('friends.empty'))}</p>`) +
       (d.outgoing.length ? `<h3>${esc(G.L('friends.outgoing'))}</h3><p class="sub" translate="no">${d.outgoing.map(o => esc(o.nick)).join(', ')}</p>` : '');

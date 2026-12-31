@@ -188,8 +188,9 @@ G.Rewards = {
       // Same copy rules as eggs and the gacha (1.0 hotfix): kept below G.COPY_CAP, recycled into the duplicate refund above it.
       const shiny = !!mon.shiny && G.Sprites.hasShiny(mon.dex);
       const copy = G.Copies.add(save, mon.dex, shiny, 'gift');
-      if (copy.recycled) save.coins = (save.coins || 0) + (G.Gacha.REFUND[G.DEX_BY[mon.dex].rarity] || 0) * (shiny ? 3 : 1);
-      got.push({ kind: 'mon', dex: mon.dex, shiny });
+      const refund=copy.recycled?(G.Gacha.REFUND[G.DEX_BY[mon.dex].rarity]||0)*(shiny?3:1):0;
+      if(refund)save.coins=(save.coins||0)+refund;
+      got.push({kind:'mon',dex:mon.dex,shiny,...copy.invested?{invested:true,stars:copy.stars}:{},...refund?{refund}:{} });
     }
     if (r.egg && r.egg.kind === 'dark') { if (G.Eggs.giftDark(save, r.egg.shinyX)) got.push({ kind: 'darkEgg', shinyX: r.egg.shinyX || 1 }); }
     else if (r.egg && G.Eggs.gift(save, r.egg.dex, r.egg.shiny)) got.push({ kind: 'egg', dex: r.egg.dex, shiny: !!r.egg.shiny });
@@ -199,7 +200,7 @@ G.Rewards = {
     const vouchers=got.reduce((n,g)=>n+(g.kind==='t1'?g.n:g.kind==='t10'?10*g.n:0),0);
     const parts=got.filter(g=>g.kind!=='t1'&&g.kind!=='t10').map(g => g.kind === 'dust' ? G.L('online.rw.dust', g.n)
       : g.kind === 'darkEgg' ? G.L(g.shinyX > 1 ? 'event.rw.darkEggShiny' : 'event.rw.darkEgg')
-      : G.L(g.kind === 'egg' ? 'online.rw.egg' : 'online.rw.mon', G.DEX_BY[g.dex].name + (g.shiny ? ' ★' : '')));
+      : g.invested ? G.L('stars.done',G.DEX_BY[g.dex].name,g.stars,G.STARS.max) : g.refund ? G.L('copies.recycled',g.refund) : G.L(g.kind === 'egg' ? 'online.rw.egg' : 'online.rw.mon', G.DEX_BY[g.dex].name + (g.shiny ? ' ★' : '')));
     if(vouchers)parts.push(G.L('halo.voucher.reward',vouchers));
     return parts.join(' · ');
   }

@@ -109,7 +109,7 @@ G.ResearchUI = (() => {
       const r = G.Research.deliver(s, dex, {});
       if (!r.egg && !r.copy) { G.UI.toast(G.L('research.noRoom')); return; }
       G.DB.commit(true); G.Audio.sfx('buy');
-      G.UI.toast(r.egg ? G.L('research.eggSent', p.name) : G.L('copies.copy', r.copy.copies));
+      G.UI.toast(r.egg ? G.L('research.eggSent', p.name) : r.copy.recycled?G.L('copies.recycled',r.copy.refund):r.copy.invested?G.L('stars.done',p.name,r.copy.stars,G.STARS.max):G.L('stars.title',G.Stars.of(G.DB.save,p.dex),G.STARS.max));
       render();
     };
   }

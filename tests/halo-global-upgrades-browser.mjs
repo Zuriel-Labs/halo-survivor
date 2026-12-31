@@ -62,7 +62,7 @@ async function one(name,viewport,v2){
   assert.ok(await p.evaluate(()=>localStorage.getItem('halo.armory.v1.journal.ps.save.halo-pristine-local.'+G.DB.save.created+'.conflict')));
   if(name==='desktop'){
    const oldRaw=await p.evaluate(()=>localStorage.getItem('halo.armory.v1.journal.ps.save.halo-pristine-local.'+G.DB.save.created+'.conflict'));
-   await p.evaluate(()=>{const k='ps.save.halo-pristine-local',fresh=JSON.parse(localStorage.getItem(k));fresh.created+=10000;fresh.lab={};fresh.coins=250;delete fresh.armoryMigration;localStorage.setItem(k,JSON.stringify(fresh));});
+   await p.evaluate(()=>{const k='ps.save.halo-pristine-local',fresh=JSON.parse(localStorage.getItem(k));fresh.created+=10000;fresh.lab={};fresh.coins=250;delete fresh.armoryMigration;delete fresh.copyMigration;localStorage.setItem(k,JSON.stringify(fresh));});
    await enter(p);assert.notEqual((await data()).created,seed.created);assert.equal((await data()).receipt.refund,0);
    await p.evaluate(raw=>localStorage.setItem('ps.save.halo-pristine-local',raw),oldRaw);
    await enter(p);const restored=await data();assert.equal(restored.created,seed.created);assert.equal(restored.coins,before.coins);assert.deepEqual(restored.receipt,before.receipt);

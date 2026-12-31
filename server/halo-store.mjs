@@ -1,10 +1,14 @@
 // Minimal halo-specific SQLite adapter. Revision compare-and-swap is atomic;
 // no user-supplied identity is used, only verified OAuth-session account IDs.
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { MAX_SAVE_BYTES } from './halo-google.mjs';
 import '../js/data/armory-economy.js';
-const A=globalThis[Symbol.for('halo.armory.economy.v1')];
+import '../js/systems/copies.js';
+const A=globalThis[Symbol.for('halo.armory.economy.v1')],C=globalThis[Symbol.for('halo.copy.economy.v1')];
+const rarity=JSON.parse(readFileSync(new URL('./pokedex-rarity.json',import.meta.url),'utf8'));
+const hasCopies=s=>!!s&&(Object.hasOwn(s,'owned')||Object.hasOwn(s,'shiny')||Object.hasOwn(s,'copyMigration'));
 // Preserve the account-wide field when a same-profile pre-0.3.18 client
 // writes a freshly revisioned save. Reset/new profile identity is not merged.
 const hasProfile=s=>!!s&&['lab','labV','pupg','speciesUpg','armorUpg','armoryMigration'].some(k=>Object.hasOwn(s,k));
@@ -41,7 +45,13 @@ export function openStore(path) {
     CREATE TRIGGER IF NOT EXISTS halo_armory_fence BEFORE UPDATE ON saves
       WHEN json_extract(OLD.save,'$.armoryMigration.version')=1
         AND NOT EXISTS(SELECT 1 FROM halo_armory_write_permit WHERE account_id=OLD.account_id AND rev=OLD.rev)
-      BEGIN SELECT RAISE(ABORT,'armory upgrade requires current server'); END;`);
+      BEGIN SELECT RAISE(ABORT,'armory upgrade requires current server'); END;
+    CREATE TABLE IF NOT EXISTS halo_copy_receipts(account_id TEXT NOT NULL,profile INTEGER NOT NULL,receipt TEXT NOT NULL,PRIMARY KEY(account_id,profile));
+    CREATE TABLE IF NOT EXISTS halo_copy_write_permit(account_id TEXT PRIMARY KEY,rev INTEGER NOT NULL);
+    CREATE TRIGGER IF NOT EXISTS halo_copy_fence BEFORE UPDATE ON saves
+      WHEN json_extract(OLD.save,'$.copyMigration.version')=1
+        AND NOT EXISTS(SELECT 1 FROM halo_copy_write_permit WHERE account_id=OLD.account_id AND rev=OLD.rev)
+      BEGIN SELECT RAISE(ABORT,'armory upgrade requires current server: armor copy ledger'); END;`);
   const q=sql=>db.prepare(sql);
   const read=q('SELECT save,rev,updated_at FROM saves WHERE account_id=?');
   const insert=q('INSERT INTO saves VALUES (?, ?, 1, ?) ON CONFLICT(account_id) DO NOTHING');
@@ -55,6 +65,20 @@ export function openStore(path) {
     const key=A.receiptKey(save.armoryMigration);addReceipt.run(account,save.created,key);
     return receipt.get(account,save.created)?.receipt===key;
   }
+  const copyPermit=q('INSERT INTO halo_copy_write_permit VALUES (?,?)'),copyRevoke=q('DELETE FROM halo_copy_write_permit WHERE account_id=?');
+  const copyReceipt=q('SELECT receipt FROM halo_copy_receipts WHERE account_id=? AND profile=?');
+  const copyAdd=q('INSERT INTO halo_copy_receipts VALUES (?,?,?) ON CONFLICT DO NOTHING');
+  function rememberCopies(account,save){
+    if(!hasCopies(save))return true;
+    if(!C.validReceipt(save.copyMigration,save.created)||!C.monotonic(save,save))return false;
+    const key=C.key(save.copyMigration);copyAdd.run(account,save.created,key);
+    return copyReceipt.get(account,save.created)?.receipt===key;
+  }
+  function updatePermitted(account,serialized,stamp,rev){
+    permit.run(account,rev);copyPermit.run(account,rev);
+    const result=update.run(serialized,stamp,account,rev);
+    copyRevoke.run(account);revoke.run(account);return result.changes===1;
+  }
   // Read/write are synchronous; SQLite serializes account mutation and the
   // migration's economic receipt, balance and zeroed Lab ranks in one tx.
   function transaction(fn){
@@ -65,20 +89,29 @@ export function openStore(path) {
   function migrateRow(account,row){
     if(!row)return row;
     const previous=JSON.parse(row.save);
-    if(!hasProfile(previous))return row;
-    if(previous.armoryMigration){if(!remember(account,previous)||A.hasLab(previous))throw Error('armory-receipt-conflict');return row;}
-    const saved=A.migrate(previous);const serialized=JSON.stringify(saved);
-    if(Buffer.byteLength(serialized)>MAX_SAVE_BYTES||!remember(account,saved))throw Error('armory-migration-storage');
-    if(update.run(serialized,row.updated_at,account,row.rev).changes!==1)throw Error('armory-migration-cas');
+    const saved=structuredClone(previous);
+    if(hasProfile(saved)){
+      if(saved.armoryMigration&&(!remember(account,saved)||A.hasLab(saved)))throw Error('armory-receipt-conflict');
+      if(!saved.armoryMigration)A.migrate(saved);
+      if(!remember(account,saved))throw Error('armory-migration-storage');
+    }
+    if(hasCopies(saved)){
+      if(saved.copyMigration&&!rememberCopies(account,saved))throw Error('copy-receipt-conflict');
+      if(!saved.copyMigration){if(copyReceipt.get(account,saved.created))throw Error('copy-receipt-conflict');C.migrate(saved,d=>rarity[d]);}
+      if(!rememberCopies(account,saved))throw Error('copy-migration-storage');
+    }
+    const serialized=JSON.stringify(saved);
+    if(Buffer.byteLength(serialized)>MAX_SAVE_BYTES)throw Error('migration-storage');
+    if(serialized===row.save)return row;
+    if(!updatePermitted(account,serialized,row.updated_at,row.rev))throw Error('migration-cas');
     return {save:serialized,rev:row.rev+1,updated_at:row.updated_at};
   }
   return {
     read(account) {
       let row=read.get(account);const saved=row?JSON.parse(row.save):null;
-      if(hasProfile(saved)){
-        if(saved.armoryMigration&&receipt.get(account,saved.created)?.receipt===A.receiptKey(saved.armoryMigration)&&A.validReceipt(saved.armoryMigration,saved.created)&&!A.hasLab(saved)){}
-        else row=transaction(()=>migrateRow(account,read.get(account)));
-      }
+      const armorReady=!hasProfile(saved)||saved.armoryMigration&&A.validReceipt(saved.armoryMigration,saved.created)&&!A.hasLab(saved)&&receipt.get(account,saved.created)?.receipt===A.receiptKey(saved.armoryMigration);
+      const copyReady=!hasCopies(saved)||saved.copyMigration&&C.monotonic(saved,saved)&&copyReceipt.get(account,saved.created)?.receipt===C.key(saved.copyMigration);
+      if(!armorReady||!copyReady)row=transaction(()=>migrateRow(account,read.get(account)));
       return row ? {save:JSON.parse(row.save),rev:row.rev,updatedAt:row.updated_at} : {save:null,rev:0,updatedAt:0};
     },
     write(account,save,expected,now,comparedDigest=null) {
@@ -92,13 +125,22 @@ export function openStore(path) {
           // browser's stale copy. Commit that credit on GET and compare anew.
           return false;
         }
+        if(previous&&hasCopies(previous)&&!previous.copyMigration)return false;
         if(comparedDigest!==null&&((prior?.rev||0)!==expected||createHash('sha256').update(prior?.save||'null').digest('hex')!==comparedDigest))return false;
         // A previously migrated profile cannot be recreated with another
         // refund; old/no-receipt/changed-receipt/lower-rank copies fail closed.
         let next=structuredClone(save);
+        if(previous?.created===save.created&&previous.copyMigration){
+          if(!C.monotonic(previous,next))return false;
+          if(comparedDigest!==null&&C.hasRefund(previous)&&(next.coins!==previous.coins||JSON.stringify(next.owned)!==JSON.stringify(previous.owned)||JSON.stringify(next.shiny)!==JSON.stringify(previous.shiny)))return false;
+        }else if(hasCopies(next)){
+          if(copyReceipt.get(account,next.created))return false;
+          if(!next.copyMigration)C.migrate(next,d=>rarity[d]);
+        }
+        if(!rememberCopies(account,next))return false;
         if(!hasProfile(next)&&!hasProfile(previous)){
           const serialized=JSON.stringify(next);if(Buffer.byteLength(serialized)>MAX_SAVE_BYTES)return false;
-          return (expected===0?insert.run(account,serialized,now):update.run(serialized,now,account,expected)).changes===1;
+          return expected===0?insert.run(account,serialized,now).changes===1:updatePermitted(account,serialized,now,expected);
         }
         if(previous?.created===save.created&&previous.armoryMigration){
           if(!A.sameReceipt(previous,next)||A.hasLab(next))return false;
@@ -112,10 +154,7 @@ export function openStore(path) {
         if(!remember(account,next)||A.hasLab(next))return false;
         const serialized=JSON.stringify(next);
         if(Buffer.byteLength(serialized)>MAX_SAVE_BYTES)return false;
-        if(expected>0)permit.run(account,expected);
-        const result=expected===0?insert.run(account,serialized,now):update.run(serialized,now,account,expected);
-        if(expected>0)revoke.run(account);
-        return result.changes===1;
+        return expected===0?insert.run(account,serialized,now).changes===1:updatePermitted(account,serialized,now,expected);
       });
     },
     createSession(hash,account,expires,now) {

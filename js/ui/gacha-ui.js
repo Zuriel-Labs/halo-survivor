@@ -323,7 +323,7 @@ G.GachaUI = (() => {
     }else c.appendChild(G.UI.spriteCanvas(r.dex, 132, 120, { lively: r.rarity >= 4 || r.shiny, scale: 2, shiny: r.shiny }));
     const tag = r.isNew
       ? `<span class="new">${r.shiny ? G.L('ui.f6ed229a25') : G.L('ui.50f725b00f')}</span>`
-      : r.recycled ? G.L('copies.recycledHtml', r.refund) : G.L('copies.copy', r.copies);
+      : r.recycled ? G.L('copies.recycledHtml', r.refund) : r.invested ? G.L('stars.done', G.DEX_BY[r.dex].name, r.stars, G.STARS.max) : G.L('stars.title', G.Stars.of(G.DB.save,r.dex), G.STARS.max);
     c.insertAdjacentHTML('beforeend', `<b>${r.shiny ? G.Icons.html('shiny', 12) + ' ' : ''}${mon.name}</b><div class="tag">${tag}</div>`);
     if (G.IvEv?.on() && Number.isInteger(r.iv)) {
       const badge = document.createElement('div');

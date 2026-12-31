@@ -121,9 +121,8 @@ G.TradeUI = (() => {
     ++epoch;
     G.OnlineUI.open(G.L('trade.title'), `<div class="tabs on-tabs">${[['in', 'trade.incoming'], ['out', 'trade.outgoing'], ['hist', 'trade.history']].map(([k, l]) =>
       `<button class="gen-tab ${tab === k ? 'on' : ''}" data-t="${k}">${esc(G.L(l))}</button>`).join('')}</div><div id="tr-list"><p class="sub">${esc(G.L('online.loading'))}</p></div>
-      <div class="row wrap on-acts"><input class="field" id="tr-nick" maxlength="16" placeholder="${esc(G.L('trade.nickPlaceholder'))}" translate="no" style="max-width:200px"><button class="btn small" id="tr-new">${esc(G.L('trade.offer'))}</button></div>`);
+      <p class="sub">Armor copies are automatically invested. Existing offers can be canceled or declined.</p>`);
     document.querySelectorAll('#scr-online [data-t]').forEach(b => { b.onclick = () => { tab = b.dataset.t; open(); }; });
-    $('tr-new').onclick = () => { const n = $('tr-nick').value.trim(); if (n) openOffer(n); };
     if (!G.Server.on) { shinyKnown = false; $('tr-list').innerHTML = `<p class="sub">${esc(G.L('trade.signIn'))}</p>`; return; }
     await G.Cloud.freshen();
     const r = await G.Server.trades();
@@ -135,7 +134,7 @@ G.TradeUI = (() => {
     $('tr-list').innerHTML = wait + (list.length ? list.map(t => `<div class="tr-row"><div class="tr-who"><b translate="no">${esc(t.mine ? t.to : t.from)}</b>
         <small>${esc(t.status === 'open' ? G.L('trade.left', left(t)) : G.L('trade.st.' + t.status))}</small></div>
         <div class="tr-swap"><div>${esc(G.L(t.mine ? 'trade.youGive' : 'trade.theyGive'))}${line(t.give)}</div><div>${esc(G.L(t.mine ? 'trade.youGet' : 'trade.youGive'))}${line(t.want)}</div></div>
-        ${t.status === 'open' ? `<div class="row wrap tr-acts">${!t.mine ? `<button class="btn small gold" data-acc="${t.id}">${esc(G.L('trade.accept'))}</button><button class="btn small" data-ctr="${t.id}">${esc(G.L('trade.counter'))}</button>` : ''}
+        ${t.status === 'open' ? `<div class="row wrap tr-acts">
           <button class="btn small ghost" data-dec="${t.id}">${esc(G.L(t.mine ? 'trade.cancel' : 'trade.decline'))}</button></div>` : ''}</div>`).join('')
       : `<p class="sub">${esc(G.L('trade.empty'))}</p>`);
     const find = id => list.find(t => String(t.id) === String(id));
