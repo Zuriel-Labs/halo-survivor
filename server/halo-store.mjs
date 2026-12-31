@@ -6,8 +6,12 @@ import { DatabaseSync } from 'node:sqlite';
 import { MAX_SAVE_BYTES } from './halo-google.mjs';
 import '../js/data/armory-economy.js';
 import '../js/systems/copies.js';
+import '../js/systems/halo-roster-migration.js';
 const A=globalThis[Symbol.for('halo.armory.economy.v1')],C=globalThis[Symbol.for('halo.copy.economy.v1')];
+const R=globalThis[Symbol.for('halo.roster.migration.v1')];
+const catalog=JSON.parse(readFileSync(new URL('./halo-roster-v1.json',import.meta.url),'utf8'));
 const rarity=JSON.parse(readFileSync(new URL('./pokedex-rarity.json',import.meta.url),'utf8'));
+const rate=d=>rarity[d];
 const hasCopies=s=>!!s&&(Object.hasOwn(s,'owned')||Object.hasOwn(s,'shiny')||Object.hasOwn(s,'copyMigration'));
 // Preserve the account-wide field when a same-profile pre-0.3.18 client
 // writes a freshly revisioned save. Reset/new profile identity is not merged.
@@ -51,7 +55,14 @@ export function openStore(path) {
     CREATE TRIGGER IF NOT EXISTS halo_copy_fence BEFORE UPDATE ON saves
       WHEN json_extract(OLD.save,'$.copyMigration.version')=1
         AND NOT EXISTS(SELECT 1 FROM halo_copy_write_permit WHERE account_id=OLD.account_id AND rev=OLD.rev)
-      BEGIN SELECT RAISE(ABORT,'armory upgrade requires current server: armor copy ledger'); END;`);
+      BEGIN SELECT RAISE(ABORT,'armory upgrade requires current server: armor copy ledger'); END;
+    CREATE TABLE IF NOT EXISTS halo_roster_receipts(account_id TEXT NOT NULL,profile INTEGER NOT NULL,receipt TEXT NOT NULL,PRIMARY KEY(account_id,profile));
+    CREATE TABLE IF NOT EXISTS halo_roster_backups(account_id TEXT NOT NULL,profile INTEGER NOT NULL,original TEXT NOT NULL,PRIMARY KEY(account_id,profile));
+    CREATE TABLE IF NOT EXISTS halo_roster_write_permit(account_id TEXT PRIMARY KEY,rev INTEGER NOT NULL);
+    CREATE TRIGGER IF NOT EXISTS halo_roster_fence BEFORE UPDATE ON saves
+      WHEN json_extract(OLD.save,'$.rosterMigration.version')=1
+      AND NOT EXISTS(SELECT 1 FROM halo_roster_write_permit WHERE account_id=OLD.account_id AND rev=OLD.rev)
+      BEGIN SELECT RAISE(ABORT,'roster migration requires current server'); END;`);
   const q=sql=>db.prepare(sql);
   const read=q('SELECT save,rev,updated_at FROM saves WHERE account_id=?');
   const insert=q('INSERT INTO saves VALUES (?, ?, 1, ?) ON CONFLICT(account_id) DO NOTHING');
@@ -74,10 +85,21 @@ export function openStore(path) {
     const key=C.key(save.copyMigration);copyAdd.run(account,save.created,key);
     return copyReceipt.get(account,save.created)?.receipt===key;
   }
+  const rosterReceipt=q('SELECT receipt FROM halo_roster_receipts WHERE account_id=? AND profile=?');
+  const rosterAdd=q('INSERT INTO halo_roster_receipts VALUES (?,?,?) ON CONFLICT DO NOTHING');
+  const rosterBackup=q('INSERT INTO halo_roster_backups VALUES (?,?,?) ON CONFLICT DO NOTHING');
+  const rosterOriginal=q('SELECT original FROM halo_roster_backups WHERE account_id=? AND profile=?');
+  const rosterPermit=q('INSERT INTO halo_roster_write_permit VALUES (?,?)'),rosterRevoke=q('DELETE FROM halo_roster_write_permit WHERE account_id=?');
+  function rememberRoster(account,save){
+    if(!hasCopies(save))return true;
+    if(!R.validSave(save,catalog,rate))return false;
+    const k=R.key(save.rosterMigration);rosterAdd.run(account,save.created,k);
+    return rosterReceipt.get(account,save.created)?.receipt===k;
+  }
   function updatePermitted(account,serialized,stamp,rev){
-    permit.run(account,rev);copyPermit.run(account,rev);
+    permit.run(account,rev);copyPermit.run(account,rev);rosterPermit.run(account,rev);
     const result=update.run(serialized,stamp,account,rev);
-    copyRevoke.run(account);revoke.run(account);return result.changes===1;
+    rosterRevoke.run(account);copyRevoke.run(account);revoke.run(account);return result.changes===1;
   }
   // Read/write are synchronous; SQLite serializes account mutation and the
   // migration's economic receipt, balance and zeroed Lab ranks in one tx.
@@ -100,6 +122,15 @@ export function openStore(path) {
       if(!saved.copyMigration){if(copyReceipt.get(account,saved.created))throw Error('copy-receipt-conflict');C.migrate(saved,d=>rarity[d]);}
       if(!rememberCopies(account,saved))throw Error('copy-migration-storage');
     }
+    if(hasCopies(saved)){
+      if(!saved.rosterMigration){
+        if(rosterReceipt.get(account,saved.created))throw Error('roster-receipt-conflict');
+        rosterBackup.run(account,saved.created,row.save);
+        if(rosterOriginal.get(account,saved.created)?.original!==row.save)throw Error('roster-backup-conflict');
+        R.migrate(saved,catalog,rate);
+      }
+      if(!rememberRoster(account,saved))throw Error('roster-receipt-conflict');
+    }
     const serialized=JSON.stringify(saved);
     if(Buffer.byteLength(serialized)>MAX_SAVE_BYTES)throw Error('migration-storage');
     if(serialized===row.save)return row;
@@ -111,7 +142,8 @@ export function openStore(path) {
       let row=read.get(account);const saved=row?JSON.parse(row.save):null;
       const armorReady=!hasProfile(saved)||saved.armoryMigration&&A.validReceipt(saved.armoryMigration,saved.created)&&!A.hasLab(saved)&&receipt.get(account,saved.created)?.receipt===A.receiptKey(saved.armoryMigration);
       const copyReady=!hasCopies(saved)||saved.copyMigration&&C.monotonic(saved,saved)&&copyReceipt.get(account,saved.created)?.receipt===C.key(saved.copyMigration);
-      if(!armorReady||!copyReady)row=transaction(()=>migrateRow(account,read.get(account)));
+      const rosterReady=!hasCopies(saved)||saved.rosterMigration&&R.validSave(saved,catalog,rate)&&rosterReceipt.get(account,saved.created)?.receipt===R.key(saved.rosterMigration);
+      if(!armorReady||!copyReady||!rosterReady)row=transaction(()=>migrateRow(account,read.get(account)));
       return row ? {save:JSON.parse(row.save),rev:row.rev,updatedAt:row.updated_at} : {save:null,rev:0,updatedAt:0};
     },
     write(account,save,expected,now,comparedDigest=null) {
@@ -125,7 +157,7 @@ export function openStore(path) {
           // browser's stale copy. Commit that credit on GET and compare anew.
           return false;
         }
-        if(previous&&hasCopies(previous)&&!previous.copyMigration)return false;
+        if(previous&&hasCopies(previous)&&(!previous.copyMigration||!previous.rosterMigration))return false;
         if(comparedDigest!==null&&((prior?.rev||0)!==expected||createHash('sha256').update(prior?.save||'null').digest('hex')!==comparedDigest))return false;
         // A previously migrated profile cannot be recreated with another
         // refund; old/no-receipt/changed-receipt/lower-rank copies fail closed.
@@ -138,6 +170,20 @@ export function openStore(path) {
           if(!next.copyMigration)C.migrate(next,d=>rarity[d]);
         }
         if(!rememberCopies(account,next))return false;
+        if(hasCopies(next)){
+          if(previous?.created===next.created&&previous.rosterMigration){
+            if(!R.sameReceipt(previous,next,catalog,rate))return false;
+            if(comparedDigest!==null&&R.hasRefund(previous)&&(next.coins!==previous.coins||JSON.stringify(next.owned)!==JSON.stringify(previous.owned)||JSON.stringify(next.shiny)!==JSON.stringify(previous.shiny)))return false;
+          }else{
+            if(rosterReceipt.get(account,next.created))return false;
+            if(!next.rosterMigration){
+              const original=JSON.stringify(next);rosterBackup.run(account,next.created,original);
+              if(rosterOriginal.get(account,next.created)?.original!==original)return false;
+              R.migrate(next,catalog,rate);
+            }
+          }
+          if(!rememberRoster(account,next))return false;
+        }
         if(!hasProfile(next)&&!hasProfile(previous)){
           const serialized=JSON.stringify(next);if(Buffer.byteLength(serialized)>MAX_SAVE_BYTES)return false;
           return expected===0?insert.run(account,serialized,now).changes===1:updatePermitted(account,serialized,now,expected);

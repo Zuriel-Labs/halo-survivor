@@ -109,14 +109,25 @@ G.DB = (() => {
     try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; }
     catch (e) { storageOk = false; return null; }
   }
+  const rosterOn=()=>!!G.RosterMigration&&!!G.HaloRosterData;
+  const rosterRate=d=>G.DEX_BY[d]?.rarity;
+  function rosterValid(s){return !!s&&rosterOn()&&G.RosterMigration.validSave(s,G.HaloRosterData,rosterRate);}
+  function rosterTransition(current,next){
+    if(!rosterOn()||!current||!next||current.created!==next.created||!current.copyMigration)return true;
+    const R=G.RosterMigration;
+    if(current.rosterMigration)return R.sameReceipt(current,next,G.HaloRosterData,rosterRate)&&G.CopyEconomy.monotonic(current,next);
+    if(!next.rosterMigration)return false;
+    try{const exact=R.migrate(clone(current),G.HaloRosterData,rosterRate);return R.sameReceipt(exact,next,G.HaloRosterData,rosterRate)&&sameCopyEconomy(exact,next);}catch{return false;}
+  }
   function migrationCompatible(current,next) {
     const A=G.ArmoryEconomy;
     if(!current||!next||current.created!==next.created||!current.armoryMigration)return true;
-    return A.sameReceipt(current,next)&&!A.hasLab(next)&&A.nondecreasing(current,next)&&(!current.copyMigration||G.CopyEconomy.monotonic(current,next));
+    return A.sameReceipt(current,next)&&!A.hasLab(next)&&A.nondecreasing(current,next)&&(!current.copyMigration||(rosterOn()?rosterTransition(current,next):G.CopyEconomy.monotonic(current,next)));
   }
   function comparedMigrationCompatible(current,next) {
     if(!current||!next||current.created!==next.created||!current.armoryMigration)return true;
     const A=G.ArmoryEconomy;
+    if(current.rosterMigration&&(!rosterTransition(current,next)||G.RosterMigration.hasRefund(current)&&!sameCopyEconomy(current,next)))return false;
     return A.sameReceipt(current,next)&&!A.hasLab(next)&&
       (current.armoryMigration.refund===0||samePaidEconomy(current,next))&&(!current.copyMigration||G.CopyEconomy.monotonic(current,next)&&(!G.CopyEconomy.hasRefund(current)||sameCopyEconomy(current,next)));
   }
@@ -149,8 +160,27 @@ G.DB = (() => {
     const content=JSON.stringify(stored);
     if(localStorage.getItem(key)!==content)localStorage.setItem(key,content);
   }
+  const rosterJournal=(k,profile)=>'halo.roster.v1.journal.'+k+'.'+profile;
+  const rosterBackup=(k,profile)=>'halo.roster.v1.backup.'+k+'.'+profile;
+  function readRosterJournal(k,profile){
+    const raw=localStorage.getItem(rosterJournal(k,profile));if(raw===null)return null;
+    let j;try{j=JSON.parse(raw);}catch{}
+    if(!j||j.version!==1||j.profile!==profile||typeof j.pending!=='boolean'||!rosterValid(j.after)||
+      (j.pending&&j.before!==null&&(!j.before||j.before.created!==profile||(j.before.rosterMigration&&!rosterValid(j.before)))))throw Error('roster-migration-storage');
+    return j;
+  }
   function protectedCopy(k,stored) {
     if(!stored||!canonical(k))return stored;
+    if(rosterOn()){
+      const j=readRosterJournal(k,stored.created);
+      if(j){
+        if(sameProgress(stored,j.after)||j.pending&&sameProgress(stored,j.before))return stored;
+        const recovered=j.pending?j.before:j.after;if(!recovered)throw Error('roster-migration-storage');
+        preserveConflict(rosterJournal(k,stored.created)+'.conflict',stored);
+        return {...clone(recovered),updated:stored.updated};
+      }
+      if(stored.rosterMigration)throw Error('roster-migration-storage');
+    }
     const copy=readCopyJournal(k,stored.created);
     if(copy){
       if(sameProgress(stored,copy.after)||copy.pending&&sameProgress(stored,copy.before))return stored;
@@ -203,8 +233,19 @@ G.DB = (() => {
       // and local-only profiles never admit an economic downgrade here.
       const legacyRankReconcile=G.HaloAccount?.signedIn&&k.includes('halo-pristine-account-')&&prior?.armoryMigration?.refund===0&&G.ArmoryEconomy.sameReceipt(prior,v)&&!G.ArmoryEconomy.hasLab(v)&&(!prior.copyMigration||G.CopyEconomy.monotonic(prior,v));
       if(!migrationCompatible(prior,v)&&!legacyRankReconcile)return false;
+      if(rosterOn()&&prior?.created===v.created&&!rosterTransition(prior,v))return false;
     }
     if(ownCanonical){
+      if(rosterOn()){
+        if(!rosterValid(v))return false;
+        if(prior?.created===v.created&&!prior.rosterMigration){
+          const backup=rosterBackup(k,v.created),original=JSON.stringify(before);
+          const old=localStorage.getItem(backup);
+          if(old!==null&&old!==original)return false;
+          if(old===null)localStorage.setItem(backup,original);
+        }
+        localStorage.setItem(rosterJournal(k,v.created),JSON.stringify({version:1,profile:v.created,before:prior?.created===v.created?prior:null,after:v,pending:true}));
+      }
       const oldJournal=read(armoryJournal(k,v.created));
       const beforeSafe=oldJournal?.profile===v.created&&oldJournal.after&& !oldJournal.pending ? oldJournal.after:before;
       const planned={profile:v.created,before:economyCopy(before),after:economyCopy(v),pending:true};
@@ -223,6 +264,7 @@ G.DB = (() => {
     const finish=()=>{
       if(ownCanonical){
         if(v.copyMigration)localStorage.setItem(copyJournal(k,v.created),JSON.stringify({version:1,profile:v.created,after:v,pending:false}));
+        if(rosterOn())localStorage.setItem(rosterJournal(k,v.created),JSON.stringify({version:1,profile:v.created,after:v,pending:false}));
         try{localStorage.setItem(armoryJournal(k,v.created),JSON.stringify({profile:v.created,after:economyCopy(v),pending:false}));}catch{}
       }
       if(own){seen=v&&v.updated;expectedRaw=s;}
@@ -660,9 +702,15 @@ G.DB = (() => {
     // 1.1: one account Lab; per-species upgrades become the highest level, the rest is refunded as stardust.
     if (G.Eco) G.Eco.migrate(s);
     if (s.eggs) G.Eggs?.ensure(s);
+    if(rosterOn()){
+      const allowed=s.rosterMigration?new Set(G.HaloRosterData.profiles.map(p=>String(p.id))):new Set(Object.keys(G.HaloRosterData.legacyMapping));
+      for(const k of ['owned','shiny'])for(const d of Object.keys(s[k]||{}))
+        if(!allowed.has(d))throw Error('unknown-roster-legacy-id');
+    }
     sanitize(s);
     G.ArmoryEconomy.migrate(s);
     G.CopyEconomy.migrate(s,d=>G.DEX_BY[d]?.rarity);
+    if(rosterOn())G.RosterMigration.migrate(s,G.HaloRosterData,rosterRate);
     s.v = VERSION;
     return s;
   }
