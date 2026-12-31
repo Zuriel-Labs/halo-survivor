@@ -36,7 +36,8 @@ async function guest(name,vp,touch){
   else await (touch?target.tap():target.click());await visible(p,'#pc-panel-name');
   assert.equal(await p.locator('#pc-panel [data-pc-action=recycleOne],#pc-panel [data-pc-action=trade]').count(),0);
   assert.equal(await p.locator('#pc-extra,#pc-raisable').count(),0);assert.equal(await p.locator('#pc-rank-all').isVisible(),false);
-  assert.equal(await p.locator('#pc-sort option[value=copies]').count(),0);assert.doesNotMatch(await p.locator('#pc-panel').innerText(),/Copies\s*[:\n]|Invest A Copy/i);
+  assert.equal(await p.locator('#pc-sort option[value=copies]').count(),0);assert.doesNotMatch(await p.locator('#pc-panel').innerText(),/Copies\s*[:\n]|Invest A Copy|recycled only with|spare copy per/i);
+  const rules=await p.evaluate(()=>[G.L('ui.b826d5a2f2','',70),G.L('limited.pickFull'),G.L('limited.rules',70)]);assert.match(rules[0],/automatically add one star up to four/i);assert.match(rules[1],/Max-star units/);assert.match(rules[2],/Duplicates automatically add a star up to four/);
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
   if(shots)await p.screenshot({path:shots+'/'+name.replaceAll(' ','-')+'-armor.png'});
   await p.evaluate(()=>{G.PCUI.close();G.UI.hideAll();G.MenuUI.open()});

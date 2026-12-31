@@ -595,8 +595,6 @@ G.MenuUI = (() => {
       if (dexFilter === 'own' && !own) continue;
       if (dexFilter === 'miss' && own) continue;
       if (dexFilter === 'shiny' && !sh) continue;
-      // 1.3: species with a spare copy (n >= 2), normal or shiny, and not legendary.
-      if (dexFilter === 'trade' && (p.leg || !(G.TradeUI.copies(s, p.dex, false) >= 2 || G.TradeUI.copies(s, p.dex, true) >= 2))) continue;
       if (/^\d$/.test(dexFilter) && p.rarity !== +dexFilter) continue;
 
       const cell = document.createElement('div');
@@ -605,8 +603,6 @@ G.MenuUI = (() => {
       if (researchedBadge) cell.appendChild(researchedBadge);
       if (p.dex === s.partner) cell.insertAdjacentHTML('beforeend', `<span class="badge-r" title="${G.L('account.partner')}">${G.Icons.html('crown', 14)}</span>`);
       else if (sh) cell.insertAdjacentHTML('beforeend', `<span class="badge-r" title="${G.L('collection.ownShiny')}">${G.Icons.html('shiny', 12)}</span>`);
-      const copies = G.Copies.of(s, p.dex, event);
-      if (copies >= 2) cell.insertAdjacentHTML('beforeend', `<span class="badge-copies">${G.L('copies.badge', copies)}</span>`);
       const useShiny = event ? sh : sh && p.dex === s.partner && s.partnerShiny;
       cell.appendChild(G.UI.spriteCanvas(p.dex, 92, 80, { scale: 2, silhouette: !known, shadow: known, shiny: useShiny }));
       cell.insertAdjacentHTML('beforeend', `<b>${known ? p.name : '???'}</b>${G.UI.stars(p.rarity, 9)}`);

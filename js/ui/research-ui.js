@@ -76,7 +76,6 @@ G.ResearchUI = (() => {
 
   function tile(s, p) {
     const e = G.Research.of(s, p.dex), prog = e ? e.p : 0, done = !!(e && e.done), own = !!s.owned[p.dex];
-    const copies = G.Copies.of(s, p.dex, false);
     const known = own || done;
     // Portraits are square, so the unknown silhouette uses the sprite, filled with the frame blue.
     const pic = known ? G.UI.portrait(p.dex, false, 48) : '<span class="research-sil"></span>';
@@ -85,7 +84,7 @@ G.ResearchUI = (() => {
       <b>${known ? p.name : '???'}</b>
       <span class="research-bar"><i style="width:${pct(prog)}%"></i></span>
       ${done && !e.egg ? `<span class="research-egg" title="${G.L('research.eggWaiting')}"></span>` : ''}
-      ${copies >= 2 ? `<span class="badge-copies">${G.L('copies.badge', copies)}</span>` : ''}</button>`;
+      </button>`;
   }
 
   /* Tile card: knockouts, threshold, where the species comes from; delivers a waiting reward. */

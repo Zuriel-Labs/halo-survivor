@@ -96,7 +96,6 @@ G.PCUI = (() => {
     const sort = {
       dex: (a, b) => a.dex - b.dex, name: (a, b) => a.name.localeCompare(b.name, G.I18n?.locale?.()),
       rarity: (a, b) => b.rarity - a.rarity,
-      copies: (a, b) => G.Copies.of(save, b.dex) + G.Copies.of(save, b.dex, true) - G.Copies.of(save, a.dex) - G.Copies.of(save, a.dex, true),
       type: (a, b) => G.L('type.' + a.types[0]).localeCompare(G.L('type.' + b.types[0]), G.I18n?.locale?.()),
       rank: (a, b) => rank(save, b.dex) - rank(save, a.dex), played: (a, b) => played(save, b.dex) - played(save, a.dex),
       stars: (a, b) => stars(b) - stars(a), newest: (a, b) => (save.owned[b.dex].at || 0) - (save.owned[a.dex].at || 0)
@@ -243,8 +242,6 @@ G.PCUI = (() => {
     const battle = G.PCDetails?.stats(s, dex);
     const card = battle ? { base: { hp: p.hp, atk: p.atk, spd: p.spd, cd: 1 }, inRun: battle } : null;
     const ranks = G.PCDetails?.ranks(s, dex) || [];
-    const tradable = !!G.TradeUI && G.TradeUI.mine().some(x => x.dex === dex);
-    const canNormal = !!G.Copies.recyclable(s, dex, false), canShiny = !!G.Copies.recyclable(s, dex, true);
     const date = at => Number.isFinite(at) && at > 0 ? new Date(at).toLocaleDateString(G.I18n?.locale?.()) : '—';
     const obtained = (entry, key) => entry ? `<p class="pc-obtained">${esc(L(key, L('panel.src.' + (FROM.includes(entry.from) ? entry.from : 'other')), date(entry.at)))}</p>` : '';
     const stat = (label, base, bonus) => `<tr><th scope="row">${esc(label)}</th><td>${esc(base)}</td><td>${esc(bonus ?? '—')}</td></tr>`;
@@ -258,9 +255,8 @@ G.PCUI = (() => {
         ${nav && actions.includes('upgrades') ? `<button data-pc-action="upgrades" data-dex="${dex}">${esc(L('panel.upgrade'))}</button>` : ''}</div></section>
       ${card ? `<section><h3>${esc(L('panel.stats'))}</h3><table class="pc-panel-stats"><thead><tr><th></th><th scope="col">${esc(L('panel.base'))}</th><th scope="col">${esc(L('panel.bonus'))}</th></tr></thead><tbody>
         ${stat(G.L('ui.518130c35c'), card.base.hp, card.inRun?.hp)}${stat(G.L('ui.11170ecb4e'), '×' + card.base.atk.toFixed(2), card.inRun && '×' + card.inRun.atk.toFixed(2))}${stat(G.L('ui.c9a5638a13'), card.base.spd, +card.inRun.spd.toFixed(2))}${stat(L('cooldown'), '×1.00', '×' + card.inRun.cd.toFixed(2))}</tbody></table></section>` : ''}
-      ${card ? `<p class="pc-panel-note">${esc(L('statScope'))}</p><section><h3>${esc(L('nextRanks'))}</h3><table class="pc-panel-stats"><thead><tr><th>${esc(L('rank'))}</th><th>HP</th><th>${esc(G.L('ui.11170ecb4e'))}</th></tr></thead><tbody>${ranks.map(r => `<tr><th>${r.rank} ★</th><td>+${+(r.hp * 100).toFixed(2)}%</td><td>+${+(r.dmg * 100).toFixed(2)}%</td></tr>`).join('')}</tbody></table>${ranks.length ? `<p class="pc-panel-note">${esc(L('rankScope'))}</p>` : `<p>${esc(L('maxRank'))}</p>`}</section>` : ''}
+      ${card ? `<p class="pc-panel-note">${esc(L('statScope'))}</p><section><h3>${esc(L('nextRanks'))}</h3><table class="pc-panel-stats"><thead><tr><th>${esc(L('rank'))}</th><th>HP</th><th>${esc(G.L('ui.11170ecb4e'))}</th></tr></thead><tbody>${ranks.map(r => `<tr><th>${r.rank} ★</th><td>+${+(r.hp * 100).toFixed(2)}%</td><td>+${+(r.dmg * 100).toFixed(2)}%</td></tr>`).join('')}</tbody></table>${ranks.length ? '' : `<p>${esc(L('maxRank'))}</p>`}</section>` : ''}
       ${nav && actions.includes('atlas') ? `<button class="pc-panel-link" data-pc-action="atlas" data-dex="${dex}">${esc(L('atlas'))}</button>` : ''}
-      ${shiny ? `<p class="pc-panel-note">${esc(L('panel.shinyKept'))}</p>` : ''}
       <div class="pc-panel-foot">
         <button class="primary" data-pc-action="partner" data-dex="${dex}" ${partner && !s.partnerShiny || busy || normal < 1 ? 'disabled' : ''}>${esc(L('panel.partner'))}</button>
         ${shiny ? `<button data-pc-action="partnerShiny" data-dex="${dex}" ${partner && s.partnerShiny || busy ? 'disabled' : ''}>${esc(L('shinyPartner'))}</button>` : ''}</div>`;
